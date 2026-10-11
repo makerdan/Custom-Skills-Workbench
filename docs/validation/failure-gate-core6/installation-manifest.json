@@ -1409,7 +1409,10 @@
     "verifierSnapshot": "verifier-final-snapshot.json",
     "independentReview": "independent-source-review.md",
     "independentPublicationReadback": "independent-publication-readback.md",
-    "verifierReviewedSnapshot": "verifier-snapshot.json"
+    "verifierReviewedSnapshot": "verifier-snapshot.json",
+    "pair02Foundation": "pair-02-acceptance.md",
+    "pair02NativeReadback": "pair-02-native-readback.json",
+    "pair02Snapshot": "pair-02-snapshot.json"
   },
   "frozenCompanionComparisons": [
     {
@@ -1703,5 +1706,497 @@
     "returnedDecision": "ACCEPTED — discovery / inert source stage only",
     "runtime": "NOT_RUN",
     "authorityGranted": false
+  },
+  "upfrontNativeHandoff": {
+    "generation": "upfront-pairs-02-06-v1",
+    "exception": "Owner requested all remaining ten tasks chained after #168 and approved Allow staging for Pairs 2–6 (recommended); no runtime permission.",
+    "rawReadback": "docs/validation/failure-gate-core6/pair-02-native-readback.json",
+    "records": [
+      {
+        "ref": "#167",
+        "path": "docs/validation/task-plans/failure-gate-core6/core6-01-i.md",
+        "dependsOn": [
+          "#166"
+        ],
+        "bytes": 28504,
+        "exactReadback": true,
+        "sha256": "35359b85bd50546c468e87bcc9221b58e10919e2f6888e37a3f7df5e19f90adf",
+        "nativeSha256": "35359b85bd50546c468e87bcc9221b58e10919e2f6888e37a3f7df5e19f90adf"
+      },
+      {
+        "ref": "#168",
+        "path": "docs/validation/task-plans/failure-gate-core6/core6-01-v.md",
+        "dependsOn": [
+          "#167"
+        ],
+        "bytes": 34210,
+        "exactReadback": true,
+        "sha256": "b4dd09530b335562f3f71b7a5c2868589bc57c0299ae0e5693c3c6d4fdff964b",
+        "nativeSha256": "b4dd09530b335562f3f71b7a5c2868589bc57c0299ae0e5693c3c6d4fdff964b"
+      },
+      {
+        "ref": "#169",
+        "path": "docs/validation/task-plans/failure-gate-core6/core6-02-i.md",
+        "dependsOn": [
+          "#168"
+        ],
+        "bytes": 22114,
+        "exactReadback": true,
+        "sha256": "fb57d5cecbf690794ea0fd3e627c1050265741649e66987cfcec64e84677b8ce",
+        "nativeSha256": "fb57d5cecbf690794ea0fd3e627c1050265741649e66987cfcec64e84677b8ce"
+      },
+      {
+        "ref": "#170",
+        "path": "docs/validation/task-plans/failure-gate-core6/core6-02-v.md",
+        "dependsOn": [
+          "#169"
+        ],
+        "bytes": 25310,
+        "exactReadback": true,
+        "sha256": "45121eadd004e3b8c3e822e6a7768e0ead0d0b5f4a1e989c0ce03b5c94333f8b",
+        "nativeSha256": "45121eadd004e3b8c3e822e6a7768e0ead0d0b5f4a1e989c0ce03b5c94333f8b"
+      },
+      {
+        "ref": "#171",
+        "path": "docs/validation/task-plans/failure-gate-core6/core6-03-i.md",
+        "dependsOn": [
+          "#170"
+        ],
+        "bytes": 22283,
+        "exactReadback": true,
+        "sha256": "4cb6174d0873e64a1c895633eda2866910251447e32e6707d3d8cf5b57e63ab0",
+        "nativeSha256": "4cb6174d0873e64a1c895633eda2866910251447e32e6707d3d8cf5b57e63ab0"
+      },
+      {
+        "ref": "#172",
+        "path": "docs/validation/task-plans/failure-gate-core6/core6-03-v.md",
+        "dependsOn": [
+          "#171"
+        ],
+        "bytes": 25486,
+        "exactReadback": true,
+        "sha256": "b67c5cadafb32c3245c44163be5b59ecc8c4bcf77f5f3ba6af5c2be5b6742bf9",
+        "nativeSha256": "b67c5cadafb32c3245c44163be5b59ecc8c4bcf77f5f3ba6af5c2be5b6742bf9"
+      },
+      {
+        "ref": "#173",
+        "path": "docs/validation/task-plans/failure-gate-core6/core6-04-i.md",
+        "dependsOn": [
+          "#172"
+        ],
+        "bytes": 22771,
+        "exactReadback": true,
+        "sha256": "152a207672c369d0969615ccf1165c6424ae151da3a2ed755d6031d22cab8280",
+        "nativeSha256": "152a207672c369d0969615ccf1165c6424ae151da3a2ed755d6031d22cab8280"
+      },
+      {
+        "ref": "#174",
+        "path": "docs/validation/task-plans/failure-gate-core6/core6-04-v.md",
+        "dependsOn": [
+          "#173"
+        ],
+        "bytes": 25970,
+        "exactReadback": true,
+        "sha256": "0cc017a4b043826f221db8be65d84a2fc39fdbfeaea95c0ade0e4f8eeffbb084",
+        "nativeSha256": "0cc017a4b043826f221db8be65d84a2fc39fdbfeaea95c0ade0e4f8eeffbb084"
+      },
+      {
+        "ref": "#175",
+        "path": "docs/validation/task-plans/failure-gate-core6/core6-05-i.md",
+        "dependsOn": [
+          "#174"
+        ],
+        "bytes": 22741,
+        "exactReadback": true,
+        "sha256": "97e5d0d468a7c7138d74ff1da68a26b03d725f7c682ac80903105eea872fe22a",
+        "nativeSha256": "97e5d0d468a7c7138d74ff1da68a26b03d725f7c682ac80903105eea872fe22a"
+      },
+      {
+        "ref": "#176",
+        "path": "docs/validation/task-plans/failure-gate-core6/core6-05-v.md",
+        "dependsOn": [
+          "#175"
+        ],
+        "bytes": 25944,
+        "exactReadback": true,
+        "sha256": "b2a042989cafd5d126529f712cce1233bb3407f1ec524d6a4b453de4abe9db00",
+        "nativeSha256": "b2a042989cafd5d126529f712cce1233bb3407f1ec524d6a4b453de4abe9db00"
+      },
+      {
+        "ref": "#177",
+        "path": "docs/validation/task-plans/failure-gate-core6/core6-06-i.md",
+        "dependsOn": [
+          "#176"
+        ],
+        "bytes": 22795,
+        "exactReadback": true,
+        "sha256": "65f8b709d1d55f9235b3c8674a65949bc7f15a79054b7a83d00506c5b5152e98",
+        "nativeSha256": "65f8b709d1d55f9235b3c8674a65949bc7f15a79054b7a83d00506c5b5152e98"
+      },
+      {
+        "ref": "#178",
+        "path": "docs/validation/task-plans/failure-gate-core6/core6-06-v.md",
+        "dependsOn": [
+          "#177"
+        ],
+        "bytes": 27270,
+        "exactReadback": true,
+        "sha256": "fb9e2c226f04ca8d6d48eada2562d01e2748428f18cd8d361c18fde55f90ac7c",
+        "nativeSha256": "fb9e2c226f04ca8d6d48eada2562d01e2748428f18cd8d361c18fde55f90ac7c"
+      }
+    ],
+    "primary": "#169",
+    "verifier": "#170",
+    "key": {
+      "version": "core6-verifier-key/v1",
+      "components": [
+        "https://github.com/makerdan/Custom-Skills-Workbench",
+        "failure-gate-core",
+        "#169",
+        "fb57d5cecbf690794ea0fd3e627c1050265741649e66987cfcec64e84677b8ce",
+        "CORE6-02-V declared-stage acceptance including scoped repair"
+      ]
+    },
+    "localGateIdentity": null,
+    "tier": null,
+    "graph": "NONE",
+    "runtime": "NOT_RUN",
+    "readbackLimitations": "Full descriptions and dependencies directly read; no atomic global exclusion or immutable revision receipt.",
+    "normalizedKeyEncoding": "{\"version\":\"core6-verifier-key/v1\",\"components\":[\"https://github.com/makerdan/Custom-Skills-Workbench\",\"failure-gate-core\",\"#169\",\"fb57d5cecbf690794ea0fd3e627c1050265741649e66987cfcec64e84677b8ce\",\"CORE6-02-V declared-stage acceptance including scoped repair\"]}",
+    "normalizedKeySHA256": "b1361d2981261a8ac33cba69035649084be7e20eb92bbce8519322b74da712ea",
+    "primaryNamespace": "Current selected project native task namespace; #169 scoped to verified repository/root; immutable platform project UUID not exposed",
+    "finalBracketingReadback": "pair-02-native-readback.json#finalBracketingReadback"
+  },
+  "pair02Foundation": {
+    "stage": "inert-source-schema-test-authorship",
+    "delivery": "AUTHORED_PENDING_INDEPENDENT_SOURCE_ACCEPTANCE",
+    "primary": "#169",
+    "verifier": "#170",
+    "snapshot": "docs/validation/failure-gate-core6/pair-02-snapshot.json",
+    "report": "docs/validation/failure-gate-core6/pair-02-acceptance.md",
+    "sourceRoot": "scripts/failure_gate/core6/",
+    "sourceClosureReconfirmed": true,
+    "predecessor": {
+      "ref": "#168",
+      "acceptance": "SOURCE_ONLY",
+      "report": "docs/validation/failure-gate-core6/pair-01-acceptance.md",
+      "sha256": "11fd1dc5403cd28092d5fc9fef56db5ffe0677292231253d1a8c4862b0612191",
+      "publication": "docs/validation/failure-gate-core6/independent-publication-readback.md",
+      "publicationSha256": "1cdd895a599b0f8bd8ea9c7349d9cdba80ab483bae5b4801e5e3f739c8d8c7e5"
+    },
+    "scopeRows": [
+      {
+        "criterion": "C01",
+        "ids": [
+          "C01"
+        ],
+        "outcome": "Committed unique namespace/IDs; permanent non-reuse through cancellation/deletion/import",
+        "files": [
+          "schema.sql",
+          "store.py",
+          "migration.py"
+        ],
+        "cases": [
+          "permanent_tombstone_restart_and_idempotency",
+          "concurrent_unique_reservations",
+          "atomic_audit_failure_rolls_back_identity",
+          "import_high_water_tombstones_history_remain_fenced"
+        ],
+        "owner": "Storage custodian and independent source verifier",
+        "next": "Independent source inspection at #170; actual isolated allocation at Pair 03 and restore at Pair 05.",
+        "observed": "Owning source and concrete isolated regression assertions authored; no behavioral result asserted.",
+        "status": "AUTHORED_SOURCE_NOT_RUN",
+        "independent": "PENDING",
+        "runtime": "NOT_RUN",
+        "environment": "source-only; private runtime NOT_PROBED",
+        "binding": "pair-02-snapshot.json",
+        "rawEvidence": [
+          "pair-02-native-readback.json",
+          "scripts/failure_gate/core6/schema.sql",
+          "scripts/failure_gate/core6/store.py",
+          "scripts/failure_gate/core6/migration.py"
+        ],
+        "allowedOutcome": "Source authorship/readback only; missing live proof BLOCKED, never N/A."
+      },
+      {
+        "criterion": "C02/C03",
+        "ids": [
+          "C02",
+          "C03"
+        ],
+        "outcome": "One task assignment, versioned exact plan/decision bindings and atomic audit; no competing editable allow lists",
+        "files": [
+          "schema.sql",
+          "model.py",
+          "store.py"
+        ],
+        "cases": [
+          "binding_forged_stale_wrong_project_and_new_tier",
+          "terminal_and_suspended_deny",
+          "dispatch_gate_rechecks_transition_after_attempt",
+          "actual_decision_revoked_at_queued_dispatch"
+        ],
+        "owner": "Approval/registry custodian and independent source verifier",
+        "next": "Inspect source at #170; supply authentic current installed registry/approval proof in Pair 04.",
+        "observed": "Owning source and concrete isolated regression assertions authored; no behavioral result asserted.",
+        "status": "AUTHORED_SOURCE_NOT_RUN",
+        "independent": "PENDING",
+        "runtime": "NOT_RUN",
+        "environment": "source-only; private runtime NOT_PROBED",
+        "binding": "pair-02-snapshot.json",
+        "rawEvidence": [
+          "pair-02-native-readback.json",
+          "scripts/failure_gate/core6/schema.sql",
+          "scripts/failure_gate/core6/model.py",
+          "scripts/failure_gate/core6/store.py"
+        ],
+        "allowedOutcome": "Source authorship/readback only; missing live proof BLOCKED, never N/A."
+      },
+      {
+        "criterion": "C06-C08",
+        "ids": [
+          "C06",
+          "C07",
+          "C08"
+        ],
+        "outcome": "Unproven/missing registration, invalid limits or uncertain child state denies dispatch/release",
+        "files": [
+          "model.py",
+          "provider.py",
+          "store.py",
+          "capture.py"
+        ],
+        "cases": [
+          "positive_limits_and_targeted_invalid_values",
+          "late_zero_skipped_missing_native_and_signal_reject",
+          "capture_overflow_and_missing_eof",
+          "missing_independent_provider_never_dispatches",
+          "stall_owner_supervisor_and_journal_loss_keep_exclusion",
+          "unknown_stop_storage_and_exact_recovery_deny_release"
+        ],
+        "owner": "Independent supervisor/containment/storage and budget custodians",
+        "next": "Supply actual whole-entry carrier/guardian, private gate, exact owned scope, approved finite original limits and typed durable acknowledgements before Pair 03 first dispatch.",
+        "observed": "Owning source and concrete isolated regression assertions authored; no behavioral result asserted.",
+        "status": "AUTHORED_SOURCE_NOT_RUN",
+        "independent": "PENDING",
+        "runtime": "NOT_RUN",
+        "environment": "source-only; private runtime NOT_PROBED",
+        "binding": "pair-02-snapshot.json",
+        "rawEvidence": [
+          "pair-02-native-readback.json",
+          "scripts/failure_gate/core6/model.py",
+          "scripts/failure_gate/core6/provider.py",
+          "scripts/failure_gate/core6/store.py",
+          "scripts/failure_gate/core6/capture.py"
+        ],
+        "allowedOutcome": "Source authorship/readback only; missing live proof BLOCKED, never N/A."
+      },
+      {
+        "criterion": "C10",
+        "ids": [
+          "C10"
+        ],
+        "outcome": "Single-flight/resources retain exclusion until actual stopped or quarantined owned work",
+        "files": [
+          "schema.sql",
+          "store.py",
+          "provider.py"
+        ],
+        "cases": [
+          "single_flight_resource_conflict_and_accounting_rollback",
+          "same_subject_reservation_race",
+          "queue_revocation_and_transition_race",
+          "interrupted_accounting_rolls_back_and_retains_exclusion",
+          "finalize_audit_failure_keeps_resource_and_charge"
+        ],
+        "owner": "Concurrency/storage custodian and independent source verifier",
+        "next": "Inspect source at #170; actual registered races/transition proof at Pairs 03-04.",
+        "observed": "Owning source and concrete isolated regression assertions authored; no behavioral result asserted.",
+        "status": "AUTHORED_SOURCE_NOT_RUN",
+        "independent": "PENDING",
+        "runtime": "NOT_RUN",
+        "environment": "source-only; private runtime NOT_PROBED",
+        "binding": "pair-02-snapshot.json",
+        "rawEvidence": [
+          "pair-02-native-readback.json",
+          "scripts/failure_gate/core6/schema.sql",
+          "scripts/failure_gate/core6/store.py",
+          "scripts/failure_gate/core6/provider.py"
+        ],
+        "allowedOutcome": "Source authorship/readback only; missing live proof BLOCKED, never N/A."
+      },
+      {
+        "criterion": "C15/C16",
+        "ids": [
+          "C15",
+          "C16"
+        ],
+        "outcome": "No restore/recovery can reuse IDs, reset original budgets or silently clear uncertainty",
+        "files": [
+          "schema.sql",
+          "migration.py",
+          "model.py",
+          "store.py"
+        ],
+        "cases": [
+          "restored_store_is_fenced_and_post_backup_ids_preserved",
+          "schema_rejects_consumption_reset",
+          "failed_cancelled_attempts_retain_original_charge",
+          "unknown_stop_storage_and_exact_recovery_deny_release",
+          "missing_recovery_field_is_uncertainty_not_false",
+          "cleanup_after_admission_expiry_does_not_renew_grant"
+        ],
+        "owner": "Storage/recovery authority custodian and independent source verifier",
+        "next": "Actual isolated host-format restore, complete post-backup accounting/owned-state union, external old-writer fence and separately approved recovery acknowledgement at Pair 05.",
+        "observed": "Owning source and concrete isolated regression assertions authored; no behavioral result asserted.",
+        "status": "AUTHORED_SOURCE_NOT_RUN",
+        "independent": "PENDING",
+        "runtime": "NOT_RUN",
+        "environment": "source-only; private runtime NOT_PROBED",
+        "binding": "pair-02-snapshot.json",
+        "rawEvidence": [
+          "pair-02-native-readback.json",
+          "scripts/failure_gate/core6/schema.sql",
+          "scripts/failure_gate/core6/migration.py",
+          "scripts/failure_gate/core6/model.py",
+          "scripts/failure_gate/core6/store.py"
+        ],
+        "allowedOutcome": "Source authorship/readback only; missing live proof BLOCKED, never N/A."
+      },
+      {
+        "criterion": "Source-only exit",
+        "ids": [
+          "C18"
+        ],
+        "outcome": "Complete inert implementation accepted only as source, without operation/store claims",
+        "files": [
+          "README.md",
+          "__init__.py",
+          "tests_foundation.py"
+        ],
+        "cases": [
+          "bootstrap_missing_authority_or_incomplete_inventory_denies"
+        ],
+        "owner": "Independent source verifier #170 and native-plan owner",
+        "next": "Inspect actual delivered source; resolve retained primary-I versus verifier-V duplicate-key scope wording via authorized amendment before key-equivalence acceptance. Runtime remains NOT_RUN.",
+        "observed": "Owning source and concrete isolated regression assertions authored; no behavioral result asserted.",
+        "status": "AUTHORED_SOURCE_NOT_RUN",
+        "independent": "PENDING",
+        "runtime": "NOT_RUN",
+        "environment": "source-only; private runtime NOT_PROBED",
+        "binding": "pair-02-snapshot.json",
+        "rawEvidence": [
+          "pair-02-native-readback.json",
+          "scripts/failure_gate/core6/README.md",
+          "scripts/failure_gate/core6/__init__.py",
+          "scripts/failure_gate/core6/tests_foundation.py"
+        ],
+        "allowedOutcome": "Source authorship/readback only; missing live proof BLOCKED, never N/A."
+      }
+    ],
+    "originalMatrix": [
+      "docs/validation/task-plans/failure-gate-core6/core6-02-i.md",
+      "docs/validation/task-plans/failure-gate-core6/core6-02-v.md"
+    ],
+    "methodResolution": {
+      "original": "Provisional legacy scripts/failure_gate store/gate/supervisor/watchdog/run_writer boundaries in complete plans",
+      "resolved": "Additive inert core6 modules using existing Python/SQLite tooling; no legacy imports or wiring changes",
+      "classification": "Expected in-scope implementation method resolution, not scope/authority change",
+      "coverage": "Owning Python suite plus named JS source guard; exact approved actual tier/graph is pending, not substituted",
+      "changesToFixedOutcomes": false
+    },
+    "wiring": {
+      "legacyCallers": "UNCHANGED",
+      "ordinaryAuthority": "UNCHANGED_NOT_ADOPTED",
+      "coreProviders": "MISSING_DENY",
+      "pythonBoundarySuite": "NOT_REGISTERED_NOT_RUN",
+      "jsSourceGuard": "Existing scripts test wildcard will discover authored source guard; not run; no child/store launch"
+    },
+    "authority": {
+      "governance": "UNKNOWN",
+      "adoption": "PENDING",
+      "localGateIdentity": null,
+      "graph": "NONE",
+      "tier": null,
+      "decision": null,
+      "effectiveLimits": "UNESTABLISHED",
+      "remainingConsumption": "UNESTABLISHED",
+      "approvedValueInvented": false
+    },
+    "validation": {
+      "method": "Full source/document/Git/native readback only",
+      "imports": "NOT_RUN",
+      "syntax": "NOT_RUN",
+      "tests": "NOT_RUN",
+      "guards": "NOT_RUN",
+      "store": "NOT_OPENED_NOT_INITIALIZED",
+      "runtime": "NOT_RUN"
+    },
+    "unresolvedGates": [
+      "Independent source acceptance at #170",
+      "Authentic prior-governance reconciliation and standalone adoption",
+      "Current exact genuine original approval/finite bounds/remaining accounting",
+      "Independent whole-entry carrier/guardian and owned containment/storage provider",
+      "Actual historical private-state inventory/old-writer fencing",
+      "Duplicate-key scope wording primary-I versus exact native verifier-V; no equivalence inferred"
+    ],
+    "duplicateScopeObservation": {
+      "primary": "CORE6-02-I declared-stage acceptance including scoped repair",
+      "nativeVerifier": "CORE6-02-V declared-stage acceptance including scoped repair",
+      "status": "UNRESOLVED_OWNER_RECONCILIATION_REQUIRED",
+      "owner": "Native-plan/installation owner",
+      "action": "Preserve both exact payloads; reconcile scope expression through authorized amendment before verifier key-equivalence acceptance; do not create another verifier."
+    },
+    "responsibleActions": [
+      {
+        "owner": "Storage custodian and independent source verifier",
+        "action": "Independent source inspection at #170; actual isolated allocation at Pair 03 and restore at Pair 05."
+      },
+      {
+        "owner": "Approval/registry custodian and independent source verifier",
+        "action": "Inspect source at #170; supply authentic current installed registry/approval proof in Pair 04."
+      },
+      {
+        "owner": "Independent supervisor/containment/storage and budget custodians",
+        "action": "Supply actual whole-entry carrier/guardian, private gate, exact owned scope, approved finite original limits and typed durable acknowledgements before Pair 03 first dispatch."
+      },
+      {
+        "owner": "Concurrency/storage custodian and independent source verifier",
+        "action": "Inspect source at #170; actual registered races/transition proof at Pairs 03-04."
+      },
+      {
+        "owner": "Storage/recovery authority custodian and independent source verifier",
+        "action": "Actual isolated host-format restore, complete post-backup accounting/owned-state union, external old-writer fence and separately approved recovery acknowledgement at Pair 05."
+      },
+      {
+        "owner": "Independent source verifier #170 and native-plan owner",
+        "action": "Inspect actual delivered source; resolve retained primary-I versus verifier-V duplicate-key scope wording via authorized amendment before key-equivalence acceptance. Runtime remains NOT_RUN."
+      }
+    ],
+    "nextGateProposal": {
+      "gate": "Pair 03",
+      "authorityOwner": "Prior-governance owner plus approval/containment/storage custodians",
+      "commandGraph": "NONE",
+      "limits": "UNESTABLISHED",
+      "remaining": "UNESTABLISHED",
+      "admission": "BLOCKED",
+      "acceptanceProof": "Independent Pair 02 source acceptance plus genuine exact bounded bootstrap authority and real safe supported whole-entry carrier before any operation; later two consecutive actual approved real-route runs",
+      "resume": "Explicit invocation after accessible accepted source delivery and genuine exact permission; no automatic progression"
+    },
+    "excludedActions": [
+      "canonical skill edits",
+      "legacy state changes",
+      "runtime/store/CLI wiring",
+      "imports/syntax/guards/tests/build/package commands",
+      "signals",
+      "remote CI",
+      "automatic task/merge/deploy/cutover"
+    ],
+    "obligationInput": {
+      "path": "docs/validation/failure-gate-core-migration/inputs/failure-gate-core6/tasks/core6-02-i.md.txt",
+      "bytes": 13416,
+      "sha256": "c2b1cf656a66e894b2763419467a2bf22a94d976ebe3a6efe1d24e4d5ba43f0d",
+      "unchanged": true
+    }
   }
 }

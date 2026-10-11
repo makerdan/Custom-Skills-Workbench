@@ -32,7 +32,25 @@
         "verifier-source-observations.json",
         "installation-manifest.json#inputBindings",
         "independent-source-review.md"
-      ]
+      ],
+      "pair02Source": {
+        "status": "AUTHORED_PENDING_INDEPENDENT_SOURCE_ACCEPTANCE",
+        "observed": "Owning source and concrete isolated regression assertions authored; no behavioral result asserted.",
+        "binding": "pair-02-snapshot.json",
+        "owningBoundaries": [
+          "scripts/failure_gate/core6/schema.sql",
+          "scripts/failure_gate/core6/store.py",
+          "scripts/failure_gate/core6/migration.py"
+        ],
+        "evidence": "installation-manifest.json#pair02Foundation",
+        "nextOwner": [
+          "Storage custodian and independent source verifier"
+        ],
+        "nextAction": [
+          "Independent source inspection at #170; actual isolated allocation at Pair 03 and restore at Pair 05."
+        ],
+        "runtime": "NOT_RUN"
+      }
     },
     {
       "id": "C02",
@@ -55,7 +73,25 @@
         "verifier-source-observations.json",
         "installation-manifest.json#inputBindings",
         "independent-source-review.md"
-      ]
+      ],
+      "pair02Source": {
+        "status": "AUTHORED_PENDING_INDEPENDENT_SOURCE_ACCEPTANCE",
+        "observed": "Owning source and concrete isolated regression assertions authored; no behavioral result asserted.",
+        "binding": "pair-02-snapshot.json",
+        "owningBoundaries": [
+          "scripts/failure_gate/core6/schema.sql",
+          "scripts/failure_gate/core6/model.py",
+          "scripts/failure_gate/core6/store.py"
+        ],
+        "evidence": "installation-manifest.json#pair02Foundation",
+        "nextOwner": [
+          "Approval/registry custodian and independent source verifier"
+        ],
+        "nextAction": [
+          "Inspect source at #170; supply authentic current installed registry/approval proof in Pair 04."
+        ],
+        "runtime": "NOT_RUN"
+      }
     },
     {
       "id": "C03",
@@ -78,7 +114,25 @@
         "verifier-source-observations.json",
         "installation-manifest.json#inputBindings",
         "independent-source-review.md"
-      ]
+      ],
+      "pair02Source": {
+        "status": "AUTHORED_PENDING_INDEPENDENT_SOURCE_ACCEPTANCE",
+        "observed": "Owning source and concrete isolated regression assertions authored; no behavioral result asserted.",
+        "binding": "pair-02-snapshot.json",
+        "owningBoundaries": [
+          "scripts/failure_gate/core6/schema.sql",
+          "scripts/failure_gate/core6/model.py",
+          "scripts/failure_gate/core6/store.py"
+        ],
+        "evidence": "installation-manifest.json#pair02Foundation",
+        "nextOwner": [
+          "Approval/registry custodian and independent source verifier"
+        ],
+        "nextAction": [
+          "Inspect source at #170; supply authentic current installed registry/approval proof in Pair 04."
+        ],
+        "runtime": "NOT_RUN"
+      }
     },
     {
       "id": "C04",
@@ -147,7 +201,26 @@
         "verifier-source-observations.json",
         "installation-manifest.json#inputBindings",
         "independent-source-review.md"
-      ]
+      ],
+      "pair02Source": {
+        "status": "AUTHORED_PENDING_INDEPENDENT_SOURCE_ACCEPTANCE",
+        "observed": "Owning source and concrete isolated regression assertions authored; no behavioral result asserted.",
+        "binding": "pair-02-snapshot.json",
+        "owningBoundaries": [
+          "scripts/failure_gate/core6/model.py",
+          "scripts/failure_gate/core6/provider.py",
+          "scripts/failure_gate/core6/store.py",
+          "scripts/failure_gate/core6/capture.py"
+        ],
+        "evidence": "installation-manifest.json#pair02Foundation",
+        "nextOwner": [
+          "Independent supervisor/containment/storage and budget custodians"
+        ],
+        "nextAction": [
+          "Supply actual whole-entry carrier/guardian, private gate, exact owned scope, approved finite original limits and typed durable acknowledgements before Pair 03 first dispatch."
+        ],
+        "runtime": "NOT_RUN"
+      }
     },
     {
       "id": "C07",
@@ -170,7 +243,26 @@
         "verifier-source-observations.json",
         "installation-manifest.json#inputBindings",
         "independent-source-review.md"
-      ]
+      ],
+      "pair02Source": {
+        "status": "AUTHORED_PENDING_INDEPENDENT_SOURCE_ACCEPTANCE",
+        "observed": "Owning source and concrete isolated regression assertions authored; no behavioral result asserted.",
+        "binding": "pair-02-snapshot.json",
+        "owningBoundaries": [
+          "scripts/failure_gate/core6/model.py",
+          "scripts/failure_gate/core6/provider.py",
+          "scripts/failure_gate/core6/store.py",
+          "scripts/failure_gate/core6/capture.py"
+        ],
+        "evidence": "installation-manifest.json#pair02Foundation",
+        "nextOwner": [
+          "Independent supervisor/containment/storage and budget custodians"
+        ],
+        "nextAction": [
+          "Supply actual whole-entry carrier/guardian, private gate, exact owned scope, approved finite original limits and typed durable acknowledgements before Pair 03 first dispatch."
+        ],
+        "runtime": "NOT_RUN"
+      }
     },
     {
       "id": "C08",
@@ -193,7 +285,26 @@
         "verifier-source-observations.json",
         "installation-manifest.json#inputBindings",
         "independent-source-review.md"
-      ]
+      ],
+      "pair02Source": {
+        "status": "AUTHORED_PENDING_INDEPENDENT_SOURCE_ACCEPTANCE",
+        "observed": "Owning source and concrete isolated regression assertions authored; no behavioral result asserted.",
+        "binding": "pair-02-snapshot.json",
+        "owningBoundaries": [
+          "scripts/failure_gate/core6/model.py",
+          "scripts/failure_gate/core6/provider.py",
+          "scripts/failure_gate/core6/store.py",
+          "scripts/failure_gate/core6/capture.py"
+        ],
+        "evidence": "installation-manifest.json#pair02Foundation",
+        "nextOwner": [
+          "Independent supervisor/containment/storage and budget custodians"
+        ],
+        "nextAction": [
+          "Supply actual whole-entry carrier/guardian, private gate, exact owned scope, approved finite original limits and typed durable acknowledgements before Pair 03 first dispatch."
+        ],
+        "runtime": "NOT_RUN"
+      }
     },
     {
       "id": "C09",
@@ -239,7 +350,25 @@
         "verifier-source-observations.json",
         "installation-manifest.json#inputBindings",
         "independent-source-review.md"
-      ]
+      ],
+      "pair02Source": {
+        "status": "AUTHORED_PENDING_INDEPENDENT_SOURCE_ACCEPTANCE",
+        "observed": "Owning source and concrete isolated regression assertions authored; no behavioral result asserted.",
+        "binding": "pair-02-snapshot.json",
+        "owningBoundaries": [
+          "scripts/failure_gate/core6/schema.sql",
+          "scripts/failure_gate/core6/store.py",
+          "scripts/failure_gate/core6/provider.py"
+        ],
+        "evidence": "installation-manifest.json#pair02Foundation",
+        "nextOwner": [
+          "Concurrency/storage custodian and independent source verifier"
+        ],
+        "nextAction": [
+          "Inspect source at #170; actual registered races/transition proof at Pairs 03-04."
+        ],
+        "runtime": "NOT_RUN"
+      }
     },
     {
       "id": "C11",
@@ -354,7 +483,26 @@
         "verifier-source-observations.json",
         "installation-manifest.json#inputBindings",
         "independent-source-review.md"
-      ]
+      ],
+      "pair02Source": {
+        "status": "AUTHORED_PENDING_INDEPENDENT_SOURCE_ACCEPTANCE",
+        "observed": "Owning source and concrete isolated regression assertions authored; no behavioral result asserted.",
+        "binding": "pair-02-snapshot.json",
+        "owningBoundaries": [
+          "scripts/failure_gate/core6/schema.sql",
+          "scripts/failure_gate/core6/migration.py",
+          "scripts/failure_gate/core6/model.py",
+          "scripts/failure_gate/core6/store.py"
+        ],
+        "evidence": "installation-manifest.json#pair02Foundation",
+        "nextOwner": [
+          "Storage/recovery authority custodian and independent source verifier"
+        ],
+        "nextAction": [
+          "Actual isolated host-format restore, complete post-backup accounting/owned-state union, external old-writer fence and separately approved recovery acknowledgement at Pair 05."
+        ],
+        "runtime": "NOT_RUN"
+      }
     },
     {
       "id": "C16",
@@ -377,7 +525,26 @@
         "verifier-source-observations.json",
         "installation-manifest.json#inputBindings",
         "independent-source-review.md"
-      ]
+      ],
+      "pair02Source": {
+        "status": "AUTHORED_PENDING_INDEPENDENT_SOURCE_ACCEPTANCE",
+        "observed": "Owning source and concrete isolated regression assertions authored; no behavioral result asserted.",
+        "binding": "pair-02-snapshot.json",
+        "owningBoundaries": [
+          "scripts/failure_gate/core6/schema.sql",
+          "scripts/failure_gate/core6/migration.py",
+          "scripts/failure_gate/core6/model.py",
+          "scripts/failure_gate/core6/store.py"
+        ],
+        "evidence": "installation-manifest.json#pair02Foundation",
+        "nextOwner": [
+          "Storage/recovery authority custodian and independent source verifier"
+        ],
+        "nextAction": [
+          "Actual isolated host-format restore, complete post-backup accounting/owned-state union, external old-writer fence and separately approved recovery acknowledgement at Pair 05."
+        ],
+        "runtime": "NOT_RUN"
+      }
     },
     {
       "id": "C17",
@@ -423,7 +590,25 @@
         "verifier-source-observations.json",
         "installation-manifest.json#inputBindings",
         "independent-source-review.md"
-      ]
+      ],
+      "pair02Source": {
+        "status": "AUTHORED_PENDING_INDEPENDENT_SOURCE_ACCEPTANCE",
+        "observed": "Owning source and concrete isolated regression assertions authored; no behavioral result asserted.",
+        "binding": "pair-02-snapshot.json",
+        "owningBoundaries": [
+          "scripts/failure_gate/core6/README.md",
+          "scripts/failure_gate/core6/__init__.py",
+          "scripts/failure_gate/core6/tests_foundation.py"
+        ],
+        "evidence": "installation-manifest.json#pair02Foundation",
+        "nextOwner": [
+          "Independent source verifier #170 and native-plan owner"
+        ],
+        "nextAction": [
+          "Inspect actual delivered source; resolve retained primary-I versus verifier-V duplicate-key scope wording via authorized amendment before key-equivalence acceptance. Runtime remains NOT_RUN."
+        ],
+        "runtime": "NOT_RUN"
+      }
     },
     {
       "id": "C19",
@@ -563,5 +748,221 @@
       "owner": "Independent verifier and delivery owner",
       "nextAction": "Preserve accepted current source bindings; obtain applicable genuine operational authority and actual proof only at allocated later gates. No successor creation or activation here."
     }
-  ]
+  ],
+  "pair02Foundation": {
+    "stage": "inert-source-schema-test-authorship",
+    "status": "AUTHORED_PENDING_INDEPENDENT_SOURCE_ACCEPTANCE",
+    "evidence": "installation-manifest.json#pair02Foundation",
+    "snapshot": "pair-02-snapshot.json",
+    "fixedRows": [
+      {
+        "criterion": "C01",
+        "ids": [
+          "C01"
+        ],
+        "outcome": "Committed unique namespace/IDs; permanent non-reuse through cancellation/deletion/import",
+        "files": [
+          "schema.sql",
+          "store.py",
+          "migration.py"
+        ],
+        "cases": [
+          "permanent_tombstone_restart_and_idempotency",
+          "concurrent_unique_reservations",
+          "atomic_audit_failure_rolls_back_identity",
+          "import_high_water_tombstones_history_remain_fenced"
+        ],
+        "owner": "Storage custodian and independent source verifier",
+        "next": "Independent source inspection at #170; actual isolated allocation at Pair 03 and restore at Pair 05.",
+        "observed": "Owning source and concrete isolated regression assertions authored; no behavioral result asserted.",
+        "status": "AUTHORED_SOURCE_NOT_RUN",
+        "independent": "PENDING",
+        "runtime": "NOT_RUN",
+        "environment": "source-only; private runtime NOT_PROBED",
+        "binding": "pair-02-snapshot.json",
+        "rawEvidence": [
+          "pair-02-native-readback.json",
+          "scripts/failure_gate/core6/schema.sql",
+          "scripts/failure_gate/core6/store.py",
+          "scripts/failure_gate/core6/migration.py"
+        ],
+        "allowedOutcome": "Source authorship/readback only; missing live proof BLOCKED, never N/A."
+      },
+      {
+        "criterion": "C02/C03",
+        "ids": [
+          "C02",
+          "C03"
+        ],
+        "outcome": "One task assignment, versioned exact plan/decision bindings and atomic audit; no competing editable allow lists",
+        "files": [
+          "schema.sql",
+          "model.py",
+          "store.py"
+        ],
+        "cases": [
+          "binding_forged_stale_wrong_project_and_new_tier",
+          "terminal_and_suspended_deny",
+          "dispatch_gate_rechecks_transition_after_attempt",
+          "actual_decision_revoked_at_queued_dispatch"
+        ],
+        "owner": "Approval/registry custodian and independent source verifier",
+        "next": "Inspect source at #170; supply authentic current installed registry/approval proof in Pair 04.",
+        "observed": "Owning source and concrete isolated regression assertions authored; no behavioral result asserted.",
+        "status": "AUTHORED_SOURCE_NOT_RUN",
+        "independent": "PENDING",
+        "runtime": "NOT_RUN",
+        "environment": "source-only; private runtime NOT_PROBED",
+        "binding": "pair-02-snapshot.json",
+        "rawEvidence": [
+          "pair-02-native-readback.json",
+          "scripts/failure_gate/core6/schema.sql",
+          "scripts/failure_gate/core6/model.py",
+          "scripts/failure_gate/core6/store.py"
+        ],
+        "allowedOutcome": "Source authorship/readback only; missing live proof BLOCKED, never N/A."
+      },
+      {
+        "criterion": "C06-C08",
+        "ids": [
+          "C06",
+          "C07",
+          "C08"
+        ],
+        "outcome": "Unproven/missing registration, invalid limits or uncertain child state denies dispatch/release",
+        "files": [
+          "model.py",
+          "provider.py",
+          "store.py",
+          "capture.py"
+        ],
+        "cases": [
+          "positive_limits_and_targeted_invalid_values",
+          "late_zero_skipped_missing_native_and_signal_reject",
+          "capture_overflow_and_missing_eof",
+          "missing_independent_provider_never_dispatches",
+          "stall_owner_supervisor_and_journal_loss_keep_exclusion",
+          "unknown_stop_storage_and_exact_recovery_deny_release"
+        ],
+        "owner": "Independent supervisor/containment/storage and budget custodians",
+        "next": "Supply actual whole-entry carrier/guardian, private gate, exact owned scope, approved finite original limits and typed durable acknowledgements before Pair 03 first dispatch.",
+        "observed": "Owning source and concrete isolated regression assertions authored; no behavioral result asserted.",
+        "status": "AUTHORED_SOURCE_NOT_RUN",
+        "independent": "PENDING",
+        "runtime": "NOT_RUN",
+        "environment": "source-only; private runtime NOT_PROBED",
+        "binding": "pair-02-snapshot.json",
+        "rawEvidence": [
+          "pair-02-native-readback.json",
+          "scripts/failure_gate/core6/model.py",
+          "scripts/failure_gate/core6/provider.py",
+          "scripts/failure_gate/core6/store.py",
+          "scripts/failure_gate/core6/capture.py"
+        ],
+        "allowedOutcome": "Source authorship/readback only; missing live proof BLOCKED, never N/A."
+      },
+      {
+        "criterion": "C10",
+        "ids": [
+          "C10"
+        ],
+        "outcome": "Single-flight/resources retain exclusion until actual stopped or quarantined owned work",
+        "files": [
+          "schema.sql",
+          "store.py",
+          "provider.py"
+        ],
+        "cases": [
+          "single_flight_resource_conflict_and_accounting_rollback",
+          "same_subject_reservation_race",
+          "queue_revocation_and_transition_race",
+          "interrupted_accounting_rolls_back_and_retains_exclusion",
+          "finalize_audit_failure_keeps_resource_and_charge"
+        ],
+        "owner": "Concurrency/storage custodian and independent source verifier",
+        "next": "Inspect source at #170; actual registered races/transition proof at Pairs 03-04.",
+        "observed": "Owning source and concrete isolated regression assertions authored; no behavioral result asserted.",
+        "status": "AUTHORED_SOURCE_NOT_RUN",
+        "independent": "PENDING",
+        "runtime": "NOT_RUN",
+        "environment": "source-only; private runtime NOT_PROBED",
+        "binding": "pair-02-snapshot.json",
+        "rawEvidence": [
+          "pair-02-native-readback.json",
+          "scripts/failure_gate/core6/schema.sql",
+          "scripts/failure_gate/core6/store.py",
+          "scripts/failure_gate/core6/provider.py"
+        ],
+        "allowedOutcome": "Source authorship/readback only; missing live proof BLOCKED, never N/A."
+      },
+      {
+        "criterion": "C15/C16",
+        "ids": [
+          "C15",
+          "C16"
+        ],
+        "outcome": "No restore/recovery can reuse IDs, reset original budgets or silently clear uncertainty",
+        "files": [
+          "schema.sql",
+          "migration.py",
+          "model.py",
+          "store.py"
+        ],
+        "cases": [
+          "restored_store_is_fenced_and_post_backup_ids_preserved",
+          "schema_rejects_consumption_reset",
+          "failed_cancelled_attempts_retain_original_charge",
+          "unknown_stop_storage_and_exact_recovery_deny_release",
+          "missing_recovery_field_is_uncertainty_not_false",
+          "cleanup_after_admission_expiry_does_not_renew_grant"
+        ],
+        "owner": "Storage/recovery authority custodian and independent source verifier",
+        "next": "Actual isolated host-format restore, complete post-backup accounting/owned-state union, external old-writer fence and separately approved recovery acknowledgement at Pair 05.",
+        "observed": "Owning source and concrete isolated regression assertions authored; no behavioral result asserted.",
+        "status": "AUTHORED_SOURCE_NOT_RUN",
+        "independent": "PENDING",
+        "runtime": "NOT_RUN",
+        "environment": "source-only; private runtime NOT_PROBED",
+        "binding": "pair-02-snapshot.json",
+        "rawEvidence": [
+          "pair-02-native-readback.json",
+          "scripts/failure_gate/core6/schema.sql",
+          "scripts/failure_gate/core6/migration.py",
+          "scripts/failure_gate/core6/model.py",
+          "scripts/failure_gate/core6/store.py"
+        ],
+        "allowedOutcome": "Source authorship/readback only; missing live proof BLOCKED, never N/A."
+      },
+      {
+        "criterion": "Source-only exit",
+        "ids": [
+          "C18"
+        ],
+        "outcome": "Complete inert implementation accepted only as source, without operation/store claims",
+        "files": [
+          "README.md",
+          "__init__.py",
+          "tests_foundation.py"
+        ],
+        "cases": [
+          "bootstrap_missing_authority_or_incomplete_inventory_denies"
+        ],
+        "owner": "Independent source verifier #170 and native-plan owner",
+        "next": "Inspect actual delivered source; resolve retained primary-I versus verifier-V duplicate-key scope wording via authorized amendment before key-equivalence acceptance. Runtime remains NOT_RUN.",
+        "observed": "Owning source and concrete isolated regression assertions authored; no behavioral result asserted.",
+        "status": "AUTHORED_SOURCE_NOT_RUN",
+        "independent": "PENDING",
+        "runtime": "NOT_RUN",
+        "environment": "source-only; private runtime NOT_PROBED",
+        "binding": "pair-02-snapshot.json",
+        "rawEvidence": [
+          "pair-02-native-readback.json",
+          "scripts/failure_gate/core6/README.md",
+          "scripts/failure_gate/core6/__init__.py",
+          "scripts/failure_gate/core6/tests_foundation.py"
+        ],
+        "allowedOutcome": "Source authorship/readback only; missing live proof BLOCKED, never N/A."
+      }
+    ]
+  }
 }

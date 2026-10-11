@@ -22,3 +22,15 @@ Preserve committed identities, accounting and recovery obligations. Prior
 authority stays controlling until genuine singular cutover and independent
 acceptance. No inherited grants, automatic task approval, hooks, merge or
 publication. This memory records scope, not approval or runtime authority.
+
+For this six-pair installation, the owner expressly requested all remaining
+ten tasks upfront and approved “Allow staging for Pairs 2–6 (recommended)”.
+Complete native plans and resolved dependencies still require tracked readback;
+temporary `.local` intake cannot be the sole handoff. Upfront creation and inert
+staging do not permit automatic advancement or runtime execution.
+
+**Why:** the owner explicitly approved this series-only staging exception.
+
+**How to apply:** Preserve that exception without generalizing it to other
+installations or weakening independent acceptance, authentic authority, original
+accounting, containment or singular cutover requirements.

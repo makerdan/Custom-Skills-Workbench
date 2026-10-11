@@ -44,10 +44,39 @@
         "sha256": "8da3f67f15f82adbc9566f026728ddf34038b386334305ce803dcac3fc0e7336",
         "exactMemberBytes": true
       },
-      "nativePrimary": null,
-      "nativeVerifier": null,
+      "nativePrimary": "#169",
+      "nativeVerifier": "#170",
       "stageAcceptance": "PENDING",
-      "requiredRealRuns": "NOT_APPLICABLE_AT_SOURCE_STAGE; deferred to 03–06"
+      "requiredRealRuns": "NOT_APPLICABLE_AT_SOURCE_STAGE; deferred to 03–06",
+      "nativePrimaryPlan": {
+        "ref": "#169",
+        "path": "docs/validation/task-plans/failure-gate-core6/core6-02-i.md",
+        "dependsOn": [
+          "#168"
+        ],
+        "bytes": 22114,
+        "exactReadback": true,
+        "sha256": "fb57d5cecbf690794ea0fd3e627c1050265741649e66987cfcec64e84677b8ce"
+      },
+      "nativeVerifierPlan": {
+        "ref": "#170",
+        "path": "docs/validation/task-plans/failure-gate-core6/core6-02-v.md",
+        "dependsOn": [
+          "#169"
+        ],
+        "bytes": 25310,
+        "exactReadback": true,
+        "sha256": "45121eadd004e3b8c3e822e6a7768e0ead0d0b5f4a1e989c0ce03b5c94333f8b"
+      },
+      "delivery": {
+        "status": "AUTHORED_PENDING_INDEPENDENT_SOURCE_ACCEPTANCE",
+        "primary": "#169",
+        "verifier": "#170",
+        "snapshot": "pair-02-snapshot.json",
+        "report": "pair-02-acceptance.md",
+        "runtime": "NOT_RUN",
+        "nextAction": "Independent verifier inspects this byte-bound source delivery and resolves scoped gaps; no runtime/successor start implied."
+      }
     },
     {
       "pair": "03",
@@ -66,10 +95,30 @@
         "sha256": "36f98ad4745958b9108a5e4cde768c699c744da7958edd18d411a5f6e84be716",
         "exactMemberBytes": true
       },
-      "nativePrimary": null,
-      "nativeVerifier": null,
+      "nativePrimary": "#171",
+      "nativeVerifier": "#172",
       "stageAcceptance": "PENDING",
-      "requiredRealRuns": "Two consecutive genuinely authorized real-route runs per required enabled control/local caller, within original effective limits."
+      "requiredRealRuns": "Two consecutive genuinely authorized real-route runs per required enabled control/local caller, within original effective limits.",
+      "nativePrimaryPlan": {
+        "ref": "#171",
+        "path": "docs/validation/task-plans/failure-gate-core6/core6-03-i.md",
+        "dependsOn": [
+          "#170"
+        ],
+        "bytes": 22283,
+        "exactReadback": true,
+        "sha256": "4cb6174d0873e64a1c895633eda2866910251447e32e6707d3d8cf5b57e63ab0"
+      },
+      "nativeVerifierPlan": {
+        "ref": "#172",
+        "path": "docs/validation/task-plans/failure-gate-core6/core6-03-v.md",
+        "dependsOn": [
+          "#171"
+        ],
+        "bytes": 25486,
+        "exactReadback": true,
+        "sha256": "b67c5cadafb32c3245c44163be5b59ecc8c4bcf77f5f3ba6af5c2be5b6742bf9"
+      }
     },
     {
       "pair": "04",
@@ -88,10 +137,30 @@
         "sha256": "7e2729c23d57b61bc1636d75d7f4d908b605e89d5fbbfbf9757545ea7eaede4e",
         "exactMemberBytes": true
       },
-      "nativePrimary": null,
-      "nativeVerifier": null,
+      "nativePrimary": "#173",
+      "nativeVerifier": "#174",
       "stageAcceptance": "PENDING",
-      "requiredRealRuns": "Two consecutive genuinely authorized real-route runs per required enabled control/local caller, within original effective limits."
+      "requiredRealRuns": "Two consecutive genuinely authorized real-route runs per required enabled control/local caller, within original effective limits.",
+      "nativePrimaryPlan": {
+        "ref": "#173",
+        "path": "docs/validation/task-plans/failure-gate-core6/core6-04-i.md",
+        "dependsOn": [
+          "#172"
+        ],
+        "bytes": 22771,
+        "exactReadback": true,
+        "sha256": "152a207672c369d0969615ccf1165c6424ae151da3a2ed755d6031d22cab8280"
+      },
+      "nativeVerifierPlan": {
+        "ref": "#174",
+        "path": "docs/validation/task-plans/failure-gate-core6/core6-04-v.md",
+        "dependsOn": [
+          "#173"
+        ],
+        "bytes": 25970,
+        "exactReadback": true,
+        "sha256": "0cc017a4b043826f221db8be65d84a2fc39fdbfeaea95c0ade0e4f8eeffbb084"
+      }
     },
     {
       "pair": "05",
@@ -110,10 +179,30 @@
         "sha256": "20357d190350bd0400af6113055403721209a66b43ef5de8ccb563bb6721e073",
         "exactMemberBytes": true
       },
-      "nativePrimary": null,
-      "nativeVerifier": null,
+      "nativePrimary": "#175",
+      "nativeVerifier": "#176",
       "stageAcceptance": "PENDING",
-      "requiredRealRuns": "Two consecutive genuinely authorized real-route runs per required enabled control/local caller, within original effective limits."
+      "requiredRealRuns": "Two consecutive genuinely authorized real-route runs per required enabled control/local caller, within original effective limits.",
+      "nativePrimaryPlan": {
+        "ref": "#175",
+        "path": "docs/validation/task-plans/failure-gate-core6/core6-05-i.md",
+        "dependsOn": [
+          "#174"
+        ],
+        "bytes": 22741,
+        "exactReadback": true,
+        "sha256": "97e5d0d468a7c7138d74ff1da68a26b03d725f7c682ac80903105eea872fe22a"
+      },
+      "nativeVerifierPlan": {
+        "ref": "#176",
+        "path": "docs/validation/task-plans/failure-gate-core6/core6-05-v.md",
+        "dependsOn": [
+          "#175"
+        ],
+        "bytes": 25944,
+        "exactReadback": true,
+        "sha256": "b2a042989cafd5d126529f712cce1233bb3407f1ec524d6a4b453de4abe9db00"
+      }
     },
     {
       "pair": "06",
@@ -132,11 +221,32 @@
         "sha256": "4f34c15df53d5f40d8353e9d64c455ff76405cf080e509b4bbd4e86214a816b1",
         "exactMemberBytes": true
       },
-      "nativePrimary": null,
-      "nativeVerifier": null,
+      "nativePrimary": "#177",
+      "nativeVerifier": "#178",
       "stageAcceptance": "PENDING",
-      "requiredRealRuns": "Two consecutive genuinely authorized real-route runs per required enabled control/local caller, within original effective limits."
+      "requiredRealRuns": "Two consecutive genuinely authorized real-route runs per required enabled control/local caller, within original effective limits.",
+      "nativePrimaryPlan": {
+        "ref": "#177",
+        "path": "docs/validation/task-plans/failure-gate-core6/core6-06-i.md",
+        "dependsOn": [
+          "#176"
+        ],
+        "bytes": 22795,
+        "exactReadback": true,
+        "sha256": "65f8b709d1d55f9235b3c8674a65949bc7f15a79054b7a83d00506c5b5152e98"
+      },
+      "nativeVerifierPlan": {
+        "ref": "#178",
+        "path": "docs/validation/task-plans/failure-gate-core6/core6-06-v.md",
+        "dependsOn": [
+          "#177"
+        ],
+        "bytes": 27270,
+        "exactReadback": true,
+        "sha256": "fb9e2c226f04ca8d6d48eada2562d01e2748428f18cd8d361c18fde55f90ac7c"
+      }
     }
   ],
-  "advancement": "Explicit invocation only after independent accepted declared current stage, accessible actual delivery and genuine next-stage authority. Pair 01 actual verifier #168 linked to #167; later native tasks uncreated. No automatic progression or Pair 02 preparation in this assignment."
+  "advancement": "All existing native plans preserved and real chain #168 → #169 → #170 → #171 → #172 → #173 → #174 → #175 → #176 → #177 → #178 read back. Scheduling dependency is not delivered-stage acceptance or execution authority. Explicit invocation and current independent acceptance remain required; no new creation or automatic progression.",
+  "upfrontException": "Owner requested all remaining ten tasks chained after #168 and approved Allow staging for Pairs 2–6 (recommended); no runtime permission."
 }
