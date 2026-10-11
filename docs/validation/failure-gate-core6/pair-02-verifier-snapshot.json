@@ -1,0 +1,965 @@
+{
+  "schema": "core6-pair02-verifier-snapshot/v1",
+  "stage": "inert-source-schema-test-authorship",
+  "root": "/home/runner/workspace",
+  "repository": "https://github.com/makerdan/Custom-Skills-Workbench",
+  "entryHead": "dbb8c4fdd5c3f9a60a7c878cdf4a4d48971eca60",
+  "historicalDelivery": "pair-02-snapshot.json",
+  "sourceAcceptance": "BLOCKED_FINAL_ACCEPTANCE",
+  "freshIndependentAcceptance": "PENDING_NOT_SELF_CERTIFIED",
+  "runtime": "NOT_RUN",
+  "store": "NOT_OPENED_NOT_INITIALIZED",
+  "admittedGraph": "NONE",
+  "effectiveLimits": "UNESTABLISHED",
+  "remainingConsumption": "UNESTABLISHED",
+  "changedBindings": [
+    {
+      "before": {
+        "path": "docs/validation/failure-gate-core6/backlog.json",
+        "bytes": 11135,
+        "sha256": "c9f5ccd56adfc0490873e3e55c69d7e2cfee9e45af56ee59aca8f214413d031a"
+      },
+      "after": {
+        "path": "docs/validation/failure-gate-core6/backlog.json",
+        "bytes": 11557,
+        "sha256": "b915b8223539b495aad9408193ebd1c2f2d2b85fc4142b495ca8fac70e6f336b"
+      }
+    },
+    {
+      "before": {
+        "path": "docs/validation/failure-gate-core6/installation-manifest.json",
+        "bytes": 99023,
+        "sha256": "72f896c13ff2a6107cc4cc7f98da4d6cdba6affe7086ff7f7c47c7170cd0a0a1"
+      },
+      "after": {
+        "path": "docs/validation/failure-gate-core6/installation-manifest.json",
+        "bytes": 101560,
+        "sha256": "2162fac4805c04cf46037d2699e5d00eb1d038596129bcb3b9c0522a3404479b"
+      }
+    },
+    {
+      "before": {
+        "path": "docs/validation/failure-gate-core6/pair-02-acceptance.md",
+        "bytes": 11118,
+        "sha256": "79de05eb77baf21a2457d2c314e0d59da8bc3470cd0c19007e16af148768edf7"
+      },
+      "after": {
+        "path": "docs/validation/failure-gate-core6/pair-02-acceptance.md",
+        "bytes": 22815,
+        "sha256": "df0ef6f159d9facd2e2a3767da9047f830cd80195a6396444bbe95ea43020ca0"
+      }
+    },
+    {
+      "before": {
+        "path": "docs/validation/failure-gate-core6/requirements.json",
+        "bytes": 55837,
+        "sha256": "63de989df137932f76e11213988087cbd9a559b23ccc10ac8e63fe12081d3d8f"
+      },
+      "after": {
+        "path": "docs/validation/failure-gate-core6/requirements.json",
+        "bytes": 57092,
+        "sha256": "e7f43244de5c85b79ba328c221a3408edd08760f24cc0736a9a1e7469ef2db8e"
+      }
+    },
+    {
+      "before": {
+        "path": "scripts/failure_gate/core6/README.md",
+        "bytes": 6515,
+        "sha256": "8b3957377bf0d86b7d21ec6c3bc3183dc53113c6c0e80cd965935b75f23e8fad"
+      },
+      "after": {
+        "path": "scripts/failure_gate/core6/README.md",
+        "bytes": 7470,
+        "sha256": "bc6f1e4492b8957e2663630c751c8d84bb133a7f1c7e8e31d13850cae720cea4"
+      }
+    },
+    {
+      "before": {
+        "path": "scripts/failure_gate/core6/model.py",
+        "bytes": 7655,
+        "sha256": "745479ca6355a3d1be6357bd709f80dbc5d44be0874ded9892b33243900fe530"
+      },
+      "after": {
+        "path": "scripts/failure_gate/core6/model.py",
+        "bytes": 8864,
+        "sha256": "a860972409e327b28450278b789f2786fef97a24d22a2aa21033ce01c02a83ef"
+      }
+    },
+    {
+      "before": {
+        "path": "scripts/failure_gate/core6/provider.py",
+        "bytes": 5259,
+        "sha256": "79debb1e08dd82b5045df8f37a0c4284e92fcbcafbc4582bdef7ba3b50e32ab5"
+      },
+      "after": {
+        "path": "scripts/failure_gate/core6/provider.py",
+        "bytes": 5710,
+        "sha256": "f71ebf5cb21bfe7f77a415b370cd5eb8bc76823752f5ce088efd332e52e358e2"
+      }
+    },
+    {
+      "before": {
+        "path": "scripts/failure_gate/core6/store.py",
+        "bytes": 24518,
+        "sha256": "e7cc9f033d35a4b819a51a4d9719a0dae3b997010370e326bd483612dcc43ca6"
+      },
+      "after": {
+        "path": "scripts/failure_gate/core6/store.py",
+        "bytes": 25594,
+        "sha256": "7a574172ac374bb8b59a92022854a3eb13c9c0cfb06deead225389168fefe829"
+      }
+    },
+    {
+      "before": {
+        "path": "scripts/failure_gate/core6/tests_foundation.py",
+        "bytes": 32122,
+        "sha256": "7b8f0c65bb919b37cd97fcf287db47a98fffc28faa4483eaa6c0ec8475c0b944"
+      },
+      "after": {
+        "path": "scripts/failure_gate/core6/tests_foundation.py",
+        "bytes": 40067,
+        "sha256": "11159c56c6ad8f34c38364affc7ed84acab8cc9464ea1f5f9673202dd194adac"
+      }
+    },
+    {
+      "before": {
+        "path": "scripts/test/failure-gate-core6-foundation.test.mjs",
+        "bytes": 2091,
+        "sha256": "464c99c81f7bcfc0c132ab4d84f543470fc0b8b39b2fcc6fdccdc07b405549fb"
+      },
+      "after": {
+        "path": "scripts/test/failure-gate-core6-foundation.test.mjs",
+        "bytes": 2355,
+        "sha256": "86dee2adff861c62ada3c9f864b3585abb21a1f7f20302781b050f3d977c0d70"
+      }
+    }
+  ],
+  "inputsAndDeliverables": [
+    {
+      "path": ".agents/memory/core-migration-boundaries.md",
+      "bytes": 2138,
+      "sha256": "0d19c5e0df89aca01bc558aadc1fa09cc8e418c3ce4bb936e8258f960a02f6a4"
+    },
+    {
+      "path": ".agents/memory/large-input-readback.md",
+      "bytes": 1529,
+      "sha256": "970b21a33ad7fb12a1f2f1c60e01faffc910f1b5a00899ebe005a4ed75bdf1b3"
+    },
+    {
+      "path": ".agents/skills/failure-gate-core/SKILL.md",
+      "bytes": 29077,
+      "sha256": "712559320ce2234d6c7954ca12dca173e618089becf83901f9d15cd572c2aac4"
+    },
+    {
+      "path": ".agents/skills/paired-task-orchestration/SKILL.md",
+      "bytes": 21651,
+      "sha256": "4969e8a40b2db21c1e2309e55158b682b81f4269fdae62b6d23e1cb86bb8cd0f"
+    },
+    {
+      "path": ".agents/skills/paired-task-orchestration/references/acceptance-and-confirmation.md",
+      "bytes": 10666,
+      "sha256": "802e160b21502b08eafeffd98bd97c713cf587ca8f058a57cc8e96324bf5c415"
+    },
+    {
+      "path": ".agents/skills/paired-task-orchestration/references/host-hook-contract.md",
+      "bytes": 10464,
+      "sha256": "bfd9cce8553cb1a6a67dbee60b265e2ad4e01a3227050ff261b8d4b39ade3185"
+    },
+    {
+      "path": ".agents/skills/paired-task-orchestration/references/series-state-and-handoff.md",
+      "bytes": 12644,
+      "sha256": "90a7e8357bdb3dec3a47015336fdc3ae128422f426563c55f559a927d812e4c6"
+    },
+    {
+      "path": ".agents/skills/regression-guard/SKILL.md",
+      "bytes": 20467,
+      "sha256": "99b8edc59eeac835656b1098402d18b53525163fd763e18f832c6ebda2f91285"
+    },
+    {
+      "path": ".agents/skills/skill-application-router/CHANGELOG.md",
+      "bytes": 1725,
+      "sha256": "5fdc24c93ff3db13866f6d80e37df10f780be4fa292b5476e4818cf1e6885b51"
+    },
+    {
+      "path": ".agents/skills/skill-application-router/README.md",
+      "bytes": 4954,
+      "sha256": "873ea815bfbd1d0f88834e0e2c6a5b66b69d39bc21681f21d4bfa51bb1da6a12"
+    },
+    {
+      "path": ".agents/skills/skill-application-router/SKILL.md",
+      "bytes": 23381,
+      "sha256": "49e3db86b0f5b8c7efba871d7404c40336cb3caf544427a429065b1088f6586f"
+    },
+    {
+      "path": ".agents/skills/skill-application-router/references/custom-skill-command-manifest.json",
+      "bytes": 2164,
+      "sha256": "4b143695c17095a9321e024b540ebb0459088cb6851507e83a9322ae72d3644c"
+    },
+    {
+      "path": ".agents/skills/skill-application-router/references/custom-skill-commands.md",
+      "bytes": 23452,
+      "sha256": "b65b8d5ff288b289fc7ab0ca2d11cc9bd45ae7a0cc6d22045d73016208260bd2"
+    },
+    {
+      "path": ".agents/skills/skill-application-router/references/delivery-reconciliation.md",
+      "bytes": 11454,
+      "sha256": "fd908bd54a3d2db4d25cc6a3f2e6fbdfece0e9276a28e02db48d5dcfdfa3f3ca"
+    },
+    {
+      "path": ".agents/skills/skill-application-router/references/handoff-binding-and-recovery.md",
+      "bytes": 13829,
+      "sha256": "7e95d74645e0c1184b2ae24488ffd5936237fb6fc1d9596734a3e57bb1fe0ff5"
+    },
+    {
+      "path": ".agents/skills/skill-application-router/references/installation-verification-plan.md",
+      "bytes": 23323,
+      "sha256": "99bc98079967ed47f8f524c187b9823fc99dddca55d4b61a9220dcbb5b3f8cb9"
+    },
+    {
+      "path": ".agents/skills/skill-application-router/references/router-task-handoff-acceptance.md",
+      "bytes": 16089,
+      "sha256": "811bc5201d5067a4dc09d74c73880c4798f3407d7955182a923c95b3b897c849"
+    },
+    {
+      "path": ".agents/skills/skill-install-confirmation/SKILL.md",
+      "bytes": 15816,
+      "sha256": "a613efe2bea3476b8770b665dd9f0b0b440a320f5aae627a79a815ea6cf6b82a"
+    },
+    {
+      "path": ".replit",
+      "bytes": 376,
+      "sha256": "5b7e1b668f20ccbb1fb44189d3a4fe146d9ac5a84c05b7571fe5e6d8fbc40528"
+    },
+    {
+      "path": "artifacts/api-server/build.mjs",
+      "bytes": 3455,
+      "sha256": "a268757bc319f2ccaf2f2661d6616ea9cab3c8d8bc45b46b0ebfdb2bc6180267"
+    },
+    {
+      "path": "artifacts/api-server/package.json",
+      "bytes": 1303,
+      "sha256": "10d3435e9baa3063c001eb0c99bb892d5f7f4703bdf983b84b1b5a3e5b2cb1dc"
+    },
+    {
+      "path": "artifacts/api-server/test/run-tests.mjs",
+      "bytes": 1551,
+      "sha256": "fcefd64cbdf28cfb70790d1c15ecdaeaf50b27765036b6315a3e864bb1c81fed"
+    },
+    {
+      "path": "artifacts/api-server/tsconfig.json",
+      "bytes": 404,
+      "sha256": "0b4d8606d69440a7298ecc4d013c7fb452d33b5910ebd52eb2c8cfd5382c486d"
+    },
+    {
+      "path": "artifacts/mockup-sandbox/package.json",
+      "bytes": 2626,
+      "sha256": "6d7a4e524d6459da8287ea95386be8112814a015a0b58ed34a232e72963180b5"
+    },
+    {
+      "path": "artifacts/mockup-sandbox/tsconfig.json",
+      "bytes": 513,
+      "sha256": "bd0a1d0c1afa46c590350664a29d7848f6ccb91cfbd76426c40798437369fbf0"
+    },
+    {
+      "path": "artifacts/mockup-sandbox/vite.config.ts",
+      "bytes": 1636,
+      "sha256": "9f4c336d4cb10b99e276456b63599c2b2e0be2c5c417d8cad271bf9d8b2f8832"
+    },
+    {
+      "path": "artifacts/skills-workbench/package.json",
+      "bytes": 3276,
+      "sha256": "0627bf53216ce8f113175d6c7371d14a85d43e85fa1c86744cebcc4766c3db84"
+    },
+    {
+      "path": "artifacts/skills-workbench/tsconfig.json",
+      "bytes": 587,
+      "sha256": "90b6e41e1a69bac786aeee2674b58d7fd99756d5f3d10c62cf7ce3a4f7e81064"
+    },
+    {
+      "path": "artifacts/skills-workbench/vite.config.ts",
+      "bytes": 1825,
+      "sha256": "be796e15e159f9a40e3cdf30a8a660093354a0e327a0e3bd89f55f2a4f124bd9"
+    },
+    {
+      "path": "artifacts/skills-workbench/vitest.config.ts",
+      "bytes": 434,
+      "sha256": "06a5fe5847f8c47167a72a8a4b38a563c12d1d9bad714157cbca1bf1dd5c24fd"
+    },
+    {
+      "path": "attached_assets/failure-gate-core6-plan_1791745822354.zip",
+      "bytes": 99520,
+      "sha256": "70a111ef48b0b590b10f0c7d178fd20bceeed35d5665dc154bdcea56f662773a"
+    },
+    {
+      "path": "docs/validation/failure-gate-bootstrap-approval.json",
+      "bytes": 7962,
+      "sha256": "31f7c78a9611b709d4ae2fbcea4d873b639183df5fa8e07e429eec916ba7adcf"
+    },
+    {
+      "path": "docs/validation/failure-gate-completion-observation-approval.json",
+      "bytes": 866,
+      "sha256": "b0a59cdd2c8e0927c46d5fa828bfe852af50699fac54805a0d259da03401b656"
+    },
+    {
+      "path": "docs/validation/failure-gate-control-pipe-approval.json",
+      "bytes": 709,
+      "sha256": "0115df5c8a17ec390483613d29c9c7e84c44ca9503eb61496ebeeac58a9c4a13"
+    },
+    {
+      "path": "docs/validation/failure-gate-core-migration/README.md",
+      "bytes": 10163,
+      "sha256": "f13e2d0c3edc4265825e9fe23e85d1a1632325c2be85011ab73812cf585585b3"
+    },
+    {
+      "path": "docs/validation/failure-gate-core-migration/archive-members.json",
+      "bytes": 102175,
+      "sha256": "fb6c2a01064101ecbff44799a5b4d004254b68249e37666e6c7f1e96ea158686"
+    },
+    {
+      "path": "docs/validation/failure-gate-core-migration/components-01.json",
+      "bytes": 46147,
+      "sha256": "95a1d06302b49b8517f14e9494244787d8f7118ae2ab00d5b616a3610a927dee"
+    },
+    {
+      "path": "docs/validation/failure-gate-core-migration/components-02.json",
+      "bytes": 51872,
+      "sha256": "5425d90c5113c39092d3422ec03fc93ff0a558c456f8ca55357607ac862441b3"
+    },
+    {
+      "path": "docs/validation/failure-gate-core-migration/components-03.json",
+      "bytes": 51099,
+      "sha256": "158f629e7f6c4c214715de7910011aa2a7b1744fc775fcecca10b2a6212e9327"
+    },
+    {
+      "path": "docs/validation/failure-gate-core-migration/components-04.json",
+      "bytes": 50750,
+      "sha256": "137879f2ec0e0b246818627fe106c18a7393bd3688a9106fc4013f5a0e819070"
+    },
+    {
+      "path": "docs/validation/failure-gate-core-migration/components-05.json",
+      "bytes": 47309,
+      "sha256": "612a39e49b3ac78c43bdc86017dfb66a060d515d0b13d12179f7507be41be865"
+    },
+    {
+      "path": "docs/validation/failure-gate-core-migration/components-06.json",
+      "bytes": 22996,
+      "sha256": "9b6eae88b064adf01eb724371114f2c9cb3c33355933a96b0b314e60e2707e40"
+    },
+    {
+      "path": "docs/validation/failure-gate-core-migration/inputs/confirm-failure-gate-core-v1.md.txt",
+      "bytes": 6164,
+      "sha256": "66406b1a386327c999384d91fdfdd0c851f9471578fb8d77eb5acf5c8517abab"
+    },
+    {
+      "path": "docs/validation/failure-gate-core-migration/inputs/failure-gate-core6/complete-six-pair-plan.md.txt",
+      "bytes": 195160,
+      "sha256": "57a7b13cc19a5ae6d67c3f5b554ddc36bc998d0a12aad3ac733da8aee23e9199"
+    },
+    {
+      "path": "docs/validation/failure-gate-core-migration/inputs/failure-gate-core6/installation-plan.md.txt",
+      "bytes": 18451,
+      "sha256": "7b0f3791e528e6533f8a7a7843a49f9e7a98b6608663d955d3ec5cdba0b7faa3"
+    },
+    {
+      "path": "docs/validation/failure-gate-core-migration/inputs/failure-gate-core6/source-readback.txt",
+      "bytes": 1804,
+      "sha256": "16c36fe2f6e285688f5e611998365ad42d01fceca6b0242e4db8dc3b034ef07b"
+    },
+    {
+      "path": "docs/validation/failure-gate-core-migration/inputs/failure-gate-core6/tasks/core6-01-i.md.txt",
+      "bytes": 12894,
+      "sha256": "677cf2eae7ce0a2724177ab3bdb616702465886b620a8449ac028cf0437467d1"
+    },
+    {
+      "path": "docs/validation/failure-gate-core-migration/inputs/failure-gate-core6/tasks/core6-01-v.md.txt",
+      "bytes": 14817,
+      "sha256": "d29dd35c18f74112adf2e33bafa7956e845a5b39756e30ff507badba9dbd3e09"
+    },
+    {
+      "path": "docs/validation/failure-gate-core-migration/inputs/failure-gate-core6/tasks/core6-02-i.md.txt",
+      "bytes": 13416,
+      "sha256": "c2b1cf656a66e894b2763419467a2bf22a94d976ebe3a6efe1d24e4d5ba43f0d"
+    },
+    {
+      "path": "docs/validation/failure-gate-core-migration/inputs/failure-gate-core6/tasks/core6-02-v.md.txt",
+      "bytes": 15369,
+      "sha256": "8da3f67f15f82adbc9566f026728ddf34038b386334305ce803dcac3fc0e7336"
+    },
+    {
+      "path": "docs/validation/failure-gate-core-migration/inputs/failure-gate-core6/tasks/core6-03-i.md.txt",
+      "bytes": 13514,
+      "sha256": "b2ab34ee15b5976ceffe6a69e47877b377447e58637362e40fdb27a8fff5a7a8"
+    },
+    {
+      "path": "docs/validation/failure-gate-core-migration/inputs/failure-gate-core6/tasks/core6-03-v.md.txt",
+      "bytes": 15467,
+      "sha256": "36f98ad4745958b9108a5e4cde768c699c744da7958edd18d411a5f6e84be716"
+    },
+    {
+      "path": "docs/validation/failure-gate-core-migration/inputs/failure-gate-core6/tasks/core6-04-i.md.txt",
+      "bytes": 14041,
+      "sha256": "a61cfc4f98030ada755bb0438bb4e7a3f31b61431b0cb3ed42ac9d824ff20190"
+    },
+    {
+      "path": "docs/validation/failure-gate-core-migration/inputs/failure-gate-core6/tasks/core6-04-v.md.txt",
+      "bytes": 15994,
+      "sha256": "7e2729c23d57b61bc1636d75d7f4d908b605e89d5fbbfbf9757545ea7eaede4e"
+    },
+    {
+      "path": "docs/validation/failure-gate-core-migration/inputs/failure-gate-core6/tasks/core6-05-i.md.txt",
+      "bytes": 14030,
+      "sha256": "ecf3daa7abce56196c5cab0fd6d455f40c7a4bb8c19842ed9ebee98a2d4fc0b8"
+    },
+    {
+      "path": "docs/validation/failure-gate-core-migration/inputs/failure-gate-core6/tasks/core6-05-v.md.txt",
+      "bytes": 15983,
+      "sha256": "20357d190350bd0400af6113055403721209a66b43ef5de8ccb563bb6721e073"
+    },
+    {
+      "path": "docs/validation/failure-gate-core-migration/inputs/failure-gate-core6/tasks/core6-06-i.md.txt",
+      "bytes": 14071,
+      "sha256": "d32b471b7449860b0ad2f5002e3a89df64461170a13a364f265178c40d70248c"
+    },
+    {
+      "path": "docs/validation/failure-gate-core-migration/inputs/failure-gate-core6/tasks/core6-06-v.md.txt",
+      "bytes": 16988,
+      "sha256": "4f34c15df53d5f40d8353e9d64c455ff76405cf080e509b4bbd4e86214a816b1"
+    },
+    {
+      "path": "docs/validation/failure-gate-core-migration/inputs/install-failure-gate-core-v1.md.txt",
+      "bytes": 41032,
+      "sha256": "e43e3d40f74cc501c594e709fa2d79617f1b166747ca0e34e64f731cb130a38f"
+    },
+    {
+      "path": "docs/validation/failure-gate-core-migration/inputs/owner-migration-instruction.txt",
+      "bytes": 9112,
+      "sha256": "8050ab1b5310a66e89c8336dd83615cbac90d11eebf218f7f1eb76944c073dd2"
+    },
+    {
+      "path": "docs/validation/failure-gate-core-migration/inventory.json",
+      "bytes": 65593,
+      "sha256": "af4ec9eb8b80f6b59b15c14eb3284cf369dbcf20277927ff68e9057c4e30feb8"
+    },
+    {
+      "path": "docs/validation/failure-gate-core-migration/reference-paths.json",
+      "bytes": 27781,
+      "sha256": "a116c527ecc33b3490697c1c20a9f3cf3f282bb934780a532b801a83b7b61524"
+    },
+    {
+      "path": "docs/validation/failure-gate-core6/README.md",
+      "bytes": 9206,
+      "sha256": "ad4baa7b96d800e4ba1468a5b620fdbd494583e297e584cc43cfe805922214e1"
+    },
+    {
+      "path": "docs/validation/failure-gate-core6/authority-proposals.md",
+      "bytes": 6172,
+      "sha256": "5488e204a92c6cdf1f9c3c2f0b93bb3b5a334ca9ac78d78ba1d8652a004ec955"
+    },
+    {
+      "path": "docs/validation/failure-gate-core6/backlog.json",
+      "bytes": 11557,
+      "sha256": "b915b8223539b495aad9408193ebd1c2f2d2b85fc4142b495ca8fac70e6f336b"
+    },
+    {
+      "path": "docs/validation/failure-gate-core6/delivery-snapshot.json",
+      "bytes": 61789,
+      "sha256": "dcd8699573a41f576ba18f92723399ad7f811ffd42e927f73a7f2db49b6350d0"
+    },
+    {
+      "path": "docs/validation/failure-gate-core6/host-boundaries.md",
+      "bytes": 7493,
+      "sha256": "b3ad1b337c3acfc443ec54bc7c88ad905a040dbef5e760100a8c30e5de744187"
+    },
+    {
+      "path": "docs/validation/failure-gate-core6/independent-publication-readback.md",
+      "bytes": 9888,
+      "sha256": "1cdd895a599b0f8bd8ea9c7349d9cdba80ab483bae5b4801e5e3f739c8d8c7e5"
+    },
+    {
+      "path": "docs/validation/failure-gate-core6/independent-source-review.md",
+      "bytes": 16680,
+      "sha256": "fbf1b424ad053b0dae459264bc5bb575be8e16a8e21053370cf411b7223a36dd"
+    },
+    {
+      "path": "docs/validation/failure-gate-core6/installation-manifest.json",
+      "bytes": 101560,
+      "sha256": "2162fac4805c04cf46037d2699e5d00eb1d038596129bcb3b9c0522a3404479b"
+    },
+    {
+      "path": "docs/validation/failure-gate-core6/native-readback.json",
+      "bytes": 82350,
+      "sha256": "30725cd3ef5f83e23b8356cf7fa43714fae4c00352d79490652dcc17b0eb2341"
+    },
+    {
+      "path": "docs/validation/failure-gate-core6/pair-01-acceptance.md",
+      "bytes": 14242,
+      "sha256": "11fd1dc5403cd28092d5fc9fef56db5ffe0677292231253d1a8c4862b0612191"
+    },
+    {
+      "path": "docs/validation/failure-gate-core6/pair-01-gaps.md",
+      "bytes": 6443,
+      "sha256": "0040093a04efc24353d1607b8eb585e4efefef3bab42a56a432d4ea3a65a1f3d"
+    },
+    {
+      "path": "docs/validation/failure-gate-core6/pair-02-acceptance.md",
+      "bytes": 22815,
+      "sha256": "df0ef6f159d9facd2e2a3767da9047f830cd80195a6396444bbe95ea43020ca0"
+    },
+    {
+      "path": "docs/validation/failure-gate-core6/pair-02-native-readback.json",
+      "bytes": 398778,
+      "sha256": "c77ef4b141f56d86d19aaec43cd0b0ed077b68bdf0b4b77c816c6e6b69943bb3"
+    },
+    {
+      "path": "docs/validation/failure-gate-core6/requirements.json",
+      "bytes": 57092,
+      "sha256": "e7f43244de5c85b79ba328c221a3408edd08760f24cc0736a9a1e7469ef2db8e"
+    },
+    {
+      "path": "docs/validation/failure-gate-core6/verifier-final-snapshot.json",
+      "bytes": 27007,
+      "sha256": "ea27b8b4876ff0b197145f5d5ab4d18e49c7e43a024ad39a0bc0710b1f0dda5b"
+    },
+    {
+      "path": "docs/validation/failure-gate-core6/verifier-native-readback.json",
+      "bytes": 183076,
+      "sha256": "0abe5930d398ec8501b9ddfe2f4401e1770296b4b80349df5b644904a3449f41"
+    },
+    {
+      "path": "docs/validation/failure-gate-core6/verifier-snapshot.json",
+      "bytes": 26528,
+      "sha256": "2eff243f8d53c6112cfac6a61b1ead07d22153e471c803ef68f36be8980bd98d"
+    },
+    {
+      "path": "docs/validation/failure-gate-core6/verifier-source-observations.json",
+      "bytes": 119978,
+      "sha256": "9626f78c7ca0c7a53d0f08b9a734d347a1d9af229e6dbefca672f27fde32d58d"
+    },
+    {
+      "path": "docs/validation/failure-gate-evidence-index.md",
+      "bytes": 20714,
+      "sha256": "33d420190f6fd002f692572de3cc2ca5c5deb71b9aa975fce8aaa62b2b26215e"
+    },
+    {
+      "path": "docs/validation/failure-gate-host-integration-inventory-approval.json",
+      "bytes": 1335,
+      "sha256": "5c9e2090cf2620fd5e02d382e7bef78e4135517841297e667e5ae9ef8c2b6bb7"
+    },
+    {
+      "path": "docs/validation/failure-gate-implementation.md",
+      "bytes": 8514,
+      "sha256": "23ecde91fcfb9feee6df2d81648397abf4d4c336e77200de93fdd72ee5ed49d4"
+    },
+    {
+      "path": "docs/validation/failure-gate-installation-approval.json",
+      "bytes": 1410,
+      "sha256": "dd915735139f21fffecb035889774bb4f4d233f220ece49b54519aec4637a120"
+    },
+    {
+      "path": "docs/validation/failure-gate-installer-acceptance-approval.json",
+      "bytes": 677,
+      "sha256": "4f54e755b2e8c696c554f0ee18730aee33bd3da4b96d958cd03909d68cc49ab2"
+    },
+    {
+      "path": "docs/validation/failure-gate-policy.json",
+      "bytes": 2035,
+      "sha256": "d945a2970c8721c23b658ea1cee51e6b6a89395280405adbba687614808610ac"
+    },
+    {
+      "path": "docs/validation/failure-gate-recovery-approval.json",
+      "bytes": 1034,
+      "sha256": "8b1738ee97a78fc65d0f552b87baccf60b08546a135d120111f9728f7a84eb94"
+    },
+    {
+      "path": "docs/validation/failure-gate-reimplementation/piece-01/canonical-orchestration-reconciliation/delivery-binding.json",
+      "bytes": 7562,
+      "sha256": "24641b78915907e8aefdc7c0dc5f5f30952e496a7149d4d61eedf2c3e980391b"
+    },
+    {
+      "path": "docs/validation/failure-gate-reimplementation/piece-01/canonical-orchestration-reconciliation/delivery-snapshot.sha256",
+      "bytes": 36014,
+      "sha256": "cd45afd0e3d319c1270cf88737ffb4ffa3cd8d36736f1dcb8837ab9551b42cb6"
+    },
+    {
+      "path": "docs/validation/failure-gate-reimplementation/piece-01/canonical-orchestration-reconciliation/evidence-impact.json",
+      "bytes": 128472,
+      "sha256": "4e828c47b2b8f0d08105a473cd99290d22e3df812d54819ee5e57399fa23c17f"
+    },
+    {
+      "path": "docs/validation/failure-gate-reimplementation/piece-01/canonical-orchestration-reconciliation/gaps.md",
+      "bytes": 5926,
+      "sha256": "8c52f315c2f86a1a48a7b869a7ad024ec75dbbbda2e37a4b12c5ba1ef8bb6c0a"
+    },
+    {
+      "path": "docs/validation/failure-gate-reimplementation/piece-01/canonical-orchestration-reconciliation/historical-archive-repair-evidence.json",
+      "bytes": 105226,
+      "sha256": "261d0695046e88e67ad88faf32dac41a14b65a4a47957df7a7784e20020e9310"
+    },
+    {
+      "path": "docs/validation/failure-gate-reimplementation/piece-01/canonical-orchestration-reconciliation/historical-archive-repair.md",
+      "bytes": 5324,
+      "sha256": "bf59545d81bc8de8e4770189db28f2df909d153832f3d32cd2ff2e0367ac206c"
+    },
+    {
+      "path": "docs/validation/failure-gate-reimplementation/piece-01/canonical-orchestration-reconciliation/historical-inputs.json",
+      "bytes": 609437,
+      "sha256": "9fca3eb813fca26884b7f310e3cc6a68ae293d064d06ed3d9a78e8d6975b5dbe"
+    },
+    {
+      "path": "docs/validation/failure-gate-reimplementation/piece-01/canonical-orchestration-reconciliation/independent-source-acceptance-evidence.json",
+      "bytes": 596991,
+      "sha256": "4cbb37a2e914df8ce3db322040889a3a3f42f52e0fd4c1d829ef53789b07ac7a"
+    },
+    {
+      "path": "docs/validation/failure-gate-reimplementation/piece-01/canonical-orchestration-reconciliation/independent-source-acceptance.md",
+      "bytes": 16013,
+      "sha256": "95e98c5f6ca0a68959f6180d6b627639945c59bd5bd1f3d285455efdeb117498"
+    },
+    {
+      "path": "docs/validation/failure-gate-reimplementation/piece-01/canonical-orchestration-reconciliation/installer-handoff.md",
+      "bytes": 8691,
+      "sha256": "1e7f931adde89c1386527302bb08c528b1fd027e7dbe450907fba391c9c1b732"
+    },
+    {
+      "path": "docs/validation/failure-gate-reimplementation/piece-01/canonical-orchestration-reconciliation/ledger.json",
+      "bytes": 51848,
+      "sha256": "9027d4b01ad0526fada1c2e9936d5a533a52c194babc7dbebafd0f2a14a0991c"
+    },
+    {
+      "path": "docs/validation/failure-gate-reimplementation/piece-01/canonical-orchestration-reconciliation/reconciliation.md",
+      "bytes": 13684,
+      "sha256": "f267466889291de06c65505818ffd3909be9e98b7f258774d68ef5cf13c6493c"
+    },
+    {
+      "path": "docs/validation/failure-gate-reimplementation/piece-01/canonical-orchestration-reconciliation/requirement-map.json",
+      "bytes": 918461,
+      "sha256": "daf23dc5394354f8403d03f37da74cb43773b139a0868b0d6a432908401dccc1"
+    },
+    {
+      "path": "docs/validation/failure-gate-reimplementation/piece-01/canonical-orchestration-reconciliation/source-manifest.json",
+      "bytes": 483968,
+      "sha256": "b5a91c65e26d004aa55a2bb26cbff8b05b42cd55f96481380777315b3764b5a9"
+    },
+    {
+      "path": "docs/validation/failure-gate-reimplementation/piece-01/policy-caller-inventory.md",
+      "bytes": 11257,
+      "sha256": "0da10978bc84d4c2b1d9190148fdeb41ebb75ca20d20a93a67b6aefdbd114d76"
+    },
+    {
+      "path": "docs/validation/failure-gate-reimplementation/piece-01/post-repair-independent-acceptance.md",
+      "bytes": 32181,
+      "sha256": "a94e0173103141964c68e114e102c729b7c43c456b57438de563ad5c002e934f"
+    },
+    {
+      "path": "docs/validation/failure-gate-test-format-approval.json",
+      "bytes": 981,
+      "sha256": "46b0a0728fee17611ae8555c68605116b9bc15bebcde7083cac5828813615498"
+    },
+    {
+      "path": "docs/validation/failure-gate-watchdog-evidence-approval.json",
+      "bytes": 939,
+      "sha256": "b50511cda2074b0a645db04c18b823464c601fbb981bfd43f7f7ebe313cd62a7"
+    },
+    {
+      "path": "docs/validation/task-plans/failure-gate-core6/core6-01-v.md",
+      "bytes": 34210,
+      "sha256": "b4dd09530b335562f3f71b7a5c2868589bc57c0299ae0e5693c3c6d4fdff964b"
+    },
+    {
+      "path": "docs/validation/task-plans/failure-gate-core6/core6-02-i.md",
+      "bytes": 22114,
+      "sha256": "fb57d5cecbf690794ea0fd3e627c1050265741649e66987cfcec64e84677b8ce"
+    },
+    {
+      "path": "docs/validation/task-plans/failure-gate-core6/core6-02-v.md",
+      "bytes": 25310,
+      "sha256": "45121eadd004e3b8c3e822e6a7768e0ead0d0b5f4a1e989c0ce03b5c94333f8b"
+    },
+    {
+      "path": "docs/validation/task-plans/failure-gate-core6/core6-03-i.md",
+      "bytes": 22283,
+      "sha256": "4cb6174d0873e64a1c895633eda2866910251447e32e6707d3d8cf5b57e63ab0"
+    },
+    {
+      "path": "docs/validation/task-plans/failure-gate-core6/core6-03-v.md",
+      "bytes": 25486,
+      "sha256": "b67c5cadafb32c3245c44163be5b59ecc8c4bcf77f5f3ba6af5c2be5b6742bf9"
+    },
+    {
+      "path": "docs/validation/task-plans/failure-gate-core6/core6-04-i.md",
+      "bytes": 22771,
+      "sha256": "152a207672c369d0969615ccf1165c6424ae151da3a2ed755d6031d22cab8280"
+    },
+    {
+      "path": "docs/validation/task-plans/failure-gate-core6/core6-04-v.md",
+      "bytes": 25970,
+      "sha256": "0cc017a4b043826f221db8be65d84a2fc39fdbfeaea95c0ade0e4f8eeffbb084"
+    },
+    {
+      "path": "docs/validation/task-plans/failure-gate-core6/core6-05-i.md",
+      "bytes": 22741,
+      "sha256": "97e5d0d468a7c7138d74ff1da68a26b03d725f7c682ac80903105eea872fe22a"
+    },
+    {
+      "path": "docs/validation/task-plans/failure-gate-core6/core6-05-v.md",
+      "bytes": 25944,
+      "sha256": "b2a042989cafd5d126529f712cce1233bb3407f1ec524d6a4b453de4abe9db00"
+    },
+    {
+      "path": "docs/validation/task-plans/failure-gate-core6/core6-06-i.md",
+      "bytes": 22795,
+      "sha256": "65f8b709d1d55f9235b3c8674a65949bc7f15a79054b7a83d00506c5b5152e98"
+    },
+    {
+      "path": "docs/validation/task-plans/failure-gate-core6/core6-06-v.md",
+      "bytes": 27270,
+      "sha256": "fb9e2c226f04ca8d6d48eada2562d01e2748428f18cd8d361c18fde55f90ac7c"
+    },
+    {
+      "path": "lib/api-client-react/package.json",
+      "bytes": 265,
+      "sha256": "ae70f97a12d1f7e7cbb291b5ffd1d6893f0d7a0ff7721a21e615d47bccfad789"
+    },
+    {
+      "path": "lib/api-spec/orval.config.ts",
+      "bytes": 3136,
+      "sha256": "8b108559ad9c8bda8907f3b93d02cb2477041d8d9cd4ad4dd3f3c7263d8f1791"
+    },
+    {
+      "path": "lib/api-spec/package.json",
+      "bytes": 218,
+      "sha256": "33a2031c7ede5cad80222d8b58d9d979443a139f53a69366080479644c41ed38"
+    },
+    {
+      "path": "lib/api-zod/package.json",
+      "bytes": 291,
+      "sha256": "b38ad6e01a0b2bee1c92ae3ca7fdf4489d43683550e91fbca189e0a57bca54d9"
+    },
+    {
+      "path": "lib/db/drizzle.config.ts",
+      "bytes": 352,
+      "sha256": "57862221556f24a1accd28b283876930c403ad7c86b79d87cfb5c9c200ba6258"
+    },
+    {
+      "path": "lib/db/package.json",
+      "bytes": 578,
+      "sha256": "9c4e93f8f9f9fa57b581a4230c184d56a130a79ae36e377c2d4720edcbcbf15c"
+    },
+    {
+      "path": "lib/integrations-openai-ai-server/package.json",
+      "bytes": 438,
+      "sha256": "413b5dfa691e70a477c9ca884c1b330f91ed8c003d4310548aee3c78218397da"
+    },
+    {
+      "path": "lib/replit-auth-web/package.json",
+      "bytes": 332,
+      "sha256": "2ce51e7637d7f73a12c441e494675c6722366837e1a25fa4a156ea6043794b47"
+    },
+    {
+      "path": "package.json",
+      "bytes": 1092,
+      "sha256": "959946dcd0b7bb8139a72a66f189fd079443097c2e38825208a03b88baeabeed"
+    },
+    {
+      "path": "pnpm-workspace.yaml",
+      "bytes": 6674,
+      "sha256": "eca3f132f1e94e1062b3c05d5b662cd00fea5d0d4f2c4ef61f6753711df233b5"
+    },
+    {
+      "path": "replit.md",
+      "bytes": 4867,
+      "sha256": "06fa5146701bc8d662ceefb62fbdc667793d3777a491c861be57e992f0ef773a"
+    },
+    {
+      "path": "scripts/check-regression-guard.mjs",
+      "bytes": 14432,
+      "sha256": "9e01ff9eaba4edfeac766dbe7e774ee252e09731818ffcc32db47c2fed0eee96"
+    },
+    {
+      "path": "scripts/failure-gate-bootstrap.py",
+      "bytes": 11490,
+      "sha256": "821027f96ed66408a716d66676a6b1ea2626b3a42a6813bd228f28e44f64e030"
+    },
+    {
+      "path": "scripts/failure_gate/acceptance.py",
+      "bytes": 2602,
+      "sha256": "e36f0c5c481d153cc630c459aeb6d2bd0b92a9375c7cf36af45e8eaec1d99d4a"
+    },
+    {
+      "path": "scripts/failure_gate/bootstrap.py",
+      "bytes": 17819,
+      "sha256": "d925b5d117ab60e4b7af546dd9feb27d3c47170d578682221bec44eb01e8d601"
+    },
+    {
+      "path": "scripts/failure_gate/cli.py",
+      "bytes": 3940,
+      "sha256": "e39d601908afa7c09abf7c99a80025305b9339512a3c1253486ac4544d0e3219"
+    },
+    {
+      "path": "scripts/failure_gate/common.py",
+      "bytes": 5882,
+      "sha256": "3b4c4ede196382f1dc07f935388a9a14a8ddc75fa32fc3e0f2e52d579e89ec9c"
+    },
+    {
+      "path": "scripts/failure_gate/core6/README.md",
+      "bytes": 7470,
+      "sha256": "bc6f1e4492b8957e2663630c751c8d84bb133a7f1c7e8e31d13850cae720cea4"
+    },
+    {
+      "path": "scripts/failure_gate/core6/__init__.py",
+      "bytes": 80,
+      "sha256": "0064658ae1510fc4110377fcf14222d5ef05362215182297a0813fce7ecb481c"
+    },
+    {
+      "path": "scripts/failure_gate/core6/capture.py",
+      "bytes": 1939,
+      "sha256": "a29d7c35e1df6cad043008e120f44ca1ebaa526e4d4f4bb59ea70d856beae774"
+    },
+    {
+      "path": "scripts/failure_gate/core6/migration.py",
+      "bytes": 19843,
+      "sha256": "17c38ba0bd09d96804041f4166c0ced960ef3dacc67d6af3827a748277224c0d"
+    },
+    {
+      "path": "scripts/failure_gate/core6/model.py",
+      "bytes": 8864,
+      "sha256": "a860972409e327b28450278b789f2786fef97a24d22a2aa21033ce01c02a83ef"
+    },
+    {
+      "path": "scripts/failure_gate/core6/provider.py",
+      "bytes": 5710,
+      "sha256": "f71ebf5cb21bfe7f77a415b370cd5eb8bc76823752f5ce088efd332e52e358e2"
+    },
+    {
+      "path": "scripts/failure_gate/core6/schema.sql",
+      "bytes": 8894,
+      "sha256": "de2a4da259f76e1257f6bab16e21038c3940da1c52ce5b4360840e5e7ccd3d60"
+    },
+    {
+      "path": "scripts/failure_gate/core6/store.py",
+      "bytes": 25594,
+      "sha256": "7a574172ac374bb8b59a92022854a3eb13c9c0cfb06deead225389168fefe829"
+    },
+    {
+      "path": "scripts/failure_gate/core6/tests_foundation.py",
+      "bytes": 40067,
+      "sha256": "11159c56c6ad8f34c38364affc7ed84acab8cc9464ea1f5f9673202dd194adac"
+    },
+    {
+      "path": "scripts/failure_gate/gate.py",
+      "bytes": 44694,
+      "sha256": "1cb400f19f35a0df7a9792b549142cf8ce1bba9b4f1bce337fb85dc54746f259"
+    },
+    {
+      "path": "scripts/failure_gate/handoff.py",
+      "bytes": 65256,
+      "sha256": "d45f8119d8cc48cfe70d08bcd6ad597c804322b501120bb216b2fd126ca2406d"
+    },
+    {
+      "path": "scripts/failure_gate/register-test-bounds.mjs",
+      "bytes": 552,
+      "sha256": "894094258b8f416dc673f964a04a7d10e13d69e30720d805c076c2fd35b34143"
+    },
+    {
+      "path": "scripts/failure_gate/run_codegen.py",
+      "bytes": 6653,
+      "sha256": "6f08c909a2b7d4d005f07f242ab3c21680e85d0a93fd17325ed5b9b4fdfd5943"
+    },
+    {
+      "path": "scripts/failure_gate/run_pnpm.sh",
+      "bytes": 533,
+      "sha256": "3724b131c4943d2b1ff330a764eeaf56cde9ba7613313f85da6b939801d46a3d"
+    },
+    {
+      "path": "scripts/failure_gate/run_writer.py",
+      "bytes": 6069,
+      "sha256": "a70acaf3d3754c13ca02e356192f4ea4ed255ba789e6946d13c97660a051dd9c"
+    },
+    {
+      "path": "scripts/failure_gate/store.py",
+      "bytes": 8885,
+      "sha256": "5439028213dea6d8350efe8f3a5e279c382bb18ab50357c279e5d9ce75dd1d9a"
+    },
+    {
+      "path": "scripts/failure_gate/supervisor.py",
+      "bytes": 9156,
+      "sha256": "b92f99fbc5a93ae921e5b620412a12f408bbb9480742fb3ae911ff5da665bf28"
+    },
+    {
+      "path": "scripts/failure_gate/test-bounds.mjs",
+      "bytes": 2540,
+      "sha256": "010356b7c90eb0eca08a188650507c0e01301b14a8aa117a31ea7048bf5550c2"
+    },
+    {
+      "path": "scripts/failure_gate/tests.py",
+      "bytes": 108664,
+      "sha256": "e16803cf052383c078735d4891b87e1aa7f31b59dfc4a55fc0d816761a2491f1"
+    },
+    {
+      "path": "scripts/failure_gate/watchdog.py",
+      "bytes": 9887,
+      "sha256": "1c4ce0dcf6fe6ad8d07f733582eb18b0eb5007c428164c2ace01f18ce118e974"
+    },
+    {
+      "path": "scripts/package.json",
+      "bytes": 367,
+      "sha256": "4699bc7ea87558f3efbe3726180b41dd85311d3b47f4711e0663f565ee65a174"
+    },
+    {
+      "path": "scripts/post-merge.sh",
+      "bytes": 151,
+      "sha256": "fcab762be8addc1cff99ca3745b023103e807dde3d68914056c91d7a94579b25"
+    },
+    {
+      "path": "scripts/test/failure-gate-core6-foundation.test.mjs",
+      "bytes": 2355,
+      "sha256": "86dee2adff861c62ada3c9f864b3585abb21a1f7f20302781b050f3d977c0d70"
+    },
+    {
+      "path": "scripts/test/failure-gate-core6-source-contract.mjs",
+      "bytes": 26348,
+      "sha256": "f5b4437de01e94ae05d61154e05f0461c01bce79c4f8c5a763bc38af0896dbd8"
+    },
+    {
+      "path": "scripts/test/failure-gate-core6-source.test.mjs",
+      "bytes": 6584,
+      "sha256": "c8756d1169fc0891b28ef155d64c82c69821d047b1aa518f2ee9b219a22ac3ba"
+    },
+    {
+      "path": "scripts/test/failure-gate-reimplementation-source.test.mjs",
+      "bytes": 41840,
+      "sha256": "28571bd45a362ea123a12af8e737b6ce50e95b9b72ce80a52e31ede836129f5c"
+    },
+    {
+      "path": "scripts/tsconfig.json",
+      "bytes": 157,
+      "sha256": "636dea76ed898c62e56d6657ed97bb3edc85feb0ea8256b5198849d5c6cf462a"
+    },
+    {
+      "path": "tsconfig.base.json",
+      "bytes": 692,
+      "sha256": "2dfaa6f6168f618e0e6deff048c17e4f5f73d59325bd935d471905ae6773585c"
+    },
+    {
+      "path": "tsconfig.json",
+      "bytes": 352,
+      "sha256": "df948da56e771a91ec9ac2df98ef978cbdcfa8ae0229d7616af8af14a05b580c"
+    },
+    {
+      "path": "docs/validation/failure-gate-core6/pair-02-gaps.md",
+      "bytes": 6960,
+      "sha256": "3d2e06160d1c4023753f0984df63c0b2c0696e6c7db0d7f2e48dca50ae260805"
+    },
+    {
+      "path": "docs/validation/failure-gate-core6/pair-02-primary-handoff.md",
+      "bytes": 11118,
+      "sha256": "79de05eb77baf21a2457d2c314e0d59da8bc3470cd0c19007e16af148768edf7"
+    },
+    {
+      "path": "docs/validation/failure-gate-core6/pair-02-verifier-native-readback.json",
+      "bytes": 88191,
+      "sha256": "5889d9d003b0dedf815c8c5c874f983f462a1199b28d8fdf528cb5696e150ee1"
+    }
+  ],
+  "bindingMeaning": "Literal source/document byte size and SHA-256 only. Excludes this snapshot from self-hashing. No import, syntax/guard/test/build/package/store/runtime checks. Source readback is not fresh independent post-repair acceptance; G4 reconciliation and fresh host acceptance remain required."
+}

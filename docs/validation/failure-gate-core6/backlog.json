@@ -1,4 +1,12 @@
 {
+  "pair02VerifierDisposition": {
+    "nativeRef": "#170",
+    "status": "SOURCE_DELIVERY_READY_PENDING_HOST_ACCEPTANCE",
+    "report": "pair-02-acceptance.md",
+    "nextOwner": "Independent host completion review",
+    "nextAction": "Accept final repaired source through actual fresh host review; G4 owner-reconciled without payload amendment. No successor preparation/execution or automatic progression.",
+    "runtime": "NOT_RUN"
+  },
   "schema": "core6-backlog/v1",
   "originalObligations": "docs/validation/failure-gate-core-migration/inputs/failure-gate-core6/complete-six-pair-plan.md.txt",
   "authoritativeMigrationDirection": "docs/validation/failure-gate-core-migration/inputs/owner-migration-instruction.txt",

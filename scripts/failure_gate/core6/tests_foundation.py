@@ -108,7 +108,20 @@ def fixture_binding(local):
             exact[key] = "a" * 64
     exact.update(project="fixture-project", namespace="fixture-namespace",
                  local_id=local, root="/isolated-fixture")
+    exact["graph_digest"] = digest(fixture_graph())
     return exact
+
+
+def fixture_graph():
+    return {"argv": ["fixture-not-dispatched"], "roots": ["/isolated-fixture"],
+            "hooks": [], "children": [], "remote": False}
+
+
+def fixture_scope(exact):
+    return {"entry": "fixture", "graph": fixture_graph(), "binding": copy.deepcopy(exact),
+            "grant": "original", "effective_limits": fixture_limits(),
+            "approved_limits": fixture_limits(), "snapshot": "snapshot",
+            "resources": ["fixture-resource"], "kind": "task", "operation": None}
 
 
 def fixture_stop(run="r1", registration="registration", **changes):
@@ -346,10 +359,36 @@ class FoundationCases(unittest.TestCase):
         self.f.transition("suspend-after-attempt", local, 2, "suspended")
         carrier = FakeCarrier()
         with self.assertRaisesRegex(Denied, "inactive task"):
-            self.f.dispatch_gate("dispatch", "r1", carrier, {})
+            self.f.dispatch_gate("dispatch", "r1", carrier,
+                                 fixture_scope(json.loads(self.f._run("r1")["binding"])))
         self.assertNotIn("release", carrier.calls)
         self.assertEqual(self.f._run("r1")["attempted"], 1)
         self.assertEqual(self.f._run("r1")["recovery_required"], 1)
+
+    def test_dispatch_gate_rejects_scope_not_matching_durable_reservation(self):
+        self.registered()
+        self.f.attempt("attempt", "r1", Clock("fixture-boot", 3))
+        exact = json.loads(self.f._run("r1")["binding"])
+        baseline = fixture_scope(exact)
+        for field, changed in [
+            ("grant", "other-grant"), ("snapshot", "other-snapshot"),
+            ("resources", []), ("effective_limits", dict(fixture_limits(), capture_bytes=999)),
+            ("approved_limits", dict(fixture_limits(), capture_bytes=1001)),
+        ]:
+            bad = copy.deepcopy(baseline)
+            bad[field] = changed
+            carrier = FakeCarrier()
+            with self.assertRaisesRegex(Denied, "dispatch scope differs from reservation"):
+                self.f.dispatch_gate("bad-scope:" + field, "r1", carrier, bad)
+            self.assertNotIn("release", carrier.calls)
+            self.assertEqual(self.f._run("r1")["recovery_required"], 1)
+        bad = copy.deepcopy(baseline)
+        bad["graph"]["argv"].append("unapproved-child")
+        with self.assertRaisesRegex(Denied, "expanded command graph"):
+            self.f.dispatch_gate("bad-graph", "r1", FakeCarrier(), bad)
+        carrier = FakeCarrier()
+        self.f.dispatch_gate("positive-scope", "r1", carrier, baseline)
+        self.assertIn("release", carrier.calls)
 
     def test_actual_decision_revoked_at_queued_dispatch(self):
         self.reserve()
@@ -449,6 +488,69 @@ class FoundationCases(unittest.TestCase):
                 target.close()
         finally:
             restored.close()
+
+    def test_post_backup_accounting_and_uncertain_ownership_union(self):
+        # Concrete owning-boundary fixture, not an actual permitted host restore.
+        local, exact = self.activate()
+        self.grant()
+        saved = sqlite3.connect(":memory:", isolation_level=None)
+        target = sqlite3.connect(":memory:", isolation_level=None)
+        for db in (saved, target):
+            db.execute("PRAGMA foreign_keys=ON")
+            db.execute("PRAGMA synchronous=FULL")
+        try:
+            backup(self.db, saved, self.auth, "fixture-isolated")
+            self.reserve(local=local, exact=exact)
+            self.f.revalidate("queue", "r1", Clock("fixture-boot", 1))
+            self.f.registered("registered", "r1", {
+                "schema": "core6-registration/v1", "run": "r1", "ref": "registration",
+                "durable": True, "independent": True, "private_gate": True, "whole_tree": True},
+                Clock("fixture-boot", 2))
+            self.f.attempt("attempt", "r1", Clock("fixture-boot", 3))
+            grant = dict(self.db.execute("SELECT * FROM core6_grants").fetchone())
+            run = self.f._run("r1")
+            inventory = {
+                "namespace": "fixture-namespace", "high_water": 1, "maximum_records": 100,
+                "receipt": "fixture-current", "ids": [], "history": [],
+                "grants": [{"ref": grant["ref"], "epoch": grant["epoch"],
+                            "clock_lineage": grant["clock_lineage"],
+                            "deadline": grant["original_deadline"],
+                            "allowance": json.loads(grant["allowance"]),
+                            "consumed": json.loads(grant["consumed"]),
+                            "reserved": json.loads(grant["reserved"]),
+                            "decision_ref": grant["decision_ref"]}],
+                "runs": [{**run, "binding": json.loads(run["binding"]),
+                          "reservation": json.loads(run["reservation"]),
+                          "registration": json.loads(run["registration"]),
+                          "result": None, "attempted": True, "started": False}],
+                "resources": [{"resource": "fixture-resource", "run": "r1"}],
+            }
+            restore_fenced(saved, target, self.auth, "fixture-isolated")
+            restored = Foundation(target, "fixture-project", "fixture-namespace", 2, self.auth)
+            merge_post_backup_inventory(restored, "union", inventory)
+            retained = dict(target.execute("SELECT * FROM core6_grants").fetchone())
+            self.assertEqual(json.loads(retained["consumed"])["attempts"], 1)
+            self.assertEqual(retained["epoch"], 1)
+            self.assertEqual(retained["original_deadline"], grant["original_deadline"])
+            self.assertEqual(restored._run("r1")["recovery_required"], 1)
+            self.assertEqual(restored._run("r1")["finalized"], 0)
+            self.assertEqual(target.execute("SELECT run_ref FROM core6_resources").fetchone()[0], "r1")
+            self.assertEqual(restored._task(local)["state"], "suspended")
+            with self.assertRaisesRegex(Denied, "owned work retains exclusion"):
+                restored._idle(local)
+            with self.assertRaisesRegex(Denied, "missing current original grant"):
+                restored._grant("original", Clock("fixture-boot", 4))
+            regressed = copy.deepcopy(inventory)
+            regressed["grants"][0]["consumed"] = dict.fromkeys(COUNTERS, 0)
+            with self.assertRaisesRegex(Denied, "accounting regression"):
+                merge_post_backup_inventory(restored, "regression", regressed)
+            self.assertEqual(json.loads(target.execute("SELECT consumed FROM core6_grants").fetchone()[0])["attempts"], 1)
+            self.assertEqual(restored._namespace(fenced=True)["allocation"], "fenced")
+            self.assertIsNone(target.execute(
+                "SELECT request_key FROM core6_requests WHERE request_key='regression'").fetchone())
+        finally:
+            target.close()
+            saved.close()
 
 
 class BoundaryCases(unittest.TestCase):
@@ -596,9 +698,9 @@ class FakeCarrier:
             raise Denied("injected " + self.fail_phase)
         return fixture_result()
 
-    def stop_owned(self, registration, scope, reason):
+    def stop_owned(self, run, registration, scope, reason):
         self.calls.append("stop:" + reason)
-        return fixture_stop()
+        return fixture_stop(run=run)
 
     def store_capture(self, registration, scope):
         self.calls.append("storage")
@@ -666,6 +768,37 @@ class AdapterCases(unittest.TestCase):
         bad["graph"]["argv"].append("unapproved-child")
         with self.assertRaisesRegex(Denied, "expanded command graph"):
             CheckedAdapter(self.f, carrier, "isolated-only", bad)
+
+    def test_adapter_owns_scope_and_rechecks_mutation_before_reservation(self):
+        adapter, carrier, local = self.adapter()
+        caller_scope = copy.deepcopy(adapter.scope)
+        owned = CheckedAdapter(self.f, carrier, "isolated-only", caller_scope)
+        caller_scope["graph"]["argv"].append("unapproved-child")
+        self.assertEqual(owned.scope["graph"]["argv"], ["fixture-not-dispatched"])
+        owned.dispatch("positive-owned", "r1", local, 3)
+        self.assertIn("release", carrier.calls)
+        adapter.scope["graph"]["hooks"].append("unapproved-hook")
+        carrier.calls.clear()
+        with self.assertRaisesRegex(Denied, "expanded command graph"):
+            adapter.dispatch("mutated", "r2", local, 3)
+        self.assertNotIn("release", carrier.calls)
+        self.assertIsNone(self.db.execute("SELECT ref FROM core6_runs WHERE ref='r2'").fetchone())
+
+    def test_unknown_reservation_commit_attempts_exact_cleanup_and_retains(self):
+        adapter, carrier, local = self.adapter()
+        real_reserve = self.f.reserve
+        def confirmed_commit_then_lost_response(*args, **kwargs):
+            real_reserve(*args, **kwargs)
+            raise OSError("injected lost reservation response")
+        self.f.reserve = confirmed_commit_then_lost_response
+        with self.assertRaisesRegex(OSError, "lost reservation response"):
+            adapter.dispatch("unknown-write", "r1", local, 3)
+        self.assertIn("stop:entry_error", carrier.calls)
+        self.assertIn("retained", carrier.calls)
+        self.assertNotIn("release", carrier.calls)
+        self.assertEqual(self.f._run("r1")["recovery_required"], 1)
+        self.assertEqual(self.db.execute("SELECT run_ref FROM core6_resources").fetchone()[0], "r1")
+        self.assertEqual(json.loads(self.f._grant("original", Clock("fixture-boot", 4))["reserved"])["attempts"], 1)
 
 
 if __name__ == "__main__":

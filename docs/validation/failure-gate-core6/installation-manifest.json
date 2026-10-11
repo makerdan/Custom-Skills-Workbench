@@ -1,5 +1,68 @@
 {
   "schema": "failure-gate-core6-installation/v1",
+  "pair02Verifier": {
+    "nativeRef": "#170",
+    "primaryRef": "#169",
+    "soleDependency": "#169",
+    "stage": "inert-source-schema-test-authorship",
+    "status": "SOURCE_DELIVERY_READY_PENDING_HOST_ACCEPTANCE",
+    "report": "docs/validation/failure-gate-core6/pair-02-acceptance.md",
+    "gapsBeforeRepair": "docs/validation/failure-gate-core6/pair-02-gaps.md",
+    "historicalPrimaryHandoff": "docs/validation/failure-gate-core6/pair-02-primary-handoff.md",
+    "historicalDeliverySnapshot": "docs/validation/failure-gate-core6/pair-02-snapshot.json",
+    "currentNativeReadback": "docs/validation/failure-gate-core6/pair-02-verifier-native-readback.json",
+    "currentDeliveredBytes": "docs/validation/failure-gate-core6/pair-02-verifier-snapshot.json",
+    "finalPublicationBytes": "docs/validation/failure-gate-core6/pair-02-verifier-final-snapshot.json",
+    "ownerKeyReconciliation": "docs/validation/failure-gate-core6/pair-02-key-reconciliation.json",
+    "finalNativeReadback": "docs/validation/failure-gate-core6/pair-02-verifier-final-native-readback.json",
+    "freshIndependentAcceptance": {
+      "route": "Host completion code review, explicitly requested fresh on final submission",
+      "receipt": "Actual returned independent review decision over finalPublicationBytes, not native Done",
+      "status": "PENDING_EXTERNAL_DECISION_NOT_SELF_CERTIFIED",
+      "sourceOnly": true,
+      "testsAndRuntimePermitted": false
+    },
+    "finalizedKey": {
+      "version": "core6-verifier-key/v1",
+      "components": [
+        "https://github.com/makerdan/Custom-Skills-Workbench",
+        "failure-gate-core",
+        "#169",
+        "fb57d5cecbf690794ea0fd3e627c1050265741649e66987cfcec64e84677b8ce",
+        "CORE6-02-V declared-stage acceptance including scoped repair"
+      ]
+    },
+    "primaryPayloadSha256": "fb57d5cecbf690794ea0fd3e627c1050265741649e66987cfcec64e84677b8ce",
+    "verifierPayloadSha256": "45121eadd004e3b8c3e822e6a7768e0ead0d0b5f4a1e989c0ce03b5c94333f8b",
+    "nativePayloadsChanged": false,
+    "fixedOutcomesChanged": false,
+    "scope": ["C01", "C02", "C03", "C06", "C07", "C08", "C10", "C15", "C16", "C18"],
+    "sourceRepairs": ["G1", "G2", "G3"],
+    "keyReconciliation": {
+      "id": "G4",
+      "status": "RESOLVED_DIRECT_OWNER_DIRECTION",
+      "decision": "use_finalized_verifier_key",
+      "nativePayloadsChanged": false,
+      "keyEquivalenceClaimed": false,
+      "authorityGranted": false
+    },
+    "blocked": [
+      {
+        "id": "fresh-independent-acceptance",
+        "owner": "Independent host acceptance route",
+        "nextAction": "Freshly accept the final repaired byte vector against complete fixed source criteria through the host completion review. Repair-author readback and native Done do not suffice."
+      }
+    ],
+    "authority": "UNKNOWN_NOT_ADOPTED",
+    "localGateIdentity": null,
+    "admittedGraph": "NONE",
+    "effectiveLimits": "UNESTABLISHED",
+    "remainingConsumption": "UNESTABLISHED",
+    "runtime": "NOT_RUN",
+    "store": "NOT_OPENED_NOT_INITIALIZED",
+    "successor": "NOT_PREPARED_NOT_RUN",
+    "historicalRecords": "Prior pair02Foundation and source vectors retained as author handoff, not post-repair acceptance."
+  },
   "project": {
     "name": "Custom-Skills-Workbench",
     "root": "/home/runner/workspace",

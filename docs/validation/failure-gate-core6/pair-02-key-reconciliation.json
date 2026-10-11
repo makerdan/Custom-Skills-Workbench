@@ -1,0 +1,36 @@
+{
+  "schema": "core6-native-key-owner-reconciliation/v1",
+  "project": "https://github.com/makerdan/Custom-Skills-Workbench",
+  "nativePrimary": "#169",
+  "nativeVerifier": "#170",
+  "ownerDecision": {
+    "source": "Direct user response to the interactive question in this assigned task",
+    "question": "Should #170’s finalized verifier key govern source acceptance?",
+    "queryId": "inv_1lxhl9QvfIOJ2zSiADdaVQx0gmPIfsUII9:call_Gj2TDIziJbKKFIqBcis54ds3",
+    "answerField": "key_reconciliation",
+    "rawAnswer": "use_finalized_verifier_key",
+    "answerLabel": "Use #170’s finalized key (recommended)",
+    "approvedOptionDescription": "Preserve both plans unchanged and retain #169’s earlier key wording as history, without claiming the two keys are equivalent.",
+    "additionalComments": null
+  },
+  "governingKey": {
+    "version": "core6-verifier-key/v1",
+    "components": [
+      "https://github.com/makerdan/Custom-Skills-Workbench",
+      "failure-gate-core",
+      "#169",
+      "fb57d5cecbf690794ea0fd3e627c1050265741649e66987cfcec64e84677b8ce",
+      "CORE6-02-V declared-stage acceptance including scoped repair"
+    ]
+  },
+  "historicalPrimaryScope": "CORE6-02-I declared-stage acceptance including scoped repair",
+  "keyEquivalenceClaimed": false,
+  "nativePayloadsChanged": false,
+  "fixedOutcomesChanged": false,
+  "authorityGranted": false,
+  "independentAcceptanceGranted": false,
+  "admittedGraph": "NONE",
+  "runtime": "NOT_RUN",
+  "successorPermission": false,
+  "scope": "Documentary key reconciliation only; authentic owner direction resolves G4 without a native payload amendment. Fresh independent post-repair source acceptance remains required."
+}

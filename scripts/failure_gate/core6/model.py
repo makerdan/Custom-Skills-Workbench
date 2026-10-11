@@ -77,6 +77,33 @@ def limits(effective, approved):
     return cleanup
 
 
+def registered_scope(value):
+    """Validate the exact owned entry before reservation and private gate release."""
+    require(type(value) is dict and set(value) == {
+        "entry", "graph", "binding", "grant", "effective_limits", "approved_limits",
+        "snapshot", "resources", "kind", "operation",
+    }, "incomplete registered scope")
+    binding(value["binding"])
+    require(digest(value["graph"]) == value["binding"]["graph_digest"],
+            "expanded command graph")
+    limits(value["effective_limits"], value["approved_limits"])
+    for field in ("entry", "grant", "snapshot"):
+        text(value[field])
+    require(type(value["resources"]) is list, "invalid resources")
+    for resource in value["resources"]:
+        text(resource)
+    require(len(value["resources"]) == len(set(value["resources"]))
+            and len(value["resources"]) <= value["effective_limits"]["resources"],
+            "invalid resources")
+    require(value["kind"] in ("task", "bootstrap", "planning", "recovery"),
+            "unknown operation")
+    if value["kind"] == "task":
+        require(value["operation"] is None, "task operation alias")
+    else:
+        text(value["operation"])
+    return value
+
+
 @dataclass(frozen=True)
 class Clock:
     lineage: str

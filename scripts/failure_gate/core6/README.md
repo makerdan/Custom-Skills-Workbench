@@ -54,6 +54,20 @@ owned cleanup. Uncertain records need a separately authenticated exact recovery
 decision, original scope and durable acknowledgement; they do not clear from age,
 exit zero, quiescence alone or a missing `recovery_required` field.
 
+The adapter owns a deep copy of its registered scope and revalidates it before
+reservation. Private gate release additionally compares graph/binding, original
+grant, effective/approved limits, snapshot, operation and owned resources with the
+durable run under the same serialized transaction. Provider callbacks receive
+copies, not a mutable reference to the dispatch envelope. Actual provider approval
+and independent containment remain required; these checks do not supply them.
+
+An attempted reservation whose write/commit response is unknown invokes the
+carrier's original-grant cleanup and retained-uncertainty path. `stop_owned` takes
+the exact run identity in addition to registration and original scope: a missing
+registration receipt requires independent ownership reconciliation, not an
+assumption of non-launch or permission to stop any unrelated entry. If journal
+health or cleanup acknowledgements are unavailable, exclusion stays retained.
+
 Restored Core allocation stays fenced with a new epoch; old task bindings stay
 suspended and original grant epochs, clock lineage, deadlines and counters stay
 unchanged. The epoch in a copied database does **not** stop writers against the

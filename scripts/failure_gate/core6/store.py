@@ -4,11 +4,12 @@ No connection creation, automatic migration, CLI, legacy imports or host grants.
 The independently supervised caller must own this entry before constructing it.
 Authority providers are trusted host boundaries, not editable approval flags.
 """
+from copy import deepcopy
 import json
 import sqlite3
 from .model import (
     Clock, COUNTERS, Denied, binding, counters, digest, encoded, limits,
-    positive, require, text, typed_stop, typed_storage,
+    positive, registered_scope, require, text, typed_stop, typed_storage,
 )
 
 
@@ -342,6 +343,8 @@ class Foundation:
         The attempted charge is already durable in a prior transaction. An unknown
         release or audit failure leaves that charge and exclusion retained.
         """
+        scope = deepcopy(scope)
+        registered_scope(scope)
         def action():
             row = self._run(run)
             require(row["attempted"] == 1 and row["started"] == 0
@@ -351,13 +354,28 @@ class Foundation:
             clock.before(row["clock_lineage"], row["deadline"] - reservation["cleanup_ms"])
             self._grant(row["grant_ref"], clock)
             exact = json.loads(row["binding"])
+            resources = [r[0] for r in self.db.execute(
+                "SELECT resource FROM core6_resources WHERE project=? AND run_ref=? ORDER BY resource",
+                (self.project, run))]
+            require(scope["binding"] == exact
+                    and scope["grant"] == row["grant_ref"]
+                    and scope["effective_limits"] == reservation["effective"]
+                    and scope["approved_limits"] == reservation["approved"]
+                    and scope["snapshot"] == row["snapshot"]
+                    and sorted(scope["resources"]) == resources
+                    and scope["kind"] == row["kind"]
+                    and (scope["operation"] is None if row["kind"] == "task"
+                         else "operation:" + scope["operation"] == row["subject"]),
+                    "dispatch scope differs from reservation")
             if row["kind"] == "task":
                 self._admission(row["task_id"], row["task_revision"], exact)
             else:
                 self.authority.operation(row["kind"], row["subject"].removeprefix("operation:"), exact)
             self.authority.budget(row["grant_ref"], reservation["effective"],
                                   reservation["approved"], exact)
-            receipt = carrier.release_gate(json.loads(row["registration"]), scope)
+            registration = json.loads(row["registration"])
+            self.authority.registration(registration, row)
+            receipt = carrier.release_gate(registration, deepcopy(scope))
             self.authority.start(receipt, row)
             require(type(receipt) is dict and receipt.get("run") == run
                     and receipt.get("started") is True, "unconfirmed start")

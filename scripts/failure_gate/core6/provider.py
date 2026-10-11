@@ -4,8 +4,9 @@ Host integration must supply and independently prove a carrier outside the
 workload event loop. No timers, signals, PID scans or legacy/v4 fixture imports
 here can manufacture independent supervision.
 """
+from copy import deepcopy
 from typing import Protocol
-from .model import Clock, digest, require, text
+from .model import Clock, registered_scope, require, text
 
 
 class Authority(Protocol):
@@ -46,7 +47,9 @@ class Carrier(Protocol):
     def register_private_gate(self, run, scope, deadline): ...
     def release_gate(self, registration, scope): ...
     def wait_and_capture(self, registration, scope): ...
-    def stop_owned(self, registration, original_scope, reason): ...
+    # With unknown reservation/registration, reconcile exact run/entry ownership;
+    # absence of a receipt is not evidence of non-launch. Never stop unrelated work.
+    def stop_owned(self, run, registration, original_scope, reason): ...
     def store_capture(self, registration, original_scope): ...
     def retain_uncertainty(self, run, registration, original_scope, reason): ...
 
@@ -54,46 +57,48 @@ class Carrier(Protocol):
 class CheckedAdapter:
     def __init__(self, foundation, carrier, entry_receipt, scope):
         require(carrier is not None, "missing independent carrier")
-        require(type(scope) is dict and set(scope) == {
-            "entry", "graph", "binding", "grant", "effective_limits", "approved_limits",
-            "snapshot", "resources", "kind", "operation",
-        }, "incomplete registered scope")
-        carrier.verify_entry(entry_receipt, scope)
-        require(digest(scope["graph"]) == scope["binding"]["graph_digest"],
-                "expanded command graph")
+        owned_scope = deepcopy(scope)
+        registered_scope(owned_scope)
+        carrier.verify_entry(entry_receipt, deepcopy(owned_scope))
         # Exact argv/roots/hooks/config/children are an authenticated graph, not passthrough.
-        self.foundation, self.carrier, self.scope = foundation, carrier, scope
+        self.foundation, self.carrier = foundation, carrier
+        self.scope, self.entry_receipt = owned_scope, deepcopy(entry_receipt)
 
     def dispatch(self, request, run, local=None, revision=None):
         """One finite entry. No retry, budget reset, direct or remote dispatch."""
         text(request)
-        s, f, carrier = self.scope, self.foundation, self.carrier
+        # Neither the constructor caller nor provider callbacks can edit this entry.
+        s, f, carrier = deepcopy(self.scope), self.foundation, self.carrier
+        registered_scope(s)
+        carrier.verify_entry(self.entry_receipt, deepcopy(s))
         registered = None
-        reserved = False
+        reservation_attempted = False
         try:
+            # An exception cannot establish non-commit. The independent carrier
+            # reconciles possible ownership under the same original entry/grant.
+            reservation_attempted = True
             reservation = f.reserve(request + ":reserve", run, local, revision, s["binding"],
                                     s["grant"], s["effective_limits"], s["approved_limits"],
                                     carrier.clock(), s["resources"], s["snapshot"],
                                     s["kind"], s["operation"])
-            reserved = True
             f.revalidate(request + ":revalidate", run, carrier.clock())
             # Independent pre-registration/private gate keeps workload undispatched.
-            registered = carrier.register_private_gate(run, s, reservation["deadline"])
+            registered = carrier.register_private_gate(run, deepcopy(s), reservation["deadline"])
             f.registered(request + ":registered", run, registered, carrier.clock())
             f.attempt(request + ":attempt", run, carrier.clock())
             # Transaction success is required before user gate release.
             f.dispatch_gate(request + ":dispatch", run, carrier, s)
-            raw = carrier.wait_and_capture(registered, s)
-            stop = carrier.stop_owned(registered, s, "entry_finished")
-            storage = carrier.store_capture(registered, s)
+            raw = carrier.wait_and_capture(registered, deepcopy(s))
+            stop = carrier.stop_owned(run, registered, deepcopy(s), "entry_finished")
+            storage = carrier.store_capture(registered, deepcopy(s))
             return f.finish(request + ":finish", run, stop, storage, raw)
         except BaseException:
             # Cleanup cannot depend on healthy logging, current admission expiry,
             # DB availability, the owner's event loop, or unexpired new permission.
             # Carrier/guardian must enforce it independently, including pre-register failures.
-            if reserved:
+            if reservation_attempted:
                 try:
-                    carrier.stop_owned(registered, s, "entry_error")
+                    carrier.stop_owned(run, registered, deepcopy(s), "entry_error")
                 finally:
-                    carrier.retain_uncertainty(run, registered, s, "entry_error")
+                    carrier.retain_uncertainty(run, registered, deepcopy(s), "entry_error")
             raise

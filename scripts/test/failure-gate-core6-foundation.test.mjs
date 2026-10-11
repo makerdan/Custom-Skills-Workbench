@@ -34,6 +34,10 @@ test("foundation boundary suite remains authored without automatic host dispatch
     "capture_overflow_and_missing_eof",
     "bounded_input_traversal_link_and_overflow",
     "missing_independent_provider_never_dispatches",
+    "dispatch_gate_rejects_scope_not_matching_durable_reservation",
+    "post_backup_accounting_and_uncertain_ownership_union",
+    "adapter_owns_scope_and_rechecks_mutation_before_reservation",
+    "unknown_reservation_commit_attempts_exact_cleanup_and_retains",
   ]) {
     assert.ok(cases.includes(`def test_${scenario}(`), scenario);
   }

@@ -1,3 +1,147 @@
+# Pair 02 — verifier report and independent acceptance submission
+
+**Disposition: SOURCE DELIVERY READY — final independent acceptance submitted
+through the host completion review, not self-certified in this report.**
+This is not runtime, bootstrap, adoption, recovery, cutover or task-completion
+authority. The original primary handoff is preserved byte-for-byte in
+`pair-02-primary-handoff.md` and reproduced unchanged below as a historical
+appendix. Its source snapshot `pair-02-snapshot.json` remains unchanged.
+
+## Readiness, complete plans and baselines
+
+- Target: `/home/runner/workspace`, repository
+  `https://github.com/makerdan/Custom-Skills-Workbench`.
+- Entry delivered HEAD: `dbb8c4fdd5c3f9a60a7c878cdf4a4d48971eca60`;
+  initially clean. Byte bindings, not HEAD alone, identify repaired source.
+- Native primary #169 is merged with sole dependency #168. This verifier #170
+  has sole dependency #169. The actual #167–#178 dependency chain was read through
+  supported host interfaces; no task creation or lifecycle write was performed.
+- Complete current #168/#169/#170 descriptions match their complete tracked
+  plans byte-for-byte. Raw records are retained in
+  `pair-02-verifier-native-readback.json`. This is not an immutable platform
+  revision receipt, atomic global exclusion, grant or delivery acceptance.
+- Primary full payload: SHA-256
+  `fb57d5cecbf690794ea0fd3e627c1050265741649e66987cfcec64e84677b8ce`;
+  verifier full payload:
+  `45121eadd004e3b8c3e822e6a7768e0ead0d0b5f4a1e989c0ce03b5c94333f8b`.
+  Both protected tracked plans are unchanged, as are the ten upfront plans.
+- Original verifier obligation: 15,369 bytes, SHA-256
+  `8da3f67f15f82adbc9566f026728ddf34038b386334305ce803dcac3fc0e7336`.
+  All original ZIP members and prior source reports remain historical inputs,
+  not the delivered implementation. No history, failure or accounting was reset.
+- Pair 01 accepted discovery/inert-source report and separate independent final
+  publication were read fully and remain at the supplied hashes
+  `11fd1dc5403cd28092d5fc9fef56db5ffe0677292231253d1a8c4862b0612191`
+  and `1cdd895a599b0f8bd8ea9c7349d9cdba80ab483bae5b4801e5e3f739c8d8c7e5`.
+  Their historical statements about then-uncreated tasks are not current facts.
+- The eight required canonical `.agents` source/reference hashes match the
+  finalized planning closure. Standalone Core v1 alone is normative; v4 is
+  retained history, not an imported dependency. Canonical skills remain unchanged.
+
+The finalized verifier key is preserved exactly, without substituting the
+primary's conflicting provisional scope:
+
+```json
+{"version":"core6-verifier-key/v1","components":["https://github.com/makerdan/Custom-Skills-Workbench","failure-gate-core","#169","fb57d5cecbf690794ea0fd3e627c1050265741649e66987cfcec64e84677b8ce","CORE6-02-V declared-stage acceptance including scoped repair"]}
+```
+
+## Audit, gap publication and scoped repair
+
+The fixed original matrix was frozen from the complete native primary/verifier
+plans and standalone Core contract before inspecting source. Actual delivered
+methods remain the in-scope additive Python/SQLite modules, schema and prospective
+owning-boundary suite described in the primary handoff. No requirement, scope,
+tier, registered route, execution authority or fixed outcome was weakened.
+
+`pair-02-gaps.md` was published **before** any source repair. It records actual
+pre-repair evidence and separates implementation defects, missing authored
+coverage and unavailable binding/authority.
+
+| Gap | Delivered source correction | Rebound evidence / prospective case |
+|---|---|---|
+| G1 mutable/unchecked dispatch scope | Adapter owns copied scope, verifies it before reservation, passes copies to providers; serialized dispatch compares graph/binding, original grant, limits, snapshot, resources and operation with the durable run and rechecks registration before release | `model.py:registered_scope`, `provider.py:CheckedAdapter`, `store.py:dispatch_gate`; `dispatch_gate_rejects_scope_not_matching_durable_reservation`, `adapter_owns_scope_and_rechecks_mutation_before_reservation` |
+| G2 unknown reservation write skipped cleanup | Any attempted reservation enters original-entry cleanup/uncertainty on exception, including unconfirmed writes; carrier receives exact run identity even with no registration; it must independently reconcile only that entry's possible owned work | `provider.py:dispatch`, `Carrier.stop_owned`; `unknown_reservation_commit_attempts_exact_cleanup_and_retains` |
+| G3 missing post-backup accounting/ownership case | Added isolated source case merging post-backup consumption, original grant lineage, uncertain run and resource into a fenced restored store; asserts old-epoch grant denial, retained exclusion, rollback on regressed accounting | `tests_foundation.py:post_backup_accounting_and_uncertain_ownership_union` |
+| G4 primary/verifier protected-key wording mismatch | **Resolved by direct owner direction.** Use the exact finalized verifier key; both native payloads remain unchanged and the primary expression is non-equivalent history | `pair-02-key-reconciliation.json`; no equivalence, launch or independent acceptance granted |
+
+These are authored corrections, not executed behavior. The JS named regression
+guard now names the added owning cases but still does not run Python, initialize
+a store or supply permission. The real provider remains absent and denies use.
+
+## Requirement-level expected versus actual disposition
+
+All rows apply. Shared current delivered-byte binding:
+`pair-02-verifier-snapshot.json`. Environment: source/document/native readback only;
+private runtime/store/authority state NOT_PROBED. Raw evidence is actual source,
+authored assertions, native records and the pre-repair gap report—not a fixture
+execution or synthetic provider claim.
+
+| Criterion | Fixed expected / allowed outcome | Actual independent source inspection after repair | Source inspection / stage acceptance | Owner and exact next action |
+|---|---|---|---|---|
+| C01 | Committed uniqueness, namespace and non-reuse across cancellation/deletion/import | SQL permanent identity/namespace constraints; serialized allocation plus atomic audit/idempotency; fenced high-water/import union; authored tombstone/restart/concurrent allocation/audit-failure/restore cases | verified source inspection; fresh final acceptance pending | Independent acceptance owner reviews current vector; storage owner proves actual allocation at Pair 03 and restore at Pair 05 |
+| C02/C03 | One task assignment; versioned plan/decision and atomic audit; no competing editable allow lists | Task/CAS/immutable decision source and authentic provider boundary; stale/forged/project/tier negatives; repaired dispatch ties supplied scope back to durable binding and grant | repaired source inspected; fresh final acceptance pending | Independent acceptance owner reviews G1 and cases; approval/registry owner supplies real decisions/registered graph at Pair 04 |
+| C06–C08 | Missing registration, invalid finite limits or uncertain children deny launch/release | Integer/aggregate limits, independently verified pre-registration, durable attempt charge, exact typed stop/storage, overflow/EOF/fsync negatives; repaired unknown reservation cleanup; no fallback carrier | repaired source inspected; fresh final acceptance pending; installed proof BLOCKED/NOT_RUN | Independent acceptance owner reviews G1/G2; supervisor/budget owners supply genuine bounded carrier/guardian, original limits and safe real-route proof before Pair 03 |
+| C10 | Single-flight/resources retain exclusion until exact owned stop/quarantine | Atomic open-run/resource uniqueness, serialized transition/gate release, accounting/audit rollback; G2 keeps unknown reservation on cleanup/reconciliation path; authored same-subject and resource-conflict cases | repaired source inspected; fresh final acceptance pending | Independent acceptance owner reviews G2; concurrency/storage owner proves real registered races and transition behavior at Pairs 03–04 |
+| C15/C16 | No restore/recovery reuses IDs, resets budgets or silently clears uncertainty | Fenced host-format restore, new epoch/suspended tasks, post-backup identity/history/grant/run/resource union, unchanged original lineage/counters, exact separately approved recovery acknowledgement; added concrete G3 owning case | source and repaired coverage inspected; fresh final acceptance pending | Independent acceptance owner reviews G3; storage/recovery custodian supplies actual isolated restore, complete current inventory, old-writer fence and genuine recovery acknowledgement at Pair 05 |
+| Source-only exit / C18 | Complete inert source/schema/cases, accepted only as source; no operation/store claims | No runtime wiring/imports/commands added; complete plans/history retained; all checks are readbacks; G4 resolved by owner without plan mutation; fresh post-repair independent acceptance remains mandatory | source delivery ready; host independent acceptance pending, not N/A or self-issued PASS | Independent host completion review accepts current repaired vector against all fixed source criteria, or returns concrete gaps without advancement |
+
+The original C01–C20 matrix remains complete. Every runtime assessment stays
+BLOCKED and NOT_RUN. Correct prospective negative outcomes remain denials/nonzero;
+none were executed or changed to zero to manufacture a pass.
+
+## Independent acceptance route and owner reconciliation
+
+This verifier was independent of the primary delivery, but is the author of G1–G3
+repairs. Its post-repair readback is **not** fresh independent acceptance.
+No separate self-initiated completion-review round is substituted for the host's
+completion review. The supported host completion review is the fresh
+independent route for this final submission; it must actually
+accept the current repaired source against all fixed criteria. Its availability
+or a future native Done state is not acceptance evidence.
+
+**Owner direction received:** the direct interactive answer selected
+“Use #170’s finalized key (recommended)” / `use_finalized_verifier_key`, approving
+the explicit option to preserve both plans unchanged and retain #169's earlier
+wording as history **without equivalence**. Exact raw question/answer, governing
+key and exclusions are retained in `pair-02-key-reconciliation.json`.
+G4 is resolved only as a documentary binding; neither plan digest changed.
+
+**Final acceptance gate:** this document records the repaired source, not an
+invented future review outcome. The host's fresh independent completion-review
+decision over the final `pair-02-verifier-final-snapshot.json` is the required
+external acceptance receipt. A real accepting review closes source-stage
+acceptance; rejection, unavailable review or mere native status does not.
+The final snapshot retains the pre-owner-decision repair vector unchanged and
+binds the owner direction, final native readback and current publication bytes.
+The host review must not run imports, syntax checks, guards/tests, package commands
+or stores. Validation commands are intentionally skipped under the full native
+source-only prohibition, not represented as passing.
+
+The proposed command graph is **NONE**; effective finite limits and remaining
+consumption **UNESTABLISHED**; no local Gate/operation identity is allocated.
+Approval of this documentary reconciliation does not grant launch, bootstrap,
+budget renewal, restore/recovery, cutover, publication, merge or deployment.
+If review cannot accept, retain the same obligation, report its exact missing
+input/owner/action, and resume on explicit invocation; do not replace/reopen/
+create/poll or prepare the successor here.
+
+## Checks actually performed and exclusions
+
+Complete native/source/document/Git readback, literal byte comparisons, SHA-256
+bindings and inert source/regression authorship only. No project import, syntax/
+type check, guard/test/build/package command, CLI/store opening/initialization,
+runtime probe/wiring, workflow/remote CI trigger, process signal, recovery,
+ordinary cutover, merge or deploy was performed. Native completion is submitted
+only through the required host callback with fresh review requested; it remains
+separate from all local Gate/runtime authority.
+Legacy Gate, Port Authority/shared writer, actual callers, grants and histories
+remain unchanged. The next steps already belong to the existing native chain;
+no new follow-up task or automatic progression is proposed.
+
+---
+
+## Historical primary handoff (unchanged text follows)
+
 # Pair 02 — implementation handoff; independent acceptance pending
 
 **Delivery stage:** inert foundation/schema/regression source authored.
