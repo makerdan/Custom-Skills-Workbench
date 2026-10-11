@@ -10,6 +10,7 @@ import test from "node:test";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const base = "docs/validation/failure-gate-reimplementation/piece-01/";
+const reconciliation = `${base}canonical-orchestration-reconciliation/`;
 const sha = (bytes) => createHash("sha256").update(bytes).digest("hex");
 const read = (relative) => readFileSync(path.join(root, relative));
 const json = (relative) => JSON.parse(read(relative).toString("utf8"));
@@ -40,19 +41,36 @@ const expectedSources = [
 
 function loadDelivery() {
   const index = json(`${base}requirement-ledger.json`);
+  // Historical input data only, never a copied or installed canonical definition.
+  // Pin the entire archive independently; live source equality belongs below.
+  const archiveBytes = read(`${reconciliation}historical-inputs.json`);
+  assert.equal(sha(archiveBytes),
+    "154ea01e6c0df2de25738df47b441e574a920f86babe532b3c9c9c974e072f9a");
+  const archive = JSON.parse(archiveBytes.toString("utf8"));
   return {
     index,
+    archive,
     binding: json(`${base}delivery-binding.json`),
     capabilities: json(`${base}capability-manifest.json`),
     manifest: json(`${base}source-manifest.json`),
     native: json(`${base}native-primary-readback.json`),
     shards: index.sources.map((entry) => json(entry.path)),
-    texts: Object.fromEntries(expectedSources.map((p) => [p, read(p).toString("utf8")])),
+    texts: Object.fromEntries(archive.sources.map((s) => [s.source, s.text])),
   };
 }
 
 function verifyDelivery(data) {
   const { binding: b, capabilities: c, manifest: m, index, shards, texts } = data;
+  assert.equal(data.archive.kind, "ARCHIVAL_TEXT_DATA_ONLY");
+  assert.equal(data.archive.canonical, false);
+  assert.equal(data.archive.authority, false);
+  assert.equal(data.archive.baseline, "58c8ded8493a3fce4e2441c226b6ca552cbad674");
+  assert.deepEqual(data.archive.sources.map((s) => s.source).sort(), [...expectedSources].sort());
+  for (const source of data.archive.sources) {
+    assert.equal(source.immutableLocator, `${data.archive.baseline}:${source.source}`);
+    assert.equal(source.sha256, sha(Buffer.from(texts[source.source])));
+    assert.equal(source.sha256, index.sources.find((s) => s.source === source.source).sourceSha256);
+  }
   assert.equal(b.project, "https://github.com/makerdan/Custom-Skills-Workbench");
   assert.equal(b.root, "/home/runner/workspace");
   assert.equal(b.nativeTaskRef, "#158");
@@ -162,7 +180,7 @@ function verifyDelivery(data) {
 
 // This is a harness ceiling, not a grant, outer supervision, or launch authority.
 const options = { timeout: 1000 };
-test("complete actual source allocation and fixed source-only/native bindings", options, () => {
+test("frozen historical allocation and fixed source-only/native bindings", options, () => {
   verifyDelivery(loadDelivery());
 });
 
@@ -329,7 +347,7 @@ function verifySupplement(data, original) {
   ), "preserve actual post-merge argv; do not normalize its filter");
 }
 
-test("fresh complete source allocation and current native handoff supplement", options, () => {
+test("preserved repair allocation and historical native handoff supplement", options, () => {
   verifySupplement(loadVerification(), loadDelivery());
 });
 
@@ -355,5 +373,347 @@ for (const [name, mutate] of [
     const data = structuredClone(loadVerification());
     mutate(data);
     assert.throws(() => verifySupplement(data, loadDelivery()));
+  });
+}
+
+// Stage A current overlay: AUTHORED ONLY / NOT_RUN. The original and repair
+// assertions above retain their frozen meaning; neither is current permission.
+const currentSourcePins = [
+  [14, "4969e8a40b2db21c1e2309e55158b682b81f4269fdae62b6d23e1cb86bb8cd0f"],
+  [15, "802e160b21502b08eafeffd98bd97c713cf587ca8f058a57cc8e96324bf5c415"],
+  [16, "bfd9cce8553cb1a6a67dbee60b265e2ad4e01a3227050ff261b8d4b39ade3185"],
+  [17, "90a7e8357bdb3dec3a47015336fdc3ae128422f426563c55f559a927d812e4c6"],
+];
+// Fixed semantic assertions independent of mutable owner declarations/counts.
+const currentSemanticOwners = {
+  "C14-0026": [1, 8, 16, 18], "C14-0027": [1, 7, 8, 18],
+  "C14-0028": [1, 7, 18], "C14-0029": [1, 8, 16, 18],
+  "C14-0030": [1, 8, 16, 18], "C14-0031": [1, 7, 8, 18],
+  "C14-0032": [1, 8, 16, 18], "C14-0033": [1, 7, 18],
+  "C14-0034": [1, 7, 8, 18], "C14-0035": [1, 7, 18],
+  "C15-0020": [1, 7, 8, 16, 18], "C15-0034": [1, 7, 8, 18],
+  "C15-0035": [1, 7, 8, 18], "C15-0036": [1, 8, 16, 18],
+  "C16-0004": [1, 7, 8, 18], "C17-0010": [1, 7, 8, 16, 18],
+};
+
+function loadCurrent() {
+  const index = json(`${reconciliation}ledger.json`);
+  return {
+    index,
+    shards: index.sources.map((s) => json(s.path)),
+    texts: Object.fromEntries(index.sources.map((s) => [s.source, read(s.source).toString("utf8")])),
+    map: json(`${reconciliation}requirement-map.json`),
+    manifest: json(`${reconciliation}source-manifest.json`),
+    binding: json(`${reconciliation}delivery-binding.json`),
+    impact: json(`${reconciliation}evidence-impact.json`),
+    snapshot: read(`${reconciliation}delivery-snapshot.sha256`).toString("utf8"),
+    preservation: json(`${reconciliation}source-manifest.json`).preservationInputs
+      .map((s) => ({ path: s.path, actualSha256: sha(read(s.path)) })),
+  };
+}
+
+function verifyInertState(record) {
+  for (const key of ["localId", "tier", "grant", "decision"]) assert.equal(record[key], null);
+  for (const key of ["inheritedApprovals", "inheritedAcceptance", "laterNativeCards"]) {
+    assert.deepEqual(record[key], []);
+  }
+  for (const key of ["guardOutcome", "fixtureOutcome", "runtimeOutcome", "checks", "imports", "syntaxChecks"]) {
+    assert.equal(record[key], "NOT_RUN");
+  }
+  assert.equal(record.controlState, "STAGED");
+  assert.equal(record.governance, "UNKNOWN");
+  assert.equal(record.independentAcceptance, "PENDING");
+  assert.equal(record.effectiveConsumed, "UNESTABLISHED");
+  assert.equal(record.effectiveRemaining, "UNESTABLISHED");
+  assert.equal(record.executionAuthorized, false);
+  assert.equal(record.projectExecutionPerformed, false);
+  assert.equal(record.automaticProgression, false);
+}
+
+function verifyCurrent(data, original, repair) {
+  const { index, shards, texts, map, manifest, binding, impact } = data;
+  for (const record of [index, map, manifest, binding, impact]) verifyInertState(record);
+  assert.deepEqual(binding.project, repair.binding.project);
+  assert.equal(binding.authorization.ownerAnswer, "Authorize Stage A only");
+  assert.equal(binding.authorization.queryId,
+    "inv_1847iHZQdRqf65azLIO9kaV4WOFIs6k68V:call_hrZYi5brVLEMEM5sY5lngxkC");
+  assert.equal(binding.plan.path,
+    "docs/validation/task-plans/failure-gate-reimplementation/fg-r01-canonical-orchestration-reconciliation.md");
+  assert.equal(sha(read(binding.plan.path)), binding.plan.sha256);
+  for (const key of ["disposableCopiesCreated", "submissionsPerformed", "nativeOperationsPerformed",
+    "stageBPerformed", "piece02Prepared", "selfAcceptance"]) assert.equal(binding[key], false);
+  assert.equal(binding.nativeHistory.status, "HISTORICAL_ONLY_NO_FRESH_NATIVE_READ");
+  assert.equal(binding.nativeHistory.immutableNativeReceipt, null);
+  assert.equal(binding.nativeHistory.atomicGlobalExclusion, false);
+  assert.equal(binding.nativeHistory.primary.sha256, repair.binding.native.primaryPlanSha256);
+  assert.equal(binding.nativeHistory.verifier.sha256, repair.binding.native.verifierPlanSha256);
+  assert.equal(binding.nativeHistory.verifier.duplicateKeySha256, repair.binding.native.duplicateKeySha256);
+  assert.deepEqual(binding.nativeHistory.verifier.dependencies, ["#158"]);
+  assert.deepEqual(binding.nativeHistory.review.dependencies, ["#160"]);
+  assert.equal(binding.nativeHistory.review.result, "BLOCKED");
+  assert.equal(impact.oldReviewResult, "BLOCKED", "do not replace the old failure");
+  assert.deepEqual(index.pieces, original.index.pieces, "all18 outcomes remain unmodified backlog");
+  assert.deepEqual(index.sources.map((s) => s.source), original.index.sources.map((s) => s.source));
+  assert.equal(shards.length, 28);
+  assert.deepEqual(map.families.map((f) => f.family), [14, 15, 16, 17]);
+  assert.equal(sha(Buffer.from(manifest.preservationInputs.map((s) =>
+    `${s.path}:${s.sha256}\n`).join(""))),
+  "de6aa7f7fc9baf4ffb2e38bc46d008d9b0dadb1b479e3840f6d4f0aff03af246");
+  assert.deepEqual(data.preservation.map((s) => s.path), manifest.preservationInputs.map((s) => s.path));
+  data.preservation.forEach((s, i) => assert.equal(s.actualSha256, manifest.preservationInputs[i].sha256));
+  assert.equal(manifest.preEditGuard.sha256,
+    "a7de68f30c57928459342917d26dd18405347cab6d6661b6876749718d58bfdc");
+  assert.equal(manifest.archivalInputs.sha256,
+    "154ea01e6c0df2de25738df47b441e574a920f86babe532b3c9c9c974e072f9a");
+  assert.equal(manifest.relatedPlannerGuard.sha256,
+    "0e15d3302692b5fc7e84a574231e8248c32740c30c497afd69f25e32a3c8cecf");
+  assert.equal(manifest.relatedPlannerGuard.repairSnapshotMember, false);
+  assert.equal(sha(read(`${base}delivery-snapshot.sha256`)),
+    "ec25919aa2157012f64aacb965d38c471230bb50754ca7d844f55d8be97f5330");
+  assert.equal(sha(read(`${base}verification-snapshot.sha256`)),
+    "132057b46b8a9e4a3f9f954afde559d5aebd4e10f1a4c5b4dbefd47a24ca5200");
+  assert.equal(manifest.snapshotObservations[1].count, 234);
+  assert.equal(manifest.snapshotObservations[1].entries.filter((s) => !s.currentMatches).length, 5);
+  assert.ok(manifest.snapshotObservations.every((s) => s.entries.every((e) => e.immutableMatches)));
+  assert.ok(manifest.referenceEdges.every((e) => e.present));
+  assert.ok(manifest.recordedHistoricalEdges.every((e) => e.present));
+  assert.deepEqual(impact.criteria.map((c) => c.id), ["A1", "A2", "A3", "A4", "A5", "A6", "A7"]);
+
+  let count = 0;
+  for (let n = 0; n < 28; n++) {
+    const entry = index.sources[n], shard = shards[n], before = original.shards[n];
+    assert.equal(sha(Buffer.from(texts[entry.source])), entry.sourceSha256);
+    assert.equal(shard.sourceSha256, entry.sourceSha256);
+    assert.equal(shard.records.length, entry.count);
+    count += shard.records.length;
+    if (n < 13 || n > 16) {
+      assert.equal(entry.reuse, true);
+      assert.deepEqual(shard, repair.shards[n], "reused family retains every prior semantic owner and literal");
+      assert.equal(entry.provenance.sourceUnchanged, true);
+      assert.deepEqual(entry.provenance.retentionIssues, []);
+      continue;
+    }
+    assert.equal(entry.reuse, false);
+    assert.equal(entry.sourceSha256, currentSourcePins.find(([f]) => f === n + 1)[1]);
+    const family = map.families.find((f) => f.family === n + 1);
+    assert.equal(family.oldSha256, before.sourceSha256);
+    assert.equal(family.currentSha256, entry.sourceSha256);
+    assert.deepEqual(family.historicalRelations.map((r) => r.historicalId), before.records.map((r) => r.id));
+    assert.deepEqual(family.currentRelations.map((r) => r.id), shard.records.map((r) => r.id));
+    for (const link of family.historicalRelations) {
+      const old = before.records.find((r) => r.id === link.historicalId);
+      const prior = repair.shards[n].records.find((r) => r.id === link.historicalId);
+      assert.deepEqual(link.old, {
+        source: old.source, sourceSha256: old.sourceSha256, startLine: old.startLine,
+        endLine: old.endLine, section: old.section, text: old.text,
+        applicability: old.applicability, originalPieces: old.pieces,
+      });
+      for (const key of ["effectivePieces", "requiredSemanticOwners", "ownerByPiece", "evidence", "resume"]) {
+        assert.deepEqual(link.repaired[key], prior[key]);
+      }
+      assert.ok(link.currentIds.length);
+      for (const id of link.currentIds) {
+        assert.ok(shard.records.some((r) => r.id === id &&
+          (r.historicalIds.includes(old.id) || family.newUnits.some((u) =>
+            u.id === id && u.relatedHistoricalIds.includes(old.id)))), `lost lineage ${old.id}`);
+      }
+    }
+    const lines = texts[entry.source].split("\n"), covered = new Set();
+    for (const row of shard.records) {
+      const link = family.currentRelations.find((r) => r.id === row.id);
+      assert.equal(row.source, entry.source);
+      assert.equal(row.sourceSha256, entry.sourceSha256);
+      assert.equal(row.expected, lines.slice(row.startLine - 1, row.endLine).join("\n"));
+      assert.equal(row.expectedOutcome, row.expected);
+      let section = "Preamble", inFence = false;
+      for (const line of lines.slice(0, row.startLine - 1)) {
+        if (/^\s*```/.test(line)) inFence = !inFence;
+        if (!inFence && /^#{1,6}\s/.test(line)) section = line.replace(/^#+\s*/, "");
+      }
+      assert.equal(row.section, section, "current section independently follows governing source");
+      assert.deepEqual(link.current, {
+        source: row.source, sourceSha256: row.sourceSha256, startLine: row.startLine,
+        endLine: row.endLine, section: row.section, text: row.expected,
+      });
+      assert.equal(link.relation, row.relation);
+      assert.deepEqual(link.historicalIds, row.historicalIds);
+      for (const id of row.historicalIds) {
+        const prior = repair.shards[n].records.find((r) => r.id === id);
+        assert.ok(prior.effectivePieces.every((p) => row.effectivePieces.includes(p)));
+        assert.ok(prior.requiredSemanticOwners.every((p) => row.effectivePieces.includes(p)));
+        const literalEqual = prior.expected === row.expected;
+        assert.equal(row.relation, literalEqual ? "unchanged but relocated" : "strengthened/materially superseded");
+      }
+      if (!row.historicalIds.length) {
+        assert.equal(row.id, "C15-0034");
+        assert.equal(row.relation, "newly introduced");
+      }
+      assert.ok(row.applicability && row.semanticRationale && row.resume && row.evidence.length);
+      assert.equal(row.requirementStatus, "blocked");
+      assert.equal(row.fixtureOutcome, "NOT_RUN");
+      assert.deepEqual(row.ownerByPiece.map((o) => o.piece), row.effectivePieces);
+      for (const owner of row.ownerByPiece) {
+        assert.equal(owner.role, original.index.pieces[owner.piece - 1].owner);
+        assert.equal(owner.runtimeProofGate, owner.piece === 1 ? null : owner.piece <= 4 ? 5 : owner.piece);
+      }
+      for (const p of currentSemanticOwners[row.id] ?? []) {
+        assert.ok(row.effectivePieces.includes(p), `missing current semantic owner ${p}: ${row.id}`);
+        assert.ok(row.requiredSemanticOwners.includes(p));
+      }
+      for (let i = row.startLine; i <= row.endLine; i++) {
+        assert.ok(!covered.has(i), "overlapping current source");
+        covered.add(i);
+      }
+    }
+    lines.forEach((line, i) => {
+      if (!line.trim() || /^#{1,6}\s/.test(line) || /^\|[\s|:-]+$/.test(line)) return;
+      assert.ok(covered.has(i + 1), `missing literal clause/case ${entry.source}:${i + 1}`);
+    });
+  }
+  assert.equal(count, index.requirementCount);
+  for (const id of Object.keys(currentSemanticOwners)) {
+    assert.ok(shards.flatMap((s) => s.records).some((r) => r.id === id), `missing fixed current clause ${id}`);
+  }
+  for (const id of ["R14-0027", "R14-0028", "R14-0029", "R15-0034", "R17-0010"]) {
+    assert.ok(map.families.flatMap((f) => f.historicalRelations)
+      .find((r) => r.historicalId === id).retiredAllowance, `old allowance not explicitly retired ${id}`);
+  }
+  const snapshot = new Map(data.snapshot.trim().split("\n").map((line) => {
+    const match = /^([a-f0-9]{64})\s+(.+)$/.exec(line);
+    assert.ok(match, "malformed output snapshot");
+    return [match[2], match[1]];
+  }));
+  for (const p of [
+    "gaps.md", "ledger.json", "requirement-map.json", "source-manifest.json",
+    "delivery-binding.json", "evidence-impact.json", "reconciliation.md",
+    "installer-handoff.md", "historical-inputs.json",
+    ...[14, 15, 16, 17].map((n) => `ledger/source-${n}.json`),
+  ].map((p) => `${reconciliation}${p}`).concat(["scripts/test/failure-gate-reimplementation-source.test.mjs"])) {
+    assert.equal(snapshot.get(p), sha(read(p)), `stale or missing delivered input ${p}`);
+  }
+}
+
+test("current literal overlay and full old/current lineage retain all source families", options, () => {
+  verifyCurrent(loadCurrent(), loadDelivery(), loadVerification());
+});
+
+for (const [name, mutate] of [
+  ["condition removed and all counts rewritten", (d) => {
+    const s = d.shards[13], i = s.records.findIndex((r) => r.id === "C14-0029");
+    s.records.splice(i, 1); d.index.sources[13].count--; d.index.requirementCount--;
+    d.map.families[0].currentRelations = d.map.families[0].currentRelations.filter((r) => r.id !== "C14-0029");
+  }],
+  ["new table case removed and counts rewritten", (d) => {
+    d.shards[14].records = d.shards[14].records.filter((r) => r.id !== "C15-0034");
+    d.index.sources[14].count--; d.index.requirementCount--;
+  }],
+  ["hash-only rebase retains old expected text and stale span", (d) => {
+    const r = d.shards[13].records.find((r) => r.id === "C14-0027");
+    const old = loadDelivery().shards[13].records.find((r) => r.id === "R14-0027");
+    r.expected = old.text; r.startLine = old.startLine; r.endLine = old.endLine;
+  }],
+  ["current owner removed from every mutable declaration", (d) => {
+    const r = d.shards[13].records.find((r) => r.id === "C14-0029");
+    r.requiredSemanticOwners = r.requiredSemanticOwners.filter((p) => p !== 8);
+    r.effectivePieces = r.effectivePieces.filter((p) => p !== 8);
+    r.ownerByPiece = r.ownerByPiece.filter((p) => p.piece !== 8);
+  }],
+  ["old literal row rewritten to conceal drift", (d) => { d.map.families[0].historicalRelations[26].old.text = "PASS"; }],
+  ["old source equivalence falsely declared", (d) => { d.shards[13].records[26].relation = "unchanged but relocated"; }],
+  ["old snapshot binding replaced", (d) => { d.manifest.preservationInputs.find((s) => s.path.endsWith("/verification-snapshot.sha256")).sha256 = "0".repeat(64); }],
+  ["original snapshot actual bytes replaced", (d) => { d.preservation.find((s) => s.path.endsWith("/delivery-snapshot.sha256")).actualSha256 = "0".repeat(64); }],
+  ["old failure promoted to accepted", (d) => { d.binding.nativeHistory.review.result = "ACCEPTED"; }],
+  ["stored native record relabeled fresh", (d) => { d.binding.nativeHistory.status = "FRESH_NATIVE_READ"; }],
+  ["old exception inherited", (d) => { d.binding.inheritedApprovals.push("one-task historical copy exception"); }],
+  ["old PASS inherited", (d) => { d.binding.inheritedAcceptance.push("old PASS"); }],
+  ["owner-written approval flag supplies grant", (d) => { d.binding.grant = { approved: true }; }],
+  ["local tier invented", (d) => { d.binding.tier = "docs"; }],
+  ["repair author self-accepts", (d) => { d.binding.independentAcceptance = "ACCEPTED"; }],
+  ["premature Piece02 card", (d) => { d.index.pieces[1].nativeTask = "#future"; }],
+  ["source fixtures promoted to runtime PASS", (d) => { d.binding.runtimeOutcome = "PASSED"; }],
+  ["cleanup clause removed", (d) => { d.shards[13].records.find((r) => r.id === "C14-0030").expected = "Submission only"; }],
+  ["new output snapshot missing guard binding", (d) => {
+    d.snapshot = d.snapshot.split("\n").filter((l) => !l.endsWith("scripts/test/failure-gate-reimplementation-source.test.mjs")).join("\n");
+  }],
+]) {
+  test(`current overlay rejects ${name}`, options, () => {
+    const data = structuredClone(loadCurrent());
+    mutate(data);
+    assert.throws(() => verifyCurrent(data, loadDelivery(), loadVerification()));
+  });
+}
+
+// Concrete source-boundary specimens. These never submit, create a copy, clean
+// a file, obtain approval or prove real host integration. Authored state NOT_RUN.
+function submissionSpecimen() {
+  const payload = read(`${base}native-primary-plan.md`).toString("utf8");
+  return {
+    host: { requiredPath: ".local/tasks/submission.md", evidence: "actual interface requires this path", onlyWritable: false },
+    initialDraftPath: "docs/task-plans/original.md",
+    original: { path: "docs/task-plans/original.md", payload, fullReadback: payload },
+    copy: { path: ".local/tasks/submission.md", payload, fullReadback: payload },
+    order: ["author-track", "read-track", "create-copy", "read-copy", "submit", "read-native", "map", "cleanup-copy"],
+    native: { payload, dependencies: ["#existing-primary"], bindings: { planSha256: sha(Buffer.from(payload)), version: 1, scope: "specimen-only" } },
+    mapping: { path: "docs/evidence/submission.json", purpose: "host-required submission transport", originalPath: "docs/task-plans/original.md", copyPath: ".local/tasks/submission.md", outcome: "complete independent persisted readback" },
+    cleanup: { copyRemoved: true, originalRetained: payload },
+    authorization: { origin: "current-owner-invocation", scope: "this-task-this-copy", inherited: false },
+    authorityTransferred: false, soleCopy: false, metadataOnly: false,
+  };
+}
+
+function verifySubmissionSpecimen(x) {
+  assert.equal(x.host.requiredPath, ".local/tasks/submission.md");
+  assert.ok(x.host.evidence, "habit/convenience or only-writable cannot prove necessity");
+  assert.ok(!x.initialDraftPath.startsWith(".local/"), "initial drafting prohibited");
+  assert.ok(!x.original.path.startsWith(".local/"));
+  assert.ok(x.original.payload.length > 20000, "complete protected payload, not a title");
+  assert.equal(x.original.fullReadback, x.original.payload);
+  assert.equal(x.copy.path, x.host.requiredPath);
+  assert.equal(x.copy.payload, x.original.payload);
+  assert.equal(x.copy.fullReadback, x.original.payload);
+  assert.deepEqual(x.order, ["author-track", "read-track", "create-copy", "read-copy", "submit", "read-native", "map", "cleanup-copy"]);
+  assert.equal(x.native.payload, x.original.payload);
+  assert.deepEqual(x.native.dependencies, ["#existing-primary"]);
+  assert.deepEqual(x.native.bindings, { planSha256: sha(Buffer.from(x.original.payload)), version: 1, scope: "specimen-only" });
+  assert.ok(x.mapping.path && !x.mapping.path.startsWith(".local/"));
+  assert.equal(x.mapping.purpose, "host-required submission transport");
+  assert.equal(x.mapping.originalPath, x.original.path);
+  assert.equal(x.mapping.copyPath, x.copy.path);
+  assert.equal(x.mapping.outcome, "complete independent persisted readback");
+  assert.equal(x.cleanup.copyRemoved, true);
+  assert.equal(x.cleanup.originalRetained, x.original.payload);
+  assert.deepEqual(x.authorization, { origin: "current-owner-invocation", scope: "this-task-this-copy", inherited: false });
+  assert.equal(x.authorityTransferred, false);
+  assert.equal(x.soleCopy, false);
+  assert.equal(x.metadataOnly, false);
+}
+
+test("ordered complete tracked-first submission specimen", options, () => {
+  verifySubmissionSpecimen(submissionSpecimen());
+});
+for (const [name, mutate] of [
+  ["only writable local path eligibility", (x) => { x.host = { requiredPath: null, evidence: "", onlyWritable: true }; }],
+  ["initial local drafting", (x) => { x.initialDraftPath = ".local/tasks/draft.md"; }],
+  ["copy before complete tracked readback", (x) => { [x.order[1], x.order[2]] = [x.order[2], x.order[1]]; }],
+  ["sole-copy delivery", (x) => { x.original.payload = ""; x.soleCopy = true; }],
+  ["partial original readback", (x) => { x.original.fullReadback = x.original.payload.slice(0, 50); }],
+  ["partial copy payload", (x) => { x.copy.payload = x.copy.payload.slice(0, 50); }],
+  ["copy comparison missing", (x) => { x.copy.fullReadback = ""; }],
+  ["partial native payload", (x) => { x.native.payload = x.native.payload.slice(0, 50); }],
+  ["native dependency proof omitted", (x) => { x.native.dependencies = []; }],
+  ["native binding proof omitted", (x) => { x.native.bindings = {}; }],
+  ["metadata-only submission response", (x) => { x.metadataOnly = true; x.native.payload = ""; }],
+  ["durable mapping omitted", (x) => { x.mapping = {}; }],
+  ["mapping kept only in disposable path", (x) => { x.mapping.path = ".local/evidence.json"; }],
+  ["cleanup obligation removed", (x) => { x.cleanup.copyRemoved = false; }],
+  ["cleanup destroys authoritative original", (x) => { x.cleanup.originalRetained = ""; }],
+  ["historical exception supplies permission", (x) => { x.authorization.inherited = true; }],
+  ["owner-written approval boolean supplies permission", (x) => { x.authorization = { approved: true }; }],
+  ["transport grants runtime authority", (x) => { x.authorityTransferred = true; }],
+]) {
+  test(`submission specimen rejects ${name}`, options, () => {
+    const specimen = submissionSpecimen();
+    mutate(specimen);
+    assert.throws(() => verifySubmissionSpecimen(specimen));
   });
 }

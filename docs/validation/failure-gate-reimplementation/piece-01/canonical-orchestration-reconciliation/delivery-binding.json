@@ -1,0 +1,113 @@
+{
+  "schema": 1,
+  "project": {
+    "repository": "https://github.com/makerdan/Custom-Skills-Workbench",
+    "root": "/home/runner/workspace"
+  },
+  "authorization": {
+    "plan": "docs/validation/task-plans/failure-gate-reimplementation/fg-r01-canonical-orchestration-reconciliation.md",
+    "ownerAnswer": "Authorize Stage A only",
+    "question": "Do you authorize Stage A’s scoped inert source reconciliation for Piece 01 now?",
+    "queryId": "inv_1847iHZQdRqf65azLIO9kaV4WOFIs6k68V:call_hrZYi5brVLEMEM5sY5lngxkC",
+    "scope": "Stage A inert source reconciliation only; not Stage B, copies, submissions, execution or independent package acceptance",
+    "packageProvenance": "docs/validation/paired-orchestration-update/source-manifest.json",
+    "packageProvenanceStatus": "historical installation description; not borrowed acceptance"
+  },
+  "plan": {
+    "path": "docs/validation/task-plans/failure-gate-reimplementation/fg-r01-canonical-orchestration-reconciliation.md",
+    "sha256": "58dabab10ed3873cf1c2a7f391246f78060bbe050c7c6f5bff2359a98f6b072e",
+    "immutableLocator": "47119f00f92f2526c49c5861dea3ef62f26d1399:docs/validation/task-plans/failure-gate-reimplementation/fg-r01-canonical-orchestration-reconciliation.md",
+    "scope": "Stage A only"
+  },
+  "baselines": {
+    "originalPlanning": "a9bb36163439f69f190e8271b013c780254e2d43",
+    "originalPublication": "ef9ea13b37a4309ba7d90ef557105d32df3ce1cb",
+    "frozenRepair": "58c8ded8493a3fce4e2441c226b6ca552cbad674",
+    "preReconciliation": "47119f00f92f2526c49c5861dea3ef62f26d1399",
+    "planPinnedPreReconciliation": "41ae996707b0cf7e4d3c5478bdbb01d213e47138",
+    "entryDrift": "Only reconciliation plan publication differs from plan-pinned checkout; canonical and guard bytes match plan."
+  },
+  "nativeHistory": {
+    "status": "HISTORICAL_ONLY_NO_FRESH_NATIVE_READ",
+    "namespace": "current-project scope of the verified project task interface",
+    "primary": {
+      "ref": "#158",
+      "dependencies": [],
+      "plan": "docs/validation/failure-gate-reimplementation/piece-01/native-primary-plan.md",
+      "sha256": "57aefbee9236ce08533ef3d21d9d8d082387bbb1661463b9b7495de9987deb90"
+    },
+    "verifier": {
+      "ref": "#160",
+      "dependencies": [
+        "#158"
+      ],
+      "plan": "docs/validation/failure-gate-reimplementation/piece-01/native-verifier-plan.md",
+      "sha256": "900b951ab6fdb17cf781ee0d735df144187752190eed71083c70efbe17731be1",
+      "duplicateKeySha256": "1d5c6dfa86ac868c2b1ea63fa4b0691a9dee24c7c5debe5a3eeb19292c360aff"
+    },
+    "review": {
+      "ref": "#161",
+      "dependencies": [
+        "#160"
+      ],
+      "plan": "docs/validation/task-plans/failure-gate-reimplementation/fg-r01-post-repair-acceptance.md",
+      "sha256": "6eda5140cb31c9a1c7e1fa92203f078d92fceea39050464c7e9101ace10ca5e6",
+      "result": "BLOCKED"
+    },
+    "provenance": [
+      "docs/validation/failure-gate-reimplementation/piece-01/post-repair-independent-acceptance-entry.json",
+      "docs/validation/failure-gate-reimplementation/piece-01/post-repair-independent-acceptance-final-native.json",
+      "docs/validation/failure-gate-reimplementation/piece-01/post-repair-independent-acceptance-publication-sync.json"
+    ],
+    "immutableNativeReceipt": null,
+    "atomicGlobalExclusion": false,
+    "meaning": "Stored complete descriptions and committed-publication equivalents remain history, not live native approval or current task-plan reconciliation. Earlier one-task transport exceptions do not apply here."
+  },
+  "delivery": {
+    "ledger": "docs/validation/failure-gate-reimplementation/piece-01/canonical-orchestration-reconciliation/ledger.json",
+    "map": "docs/validation/failure-gate-reimplementation/piece-01/canonical-orchestration-reconciliation/requirement-map.json",
+    "manifest": "docs/validation/failure-gate-reimplementation/piece-01/canonical-orchestration-reconciliation/source-manifest.json",
+    "evidenceImpact": "docs/validation/failure-gate-reimplementation/piece-01/canonical-orchestration-reconciliation/evidence-impact.json",
+    "snapshot": "docs/validation/failure-gate-reimplementation/piece-01/canonical-orchestration-reconciliation/delivery-snapshot.sha256",
+    "report": "docs/validation/failure-gate-reimplementation/piece-01/canonical-orchestration-reconciliation/reconciliation.md",
+    "handoff": "docs/validation/failure-gate-reimplementation/piece-01/canonical-orchestration-reconciliation/installer-handoff.md",
+    "historicalArchive": "docs/validation/failure-gate-reimplementation/piece-01/canonical-orchestration-reconciliation/historical-inputs.json",
+    "guard": "scripts/test/failure-gate-reimplementation-source.test.mjs",
+    "readiness": "Actual tracked files delivered in this checkout; future isolated reviewer must establish access and snapshot match, not rely on status/dependency."
+  },
+  "futureGates": {
+    "bootstrap": 5,
+    "writer": 13,
+    "restore": 15,
+    "evidence": 16,
+    "reclaim": 17,
+    "callersAndCutover": 18
+  },
+  "disposableCopiesCreated": false,
+  "submissionsPerformed": false,
+  "nativeOperationsPerformed": false,
+  "stageBPerformed": false,
+  "piece02Prepared": false,
+  "selfAcceptance": false,
+  "controlState": "STAGED",
+  "governance": "UNKNOWN",
+  "guardOutcome": "NOT_RUN",
+  "fixtureOutcome": "NOT_RUN",
+  "runtimeOutcome": "NOT_RUN",
+  "checks": "NOT_RUN",
+  "imports": "NOT_RUN",
+  "syntaxChecks": "NOT_RUN",
+  "localId": null,
+  "tier": null,
+  "grant": null,
+  "decision": null,
+  "effectiveConsumed": "UNESTABLISHED",
+  "effectiveRemaining": "UNESTABLISHED",
+  "executionAuthorized": false,
+  "projectExecutionPerformed": false,
+  "automaticProgression": false,
+  "inheritedApprovals": [],
+  "inheritedAcceptance": [],
+  "laterNativeCards": [],
+  "independentAcceptance": "PENDING"
+}
