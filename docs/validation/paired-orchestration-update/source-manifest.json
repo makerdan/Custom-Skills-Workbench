@@ -1,0 +1,168 @@
+{
+  "schemaVersion": 1,
+  "operation": "authorized definition/package update and workflow preparation; not Apply contract",
+  "project": {
+    "repository": "https://github.com/makerdan/Custom-Skills-Workbench",
+    "root": "/home/runner/workspace"
+  },
+  "generation": "pto-package-update-2ecde22d4f72",
+  "authorization": {
+    "source": "current owner request",
+    "instruction": "Update .agents/skills/paired-task-orchestration/ from the attached ZIP. Preserve the tracked-location rule and prepare the approved update, definition-confirmation, and package-verification workflow.",
+    "taskCreation": false,
+    "taskApproval": false,
+    "projectValidation": false,
+    "seriesAdvancement": false,
+    "hookEnablement": false,
+    "workspacePublication": false,
+    "temporaryCopyApproval": "not requested or granted for this workflow"
+  },
+  "obligationBaseline": {
+    "zip": {
+      "path": "attached_assets/paired-task-orchestration_(10.10.2026)_1791696258534.zip",
+      "sha256": "2ecde22d4f72537966cc3de1f0ca7b62be1cc5e5132a2ea1cca28ca2769d8092",
+      "members": [
+        {
+          "member": "SKILL.md",
+          "destination": ".agents/skills/paired-task-orchestration/SKILL.md",
+          "bytes": 21651,
+          "sha256": "4969e8a40b2db21c1e2309e55158b682b81f4269fdae62b6d23e1cb86bb8cd0f"
+        },
+        {
+          "member": "references/acceptance-and-confirmation.md",
+          "destination": ".agents/skills/paired-task-orchestration/references/acceptance-and-confirmation.md",
+          "bytes": 10666,
+          "sha256": "802e160b21502b08eafeffd98bd97c713cf587ca8f058a57cc8e96324bf5c415"
+        },
+        {
+          "member": "references/host-hook-contract.md",
+          "destination": ".agents/skills/paired-task-orchestration/references/host-hook-contract.md",
+          "bytes": 10464,
+          "sha256": "bfd9cce8553cb1a6a67dbee60b265e2ad4e01a3227050ff261b8d4b39ade3185"
+        },
+        {
+          "member": "references/series-state-and-handoff.md",
+          "destination": ".agents/skills/paired-task-orchestration/references/series-state-and-handoff.md",
+          "bytes": 12644,
+          "sha256": "90a7e8357bdb3dec3a47015336fdc3ae128422f426563c55f559a927d812e4c6"
+        }
+      ]
+    },
+    "patch": {
+      "path": "attached_assets/revision-with-temporary-plan-drafts_1791699214253.patch",
+      "sha256": "1234fde99e9b258b74428d78b9b9043ad23343653a93d9699062832c79c67b3c",
+      "handling": "Full patch has nonmatching old-file context. ZIP package installed exactly; guard-source replacements adapted to actual current permissive baseline. No whole-patch success is claimed."
+    }
+  },
+  "preInstallBaseline": {
+    "gitCommit": "58c8ded8493a3fce4e2441c226b6ca552cbad674",
+    "files": [
+      {
+        "path": ".agents/skills/paired-task-orchestration/SKILL.md",
+        "sha256": "87ae488d875b3efa227114d298e79b4b23a43367a5efff224cfee5b49cb68127",
+        "immutableLocator": "58c8ded8493a3fce4e2441c226b6ca552cbad674:.agents/skills/paired-task-orchestration/SKILL.md"
+      },
+      {
+        "path": ".agents/skills/paired-task-orchestration/references/acceptance-and-confirmation.md",
+        "sha256": "863c9dcc9596b1986c6d2389eb0ffb1a0c001f5d75442667b8e61d8c7cfb2c9b",
+        "immutableLocator": "58c8ded8493a3fce4e2441c226b6ca552cbad674:.agents/skills/paired-task-orchestration/references/acceptance-and-confirmation.md"
+      },
+      {
+        "path": ".agents/skills/paired-task-orchestration/references/host-hook-contract.md",
+        "sha256": "f8ff73d3318c677aa11797da2d66f540844e8a14d355ffb0548af69a6f342c85",
+        "immutableLocator": "58c8ded8493a3fce4e2441c226b6ca552cbad674:.agents/skills/paired-task-orchestration/references/host-hook-contract.md"
+      },
+      {
+        "path": ".agents/skills/paired-task-orchestration/references/series-state-and-handoff.md",
+        "sha256": "63e30f6dfd7ca3d410384f618b58848de6e02d69ad53132f8e7bbfadf7fabdf0",
+        "immutableLocator": "58c8ded8493a3fce4e2441c226b6ca552cbad674:.agents/skills/paired-task-orchestration/references/series-state-and-handoff.md"
+      }
+    ],
+    "guard": {
+      "path": "scripts/test/paired-planner-staging-source.test.mjs",
+      "sha256": "0ce217d1bac7886c1ccb0e987fc24e2e53f7700a06721846804aaacaf47b5a9c",
+      "immutableLocator": "58c8ded8493a3fce4e2441c226b6ca552cbad674:scripts/test/paired-planner-staging-source.test.mjs"
+    },
+    "checks": "NONE; source/Git/attachment readback only; no baseline test pass claimed"
+  },
+  "deliveredBaseline": {
+    "stage": "definition-installed-source",
+    "committedSnapshot": null,
+    "files": [
+      {
+        "path": ".agents/skills/paired-task-orchestration/SKILL.md",
+        "bytes": 21651,
+        "sha256": "4969e8a40b2db21c1e2309e55158b682b81f4269fdae62b6d23e1cb86bb8cd0f",
+        "readback": "complete byte-equivalent UTF-8 contents match original ZIP bytes"
+      },
+      {
+        "path": ".agents/skills/paired-task-orchestration/references/acceptance-and-confirmation.md",
+        "bytes": 10666,
+        "sha256": "802e160b21502b08eafeffd98bd97c713cf587ca8f058a57cc8e96324bf5c415",
+        "readback": "complete byte-equivalent UTF-8 contents match original ZIP bytes"
+      },
+      {
+        "path": ".agents/skills/paired-task-orchestration/references/host-hook-contract.md",
+        "bytes": 10464,
+        "sha256": "bfd9cce8553cb1a6a67dbee60b265e2ad4e01a3227050ff261b8d4b39ade3185",
+        "readback": "complete byte-equivalent UTF-8 contents match original ZIP bytes"
+      },
+      {
+        "path": ".agents/skills/paired-task-orchestration/references/series-state-and-handoff.md",
+        "bytes": 12644,
+        "sha256": "90a7e8357bdb3dec3a47015336fdc3ae128422f426563c55f559a927d812e4c6",
+        "readback": "complete byte-equivalent UTF-8 contents match original ZIP bytes"
+      }
+    ],
+    "guard": {
+      "path": "scripts/test/paired-planner-staging-source.test.mjs",
+      "sha256": "0e15d3302692b5fc7e84a574231e8248c32740c30c497afd69f25e32a3c8cecf",
+      "execution": "NOT_RUN"
+    },
+    "adaptations": "None to the four canonical package members; test source aligned without weakening retained unaffected assertions"
+  },
+  "workflow": {
+    "plans": {
+      "update": "docs/validation/task-plans/paired-orchestration-package-update.md",
+      "definition": "docs/validation/task-plans/paired-orchestration-package-definition-confirmation.md",
+      "verification": "docs/validation/task-plans/paired-orchestration-package-verification.md"
+    },
+    "primaryNativeRef": null,
+    "confirmationNativeRef": null,
+    "verificationNativeRef": null,
+    "primaryFinalizedPlanDigest": null,
+    "nativeState": "NOT_CREATED",
+    "definitionAcceptance": "PENDING_INDEPENDENT_CONFIRMATION",
+    "packageAcceptance": "PENDING_INDEPENDENT_VERIFICATION",
+    "runtimeParity": "UNESTABLISHED; no mirror used as canonical source",
+    "sourceGuard": "AUTHORED_NOT_RUN",
+    "trackedLocationRule": "All complete authoritative plans and evidence outside .local. Before any necessary host-required temporary submission copy, read back tracked original completely, explain requirement, obtain approval specific to that copy/task, compare all bytes, read back full native task/dependencies/bindings, record outcome outside .local, and remove disposable copy when no longer needed.",
+    "verificationMatrix": {
+      "path": "docs/validation/paired-orchestration-update/original-verification-matrix.json",
+      "sha256": "921e3afcdce2f720bf4885de31e27e78931657e019593046921858079859b94f",
+      "sourceItems": 294,
+      "additionalInstallItems": 8,
+      "coverage": "Every nonblank original source line retained in one exact range; numbered/list conditions and table cases have distinct items. Every row explicitly inherits complete shared source-install expected outcome/method/owner/evidence rules. No live compliance inferred."
+    }
+  },
+  "expectedMutationScope": [
+    ".agents/skills/paired-task-orchestration/SKILL.md",
+    ".agents/skills/paired-task-orchestration/references/acceptance-and-confirmation.md",
+    ".agents/skills/paired-task-orchestration/references/host-hook-contract.md",
+    ".agents/skills/paired-task-orchestration/references/series-state-and-handoff.md",
+    "scripts/test/paired-planner-staging-source.test.mjs",
+    "docs/validation/paired-orchestration-update/",
+    "docs/validation/task-plans/paired-orchestration-package-update.md",
+    "docs/validation/task-plans/paired-orchestration-package-definition-confirmation.md",
+    "docs/validation/task-plans/paired-orchestration-package-verification.md"
+  ],
+  "excluded": [
+    "runtime mirrors/projections/sidecars",
+    "Failure Gate stores/canonical sources/backlog/history/status and approvals",
+    "application/runtime/workflow changes",
+    "hook/polling/series initialization or advancement",
+    "project test/build/import/syntax/guard execution",
+    "native creation/approval/lifecycle changes in Build mode",
+    "merge/deployment/workspace skill publication"
+  ]
+}

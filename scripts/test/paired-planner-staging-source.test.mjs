@@ -20,7 +20,7 @@ const reference = (name) =>
   );
 
 const heading =
-  "## Deliverable locations and temporary plan drafts";
+  "## Deliverable locations and temporary submission copies";
 
 function exceptionSection() {
   const start = canonical.indexOf(heading);
@@ -31,23 +31,24 @@ function exceptionSection() {
   return canonical.slice(start, end);
 }
 
-test("local-only staging is limited to temporary paired-task plan payloads", () => {
+test("the exception permits only host-required temporary submission copies", () => {
   const section = normalize(exceptionSection());
 
-  assert.ok(section.includes("For paired-task planning/handoff, temporary plan drafts may start in .local/ when it is the session's only writable location or the actual host requires that path."));
-  assert.ok(section.includes("The draft may temporarily be the only copy; no durable copy is required before drafting."));
-  assert.ok(section.includes("This narrow exception applies only to temporary plan payloads, not to other deliverables or canonical skill sources"));
-  assert.ok(section.includes("when the governing contract requires a tracked repository copy, retain that requirement."));
+  assert.ok(section.includes("Only when the actual host planner or task interface demonstrably requires a .local/ path to submit an already-authored paired-task plan"));
+  assert.ok(section.includes("This exception permits disposable submission copies only, not initial drafting, authoritative plans, final deliverables, canonical skill sources, or runtime artifacts."));
+  assert.ok(section.includes("The temporary submission copy must never be the only copy of a deliverable."));
+  assert.ok(section.includes("Habit, convenience, or .local/ being the only writable location is not sufficient."));
+  assert.ok(!section.includes("no durable copy is required before drafting"));
 });
 
-test("all six staging prerequisites require proof and complete durable readback", () => {
+test("all six submission prerequisites preserve authority before staging", () => {
   const section = exceptionSection();
   const conditions = [
-    "1. Establish the local-only write restriction or required path from actual permissions, host instructions, or an observed interface rejection. Use only permitted file and task interfaces; do not bypass access controls.",
-    "2. Treat the temporary plan as an undelivered draft. Before execution or acceptance relies on it, persist its complete authoritative contents through an approved durable task-record or tracked repository route outside .local/. A required tracked repository copy must still be delivered before its governing gate.",
-    "3. Treat .local/ contents as disposable drafting or transport artifacts—not as canonical sources, durable evidence, accepted reports, or proof of delivery. Temporary plan drafting does not exempt any other deliverable from its tracked-location requirements.",
-    "4. Read back the complete authoritative persisted plan and compare it with the intended full payload. For task-bound handoff, also independently verify actual dependencies and the required plan/version bindings. A local file, submission response, title, or digest in metadata alone does not establish successful handoff.",
-    "5. Preserve the staging-to-authoritative-plan mapping and actual persistence/readback outcome through the durable route. While that route is unavailable, identify the exact draft location and pending transfer action without claiming durable delivery. Missing or truncated contents remain unresolved.",
+    "1. Establish the required submission path from the actual interface, host instructions, or an observed rejection. Habit, convenience, or .local/ being the only writable location is not sufficient. Use only permitted interfaces; do not bypass access controls.",
+    "2. Before creating the temporary submission copy, preserve the complete authoritative plan in an appropriate tracked repository path outside .local/ and read it back fully. The temporary submission copy must never be the only copy of a deliverable.",
+    "3. Treat .local/ contents solely as disposable submission copies—not as a drafting workspace, canonical sources, durable evidence, accepted reports, runtime artifacts, or proof of delivery. Remove the temporary copy when no longer needed without removing the authoritative tracked copy.",
+    "4. Read back and compare the complete temporary submission payload with the authoritative tracked copy before submission. After submission, independently read back the complete persisted task plan, actual dependencies, and required plan/version bindings. A temporary file, submission response, title, or digest in metadata alone does not establish successful handoff.",
+    "5. Record the required submission path, its purpose, the authoritative tracked path, and the observed submission/readback outcome in evidence outside .local/. Missing, changed, or truncated contents remain unresolved, not successfully delivered.",
     "6. This exception does not permit using .local/ skill definitions or mirrors as canonical instructions. Canonical skill sources remain under .agents/. It grants no additional task creation, execution, validation, approval, lifecycle, merge, deployment, or runtime authority.",
   ];
 
@@ -63,8 +64,8 @@ test("all six staging prerequisites require proof and complete durable readback"
 test("missing durable-copy or persisted-plan proof blocks the affected handoff", () => {
   const section = normalize(exceptionSection());
 
-  assert.ok(section.includes("If durable persistence or complete readback is unavailable, retain the draft"));
-  assert.ok(section.includes("Draft preparation may be complete, but authoritative handoff, dependent execution, and acceptance remain blocked."));
+  assert.ok(section.includes("If the authoritative tracked copy cannot be preserved and read back, do not create the .local/ submission copy; report the specific blocker."));
+  assert.ok(section.includes("If complete persisted-task readback is unavailable or mismatched, stop the affected handoff and dependent claims."));
   assert.ok(section.includes("Do not create a replacement task, approve work, or weaken a tracked-copy obligation to manufacture delivery."));
   assert.ok(section.includes("This exception cannot override a higher-priority prohibition or unavailable host permission."));
   assert.ok(section.includes("Skill authorship proves no host capability."));

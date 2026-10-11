@@ -97,40 +97,40 @@ rules, finite budgets, independent supervision, retained accounting, evidence,
 writer/lifecycle safety, and owner-closure boundaries. No companion skill or
 specific framework, task API, database, timeout value, or OS is assumed.
 
-## Deliverable locations and temporary plan drafts
+## Deliverable locations and temporary submission copies
 
 Keep canonical skills, supporting resources, scripts, documentation, reports,
-configuration, code, exports, and required repository evidence outside .local/ in
-tracked paths. Complete authoritative task plans must have a verified durable
-repository or task-record route; when the governing contract requires a tracked
-repository copy, retain that requirement.
+configuration, code, exports, complete authoritative task plans, and required
+repository evidence outside .local/ in tracked paths that survive task-agent
+merge and enter repository history.
 
-For paired-task planning/handoff, temporary plan drafts may start in .local/ when
-it is the session's only writable location or the actual host requires that path.
-The draft may temporarily be the only copy; no durable copy is required before
-drafting. This narrow exception applies only to temporary plan payloads, not to
-other deliverables or canonical skill sources, and requires all six conditions:
+Only when the actual host planner or task interface demonstrably requires a
+.local/ path to submit an already-authored paired-task plan may the Agent create
+the minimum necessary temporary submission copy there. This exception permits
+disposable submission copies only, not initial drafting, authoritative plans,
+final deliverables, canonical skill sources, or runtime artifacts. All six
+conditions apply:
 
-1. Establish the local-only write restriction or required path from actual permissions, host instructions, or an observed interface rejection. Use only permitted file and task interfaces; do not bypass access controls.
-2. Treat the temporary plan as an undelivered draft. Before execution or acceptance relies on it, persist its complete authoritative contents through an approved durable task-record or tracked repository route outside .local/. A required tracked repository copy must still be delivered before its governing gate.
-3. Treat .local/ contents as disposable drafting or transport artifacts—not as canonical sources, durable evidence, accepted reports, or proof of delivery. Temporary plan drafting does not exempt any other deliverable from its tracked-location requirements.
-4. Read back the complete authoritative persisted plan and compare it with the intended full payload. For task-bound handoff, also independently verify actual dependencies and the required plan/version bindings. A local file, submission response, title, or digest in metadata alone does not establish successful handoff.
-5. Preserve the staging-to-authoritative-plan mapping and actual persistence/readback outcome through the durable route. While that route is unavailable, identify the exact draft location and pending transfer action without claiming durable delivery. Missing or truncated contents remain unresolved.
+1. Establish the required submission path from the actual interface, host instructions, or an observed rejection. Habit, convenience, or .local/ being the only writable location is not sufficient. Use only permitted interfaces; do not bypass access controls.
+2. Before creating the temporary submission copy, preserve the complete authoritative plan in an appropriate tracked repository path outside .local/ and read it back fully. The temporary submission copy must never be the only copy of a deliverable.
+3. Treat .local/ contents solely as disposable submission copies—not as a drafting workspace, canonical sources, durable evidence, accepted reports, runtime artifacts, or proof of delivery. Remove the temporary copy when no longer needed without removing the authoritative tracked copy.
+4. Read back and compare the complete temporary submission payload with the authoritative tracked copy before submission. After submission, independently read back the complete persisted task plan, actual dependencies, and required plan/version bindings. A temporary file, submission response, title, or digest in metadata alone does not establish successful handoff.
+5. Record the required submission path, its purpose, the authoritative tracked path, and the observed submission/readback outcome in evidence outside .local/. Missing, changed, or truncated contents remain unresolved, not successfully delivered.
 6. This exception does not permit using .local/ skill definitions or mirrors as canonical instructions. Canonical skill sources remain under .agents/. It grants no additional task creation, execution, validation, approval, lifecycle, merge, deployment, or runtime authority.
 
-If durable persistence or complete readback is unavailable, retain the draft and
-report the smallest specific transfer action. Draft preparation may be complete,
-but authoritative handoff, dependent execution, and acceptance remain blocked.
-Do not create a replacement task, approve work, or weaken a tracked-copy obligation
-to manufacture delivery. Preserve full-plan, dependency, readiness, and
-uncertain-write safeguards at their existing handoff gates.
+If the authoritative tracked copy cannot be preserved and read back, do not
+create the .local/ submission copy; report the specific blocker. If complete
+persisted-task readback is unavailable or mismatched, stop the affected handoff
+and dependent claims. Do not create a replacement task, approve work, or weaken
+a tracked-copy obligation to manufacture delivery. Preserve full-plan,
+dependency, readiness, and uncertain-write safeguards at their existing gates.
 
-A temporary path is not an authorization registry or completion evidence. Where
-Failure Gate governs the series, its genuine plan/ID binding, approval, selected
-tier, finite budgets, independent supervision, retained accounting, writer/
-lifecycle, source/bootstrap/runtime, recovery/reclaim, and delivery gates remain
-unchanged. This exception cannot override a higher-priority prohibition or
-unavailable host permission. Skill authorship proves no host capability.
+A temporary submission path is not an authorization registry or completion
+evidence. Where Failure Gate governs the series, its genuine plan/ID binding,
+approval, selected tier, finite budgets, independent supervision, retained
+accounting, writer/lifecycle, source/bootstrap/runtime, recovery/reclaim, and
+delivery gates remain unchanged. This exception cannot override a higher-priority
+prohibition or unavailable host permission. Skill authorship proves no host capability.
 
 ## Recognize the requested mode
 

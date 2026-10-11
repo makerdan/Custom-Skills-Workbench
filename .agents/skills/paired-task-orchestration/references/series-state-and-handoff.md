@@ -74,14 +74,16 @@ The backlog/checkpoint is an orchestration locator, not an authoritative task,
 approval, allocator, validation, or run registry. Native/project-local records and
 original evidence remain authoritative.
 
-Temporary plan payloads may originate in `.local/` under the entry point's narrow
-local-only/required-path exception. They may be the only copy while drafting, but
-are not durable series state or authority. Before execution or acceptance relies
-on a plan, require complete authoritative persistence and readback through the
-approved durable task-record or tracked repository route. A contract-required
-tracked copy, backlog, checkpoint, manifest, report, and other repository
-deliverables retain their tracked-location and delivery gates. Missing transfer
-blocks the affected handoff or dependent claim, not honest draft preparation.
+The entry point permits `.local/` only for a temporary submission copy of an
+already-authored paired-task plan when the actual host requires that submission
+path. Preserve and fully read back the complete authoritative tracked repository
+copy outside `.local/` before creating the temporary copy; it must never be the
+only copy. Initial drafting, authoritative series state, backlogs, checkpoints,
+manifests, reports, and other deliverables are not exempt. Compare the complete
+temporary copy before submission and independently read back the complete
+persisted plan, dependencies, and bindings afterward. Missing authoritative
+copies or incomplete/mismatched readback block the affected submission or handoff
+claims. Preserve ordinary approval, readiness, and uncertain-write gates.
 
 A tracked file checkpoint can support serialized invocation-driven planning,
 with documented writer/atomic publication and interrupted-write handling. It
