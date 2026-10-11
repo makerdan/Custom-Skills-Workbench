@@ -1,0 +1,2611 @@
+{
+  "schema": "core6-verifier-source-observations/v1",
+  "entryHead": "39bb11e0fdf9623dd05e5c491f6f5205d6b3000a",
+  "root": "/home/runner/workspace",
+  "origin": "https://github.com/makerdan/Custom-Skills-Workbench",
+  "originalArchiveMemberComparisons": [
+    {
+      "member": "failure-gate-core6/complete-six-pair-plan.md",
+      "path": "docs/validation/failure-gate-core-migration/inputs/failure-gate-core6/complete-six-pair-plan.md.txt",
+      "bytes": 195160,
+      "sha256": "57a7b13cc19a5ae6d67c3f5b554ddc36bc998d0a12aad3ac733da8aee23e9199",
+      "exactMemberBytes": true,
+      "independentlyComparedAtVerifier": true
+    },
+    {
+      "member": "failure-gate-core6/installation-plan.md",
+      "path": "docs/validation/failure-gate-core-migration/inputs/failure-gate-core6/installation-plan.md.txt",
+      "bytes": 18451,
+      "sha256": "7b0f3791e528e6533f8a7a7843a49f9e7a98b6608663d955d3ec5cdba0b7faa3",
+      "exactMemberBytes": true,
+      "independentlyComparedAtVerifier": true
+    },
+    {
+      "member": "failure-gate-core6/tasks/core6-01-i.md",
+      "path": "docs/validation/failure-gate-core-migration/inputs/failure-gate-core6/tasks/core6-01-i.md.txt",
+      "bytes": 12894,
+      "sha256": "677cf2eae7ce0a2724177ab3bdb616702465886b620a8449ac028cf0437467d1",
+      "exactMemberBytes": true,
+      "independentlyComparedAtVerifier": true
+    },
+    {
+      "member": "failure-gate-core6/tasks/core6-01-v.md",
+      "path": "docs/validation/failure-gate-core-migration/inputs/failure-gate-core6/tasks/core6-01-v.md.txt",
+      "bytes": 14817,
+      "sha256": "d29dd35c18f74112adf2e33bafa7956e845a5b39756e30ff507badba9dbd3e09",
+      "exactMemberBytes": true,
+      "independentlyComparedAtVerifier": true
+    },
+    {
+      "member": "failure-gate-core6/tasks/core6-02-i.md",
+      "path": "docs/validation/failure-gate-core-migration/inputs/failure-gate-core6/tasks/core6-02-i.md.txt",
+      "bytes": 13416,
+      "sha256": "c2b1cf656a66e894b2763419467a2bf22a94d976ebe3a6efe1d24e4d5ba43f0d",
+      "exactMemberBytes": true,
+      "independentlyComparedAtVerifier": true
+    },
+    {
+      "member": "failure-gate-core6/tasks/core6-02-v.md",
+      "path": "docs/validation/failure-gate-core-migration/inputs/failure-gate-core6/tasks/core6-02-v.md.txt",
+      "bytes": 15369,
+      "sha256": "8da3f67f15f82adbc9566f026728ddf34038b386334305ce803dcac3fc0e7336",
+      "exactMemberBytes": true,
+      "independentlyComparedAtVerifier": true
+    },
+    {
+      "member": "failure-gate-core6/tasks/core6-03-i.md",
+      "path": "docs/validation/failure-gate-core-migration/inputs/failure-gate-core6/tasks/core6-03-i.md.txt",
+      "bytes": 13514,
+      "sha256": "b2ab34ee15b5976ceffe6a69e47877b377447e58637362e40fdb27a8fff5a7a8",
+      "exactMemberBytes": true,
+      "independentlyComparedAtVerifier": true
+    },
+    {
+      "member": "failure-gate-core6/tasks/core6-03-v.md",
+      "path": "docs/validation/failure-gate-core-migration/inputs/failure-gate-core6/tasks/core6-03-v.md.txt",
+      "bytes": 15467,
+      "sha256": "36f98ad4745958b9108a5e4cde768c699c744da7958edd18d411a5f6e84be716",
+      "exactMemberBytes": true,
+      "independentlyComparedAtVerifier": true
+    },
+    {
+      "member": "failure-gate-core6/tasks/core6-04-i.md",
+      "path": "docs/validation/failure-gate-core-migration/inputs/failure-gate-core6/tasks/core6-04-i.md.txt",
+      "bytes": 14041,
+      "sha256": "a61cfc4f98030ada755bb0438bb4e7a3f31b61431b0cb3ed42ac9d824ff20190",
+      "exactMemberBytes": true,
+      "independentlyComparedAtVerifier": true
+    },
+    {
+      "member": "failure-gate-core6/tasks/core6-04-v.md",
+      "path": "docs/validation/failure-gate-core-migration/inputs/failure-gate-core6/tasks/core6-04-v.md.txt",
+      "bytes": 15994,
+      "sha256": "7e2729c23d57b61bc1636d75d7f4d908b605e89d5fbbfbf9757545ea7eaede4e",
+      "exactMemberBytes": true,
+      "independentlyComparedAtVerifier": true
+    },
+    {
+      "member": "failure-gate-core6/tasks/core6-05-i.md",
+      "path": "docs/validation/failure-gate-core-migration/inputs/failure-gate-core6/tasks/core6-05-i.md.txt",
+      "bytes": 14030,
+      "sha256": "ecf3daa7abce56196c5cab0fd6d455f40c7a4bb8c19842ed9ebee98a2d4fc0b8",
+      "exactMemberBytes": true,
+      "independentlyComparedAtVerifier": true
+    },
+    {
+      "member": "failure-gate-core6/tasks/core6-05-v.md",
+      "path": "docs/validation/failure-gate-core-migration/inputs/failure-gate-core6/tasks/core6-05-v.md.txt",
+      "bytes": 15983,
+      "sha256": "20357d190350bd0400af6113055403721209a66b43ef5de8ccb563bb6721e073",
+      "exactMemberBytes": true,
+      "independentlyComparedAtVerifier": true
+    },
+    {
+      "member": "failure-gate-core6/tasks/core6-06-i.md",
+      "path": "docs/validation/failure-gate-core-migration/inputs/failure-gate-core6/tasks/core6-06-i.md.txt",
+      "bytes": 14071,
+      "sha256": "d32b471b7449860b0ad2f5002e3a89df64461170a13a364f265178c40d70248c",
+      "exactMemberBytes": true,
+      "independentlyComparedAtVerifier": true
+    },
+    {
+      "member": "failure-gate-core6/tasks/core6-06-v.md",
+      "path": "docs/validation/failure-gate-core-migration/inputs/failure-gate-core6/tasks/core6-06-v.md.txt",
+      "bytes": 16988,
+      "sha256": "4f34c15df53d5f40d8353e9d64c455ff76405cf080e509b4bbd4e86214a816b1",
+      "exactMemberBytes": true,
+      "independentlyComparedAtVerifier": true
+    },
+    {
+      "member": "failure-gate-core6/source-readback.txt",
+      "path": "docs/validation/failure-gate-core-migration/inputs/failure-gate-core6/source-readback.txt",
+      "bytes": 1804,
+      "sha256": "16c36fe2f6e285688f5e611998365ad42d01fceca6b0242e4db8dc3b034ef07b",
+      "exactMemberBytes": true,
+      "independentlyComparedAtVerifier": true
+    }
+  ],
+  "historicalArchiveComparisons": [
+    {
+      "source": ".agents/skills/failure-gate-v4/SKILL.md",
+      "immutableLocator": "58c8ded8493a3fce4e2441c226b6ca552cbad674:.agents/skills/failure-gate-v4/SKILL.md",
+      "bytes": 33591,
+      "declaredSha256": "01cb480f8a68437d4006b52bb5a8d93c50e645993cc7a830e3ba7343f9e41d7e",
+      "actualSha256": "01cb480f8a68437d4006b52bb5a8d93c50e645993cc7a830e3ba7343f9e41d7e",
+      "exactImmutableBytes": true
+    },
+    {
+      "source": ".agents/skills/failure-gate-v4/reference/acceptance.md",
+      "immutableLocator": "58c8ded8493a3fce4e2441c226b6ca552cbad674:.agents/skills/failure-gate-v4/reference/acceptance.md",
+      "bytes": 50531,
+      "declaredSha256": "a1a225cc650d711b9b359151cd608016a5aa334d1daac80a359a7611b532b91b",
+      "actualSha256": "a1a225cc650d711b9b359151cd608016a5aa334d1daac80a359a7611b532b91b",
+      "exactImmutableBytes": true
+    },
+    {
+      "source": ".agents/skills/failure-gate-v4/reference/authorized-continuation.md",
+      "immutableLocator": "58c8ded8493a3fce4e2441c226b6ca552cbad674:.agents/skills/failure-gate-v4/reference/authorized-continuation.md",
+      "bytes": 8365,
+      "declaredSha256": "a937781de51c00071ce94fdd92c804476c0841c05ecdb5657d588fe2398a0e4b",
+      "actualSha256": "a937781de51c00071ce94fdd92c804476c0841c05ecdb5657d588fe2398a0e4b",
+      "exactImmutableBytes": true
+    },
+    {
+      "source": ".agents/skills/failure-gate-v4/reference/evidence-and-recovery.md",
+      "immutableLocator": "58c8ded8493a3fce4e2441c226b6ca552cbad674:.agents/skills/failure-gate-v4/reference/evidence-and-recovery.md",
+      "bytes": 14678,
+      "declaredSha256": "91a06ce5ed37eb161c45c440f26cdf42256ddf2265e64f17c47e7ccc03c49075",
+      "actualSha256": "91a06ce5ed37eb161c45c440f26cdf42256ddf2265e64f17c47e7ccc03c49075",
+      "exactImmutableBytes": true
+    },
+    {
+      "source": ".agents/skills/failure-gate-v4/reference/execution-monitoring.md",
+      "immutableLocator": "58c8ded8493a3fce4e2441c226b6ca552cbad674:.agents/skills/failure-gate-v4/reference/execution-monitoring.md",
+      "bytes": 17740,
+      "declaredSha256": "9759842ae03a7f5cb5206a0e3f583c99a6cb7dcd4ff5e44570c6188c47d2f563",
+      "actualSha256": "9759842ae03a7f5cb5206a0e3f583c99a6cb7dcd4ff5e44570c6188c47d2f563",
+      "exactImmutableBytes": true
+    },
+    {
+      "source": ".agents/skills/failure-gate-v4/reference/implementation-autonomy-examples.md",
+      "immutableLocator": "58c8ded8493a3fce4e2441c226b6ca552cbad674:.agents/skills/failure-gate-v4/reference/implementation-autonomy-examples.md",
+      "bytes": 2698,
+      "declaredSha256": "0988107994ac055910a5707f878bd4ddabe5761d75501209bef4ec5c28755865",
+      "actualSha256": "0988107994ac055910a5707f878bd4ddabe5761d75501209bef4ec5c28755865",
+      "exactImmutableBytes": true
+    },
+    {
+      "source": ".agents/skills/failure-gate-v4/reference/implementation-autonomy.md",
+      "immutableLocator": "58c8ded8493a3fce4e2441c226b6ca552cbad674:.agents/skills/failure-gate-v4/reference/implementation-autonomy.md",
+      "bytes": 3325,
+      "declaredSha256": "bec680505840b5dfa9a80cae1fd8c5e22985cb041a981fc5f70b66bdabf162e3",
+      "actualSha256": "bec680505840b5dfa9a80cae1fd8c5e22985cb041a981fc5f70b66bdabf162e3",
+      "exactImmutableBytes": true
+    },
+    {
+      "source": ".agents/skills/failure-gate-v4/reference/implementation.md",
+      "immutableLocator": "58c8ded8493a3fce4e2441c226b6ca552cbad674:.agents/skills/failure-gate-v4/reference/implementation.md",
+      "bytes": 57677,
+      "declaredSha256": "b9d139c767d2dd474f4abae311cde111e29087fec8090007d5d8cb6f5a06b43d",
+      "actualSha256": "b9d139c767d2dd474f4abae311cde111e29087fec8090007d5d8cb6f5a06b43d",
+      "exactImmutableBytes": true
+    },
+    {
+      "source": ".agents/skills/failure-gate-v4/reference/owner-directed-closure.md",
+      "immutableLocator": "58c8ded8493a3fce4e2441c226b6ca552cbad674:.agents/skills/failure-gate-v4/reference/owner-directed-closure.md",
+      "bytes": 9031,
+      "declaredSha256": "9dff9d6e28e10b70224755d63a0f1aeb44be9f789c47a5700bab86dc46d3b4e4",
+      "actualSha256": "9dff9d6e28e10b70224755d63a0f1aeb44be9f789c47a5700bab86dc46d3b4e4",
+      "exactImmutableBytes": true
+    },
+    {
+      "source": ".agents/skills/failure-gate-v4/reference/runtime-reclaim.md",
+      "immutableLocator": "58c8ded8493a3fce4e2441c226b6ca552cbad674:.agents/skills/failure-gate-v4/reference/runtime-reclaim.md",
+      "bytes": 23857,
+      "declaredSha256": "bceea11fe66e7d4ef0433ee8306f87f3ec5cdc1520215fdf59393afcbbedb51f",
+      "actualSha256": "bceea11fe66e7d4ef0433ee8306f87f3ec5cdc1520215fdf59393afcbbedb51f",
+      "exactImmutableBytes": true
+    },
+    {
+      "source": ".agents/skills/failure-gate-v4/reference/staging-and-lifecycle.md",
+      "immutableLocator": "58c8ded8493a3fce4e2441c226b6ca552cbad674:.agents/skills/failure-gate-v4/reference/staging-and-lifecycle.md",
+      "bytes": 12335,
+      "declaredSha256": "a9ab52d787e44c7aa4e199c8662882521d8ccf0ef8a6de0706c7853b5fa69800",
+      "actualSha256": "a9ab52d787e44c7aa4e199c8662882521d8ccf0ef8a6de0706c7853b5fa69800",
+      "exactImmutableBytes": true
+    },
+    {
+      "source": ".agents/skills/failure-gate-v4/reference/task-plan-template.md",
+      "immutableLocator": "58c8ded8493a3fce4e2441c226b6ca552cbad674:.agents/skills/failure-gate-v4/reference/task-plan-template.md",
+      "bytes": 1356,
+      "declaredSha256": "655df610db8ae2763bbab46449473168a8df1fe8dad41ee00308230036226842",
+      "actualSha256": "655df610db8ae2763bbab46449473168a8df1fe8dad41ee00308230036226842",
+      "exactImmutableBytes": true
+    },
+    {
+      "source": ".agents/skills/failure-gate-v4/reference/validation-budgets.md",
+      "immutableLocator": "58c8ded8493a3fce4e2441c226b6ca552cbad674:.agents/skills/failure-gate-v4/reference/validation-budgets.md",
+      "bytes": 21279,
+      "declaredSha256": "62c19d7ef9cbedf9505ba45b3d45460fa909126db30a83fbeb43fa2ae7a09866",
+      "actualSha256": "62c19d7ef9cbedf9505ba45b3d45460fa909126db30a83fbeb43fa2ae7a09866",
+      "exactImmutableBytes": true
+    },
+    {
+      "source": ".agents/skills/paired-task-orchestration/SKILL.md",
+      "immutableLocator": "58c8ded8493a3fce4e2441c226b6ca552cbad674:.agents/skills/paired-task-orchestration/SKILL.md",
+      "bytes": 21719,
+      "declaredSha256": "87ae488d875b3efa227114d298e79b4b23a43367a5efff224cfee5b49cb68127",
+      "actualSha256": "87ae488d875b3efa227114d298e79b4b23a43367a5efff224cfee5b49cb68127",
+      "exactImmutableBytes": true
+    },
+    {
+      "source": ".agents/skills/paired-task-orchestration/references/acceptance-and-confirmation.md",
+      "immutableLocator": "58c8ded8493a3fce4e2441c226b6ca552cbad674:.agents/skills/paired-task-orchestration/references/acceptance-and-confirmation.md",
+      "bytes": 10151,
+      "declaredSha256": "863c9dcc9596b1986c6d2389eb0ffb1a0c001f5d75442667b8e61d8c7cfb2c9b",
+      "actualSha256": "863c9dcc9596b1986c6d2389eb0ffb1a0c001f5d75442667b8e61d8c7cfb2c9b",
+      "exactImmutableBytes": true
+    },
+    {
+      "source": ".agents/skills/paired-task-orchestration/references/host-hook-contract.md",
+      "immutableLocator": "58c8ded8493a3fce4e2441c226b6ca552cbad674:.agents/skills/paired-task-orchestration/references/host-hook-contract.md",
+      "bytes": 10312,
+      "declaredSha256": "f8ff73d3318c677aa11797da2d66f540844e8a14d355ffb0548af69a6f342c85",
+      "actualSha256": "f8ff73d3318c677aa11797da2d66f540844e8a14d355ffb0548af69a6f342c85",
+      "exactImmutableBytes": true
+    },
+    {
+      "source": ".agents/skills/paired-task-orchestration/references/series-state-and-handoff.md",
+      "immutableLocator": "58c8ded8493a3fce4e2441c226b6ca552cbad674:.agents/skills/paired-task-orchestration/references/series-state-and-handoff.md",
+      "bytes": 12494,
+      "declaredSha256": "63e30f6dfd7ca3d410384f618b58848de6e02d69ad53132f8e7bbfadf7fabdf0",
+      "actualSha256": "63e30f6dfd7ca3d410384f618b58848de6e02d69ad53132f8e7bbfadf7fabdf0",
+      "exactImmutableBytes": true
+    },
+    {
+      "source": ".agents/skills/port-authority/SKILL.md",
+      "immutableLocator": "58c8ded8493a3fce4e2441c226b6ca552cbad674:.agents/skills/port-authority/SKILL.md",
+      "bytes": 30396,
+      "declaredSha256": "33d6cd82ee6a66486d6b8e87507c1aebe2877ae84a1da27fed8cba39aec78e0e",
+      "actualSha256": "33d6cd82ee6a66486d6b8e87507c1aebe2877ae84a1da27fed8cba39aec78e0e",
+      "exactImmutableBytes": true
+    },
+    {
+      "source": ".agents/skills/port-authority/reference/runtime-contract.md",
+      "immutableLocator": "58c8ded8493a3fce4e2441c226b6ca552cbad674:.agents/skills/port-authority/reference/runtime-contract.md",
+      "bytes": 49343,
+      "declaredSha256": "8508f871bc90fa456850aa10df6b6ab9698ba83b1f43b6613b51b6be6909f85d",
+      "actualSha256": "8508f871bc90fa456850aa10df6b6ab9698ba83b1f43b6613b51b6be6909f85d",
+      "exactImmutableBytes": true
+    },
+    {
+      "source": ".agents/skills/regression-guard/SKILL.md",
+      "immutableLocator": "58c8ded8493a3fce4e2441c226b6ca552cbad674:.agents/skills/regression-guard/SKILL.md",
+      "bytes": 20467,
+      "declaredSha256": "99b8edc59eeac835656b1098402d18b53525163fd763e18f832c6ebda2f91285",
+      "actualSha256": "99b8edc59eeac835656b1098402d18b53525163fd763e18f832c6ebda2f91285",
+      "exactImmutableBytes": true
+    },
+    {
+      "source": ".agents/skills/skill-application-router/SKILL.md",
+      "immutableLocator": "58c8ded8493a3fce4e2441c226b6ca552cbad674:.agents/skills/skill-application-router/SKILL.md",
+      "bytes": 23381,
+      "declaredSha256": "49e3db86b0f5b8c7efba871d7404c40336cb3caf544427a429065b1088f6586f",
+      "actualSha256": "49e3db86b0f5b8c7efba871d7404c40336cb3caf544427a429065b1088f6586f",
+      "exactImmutableBytes": true
+    },
+    {
+      "source": ".agents/skills/skill-application-router/references/delivery-reconciliation.md",
+      "immutableLocator": "58c8ded8493a3fce4e2441c226b6ca552cbad674:.agents/skills/skill-application-router/references/delivery-reconciliation.md",
+      "bytes": 11454,
+      "declaredSha256": "fd908bd54a3d2db4d25cc6a3f2e6fbdfece0e9276a28e02db48d5dcfdfa3f3ca",
+      "actualSha256": "fd908bd54a3d2db4d25cc6a3f2e6fbdfece0e9276a28e02db48d5dcfdfa3f3ca",
+      "exactImmutableBytes": true
+    },
+    {
+      "source": ".agents/skills/skill-application-router/references/handoff-binding-and-recovery.md",
+      "immutableLocator": "58c8ded8493a3fce4e2441c226b6ca552cbad674:.agents/skills/skill-application-router/references/handoff-binding-and-recovery.md",
+      "bytes": 13829,
+      "declaredSha256": "7e95d74645e0c1184b2ae24488ffd5936237fb6fc1d9596734a3e57bb1fe0ff5",
+      "actualSha256": "7e95d74645e0c1184b2ae24488ffd5936237fb6fc1d9596734a3e57bb1fe0ff5",
+      "exactImmutableBytes": true
+    },
+    {
+      "source": ".agents/skills/skill-application-router/references/installation-verification-plan.md",
+      "immutableLocator": "58c8ded8493a3fce4e2441c226b6ca552cbad674:.agents/skills/skill-application-router/references/installation-verification-plan.md",
+      "bytes": 23323,
+      "declaredSha256": "99bc98079967ed47f8f524c187b9823fc99dddca55d4b61a9220dcbb5b3f8cb9",
+      "actualSha256": "99bc98079967ed47f8f524c187b9823fc99dddca55d4b61a9220dcbb5b3f8cb9",
+      "exactImmutableBytes": true
+    },
+    {
+      "source": ".agents/skills/skill-application-router/references/router-task-handoff-acceptance.md",
+      "immutableLocator": "58c8ded8493a3fce4e2441c226b6ca552cbad674:.agents/skills/skill-application-router/references/router-task-handoff-acceptance.md",
+      "bytes": 16089,
+      "declaredSha256": "811bc5201d5067a4dc09d74c73880c4798f3407d7955182a923c95b3b897c849",
+      "actualSha256": "811bc5201d5067a4dc09d74c73880c4798f3407d7955182a923c95b3b897c849",
+      "exactImmutableBytes": true
+    },
+    {
+      "source": ".agents/skills/failure-gate-v4/reference/adapters/posix-writer-lock/README.md",
+      "immutableLocator": "58c8ded8493a3fce4e2441c226b6ca552cbad674:.agents/skills/failure-gate-v4/reference/adapters/posix-writer-lock/README.md",
+      "bytes": 7987,
+      "declaredSha256": "3d635b1ae2307beb79e2369a616ac7b2a9d28bedec6daf80655fd1d4aa9a39d2",
+      "actualSha256": "3d635b1ae2307beb79e2369a616ac7b2a9d28bedec6daf80655fd1d4aa9a39d2",
+      "exactImmutableBytes": true
+    },
+    {
+      "source": "docs/validation/failure-gate-reimplementation/piece-01/native-primary-plan.md",
+      "immutableLocator": "58c8ded8493a3fce4e2441c226b6ca552cbad674:docs/validation/failure-gate-reimplementation/piece-01/native-primary-plan.md",
+      "bytes": 24232,
+      "declaredSha256": "57aefbee9236ce08533ef3d21d9d8d082387bbb1661463b9b7495de9987deb90",
+      "actualSha256": "57aefbee9236ce08533ef3d21d9d8d082387bbb1661463b9b7495de9987deb90",
+      "exactImmutableBytes": true
+    },
+    {
+      "source": "docs/validation/failure-gate-reimplementation-specification.md",
+      "immutableLocator": "58c8ded8493a3fce4e2441c226b6ca552cbad674:docs/validation/failure-gate-reimplementation-specification.md",
+      "bytes": 59658,
+      "declaredSha256": "7bd8aadd6007ed7c01f118d6cbb83d70ea52d79cecfc6eaafc2234ee869eb026",
+      "actualSha256": "7bd8aadd6007ed7c01f118d6cbb83d70ea52d79cecfc6eaafc2234ee869eb026",
+      "exactImmutableBytes": true
+    }
+  ],
+  "primaryInputVector": [
+    {
+      "path": ".agents/skills/failure-gate-core/SKILL.md",
+      "primaryDigest": "712559320ce2234d6c7954ca12dca173e618089becf83901f9d15cd572c2aac4",
+      "primaryBytes": 29077,
+      "immutableDeliveryExact": true,
+      "currentDigest": "712559320ce2234d6c7954ca12dca173e618089becf83901f9d15cd572c2aac4",
+      "currentBytes": 29077,
+      "currentEqualsPrimary": true
+    },
+    {
+      "path": ".agents/skills/paired-task-orchestration/SKILL.md",
+      "primaryDigest": "4969e8a40b2db21c1e2309e55158b682b81f4269fdae62b6d23e1cb86bb8cd0f",
+      "primaryBytes": 21651,
+      "immutableDeliveryExact": true,
+      "currentDigest": "4969e8a40b2db21c1e2309e55158b682b81f4269fdae62b6d23e1cb86bb8cd0f",
+      "currentBytes": 21651,
+      "currentEqualsPrimary": true
+    },
+    {
+      "path": ".agents/skills/paired-task-orchestration/references/acceptance-and-confirmation.md",
+      "primaryDigest": "802e160b21502b08eafeffd98bd97c713cf587ca8f058a57cc8e96324bf5c415",
+      "primaryBytes": 10666,
+      "immutableDeliveryExact": true,
+      "currentDigest": "802e160b21502b08eafeffd98bd97c713cf587ca8f058a57cc8e96324bf5c415",
+      "currentBytes": 10666,
+      "currentEqualsPrimary": true
+    },
+    {
+      "path": ".agents/skills/paired-task-orchestration/references/host-hook-contract.md",
+      "primaryDigest": "bfd9cce8553cb1a6a67dbee60b265e2ad4e01a3227050ff261b8d4b39ade3185",
+      "primaryBytes": 10464,
+      "immutableDeliveryExact": true,
+      "currentDigest": "bfd9cce8553cb1a6a67dbee60b265e2ad4e01a3227050ff261b8d4b39ade3185",
+      "currentBytes": 10464,
+      "currentEqualsPrimary": true
+    },
+    {
+      "path": ".agents/skills/paired-task-orchestration/references/series-state-and-handoff.md",
+      "primaryDigest": "90a7e8357bdb3dec3a47015336fdc3ae128422f426563c55f559a927d812e4c6",
+      "primaryBytes": 12644,
+      "immutableDeliveryExact": true,
+      "currentDigest": "90a7e8357bdb3dec3a47015336fdc3ae128422f426563c55f559a927d812e4c6",
+      "currentBytes": 12644,
+      "currentEqualsPrimary": true
+    },
+    {
+      "path": ".agents/skills/regression-guard/SKILL.md",
+      "primaryDigest": "99b8edc59eeac835656b1098402d18b53525163fd763e18f832c6ebda2f91285",
+      "primaryBytes": 20467,
+      "immutableDeliveryExact": true,
+      "currentDigest": "99b8edc59eeac835656b1098402d18b53525163fd763e18f832c6ebda2f91285",
+      "currentBytes": 20467,
+      "currentEqualsPrimary": true
+    },
+    {
+      "path": ".agents/skills/skill-application-router/CHANGELOG.md",
+      "primaryDigest": "5fdc24c93ff3db13866f6d80e37df10f780be4fa292b5476e4818cf1e6885b51",
+      "primaryBytes": 1725,
+      "immutableDeliveryExact": true,
+      "currentDigest": "5fdc24c93ff3db13866f6d80e37df10f780be4fa292b5476e4818cf1e6885b51",
+      "currentBytes": 1725,
+      "currentEqualsPrimary": true
+    },
+    {
+      "path": ".agents/skills/skill-application-router/README.md",
+      "primaryDigest": "873ea815bfbd1d0f88834e0e2c6a5b66b69d39bc21681f21d4bfa51bb1da6a12",
+      "primaryBytes": 4954,
+      "immutableDeliveryExact": true,
+      "currentDigest": "873ea815bfbd1d0f88834e0e2c6a5b66b69d39bc21681f21d4bfa51bb1da6a12",
+      "currentBytes": 4954,
+      "currentEqualsPrimary": true
+    },
+    {
+      "path": ".agents/skills/skill-application-router/SKILL.md",
+      "primaryDigest": "49e3db86b0f5b8c7efba871d7404c40336cb3caf544427a429065b1088f6586f",
+      "primaryBytes": 23381,
+      "immutableDeliveryExact": true,
+      "currentDigest": "49e3db86b0f5b8c7efba871d7404c40336cb3caf544427a429065b1088f6586f",
+      "currentBytes": 23381,
+      "currentEqualsPrimary": true
+    },
+    {
+      "path": ".agents/skills/skill-application-router/references/custom-skill-command-manifest.json",
+      "primaryDigest": "4b143695c17095a9321e024b540ebb0459088cb6851507e83a9322ae72d3644c",
+      "primaryBytes": 2164,
+      "immutableDeliveryExact": true,
+      "currentDigest": "4b143695c17095a9321e024b540ebb0459088cb6851507e83a9322ae72d3644c",
+      "currentBytes": 2164,
+      "currentEqualsPrimary": true
+    },
+    {
+      "path": ".agents/skills/skill-application-router/references/custom-skill-commands.md",
+      "primaryDigest": "b65b8d5ff288b289fc7ab0ca2d11cc9bd45ae7a0cc6d22045d73016208260bd2",
+      "primaryBytes": 23452,
+      "immutableDeliveryExact": true,
+      "currentDigest": "b65b8d5ff288b289fc7ab0ca2d11cc9bd45ae7a0cc6d22045d73016208260bd2",
+      "currentBytes": 23452,
+      "currentEqualsPrimary": true
+    },
+    {
+      "path": ".agents/skills/skill-application-router/references/delivery-reconciliation.md",
+      "primaryDigest": "fd908bd54a3d2db4d25cc6a3f2e6fbdfece0e9276a28e02db48d5dcfdfa3f3ca",
+      "primaryBytes": 11454,
+      "immutableDeliveryExact": true,
+      "currentDigest": "fd908bd54a3d2db4d25cc6a3f2e6fbdfece0e9276a28e02db48d5dcfdfa3f3ca",
+      "currentBytes": 11454,
+      "currentEqualsPrimary": true
+    },
+    {
+      "path": ".agents/skills/skill-application-router/references/handoff-binding-and-recovery.md",
+      "primaryDigest": "7e95d74645e0c1184b2ae24488ffd5936237fb6fc1d9596734a3e57bb1fe0ff5",
+      "primaryBytes": 13829,
+      "immutableDeliveryExact": true,
+      "currentDigest": "7e95d74645e0c1184b2ae24488ffd5936237fb6fc1d9596734a3e57bb1fe0ff5",
+      "currentBytes": 13829,
+      "currentEqualsPrimary": true
+    },
+    {
+      "path": ".agents/skills/skill-application-router/references/installation-verification-plan.md",
+      "primaryDigest": "99bc98079967ed47f8f524c187b9823fc99dddca55d4b61a9220dcbb5b3f8cb9",
+      "primaryBytes": 23323,
+      "immutableDeliveryExact": true,
+      "currentDigest": "99bc98079967ed47f8f524c187b9823fc99dddca55d4b61a9220dcbb5b3f8cb9",
+      "currentBytes": 23323,
+      "currentEqualsPrimary": true
+    },
+    {
+      "path": ".agents/skills/skill-application-router/references/router-task-handoff-acceptance.md",
+      "primaryDigest": "811bc5201d5067a4dc09d74c73880c4798f3407d7955182a923c95b3b897c849",
+      "primaryBytes": 16089,
+      "immutableDeliveryExact": true,
+      "currentDigest": "811bc5201d5067a4dc09d74c73880c4798f3407d7955182a923c95b3b897c849",
+      "currentBytes": 16089,
+      "currentEqualsPrimary": true
+    },
+    {
+      "path": ".agents/skills/skill-install-confirmation/SKILL.md",
+      "primaryDigest": "a613efe2bea3476b8770b665dd9f0b0b440a320f5aae627a79a815ea6cf6b82a",
+      "primaryBytes": 15816,
+      "immutableDeliveryExact": true,
+      "currentDigest": "a613efe2bea3476b8770b665dd9f0b0b440a320f5aae627a79a815ea6cf6b82a",
+      "currentBytes": 15816,
+      "currentEqualsPrimary": true
+    },
+    {
+      "path": ".replit",
+      "primaryDigest": "5b7e1b668f20ccbb1fb44189d3a4fe146d9ac5a84c05b7571fe5e6d8fbc40528",
+      "primaryBytes": 376,
+      "immutableDeliveryExact": true,
+      "currentDigest": "5b7e1b668f20ccbb1fb44189d3a4fe146d9ac5a84c05b7571fe5e6d8fbc40528",
+      "currentBytes": 376,
+      "currentEqualsPrimary": true
+    },
+    {
+      "path": "artifacts/api-server/package.json",
+      "primaryDigest": "10d3435e9baa3063c001eb0c99bb892d5f7f4703bdf983b84b1b5a3e5b2cb1dc",
+      "primaryBytes": 1303,
+      "immutableDeliveryExact": true,
+      "currentDigest": "10d3435e9baa3063c001eb0c99bb892d5f7f4703bdf983b84b1b5a3e5b2cb1dc",
+      "currentBytes": 1303,
+      "currentEqualsPrimary": true
+    },
+    {
+      "path": "artifacts/api-server/test/run-tests.mjs",
+      "primaryDigest": "fcefd64cbdf28cfb70790d1c15ecdaeaf50b27765036b6315a3e864bb1c81fed",
+      "primaryBytes": 1551,
+      "immutableDeliveryExact": true,
+      "currentDigest": "fcefd64cbdf28cfb70790d1c15ecdaeaf50b27765036b6315a3e864bb1c81fed",
+      "currentBytes": 1551,
+      "currentEqualsPrimary": true
+    },
+    {
+      "path": "artifacts/mockup-sandbox/package.json",
+      "primaryDigest": "6d7a4e524d6459da8287ea95386be8112814a015a0b58ed34a232e72963180b5",
+      "primaryBytes": 2626,
+      "immutableDeliveryExact": true,
+      "currentDigest": "6d7a4e524d6459da8287ea95386be8112814a015a0b58ed34a232e72963180b5",
+      "currentBytes": 2626,
+      "currentEqualsPrimary": true
+    },
+    {
+      "path": "artifacts/skills-workbench/package.json",
+      "primaryDigest": "0627bf53216ce8f113175d6c7371d14a85d43e85fa1c86744cebcc4766c3db84",
+      "primaryBytes": 3276,
+      "immutableDeliveryExact": true,
+      "currentDigest": "0627bf53216ce8f113175d6c7371d14a85d43e85fa1c86744cebcc4766c3db84",
+      "currentBytes": 3276,
+      "currentEqualsPrimary": true
+    },
+    {
+      "path": "docs/validation/failure-gate-bootstrap-approval.json",
+      "primaryDigest": "31f7c78a9611b709d4ae2fbcea4d873b639183df5fa8e07e429eec916ba7adcf",
+      "primaryBytes": 7962,
+      "immutableDeliveryExact": true,
+      "currentDigest": "31f7c78a9611b709d4ae2fbcea4d873b639183df5fa8e07e429eec916ba7adcf",
+      "currentBytes": 7962,
+      "currentEqualsPrimary": true
+    },
+    {
+      "path": "docs/validation/failure-gate-completion-observation-approval.json",
+      "primaryDigest": "b0a59cdd2c8e0927c46d5fa828bfe852af50699fac54805a0d259da03401b656",
+      "primaryBytes": 866,
+      "immutableDeliveryExact": true,
+      "currentDigest": "b0a59cdd2c8e0927c46d5fa828bfe852af50699fac54805a0d259da03401b656",
+      "currentBytes": 866,
+      "currentEqualsPrimary": true
+    },
+    {
+      "path": "docs/validation/failure-gate-control-pipe-approval.json",
+      "primaryDigest": "0115df5c8a17ec390483613d29c9c7e84c44ca9503eb61496ebeeac58a9c4a13",
+      "primaryBytes": 709,
+      "immutableDeliveryExact": true,
+      "currentDigest": "0115df5c8a17ec390483613d29c9c7e84c44ca9503eb61496ebeeac58a9c4a13",
+      "currentBytes": 709,
+      "currentEqualsPrimary": true
+    },
+    {
+      "path": "docs/validation/failure-gate-core-migration/README.md",
+      "primaryDigest": "f13e2d0c3edc4265825e9fe23e85d1a1632325c2be85011ab73812cf585585b3",
+      "primaryBytes": 10163,
+      "immutableDeliveryExact": true,
+      "currentDigest": "f13e2d0c3edc4265825e9fe23e85d1a1632325c2be85011ab73812cf585585b3",
+      "currentBytes": 10163,
+      "currentEqualsPrimary": true
+    },
+    {
+      "path": "docs/validation/failure-gate-core-migration/archive-members.json",
+      "primaryDigest": "fb6c2a01064101ecbff44799a5b4d004254b68249e37666e6c7f1e96ea158686",
+      "primaryBytes": 102175,
+      "immutableDeliveryExact": true,
+      "currentDigest": "fb6c2a01064101ecbff44799a5b4d004254b68249e37666e6c7f1e96ea158686",
+      "currentBytes": 102175,
+      "currentEqualsPrimary": true
+    },
+    {
+      "path": "docs/validation/failure-gate-core-migration/components-01.json",
+      "primaryDigest": "95a1d06302b49b8517f14e9494244787d8f7118ae2ab00d5b616a3610a927dee",
+      "primaryBytes": 46147,
+      "immutableDeliveryExact": true,
+      "currentDigest": "95a1d06302b49b8517f14e9494244787d8f7118ae2ab00d5b616a3610a927dee",
+      "currentBytes": 46147,
+      "currentEqualsPrimary": true
+    },
+    {
+      "path": "docs/validation/failure-gate-core-migration/components-02.json",
+      "primaryDigest": "5425d90c5113c39092d3422ec03fc93ff0a558c456f8ca55357607ac862441b3",
+      "primaryBytes": 51872,
+      "immutableDeliveryExact": true,
+      "currentDigest": "5425d90c5113c39092d3422ec03fc93ff0a558c456f8ca55357607ac862441b3",
+      "currentBytes": 51872,
+      "currentEqualsPrimary": true
+    },
+    {
+      "path": "docs/validation/failure-gate-core-migration/components-03.json",
+      "primaryDigest": "158f629e7f6c4c214715de7910011aa2a7b1744fc775fcecca10b2a6212e9327",
+      "primaryBytes": 51099,
+      "immutableDeliveryExact": true,
+      "currentDigest": "158f629e7f6c4c214715de7910011aa2a7b1744fc775fcecca10b2a6212e9327",
+      "currentBytes": 51099,
+      "currentEqualsPrimary": true
+    },
+    {
+      "path": "docs/validation/failure-gate-core-migration/components-04.json",
+      "primaryDigest": "137879f2ec0e0b246818627fe106c18a7393bd3688a9106fc4013f5a0e819070",
+      "primaryBytes": 50750,
+      "immutableDeliveryExact": true,
+      "currentDigest": "137879f2ec0e0b246818627fe106c18a7393bd3688a9106fc4013f5a0e819070",
+      "currentBytes": 50750,
+      "currentEqualsPrimary": true
+    },
+    {
+      "path": "docs/validation/failure-gate-core-migration/components-05.json",
+      "primaryDigest": "612a39e49b3ac78c43bdc86017dfb66a060d515d0b13d12179f7507be41be865",
+      "primaryBytes": 47309,
+      "immutableDeliveryExact": true,
+      "currentDigest": "612a39e49b3ac78c43bdc86017dfb66a060d515d0b13d12179f7507be41be865",
+      "currentBytes": 47309,
+      "currentEqualsPrimary": true
+    },
+    {
+      "path": "docs/validation/failure-gate-core-migration/components-06.json",
+      "primaryDigest": "9b6eae88b064adf01eb724371114f2c9cb3c33355933a96b0b314e60e2707e40",
+      "primaryBytes": 22996,
+      "immutableDeliveryExact": true,
+      "currentDigest": "9b6eae88b064adf01eb724371114f2c9cb3c33355933a96b0b314e60e2707e40",
+      "currentBytes": 22996,
+      "currentEqualsPrimary": true
+    },
+    {
+      "path": "docs/validation/failure-gate-core-migration/inputs/confirm-failure-gate-core-v1.md.txt",
+      "primaryDigest": "66406b1a386327c999384d91fdfdd0c851f9471578fb8d77eb5acf5c8517abab",
+      "primaryBytes": 6164,
+      "immutableDeliveryExact": true,
+      "currentDigest": "66406b1a386327c999384d91fdfdd0c851f9471578fb8d77eb5acf5c8517abab",
+      "currentBytes": 6164,
+      "currentEqualsPrimary": true
+    },
+    {
+      "path": "docs/validation/failure-gate-core-migration/inputs/failure-gate-core6/complete-six-pair-plan.md.txt",
+      "primaryDigest": "57a7b13cc19a5ae6d67c3f5b554ddc36bc998d0a12aad3ac733da8aee23e9199",
+      "primaryBytes": 195160,
+      "immutableDeliveryExact": true,
+      "currentDigest": "57a7b13cc19a5ae6d67c3f5b554ddc36bc998d0a12aad3ac733da8aee23e9199",
+      "currentBytes": 195160,
+      "currentEqualsPrimary": true
+    },
+    {
+      "path": "docs/validation/failure-gate-core-migration/inputs/failure-gate-core6/installation-plan.md.txt",
+      "primaryDigest": "7b0f3791e528e6533f8a7a7843a49f9e7a98b6608663d955d3ec5cdba0b7faa3",
+      "primaryBytes": 18451,
+      "immutableDeliveryExact": true,
+      "currentDigest": "7b0f3791e528e6533f8a7a7843a49f9e7a98b6608663d955d3ec5cdba0b7faa3",
+      "currentBytes": 18451,
+      "currentEqualsPrimary": true
+    },
+    {
+      "path": "docs/validation/failure-gate-core-migration/inputs/failure-gate-core6/source-readback.txt",
+      "primaryDigest": "16c36fe2f6e285688f5e611998365ad42d01fceca6b0242e4db8dc3b034ef07b",
+      "primaryBytes": 1804,
+      "immutableDeliveryExact": true,
+      "currentDigest": "16c36fe2f6e285688f5e611998365ad42d01fceca6b0242e4db8dc3b034ef07b",
+      "currentBytes": 1804,
+      "currentEqualsPrimary": true
+    },
+    {
+      "path": "docs/validation/failure-gate-core-migration/inputs/failure-gate-core6/tasks/core6-01-i.md.txt",
+      "primaryDigest": "677cf2eae7ce0a2724177ab3bdb616702465886b620a8449ac028cf0437467d1",
+      "primaryBytes": 12894,
+      "immutableDeliveryExact": true,
+      "currentDigest": "677cf2eae7ce0a2724177ab3bdb616702465886b620a8449ac028cf0437467d1",
+      "currentBytes": 12894,
+      "currentEqualsPrimary": true
+    },
+    {
+      "path": "docs/validation/failure-gate-core-migration/inputs/failure-gate-core6/tasks/core6-01-v.md.txt",
+      "primaryDigest": "d29dd35c18f74112adf2e33bafa7956e845a5b39756e30ff507badba9dbd3e09",
+      "primaryBytes": 14817,
+      "immutableDeliveryExact": true,
+      "currentDigest": "d29dd35c18f74112adf2e33bafa7956e845a5b39756e30ff507badba9dbd3e09",
+      "currentBytes": 14817,
+      "currentEqualsPrimary": true
+    },
+    {
+      "path": "docs/validation/failure-gate-core-migration/inputs/failure-gate-core6/tasks/core6-02-i.md.txt",
+      "primaryDigest": "c2b1cf656a66e894b2763419467a2bf22a94d976ebe3a6efe1d24e4d5ba43f0d",
+      "primaryBytes": 13416,
+      "immutableDeliveryExact": true,
+      "currentDigest": "c2b1cf656a66e894b2763419467a2bf22a94d976ebe3a6efe1d24e4d5ba43f0d",
+      "currentBytes": 13416,
+      "currentEqualsPrimary": true
+    },
+    {
+      "path": "docs/validation/failure-gate-core-migration/inputs/failure-gate-core6/tasks/core6-02-v.md.txt",
+      "primaryDigest": "8da3f67f15f82adbc9566f026728ddf34038b386334305ce803dcac3fc0e7336",
+      "primaryBytes": 15369,
+      "immutableDeliveryExact": true,
+      "currentDigest": "8da3f67f15f82adbc9566f026728ddf34038b386334305ce803dcac3fc0e7336",
+      "currentBytes": 15369,
+      "currentEqualsPrimary": true
+    },
+    {
+      "path": "docs/validation/failure-gate-core-migration/inputs/failure-gate-core6/tasks/core6-03-i.md.txt",
+      "primaryDigest": "b2ab34ee15b5976ceffe6a69e47877b377447e58637362e40fdb27a8fff5a7a8",
+      "primaryBytes": 13514,
+      "immutableDeliveryExact": true,
+      "currentDigest": "b2ab34ee15b5976ceffe6a69e47877b377447e58637362e40fdb27a8fff5a7a8",
+      "currentBytes": 13514,
+      "currentEqualsPrimary": true
+    },
+    {
+      "path": "docs/validation/failure-gate-core-migration/inputs/failure-gate-core6/tasks/core6-03-v.md.txt",
+      "primaryDigest": "36f98ad4745958b9108a5e4cde768c699c744da7958edd18d411a5f6e84be716",
+      "primaryBytes": 15467,
+      "immutableDeliveryExact": true,
+      "currentDigest": "36f98ad4745958b9108a5e4cde768c699c744da7958edd18d411a5f6e84be716",
+      "currentBytes": 15467,
+      "currentEqualsPrimary": true
+    },
+    {
+      "path": "docs/validation/failure-gate-core-migration/inputs/failure-gate-core6/tasks/core6-04-i.md.txt",
+      "primaryDigest": "a61cfc4f98030ada755bb0438bb4e7a3f31b61431b0cb3ed42ac9d824ff20190",
+      "primaryBytes": 14041,
+      "immutableDeliveryExact": true,
+      "currentDigest": "a61cfc4f98030ada755bb0438bb4e7a3f31b61431b0cb3ed42ac9d824ff20190",
+      "currentBytes": 14041,
+      "currentEqualsPrimary": true
+    },
+    {
+      "path": "docs/validation/failure-gate-core-migration/inputs/failure-gate-core6/tasks/core6-04-v.md.txt",
+      "primaryDigest": "7e2729c23d57b61bc1636d75d7f4d908b605e89d5fbbfbf9757545ea7eaede4e",
+      "primaryBytes": 15994,
+      "immutableDeliveryExact": true,
+      "currentDigest": "7e2729c23d57b61bc1636d75d7f4d908b605e89d5fbbfbf9757545ea7eaede4e",
+      "currentBytes": 15994,
+      "currentEqualsPrimary": true
+    },
+    {
+      "path": "docs/validation/failure-gate-core-migration/inputs/failure-gate-core6/tasks/core6-05-i.md.txt",
+      "primaryDigest": "ecf3daa7abce56196c5cab0fd6d455f40c7a4bb8c19842ed9ebee98a2d4fc0b8",
+      "primaryBytes": 14030,
+      "immutableDeliveryExact": true,
+      "currentDigest": "ecf3daa7abce56196c5cab0fd6d455f40c7a4bb8c19842ed9ebee98a2d4fc0b8",
+      "currentBytes": 14030,
+      "currentEqualsPrimary": true
+    },
+    {
+      "path": "docs/validation/failure-gate-core-migration/inputs/failure-gate-core6/tasks/core6-05-v.md.txt",
+      "primaryDigest": "20357d190350bd0400af6113055403721209a66b43ef5de8ccb563bb6721e073",
+      "primaryBytes": 15983,
+      "immutableDeliveryExact": true,
+      "currentDigest": "20357d190350bd0400af6113055403721209a66b43ef5de8ccb563bb6721e073",
+      "currentBytes": 15983,
+      "currentEqualsPrimary": true
+    },
+    {
+      "path": "docs/validation/failure-gate-core-migration/inputs/failure-gate-core6/tasks/core6-06-i.md.txt",
+      "primaryDigest": "d32b471b7449860b0ad2f5002e3a89df64461170a13a364f265178c40d70248c",
+      "primaryBytes": 14071,
+      "immutableDeliveryExact": true,
+      "currentDigest": "d32b471b7449860b0ad2f5002e3a89df64461170a13a364f265178c40d70248c",
+      "currentBytes": 14071,
+      "currentEqualsPrimary": true
+    },
+    {
+      "path": "docs/validation/failure-gate-core-migration/inputs/failure-gate-core6/tasks/core6-06-v.md.txt",
+      "primaryDigest": "4f34c15df53d5f40d8353e9d64c455ff76405cf080e509b4bbd4e86214a816b1",
+      "primaryBytes": 16988,
+      "immutableDeliveryExact": true,
+      "currentDigest": "4f34c15df53d5f40d8353e9d64c455ff76405cf080e509b4bbd4e86214a816b1",
+      "currentBytes": 16988,
+      "currentEqualsPrimary": true
+    },
+    {
+      "path": "docs/validation/failure-gate-core-migration/inputs/install-failure-gate-core-v1.md.txt",
+      "primaryDigest": "e43e3d40f74cc501c594e709fa2d79617f1b166747ca0e34e64f731cb130a38f",
+      "primaryBytes": 41032,
+      "immutableDeliveryExact": true,
+      "currentDigest": "e43e3d40f74cc501c594e709fa2d79617f1b166747ca0e34e64f731cb130a38f",
+      "currentBytes": 41032,
+      "currentEqualsPrimary": true
+    },
+    {
+      "path": "docs/validation/failure-gate-core-migration/inputs/owner-migration-instruction.txt",
+      "primaryDigest": "8050ab1b5310a66e89c8336dd83615cbac90d11eebf218f7f1eb76944c073dd2",
+      "primaryBytes": 9112,
+      "immutableDeliveryExact": true,
+      "currentDigest": "8050ab1b5310a66e89c8336dd83615cbac90d11eebf218f7f1eb76944c073dd2",
+      "currentBytes": 9112,
+      "currentEqualsPrimary": true
+    },
+    {
+      "path": "docs/validation/failure-gate-core-migration/inventory.json",
+      "primaryDigest": "af4ec9eb8b80f6b59b15c14eb3284cf369dbcf20277927ff68e9057c4e30feb8",
+      "primaryBytes": 65593,
+      "immutableDeliveryExact": true,
+      "currentDigest": "af4ec9eb8b80f6b59b15c14eb3284cf369dbcf20277927ff68e9057c4e30feb8",
+      "currentBytes": 65593,
+      "currentEqualsPrimary": true
+    },
+    {
+      "path": "docs/validation/failure-gate-core-migration/reference-paths.json",
+      "primaryDigest": "a116c527ecc33b3490697c1c20a9f3cf3f282bb934780a532b801a83b7b61524",
+      "primaryBytes": 27781,
+      "immutableDeliveryExact": true,
+      "currentDigest": "a116c527ecc33b3490697c1c20a9f3cf3f282bb934780a532b801a83b7b61524",
+      "currentBytes": 27781,
+      "currentEqualsPrimary": true
+    },
+    {
+      "path": "docs/validation/failure-gate-evidence-index.md",
+      "primaryDigest": "33d420190f6fd002f692572de3cc2ca5c5deb71b9aa975fce8aaa62b2b26215e",
+      "primaryBytes": 20714,
+      "immutableDeliveryExact": true,
+      "currentDigest": "33d420190f6fd002f692572de3cc2ca5c5deb71b9aa975fce8aaa62b2b26215e",
+      "currentBytes": 20714,
+      "currentEqualsPrimary": true
+    },
+    {
+      "path": "docs/validation/failure-gate-host-integration-inventory-approval.json",
+      "primaryDigest": "5c9e2090cf2620fd5e02d382e7bef78e4135517841297e667e5ae9ef8c2b6bb7",
+      "primaryBytes": 1335,
+      "immutableDeliveryExact": true,
+      "currentDigest": "5c9e2090cf2620fd5e02d382e7bef78e4135517841297e667e5ae9ef8c2b6bb7",
+      "currentBytes": 1335,
+      "currentEqualsPrimary": true
+    },
+    {
+      "path": "docs/validation/failure-gate-implementation.md",
+      "primaryDigest": "23ecde91fcfb9feee6df2d81648397abf4d4c336e77200de93fdd72ee5ed49d4",
+      "primaryBytes": 8514,
+      "immutableDeliveryExact": true,
+      "currentDigest": "23ecde91fcfb9feee6df2d81648397abf4d4c336e77200de93fdd72ee5ed49d4",
+      "currentBytes": 8514,
+      "currentEqualsPrimary": true
+    },
+    {
+      "path": "docs/validation/failure-gate-installation-approval.json",
+      "primaryDigest": "dd915735139f21fffecb035889774bb4f4d233f220ece49b54519aec4637a120",
+      "primaryBytes": 1410,
+      "immutableDeliveryExact": true,
+      "currentDigest": "dd915735139f21fffecb035889774bb4f4d233f220ece49b54519aec4637a120",
+      "currentBytes": 1410,
+      "currentEqualsPrimary": true
+    },
+    {
+      "path": "docs/validation/failure-gate-installer-acceptance-approval.json",
+      "primaryDigest": "4f54e755b2e8c696c554f0ee18730aee33bd3da4b96d958cd03909d68cc49ab2",
+      "primaryBytes": 677,
+      "immutableDeliveryExact": true,
+      "currentDigest": "4f54e755b2e8c696c554f0ee18730aee33bd3da4b96d958cd03909d68cc49ab2",
+      "currentBytes": 677,
+      "currentEqualsPrimary": true
+    },
+    {
+      "path": "docs/validation/failure-gate-policy.json",
+      "primaryDigest": "d945a2970c8721c23b658ea1cee51e6b6a89395280405adbba687614808610ac",
+      "primaryBytes": 2035,
+      "immutableDeliveryExact": true,
+      "currentDigest": "d945a2970c8721c23b658ea1cee51e6b6a89395280405adbba687614808610ac",
+      "currentBytes": 2035,
+      "currentEqualsPrimary": true
+    },
+    {
+      "path": "docs/validation/failure-gate-recovery-approval.json",
+      "primaryDigest": "8b1738ee97a78fc65d0f552b87baccf60b08546a135d120111f9728f7a84eb94",
+      "primaryBytes": 1034,
+      "immutableDeliveryExact": true,
+      "currentDigest": "8b1738ee97a78fc65d0f552b87baccf60b08546a135d120111f9728f7a84eb94",
+      "currentBytes": 1034,
+      "currentEqualsPrimary": true
+    },
+    {
+      "path": "docs/validation/failure-gate-reimplementation/piece-01/canonical-orchestration-reconciliation/delivery-binding.json",
+      "primaryDigest": "24641b78915907e8aefdc7c0dc5f5f30952e496a7149d4d61eedf2c3e980391b",
+      "primaryBytes": 7562,
+      "immutableDeliveryExact": true,
+      "currentDigest": "24641b78915907e8aefdc7c0dc5f5f30952e496a7149d4d61eedf2c3e980391b",
+      "currentBytes": 7562,
+      "currentEqualsPrimary": true
+    },
+    {
+      "path": "docs/validation/failure-gate-reimplementation/piece-01/canonical-orchestration-reconciliation/delivery-snapshot.sha256",
+      "primaryDigest": "cd45afd0e3d319c1270cf88737ffb4ffa3cd8d36736f1dcb8837ab9551b42cb6",
+      "primaryBytes": 36014,
+      "immutableDeliveryExact": true,
+      "currentDigest": "cd45afd0e3d319c1270cf88737ffb4ffa3cd8d36736f1dcb8837ab9551b42cb6",
+      "currentBytes": 36014,
+      "currentEqualsPrimary": true
+    },
+    {
+      "path": "docs/validation/failure-gate-reimplementation/piece-01/canonical-orchestration-reconciliation/evidence-impact.json",
+      "primaryDigest": "4e828c47b2b8f0d08105a473cd99290d22e3df812d54819ee5e57399fa23c17f",
+      "primaryBytes": 128472,
+      "immutableDeliveryExact": true,
+      "currentDigest": "4e828c47b2b8f0d08105a473cd99290d22e3df812d54819ee5e57399fa23c17f",
+      "currentBytes": 128472,
+      "currentEqualsPrimary": true
+    },
+    {
+      "path": "docs/validation/failure-gate-reimplementation/piece-01/canonical-orchestration-reconciliation/gaps.md",
+      "primaryDigest": "8c52f315c2f86a1a48a7b869a7ad024ec75dbbbda2e37a4b12c5ba1ef8bb6c0a",
+      "primaryBytes": 5926,
+      "immutableDeliveryExact": true,
+      "currentDigest": "8c52f315c2f86a1a48a7b869a7ad024ec75dbbbda2e37a4b12c5ba1ef8bb6c0a",
+      "currentBytes": 5926,
+      "currentEqualsPrimary": true
+    },
+    {
+      "path": "docs/validation/failure-gate-reimplementation/piece-01/canonical-orchestration-reconciliation/historical-archive-repair-evidence.json",
+      "primaryDigest": "261d0695046e88e67ad88faf32dac41a14b65a4a47957df7a7784e20020e9310",
+      "primaryBytes": 105226,
+      "immutableDeliveryExact": true,
+      "currentDigest": "261d0695046e88e67ad88faf32dac41a14b65a4a47957df7a7784e20020e9310",
+      "currentBytes": 105226,
+      "currentEqualsPrimary": true
+    },
+    {
+      "path": "docs/validation/failure-gate-reimplementation/piece-01/canonical-orchestration-reconciliation/historical-archive-repair.md",
+      "primaryDigest": "bf59545d81bc8de8e4770189db28f2df909d153832f3d32cd2ff2e0367ac206c",
+      "primaryBytes": 5324,
+      "immutableDeliveryExact": true,
+      "currentDigest": "bf59545d81bc8de8e4770189db28f2df909d153832f3d32cd2ff2e0367ac206c",
+      "currentBytes": 5324,
+      "currentEqualsPrimary": true
+    },
+    {
+      "path": "docs/validation/failure-gate-reimplementation/piece-01/canonical-orchestration-reconciliation/historical-inputs.json",
+      "primaryDigest": "9fca3eb813fca26884b7f310e3cc6a68ae293d064d06ed3d9a78e8d6975b5dbe",
+      "primaryBytes": 609437,
+      "immutableDeliveryExact": true,
+      "currentDigest": "9fca3eb813fca26884b7f310e3cc6a68ae293d064d06ed3d9a78e8d6975b5dbe",
+      "currentBytes": 609437,
+      "currentEqualsPrimary": true
+    },
+    {
+      "path": "docs/validation/failure-gate-reimplementation/piece-01/canonical-orchestration-reconciliation/independent-source-acceptance-evidence.json",
+      "primaryDigest": "4cbb37a2e914df8ce3db322040889a3a3f42f52e0fd4c1d829ef53789b07ac7a",
+      "primaryBytes": 596991,
+      "immutableDeliveryExact": true,
+      "currentDigest": "4cbb37a2e914df8ce3db322040889a3a3f42f52e0fd4c1d829ef53789b07ac7a",
+      "currentBytes": 596991,
+      "currentEqualsPrimary": true
+    },
+    {
+      "path": "docs/validation/failure-gate-reimplementation/piece-01/canonical-orchestration-reconciliation/independent-source-acceptance.md",
+      "primaryDigest": "95e98c5f6ca0a68959f6180d6b627639945c59bd5bd1f3d285455efdeb117498",
+      "primaryBytes": 16013,
+      "immutableDeliveryExact": true,
+      "currentDigest": "95e98c5f6ca0a68959f6180d6b627639945c59bd5bd1f3d285455efdeb117498",
+      "currentBytes": 16013,
+      "currentEqualsPrimary": true
+    },
+    {
+      "path": "docs/validation/failure-gate-reimplementation/piece-01/canonical-orchestration-reconciliation/installer-handoff.md",
+      "primaryDigest": "1e7f931adde89c1386527302bb08c528b1fd027e7dbe450907fba391c9c1b732",
+      "primaryBytes": 8691,
+      "immutableDeliveryExact": true,
+      "currentDigest": "1e7f931adde89c1386527302bb08c528b1fd027e7dbe450907fba391c9c1b732",
+      "currentBytes": 8691,
+      "currentEqualsPrimary": true
+    },
+    {
+      "path": "docs/validation/failure-gate-reimplementation/piece-01/canonical-orchestration-reconciliation/ledger.json",
+      "primaryDigest": "9027d4b01ad0526fada1c2e9936d5a533a52c194babc7dbebafd0f2a14a0991c",
+      "primaryBytes": 51848,
+      "immutableDeliveryExact": true,
+      "currentDigest": "9027d4b01ad0526fada1c2e9936d5a533a52c194babc7dbebafd0f2a14a0991c",
+      "currentBytes": 51848,
+      "currentEqualsPrimary": true
+    },
+    {
+      "path": "docs/validation/failure-gate-reimplementation/piece-01/canonical-orchestration-reconciliation/reconciliation.md",
+      "primaryDigest": "f267466889291de06c65505818ffd3909be9e98b7f258774d68ef5cf13c6493c",
+      "primaryBytes": 13684,
+      "immutableDeliveryExact": true,
+      "currentDigest": "f267466889291de06c65505818ffd3909be9e98b7f258774d68ef5cf13c6493c",
+      "currentBytes": 13684,
+      "currentEqualsPrimary": true
+    },
+    {
+      "path": "docs/validation/failure-gate-reimplementation/piece-01/canonical-orchestration-reconciliation/requirement-map.json",
+      "primaryDigest": "daf23dc5394354f8403d03f37da74cb43773b139a0868b0d6a432908401dccc1",
+      "primaryBytes": 918461,
+      "immutableDeliveryExact": true,
+      "currentDigest": "daf23dc5394354f8403d03f37da74cb43773b139a0868b0d6a432908401dccc1",
+      "currentBytes": 918461,
+      "currentEqualsPrimary": true
+    },
+    {
+      "path": "docs/validation/failure-gate-reimplementation/piece-01/canonical-orchestration-reconciliation/source-manifest.json",
+      "primaryDigest": "b5a91c65e26d004aa55a2bb26cbff8b05b42cd55f96481380777315b3764b5a9",
+      "primaryBytes": 483968,
+      "immutableDeliveryExact": true,
+      "currentDigest": "b5a91c65e26d004aa55a2bb26cbff8b05b42cd55f96481380777315b3764b5a9",
+      "currentBytes": 483968,
+      "currentEqualsPrimary": true
+    },
+    {
+      "path": "docs/validation/failure-gate-reimplementation/piece-01/policy-caller-inventory.md",
+      "primaryDigest": "0da10978bc84d4c2b1d9190148fdeb41ebb75ca20d20a93a67b6aefdbd114d76",
+      "primaryBytes": 11257,
+      "immutableDeliveryExact": true,
+      "currentDigest": "0da10978bc84d4c2b1d9190148fdeb41ebb75ca20d20a93a67b6aefdbd114d76",
+      "currentBytes": 11257,
+      "currentEqualsPrimary": true
+    },
+    {
+      "path": "docs/validation/failure-gate-reimplementation/piece-01/post-repair-independent-acceptance.md",
+      "primaryDigest": "a94e0173103141964c68e114e102c729b7c43c456b57438de563ad5c002e934f",
+      "primaryBytes": 32181,
+      "immutableDeliveryExact": true,
+      "currentDigest": "a94e0173103141964c68e114e102c729b7c43c456b57438de563ad5c002e934f",
+      "currentBytes": 32181,
+      "currentEqualsPrimary": true
+    },
+    {
+      "path": "docs/validation/failure-gate-test-format-approval.json",
+      "primaryDigest": "46b0a0728fee17611ae8555c68605116b9bc15bebcde7083cac5828813615498",
+      "primaryBytes": 981,
+      "immutableDeliveryExact": true,
+      "currentDigest": "46b0a0728fee17611ae8555c68605116b9bc15bebcde7083cac5828813615498",
+      "currentBytes": 981,
+      "currentEqualsPrimary": true
+    },
+    {
+      "path": "docs/validation/failure-gate-watchdog-evidence-approval.json",
+      "primaryDigest": "b50511cda2074b0a645db04c18b823464c601fbb981bfd43f7f7ebe313cd62a7",
+      "primaryBytes": 939,
+      "immutableDeliveryExact": true,
+      "currentDigest": "b50511cda2074b0a645db04c18b823464c601fbb981bfd43f7f7ebe313cd62a7",
+      "currentBytes": 939,
+      "currentEqualsPrimary": true
+    },
+    {
+      "path": "lib/api-client-react/package.json",
+      "primaryDigest": "ae70f97a12d1f7e7cbb291b5ffd1d6893f0d7a0ff7721a21e615d47bccfad789",
+      "primaryBytes": 265,
+      "immutableDeliveryExact": true,
+      "currentDigest": "ae70f97a12d1f7e7cbb291b5ffd1d6893f0d7a0ff7721a21e615d47bccfad789",
+      "currentBytes": 265,
+      "currentEqualsPrimary": true
+    },
+    {
+      "path": "lib/api-spec/orval.config.ts",
+      "primaryDigest": "8b108559ad9c8bda8907f3b93d02cb2477041d8d9cd4ad4dd3f3c7263d8f1791",
+      "primaryBytes": 3136,
+      "immutableDeliveryExact": true,
+      "currentDigest": "8b108559ad9c8bda8907f3b93d02cb2477041d8d9cd4ad4dd3f3c7263d8f1791",
+      "currentBytes": 3136,
+      "currentEqualsPrimary": true
+    },
+    {
+      "path": "lib/api-spec/package.json",
+      "primaryDigest": "33a2031c7ede5cad80222d8b58d9d979443a139f53a69366080479644c41ed38",
+      "primaryBytes": 218,
+      "immutableDeliveryExact": true,
+      "currentDigest": "33a2031c7ede5cad80222d8b58d9d979443a139f53a69366080479644c41ed38",
+      "currentBytes": 218,
+      "currentEqualsPrimary": true
+    },
+    {
+      "path": "lib/api-zod/package.json",
+      "primaryDigest": "b38ad6e01a0b2bee1c92ae3ca7fdf4489d43683550e91fbca189e0a57bca54d9",
+      "primaryBytes": 291,
+      "immutableDeliveryExact": true,
+      "currentDigest": "b38ad6e01a0b2bee1c92ae3ca7fdf4489d43683550e91fbca189e0a57bca54d9",
+      "currentBytes": 291,
+      "currentEqualsPrimary": true
+    },
+    {
+      "path": "lib/db/package.json",
+      "primaryDigest": "9c4e93f8f9f9fa57b581a4230c184d56a130a79ae36e377c2d4720edcbcbf15c",
+      "primaryBytes": 578,
+      "immutableDeliveryExact": true,
+      "currentDigest": "9c4e93f8f9f9fa57b581a4230c184d56a130a79ae36e377c2d4720edcbcbf15c",
+      "currentBytes": 578,
+      "currentEqualsPrimary": true
+    },
+    {
+      "path": "lib/integrations-openai-ai-server/package.json",
+      "primaryDigest": "413b5dfa691e70a477c9ca884c1b330f91ed8c003d4310548aee3c78218397da",
+      "primaryBytes": 438,
+      "immutableDeliveryExact": true,
+      "currentDigest": "413b5dfa691e70a477c9ca884c1b330f91ed8c003d4310548aee3c78218397da",
+      "currentBytes": 438,
+      "currentEqualsPrimary": true
+    },
+    {
+      "path": "lib/replit-auth-web/package.json",
+      "primaryDigest": "2ce51e7637d7f73a12c441e494675c6722366837e1a25fa4a156ea6043794b47",
+      "primaryBytes": 332,
+      "immutableDeliveryExact": true,
+      "currentDigest": "2ce51e7637d7f73a12c441e494675c6722366837e1a25fa4a156ea6043794b47",
+      "currentBytes": 332,
+      "currentEqualsPrimary": true
+    },
+    {
+      "path": "package.json",
+      "primaryDigest": "959946dcd0b7bb8139a72a66f189fd079443097c2e38825208a03b88baeabeed",
+      "primaryBytes": 1092,
+      "immutableDeliveryExact": true,
+      "currentDigest": "959946dcd0b7bb8139a72a66f189fd079443097c2e38825208a03b88baeabeed",
+      "currentBytes": 1092,
+      "currentEqualsPrimary": true
+    },
+    {
+      "path": "pnpm-workspace.yaml",
+      "primaryDigest": "eca3f132f1e94e1062b3c05d5b662cd00fea5d0d4f2c4ef61f6753711df233b5",
+      "primaryBytes": 6674,
+      "immutableDeliveryExact": true,
+      "currentDigest": "eca3f132f1e94e1062b3c05d5b662cd00fea5d0d4f2c4ef61f6753711df233b5",
+      "currentBytes": 6674,
+      "currentEqualsPrimary": true
+    },
+    {
+      "path": "replit.md",
+      "primaryDigest": "06fa5146701bc8d662ceefb62fbdc667793d3777a491c861be57e992f0ef773a",
+      "primaryBytes": 4867,
+      "immutableDeliveryExact": true,
+      "currentDigest": "06fa5146701bc8d662ceefb62fbdc667793d3777a491c861be57e992f0ef773a",
+      "currentBytes": 4867,
+      "currentEqualsPrimary": true
+    },
+    {
+      "path": "scripts/check-regression-guard.mjs",
+      "primaryDigest": "9e01ff9eaba4edfeac766dbe7e774ee252e09731818ffcc32db47c2fed0eee96",
+      "primaryBytes": 14432,
+      "immutableDeliveryExact": true,
+      "currentDigest": "9e01ff9eaba4edfeac766dbe7e774ee252e09731818ffcc32db47c2fed0eee96",
+      "currentBytes": 14432,
+      "currentEqualsPrimary": true
+    },
+    {
+      "path": "scripts/failure_gate/acceptance.py",
+      "primaryDigest": "e36f0c5c481d153cc630c459aeb6d2bd0b92a9375c7cf36af45e8eaec1d99d4a",
+      "primaryBytes": 2602,
+      "immutableDeliveryExact": true,
+      "currentDigest": "e36f0c5c481d153cc630c459aeb6d2bd0b92a9375c7cf36af45e8eaec1d99d4a",
+      "currentBytes": 2602,
+      "currentEqualsPrimary": true
+    },
+    {
+      "path": "scripts/failure_gate/bootstrap.py",
+      "primaryDigest": "d925b5d117ab60e4b7af546dd9feb27d3c47170d578682221bec44eb01e8d601",
+      "primaryBytes": 17819,
+      "immutableDeliveryExact": true,
+      "currentDigest": "d925b5d117ab60e4b7af546dd9feb27d3c47170d578682221bec44eb01e8d601",
+      "currentBytes": 17819,
+      "currentEqualsPrimary": true
+    },
+    {
+      "path": "scripts/failure_gate/cli.py",
+      "primaryDigest": "e39d601908afa7c09abf7c99a80025305b9339512a3c1253486ac4544d0e3219",
+      "primaryBytes": 3940,
+      "immutableDeliveryExact": true,
+      "currentDigest": "e39d601908afa7c09abf7c99a80025305b9339512a3c1253486ac4544d0e3219",
+      "currentBytes": 3940,
+      "currentEqualsPrimary": true
+    },
+    {
+      "path": "scripts/failure_gate/common.py",
+      "primaryDigest": "3b4c4ede196382f1dc07f935388a9a14a8ddc75fa32fc3e0f2e52d579e89ec9c",
+      "primaryBytes": 5882,
+      "immutableDeliveryExact": true,
+      "currentDigest": "3b4c4ede196382f1dc07f935388a9a14a8ddc75fa32fc3e0f2e52d579e89ec9c",
+      "currentBytes": 5882,
+      "currentEqualsPrimary": true
+    },
+    {
+      "path": "scripts/failure_gate/gate.py",
+      "primaryDigest": "1cb400f19f35a0df7a9792b549142cf8ce1bba9b4f1bce337fb85dc54746f259",
+      "primaryBytes": 44694,
+      "immutableDeliveryExact": true,
+      "currentDigest": "1cb400f19f35a0df7a9792b549142cf8ce1bba9b4f1bce337fb85dc54746f259",
+      "currentBytes": 44694,
+      "currentEqualsPrimary": true
+    },
+    {
+      "path": "scripts/failure_gate/handoff.py",
+      "primaryDigest": "d45f8119d8cc48cfe70d08bcd6ad597c804322b501120bb216b2fd126ca2406d",
+      "primaryBytes": 65256,
+      "immutableDeliveryExact": true,
+      "currentDigest": "d45f8119d8cc48cfe70d08bcd6ad597c804322b501120bb216b2fd126ca2406d",
+      "currentBytes": 65256,
+      "currentEqualsPrimary": true
+    },
+    {
+      "path": "scripts/failure_gate/register-test-bounds.mjs",
+      "primaryDigest": "894094258b8f416dc673f964a04a7d10e13d69e30720d805c076c2fd35b34143",
+      "primaryBytes": 552,
+      "immutableDeliveryExact": true,
+      "currentDigest": "894094258b8f416dc673f964a04a7d10e13d69e30720d805c076c2fd35b34143",
+      "currentBytes": 552,
+      "currentEqualsPrimary": true
+    },
+    {
+      "path": "scripts/failure_gate/run_codegen.py",
+      "primaryDigest": "6f08c909a2b7d4d005f07f242ab3c21680e85d0a93fd17325ed5b9b4fdfd5943",
+      "primaryBytes": 6653,
+      "immutableDeliveryExact": true,
+      "currentDigest": "6f08c909a2b7d4d005f07f242ab3c21680e85d0a93fd17325ed5b9b4fdfd5943",
+      "currentBytes": 6653,
+      "currentEqualsPrimary": true
+    },
+    {
+      "path": "scripts/failure_gate/run_pnpm.sh",
+      "primaryDigest": "3724b131c4943d2b1ff330a764eeaf56cde9ba7613313f85da6b939801d46a3d",
+      "primaryBytes": 533,
+      "immutableDeliveryExact": true,
+      "currentDigest": "3724b131c4943d2b1ff330a764eeaf56cde9ba7613313f85da6b939801d46a3d",
+      "currentBytes": 533,
+      "currentEqualsPrimary": true
+    },
+    {
+      "path": "scripts/failure_gate/run_writer.py",
+      "primaryDigest": "a70acaf3d3754c13ca02e356192f4ea4ed255ba789e6946d13c97660a051dd9c",
+      "primaryBytes": 6069,
+      "immutableDeliveryExact": true,
+      "currentDigest": "a70acaf3d3754c13ca02e356192f4ea4ed255ba789e6946d13c97660a051dd9c",
+      "currentBytes": 6069,
+      "currentEqualsPrimary": true
+    },
+    {
+      "path": "scripts/failure_gate/store.py",
+      "primaryDigest": "5439028213dea6d8350efe8f3a5e279c382bb18ab50357c279e5d9ce75dd1d9a",
+      "primaryBytes": 8885,
+      "immutableDeliveryExact": true,
+      "currentDigest": "5439028213dea6d8350efe8f3a5e279c382bb18ab50357c279e5d9ce75dd1d9a",
+      "currentBytes": 8885,
+      "currentEqualsPrimary": true
+    },
+    {
+      "path": "scripts/failure_gate/supervisor.py",
+      "primaryDigest": "b92f99fbc5a93ae921e5b620412a12f408bbb9480742fb3ae911ff5da665bf28",
+      "primaryBytes": 9156,
+      "immutableDeliveryExact": true,
+      "currentDigest": "b92f99fbc5a93ae921e5b620412a12f408bbb9480742fb3ae911ff5da665bf28",
+      "currentBytes": 9156,
+      "currentEqualsPrimary": true
+    },
+    {
+      "path": "scripts/failure_gate/test-bounds.mjs",
+      "primaryDigest": "010356b7c90eb0eca08a188650507c0e01301b14a8aa117a31ea7048bf5550c2",
+      "primaryBytes": 2540,
+      "immutableDeliveryExact": true,
+      "currentDigest": "010356b7c90eb0eca08a188650507c0e01301b14a8aa117a31ea7048bf5550c2",
+      "currentBytes": 2540,
+      "currentEqualsPrimary": true
+    },
+    {
+      "path": "scripts/failure_gate/tests.py",
+      "primaryDigest": "e16803cf052383c078735d4891b87e1aa7f31b59dfc4a55fc0d816761a2491f1",
+      "primaryBytes": 108664,
+      "immutableDeliveryExact": true,
+      "currentDigest": "e16803cf052383c078735d4891b87e1aa7f31b59dfc4a55fc0d816761a2491f1",
+      "currentBytes": 108664,
+      "currentEqualsPrimary": true
+    },
+    {
+      "path": "scripts/failure_gate/watchdog.py",
+      "primaryDigest": "1c4ce0dcf6fe6ad8d07f733582eb18b0eb5007c428164c2ace01f18ce118e974",
+      "primaryBytes": 9887,
+      "immutableDeliveryExact": true,
+      "currentDigest": "1c4ce0dcf6fe6ad8d07f733582eb18b0eb5007c428164c2ace01f18ce118e974",
+      "currentBytes": 9887,
+      "currentEqualsPrimary": true
+    },
+    {
+      "path": "scripts/package.json",
+      "primaryDigest": "4699bc7ea87558f3efbe3726180b41dd85311d3b47f4711e0663f565ee65a174",
+      "primaryBytes": 367,
+      "immutableDeliveryExact": true,
+      "currentDigest": "4699bc7ea87558f3efbe3726180b41dd85311d3b47f4711e0663f565ee65a174",
+      "currentBytes": 367,
+      "currentEqualsPrimary": true
+    },
+    {
+      "path": "scripts/post-merge.sh",
+      "primaryDigest": "fcab762be8addc1cff99ca3745b023103e807dde3d68914056c91d7a94579b25",
+      "primaryBytes": 151,
+      "immutableDeliveryExact": true,
+      "currentDigest": "fcab762be8addc1cff99ca3745b023103e807dde3d68914056c91d7a94579b25",
+      "currentBytes": 151,
+      "currentEqualsPrimary": true
+    },
+    {
+      "path": "scripts/test/failure-gate-reimplementation-source.test.mjs",
+      "primaryDigest": "28571bd45a362ea123a12af8e737b6ce50e95b9b72ce80a52e31ede836129f5c",
+      "primaryBytes": 41840,
+      "immutableDeliveryExact": true,
+      "currentDigest": "28571bd45a362ea123a12af8e737b6ce50e95b9b72ce80a52e31ede836129f5c",
+      "currentBytes": 41840,
+      "currentEqualsPrimary": true
+    },
+    {
+      "path": "tsconfig.json",
+      "primaryDigest": "df948da56e771a91ec9ac2df98ef978cbdcfa8ae0229d7616af8af14a05b580c",
+      "primaryBytes": 352,
+      "immutableDeliveryExact": true,
+      "currentDigest": "df948da56e771a91ec9ac2df98ef978cbdcfa8ae0229d7616af8af14a05b580c",
+      "currentBytes": 352,
+      "currentEqualsPrimary": true
+    },
+    {
+      "path": "tsconfig.base.json",
+      "primaryDigest": "2dfaa6f6168f618e0e6deff048c17e4f5f73d59325bd935d471905ae6773585c",
+      "primaryBytes": 692,
+      "immutableDeliveryExact": true,
+      "currentDigest": "2dfaa6f6168f618e0e6deff048c17e4f5f73d59325bd935d471905ae6773585c",
+      "currentBytes": 692,
+      "currentEqualsPrimary": true
+    },
+    {
+      "path": "scripts/tsconfig.json",
+      "primaryDigest": "636dea76ed898c62e56d6657ed97bb3edc85feb0ea8256b5198849d5c6cf462a",
+      "primaryBytes": 157,
+      "immutableDeliveryExact": true,
+      "currentDigest": "636dea76ed898c62e56d6657ed97bb3edc85feb0ea8256b5198849d5c6cf462a",
+      "currentBytes": 157,
+      "currentEqualsPrimary": true
+    },
+    {
+      "path": "artifacts/api-server/tsconfig.json",
+      "primaryDigest": "0b4d8606d69440a7298ecc4d013c7fb452d33b5910ebd52eb2c8cfd5382c486d",
+      "primaryBytes": 404,
+      "immutableDeliveryExact": true,
+      "currentDigest": "0b4d8606d69440a7298ecc4d013c7fb452d33b5910ebd52eb2c8cfd5382c486d",
+      "currentBytes": 404,
+      "currentEqualsPrimary": true
+    },
+    {
+      "path": "artifacts/skills-workbench/tsconfig.json",
+      "primaryDigest": "90b6e41e1a69bac786aeee2674b58d7fd99756d5f3d10c62cf7ce3a4f7e81064",
+      "primaryBytes": 587,
+      "immutableDeliveryExact": true,
+      "currentDigest": "90b6e41e1a69bac786aeee2674b58d7fd99756d5f3d10c62cf7ce3a4f7e81064",
+      "currentBytes": 587,
+      "currentEqualsPrimary": true
+    },
+    {
+      "path": "artifacts/skills-workbench/vite.config.ts",
+      "primaryDigest": "be796e15e159f9a40e3cdf30a8a660093354a0e327a0e3bd89f55f2a4f124bd9",
+      "primaryBytes": 1825,
+      "immutableDeliveryExact": true,
+      "currentDigest": "be796e15e159f9a40e3cdf30a8a660093354a0e327a0e3bd89f55f2a4f124bd9",
+      "currentBytes": 1825,
+      "currentEqualsPrimary": true
+    },
+    {
+      "path": "artifacts/skills-workbench/vitest.config.ts",
+      "primaryDigest": "06a5fe5847f8c47167a72a8a4b38a563c12d1d9bad714157cbca1bf1dd5c24fd",
+      "primaryBytes": 434,
+      "immutableDeliveryExact": true,
+      "currentDigest": "06a5fe5847f8c47167a72a8a4b38a563c12d1d9bad714157cbca1bf1dd5c24fd",
+      "currentBytes": 434,
+      "currentEqualsPrimary": true
+    },
+    {
+      "path": "artifacts/mockup-sandbox/vite.config.ts",
+      "primaryDigest": "9f4c336d4cb10b99e276456b63599c2b2e0be2c5c417d8cad271bf9d8b2f8832",
+      "primaryBytes": 1636,
+      "immutableDeliveryExact": true,
+      "currentDigest": "9f4c336d4cb10b99e276456b63599c2b2e0be2c5c417d8cad271bf9d8b2f8832",
+      "currentBytes": 1636,
+      "currentEqualsPrimary": true
+    },
+    {
+      "path": "artifacts/mockup-sandbox/tsconfig.json",
+      "primaryDigest": "bd0a1d0c1afa46c590350664a29d7848f6ccb91cfbd76426c40798437369fbf0",
+      "primaryBytes": 513,
+      "immutableDeliveryExact": true,
+      "currentDigest": "bd0a1d0c1afa46c590350664a29d7848f6ccb91cfbd76426c40798437369fbf0",
+      "currentBytes": 513,
+      "currentEqualsPrimary": true
+    },
+    {
+      "path": "scripts/failure-gate-bootstrap.py",
+      "primaryDigest": "821027f96ed66408a716d66676a6b1ea2626b3a42a6813bd228f28e44f64e030",
+      "primaryBytes": 11490,
+      "immutableDeliveryExact": true,
+      "currentDigest": "821027f96ed66408a716d66676a6b1ea2626b3a42a6813bd228f28e44f64e030",
+      "currentBytes": 11490,
+      "currentEqualsPrimary": true
+    },
+    {
+      "path": "lib/db/drizzle.config.ts",
+      "primaryDigest": "57862221556f24a1accd28b283876930c403ad7c86b79d87cfb5c9c200ba6258",
+      "primaryBytes": 352,
+      "immutableDeliveryExact": true,
+      "currentDigest": "57862221556f24a1accd28b283876930c403ad7c86b79d87cfb5c9c200ba6258",
+      "currentBytes": 352,
+      "currentEqualsPrimary": true
+    },
+    {
+      "path": "artifacts/api-server/build.mjs",
+      "primaryDigest": "a268757bc319f2ccaf2f2661d6616ea9cab3c8d8bc45b46b0ebfdb2bc6180267",
+      "primaryBytes": 3455,
+      "immutableDeliveryExact": true,
+      "currentDigest": "a268757bc319f2ccaf2f2661d6616ea9cab3c8d8bc45b46b0ebfdb2bc6180267",
+      "currentBytes": 3455,
+      "currentEqualsPrimary": true
+    }
+  ],
+  "primaryDeliveryVector": [
+    {
+      "path": ".agents/skills/failure-gate-core/SKILL.md",
+      "primaryDigest": "712559320ce2234d6c7954ca12dca173e618089becf83901f9d15cd572c2aac4",
+      "primaryBytes": 29077,
+      "immutableDeliveryExact": true,
+      "currentDigest": "712559320ce2234d6c7954ca12dca173e618089becf83901f9d15cd572c2aac4",
+      "currentBytes": 29077,
+      "currentEqualsPrimary": true
+    },
+    {
+      "path": ".agents/skills/paired-task-orchestration/SKILL.md",
+      "primaryDigest": "4969e8a40b2db21c1e2309e55158b682b81f4269fdae62b6d23e1cb86bb8cd0f",
+      "primaryBytes": 21651,
+      "immutableDeliveryExact": true,
+      "currentDigest": "4969e8a40b2db21c1e2309e55158b682b81f4269fdae62b6d23e1cb86bb8cd0f",
+      "currentBytes": 21651,
+      "currentEqualsPrimary": true
+    },
+    {
+      "path": ".agents/skills/paired-task-orchestration/references/acceptance-and-confirmation.md",
+      "primaryDigest": "802e160b21502b08eafeffd98bd97c713cf587ca8f058a57cc8e96324bf5c415",
+      "primaryBytes": 10666,
+      "immutableDeliveryExact": true,
+      "currentDigest": "802e160b21502b08eafeffd98bd97c713cf587ca8f058a57cc8e96324bf5c415",
+      "currentBytes": 10666,
+      "currentEqualsPrimary": true
+    },
+    {
+      "path": ".agents/skills/paired-task-orchestration/references/host-hook-contract.md",
+      "primaryDigest": "bfd9cce8553cb1a6a67dbee60b265e2ad4e01a3227050ff261b8d4b39ade3185",
+      "primaryBytes": 10464,
+      "immutableDeliveryExact": true,
+      "currentDigest": "bfd9cce8553cb1a6a67dbee60b265e2ad4e01a3227050ff261b8d4b39ade3185",
+      "currentBytes": 10464,
+      "currentEqualsPrimary": true
+    },
+    {
+      "path": ".agents/skills/paired-task-orchestration/references/series-state-and-handoff.md",
+      "primaryDigest": "90a7e8357bdb3dec3a47015336fdc3ae128422f426563c55f559a927d812e4c6",
+      "primaryBytes": 12644,
+      "immutableDeliveryExact": true,
+      "currentDigest": "90a7e8357bdb3dec3a47015336fdc3ae128422f426563c55f559a927d812e4c6",
+      "currentBytes": 12644,
+      "currentEqualsPrimary": true
+    },
+    {
+      "path": ".agents/skills/regression-guard/SKILL.md",
+      "primaryDigest": "99b8edc59eeac835656b1098402d18b53525163fd763e18f832c6ebda2f91285",
+      "primaryBytes": 20467,
+      "immutableDeliveryExact": true,
+      "currentDigest": "99b8edc59eeac835656b1098402d18b53525163fd763e18f832c6ebda2f91285",
+      "currentBytes": 20467,
+      "currentEqualsPrimary": true
+    },
+    {
+      "path": ".agents/skills/skill-application-router/CHANGELOG.md",
+      "primaryDigest": "5fdc24c93ff3db13866f6d80e37df10f780be4fa292b5476e4818cf1e6885b51",
+      "primaryBytes": 1725,
+      "immutableDeliveryExact": true,
+      "currentDigest": "5fdc24c93ff3db13866f6d80e37df10f780be4fa292b5476e4818cf1e6885b51",
+      "currentBytes": 1725,
+      "currentEqualsPrimary": true
+    },
+    {
+      "path": ".agents/skills/skill-application-router/README.md",
+      "primaryDigest": "873ea815bfbd1d0f88834e0e2c6a5b66b69d39bc21681f21d4bfa51bb1da6a12",
+      "primaryBytes": 4954,
+      "immutableDeliveryExact": true,
+      "currentDigest": "873ea815bfbd1d0f88834e0e2c6a5b66b69d39bc21681f21d4bfa51bb1da6a12",
+      "currentBytes": 4954,
+      "currentEqualsPrimary": true
+    },
+    {
+      "path": ".agents/skills/skill-application-router/SKILL.md",
+      "primaryDigest": "49e3db86b0f5b8c7efba871d7404c40336cb3caf544427a429065b1088f6586f",
+      "primaryBytes": 23381,
+      "immutableDeliveryExact": true,
+      "currentDigest": "49e3db86b0f5b8c7efba871d7404c40336cb3caf544427a429065b1088f6586f",
+      "currentBytes": 23381,
+      "currentEqualsPrimary": true
+    },
+    {
+      "path": ".agents/skills/skill-application-router/references/custom-skill-command-manifest.json",
+      "primaryDigest": "4b143695c17095a9321e024b540ebb0459088cb6851507e83a9322ae72d3644c",
+      "primaryBytes": 2164,
+      "immutableDeliveryExact": true,
+      "currentDigest": "4b143695c17095a9321e024b540ebb0459088cb6851507e83a9322ae72d3644c",
+      "currentBytes": 2164,
+      "currentEqualsPrimary": true
+    },
+    {
+      "path": ".agents/skills/skill-application-router/references/custom-skill-commands.md",
+      "primaryDigest": "b65b8d5ff288b289fc7ab0ca2d11cc9bd45ae7a0cc6d22045d73016208260bd2",
+      "primaryBytes": 23452,
+      "immutableDeliveryExact": true,
+      "currentDigest": "b65b8d5ff288b289fc7ab0ca2d11cc9bd45ae7a0cc6d22045d73016208260bd2",
+      "currentBytes": 23452,
+      "currentEqualsPrimary": true
+    },
+    {
+      "path": ".agents/skills/skill-application-router/references/delivery-reconciliation.md",
+      "primaryDigest": "fd908bd54a3d2db4d25cc6a3f2e6fbdfece0e9276a28e02db48d5dcfdfa3f3ca",
+      "primaryBytes": 11454,
+      "immutableDeliveryExact": true,
+      "currentDigest": "fd908bd54a3d2db4d25cc6a3f2e6fbdfece0e9276a28e02db48d5dcfdfa3f3ca",
+      "currentBytes": 11454,
+      "currentEqualsPrimary": true
+    },
+    {
+      "path": ".agents/skills/skill-application-router/references/handoff-binding-and-recovery.md",
+      "primaryDigest": "7e95d74645e0c1184b2ae24488ffd5936237fb6fc1d9596734a3e57bb1fe0ff5",
+      "primaryBytes": 13829,
+      "immutableDeliveryExact": true,
+      "currentDigest": "7e95d74645e0c1184b2ae24488ffd5936237fb6fc1d9596734a3e57bb1fe0ff5",
+      "currentBytes": 13829,
+      "currentEqualsPrimary": true
+    },
+    {
+      "path": ".agents/skills/skill-application-router/references/installation-verification-plan.md",
+      "primaryDigest": "99bc98079967ed47f8f524c187b9823fc99dddca55d4b61a9220dcbb5b3f8cb9",
+      "primaryBytes": 23323,
+      "immutableDeliveryExact": true,
+      "currentDigest": "99bc98079967ed47f8f524c187b9823fc99dddca55d4b61a9220dcbb5b3f8cb9",
+      "currentBytes": 23323,
+      "currentEqualsPrimary": true
+    },
+    {
+      "path": ".agents/skills/skill-application-router/references/router-task-handoff-acceptance.md",
+      "primaryDigest": "811bc5201d5067a4dc09d74c73880c4798f3407d7955182a923c95b3b897c849",
+      "primaryBytes": 16089,
+      "immutableDeliveryExact": true,
+      "currentDigest": "811bc5201d5067a4dc09d74c73880c4798f3407d7955182a923c95b3b897c849",
+      "currentBytes": 16089,
+      "currentEqualsPrimary": true
+    },
+    {
+      "path": ".agents/skills/skill-install-confirmation/SKILL.md",
+      "primaryDigest": "a613efe2bea3476b8770b665dd9f0b0b440a320f5aae627a79a815ea6cf6b82a",
+      "primaryBytes": 15816,
+      "immutableDeliveryExact": true,
+      "currentDigest": "a613efe2bea3476b8770b665dd9f0b0b440a320f5aae627a79a815ea6cf6b82a",
+      "currentBytes": 15816,
+      "currentEqualsPrimary": true
+    },
+    {
+      "path": ".replit",
+      "primaryDigest": "5b7e1b668f20ccbb1fb44189d3a4fe146d9ac5a84c05b7571fe5e6d8fbc40528",
+      "primaryBytes": 376,
+      "immutableDeliveryExact": true,
+      "currentDigest": "5b7e1b668f20ccbb1fb44189d3a4fe146d9ac5a84c05b7571fe5e6d8fbc40528",
+      "currentBytes": 376,
+      "currentEqualsPrimary": true
+    },
+    {
+      "path": "artifacts/api-server/build.mjs",
+      "primaryDigest": "a268757bc319f2ccaf2f2661d6616ea9cab3c8d8bc45b46b0ebfdb2bc6180267",
+      "primaryBytes": 3455,
+      "immutableDeliveryExact": true,
+      "currentDigest": "a268757bc319f2ccaf2f2661d6616ea9cab3c8d8bc45b46b0ebfdb2bc6180267",
+      "currentBytes": 3455,
+      "currentEqualsPrimary": true
+    },
+    {
+      "path": "artifacts/api-server/package.json",
+      "primaryDigest": "10d3435e9baa3063c001eb0c99bb892d5f7f4703bdf983b84b1b5a3e5b2cb1dc",
+      "primaryBytes": 1303,
+      "immutableDeliveryExact": true,
+      "currentDigest": "10d3435e9baa3063c001eb0c99bb892d5f7f4703bdf983b84b1b5a3e5b2cb1dc",
+      "currentBytes": 1303,
+      "currentEqualsPrimary": true
+    },
+    {
+      "path": "artifacts/api-server/test/run-tests.mjs",
+      "primaryDigest": "fcefd64cbdf28cfb70790d1c15ecdaeaf50b27765036b6315a3e864bb1c81fed",
+      "primaryBytes": 1551,
+      "immutableDeliveryExact": true,
+      "currentDigest": "fcefd64cbdf28cfb70790d1c15ecdaeaf50b27765036b6315a3e864bb1c81fed",
+      "currentBytes": 1551,
+      "currentEqualsPrimary": true
+    },
+    {
+      "path": "artifacts/api-server/tsconfig.json",
+      "primaryDigest": "0b4d8606d69440a7298ecc4d013c7fb452d33b5910ebd52eb2c8cfd5382c486d",
+      "primaryBytes": 404,
+      "immutableDeliveryExact": true,
+      "currentDigest": "0b4d8606d69440a7298ecc4d013c7fb452d33b5910ebd52eb2c8cfd5382c486d",
+      "currentBytes": 404,
+      "currentEqualsPrimary": true
+    },
+    {
+      "path": "artifacts/mockup-sandbox/package.json",
+      "primaryDigest": "6d7a4e524d6459da8287ea95386be8112814a015a0b58ed34a232e72963180b5",
+      "primaryBytes": 2626,
+      "immutableDeliveryExact": true,
+      "currentDigest": "6d7a4e524d6459da8287ea95386be8112814a015a0b58ed34a232e72963180b5",
+      "currentBytes": 2626,
+      "currentEqualsPrimary": true
+    },
+    {
+      "path": "artifacts/mockup-sandbox/tsconfig.json",
+      "primaryDigest": "bd0a1d0c1afa46c590350664a29d7848f6ccb91cfbd76426c40798437369fbf0",
+      "primaryBytes": 513,
+      "immutableDeliveryExact": true,
+      "currentDigest": "bd0a1d0c1afa46c590350664a29d7848f6ccb91cfbd76426c40798437369fbf0",
+      "currentBytes": 513,
+      "currentEqualsPrimary": true
+    },
+    {
+      "path": "artifacts/mockup-sandbox/vite.config.ts",
+      "primaryDigest": "9f4c336d4cb10b99e276456b63599c2b2e0be2c5c417d8cad271bf9d8b2f8832",
+      "primaryBytes": 1636,
+      "immutableDeliveryExact": true,
+      "currentDigest": "9f4c336d4cb10b99e276456b63599c2b2e0be2c5c417d8cad271bf9d8b2f8832",
+      "currentBytes": 1636,
+      "currentEqualsPrimary": true
+    },
+    {
+      "path": "artifacts/skills-workbench/package.json",
+      "primaryDigest": "0627bf53216ce8f113175d6c7371d14a85d43e85fa1c86744cebcc4766c3db84",
+      "primaryBytes": 3276,
+      "immutableDeliveryExact": true,
+      "currentDigest": "0627bf53216ce8f113175d6c7371d14a85d43e85fa1c86744cebcc4766c3db84",
+      "currentBytes": 3276,
+      "currentEqualsPrimary": true
+    },
+    {
+      "path": "artifacts/skills-workbench/tsconfig.json",
+      "primaryDigest": "90b6e41e1a69bac786aeee2674b58d7fd99756d5f3d10c62cf7ce3a4f7e81064",
+      "primaryBytes": 587,
+      "immutableDeliveryExact": true,
+      "currentDigest": "90b6e41e1a69bac786aeee2674b58d7fd99756d5f3d10c62cf7ce3a4f7e81064",
+      "currentBytes": 587,
+      "currentEqualsPrimary": true
+    },
+    {
+      "path": "artifacts/skills-workbench/vite.config.ts",
+      "primaryDigest": "be796e15e159f9a40e3cdf30a8a660093354a0e327a0e3bd89f55f2a4f124bd9",
+      "primaryBytes": 1825,
+      "immutableDeliveryExact": true,
+      "currentDigest": "be796e15e159f9a40e3cdf30a8a660093354a0e327a0e3bd89f55f2a4f124bd9",
+      "currentBytes": 1825,
+      "currentEqualsPrimary": true
+    },
+    {
+      "path": "artifacts/skills-workbench/vitest.config.ts",
+      "primaryDigest": "06a5fe5847f8c47167a72a8a4b38a563c12d1d9bad714157cbca1bf1dd5c24fd",
+      "primaryBytes": 434,
+      "immutableDeliveryExact": true,
+      "currentDigest": "06a5fe5847f8c47167a72a8a4b38a563c12d1d9bad714157cbca1bf1dd5c24fd",
+      "currentBytes": 434,
+      "currentEqualsPrimary": true
+    },
+    {
+      "path": "attached_assets/failure-gate-core6-plan_1791743092107.zip",
+      "primaryDigest": "70a111ef48b0b590b10f0c7d178fd20bceeed35d5665dc154bdcea56f662773a",
+      "primaryBytes": 99520,
+      "immutableDeliveryExact": true,
+      "currentDigest": "70a111ef48b0b590b10f0c7d178fd20bceeed35d5665dc154bdcea56f662773a",
+      "currentBytes": 99520,
+      "currentEqualsPrimary": true
+    },
+    {
+      "path": "docs/validation/failure-gate-bootstrap-approval.json",
+      "primaryDigest": "31f7c78a9611b709d4ae2fbcea4d873b639183df5fa8e07e429eec916ba7adcf",
+      "primaryBytes": 7962,
+      "immutableDeliveryExact": true,
+      "currentDigest": "31f7c78a9611b709d4ae2fbcea4d873b639183df5fa8e07e429eec916ba7adcf",
+      "currentBytes": 7962,
+      "currentEqualsPrimary": true
+    },
+    {
+      "path": "docs/validation/failure-gate-completion-observation-approval.json",
+      "primaryDigest": "b0a59cdd2c8e0927c46d5fa828bfe852af50699fac54805a0d259da03401b656",
+      "primaryBytes": 866,
+      "immutableDeliveryExact": true,
+      "currentDigest": "b0a59cdd2c8e0927c46d5fa828bfe852af50699fac54805a0d259da03401b656",
+      "currentBytes": 866,
+      "currentEqualsPrimary": true
+    },
+    {
+      "path": "docs/validation/failure-gate-control-pipe-approval.json",
+      "primaryDigest": "0115df5c8a17ec390483613d29c9c7e84c44ca9503eb61496ebeeac58a9c4a13",
+      "primaryBytes": 709,
+      "immutableDeliveryExact": true,
+      "currentDigest": "0115df5c8a17ec390483613d29c9c7e84c44ca9503eb61496ebeeac58a9c4a13",
+      "currentBytes": 709,
+      "currentEqualsPrimary": true
+    },
+    {
+      "path": "docs/validation/failure-gate-core-migration/README.md",
+      "primaryDigest": "f13e2d0c3edc4265825e9fe23e85d1a1632325c2be85011ab73812cf585585b3",
+      "primaryBytes": 10163,
+      "immutableDeliveryExact": true,
+      "currentDigest": "f13e2d0c3edc4265825e9fe23e85d1a1632325c2be85011ab73812cf585585b3",
+      "currentBytes": 10163,
+      "currentEqualsPrimary": true
+    },
+    {
+      "path": "docs/validation/failure-gate-core-migration/archive-members.json",
+      "primaryDigest": "fb6c2a01064101ecbff44799a5b4d004254b68249e37666e6c7f1e96ea158686",
+      "primaryBytes": 102175,
+      "immutableDeliveryExact": true,
+      "currentDigest": "fb6c2a01064101ecbff44799a5b4d004254b68249e37666e6c7f1e96ea158686",
+      "currentBytes": 102175,
+      "currentEqualsPrimary": true
+    },
+    {
+      "path": "docs/validation/failure-gate-core-migration/components-01.json",
+      "primaryDigest": "95a1d06302b49b8517f14e9494244787d8f7118ae2ab00d5b616a3610a927dee",
+      "primaryBytes": 46147,
+      "immutableDeliveryExact": true,
+      "currentDigest": "95a1d06302b49b8517f14e9494244787d8f7118ae2ab00d5b616a3610a927dee",
+      "currentBytes": 46147,
+      "currentEqualsPrimary": true
+    },
+    {
+      "path": "docs/validation/failure-gate-core-migration/components-02.json",
+      "primaryDigest": "5425d90c5113c39092d3422ec03fc93ff0a558c456f8ca55357607ac862441b3",
+      "primaryBytes": 51872,
+      "immutableDeliveryExact": true,
+      "currentDigest": "5425d90c5113c39092d3422ec03fc93ff0a558c456f8ca55357607ac862441b3",
+      "currentBytes": 51872,
+      "currentEqualsPrimary": true
+    },
+    {
+      "path": "docs/validation/failure-gate-core-migration/components-03.json",
+      "primaryDigest": "158f629e7f6c4c214715de7910011aa2a7b1744fc775fcecca10b2a6212e9327",
+      "primaryBytes": 51099,
+      "immutableDeliveryExact": true,
+      "currentDigest": "158f629e7f6c4c214715de7910011aa2a7b1744fc775fcecca10b2a6212e9327",
+      "currentBytes": 51099,
+      "currentEqualsPrimary": true
+    },
+    {
+      "path": "docs/validation/failure-gate-core-migration/components-04.json",
+      "primaryDigest": "137879f2ec0e0b246818627fe106c18a7393bd3688a9106fc4013f5a0e819070",
+      "primaryBytes": 50750,
+      "immutableDeliveryExact": true,
+      "currentDigest": "137879f2ec0e0b246818627fe106c18a7393bd3688a9106fc4013f5a0e819070",
+      "currentBytes": 50750,
+      "currentEqualsPrimary": true
+    },
+    {
+      "path": "docs/validation/failure-gate-core-migration/components-05.json",
+      "primaryDigest": "612a39e49b3ac78c43bdc86017dfb66a060d515d0b13d12179f7507be41be865",
+      "primaryBytes": 47309,
+      "immutableDeliveryExact": true,
+      "currentDigest": "612a39e49b3ac78c43bdc86017dfb66a060d515d0b13d12179f7507be41be865",
+      "currentBytes": 47309,
+      "currentEqualsPrimary": true
+    },
+    {
+      "path": "docs/validation/failure-gate-core-migration/components-06.json",
+      "primaryDigest": "9b6eae88b064adf01eb724371114f2c9cb3c33355933a96b0b314e60e2707e40",
+      "primaryBytes": 22996,
+      "immutableDeliveryExact": true,
+      "currentDigest": "9b6eae88b064adf01eb724371114f2c9cb3c33355933a96b0b314e60e2707e40",
+      "currentBytes": 22996,
+      "currentEqualsPrimary": true
+    },
+    {
+      "path": "docs/validation/failure-gate-core-migration/inputs/confirm-failure-gate-core-v1.md.txt",
+      "primaryDigest": "66406b1a386327c999384d91fdfdd0c851f9471578fb8d77eb5acf5c8517abab",
+      "primaryBytes": 6164,
+      "immutableDeliveryExact": true,
+      "currentDigest": "66406b1a386327c999384d91fdfdd0c851f9471578fb8d77eb5acf5c8517abab",
+      "currentBytes": 6164,
+      "currentEqualsPrimary": true
+    },
+    {
+      "path": "docs/validation/failure-gate-core-migration/inputs/failure-gate-core6/complete-six-pair-plan.md.txt",
+      "primaryDigest": "57a7b13cc19a5ae6d67c3f5b554ddc36bc998d0a12aad3ac733da8aee23e9199",
+      "primaryBytes": 195160,
+      "immutableDeliveryExact": true,
+      "currentDigest": "57a7b13cc19a5ae6d67c3f5b554ddc36bc998d0a12aad3ac733da8aee23e9199",
+      "currentBytes": 195160,
+      "currentEqualsPrimary": true
+    },
+    {
+      "path": "docs/validation/failure-gate-core-migration/inputs/failure-gate-core6/installation-plan.md.txt",
+      "primaryDigest": "7b0f3791e528e6533f8a7a7843a49f9e7a98b6608663d955d3ec5cdba0b7faa3",
+      "primaryBytes": 18451,
+      "immutableDeliveryExact": true,
+      "currentDigest": "7b0f3791e528e6533f8a7a7843a49f9e7a98b6608663d955d3ec5cdba0b7faa3",
+      "currentBytes": 18451,
+      "currentEqualsPrimary": true
+    },
+    {
+      "path": "docs/validation/failure-gate-core-migration/inputs/failure-gate-core6/source-readback.txt",
+      "primaryDigest": "16c36fe2f6e285688f5e611998365ad42d01fceca6b0242e4db8dc3b034ef07b",
+      "primaryBytes": 1804,
+      "immutableDeliveryExact": true,
+      "currentDigest": "16c36fe2f6e285688f5e611998365ad42d01fceca6b0242e4db8dc3b034ef07b",
+      "currentBytes": 1804,
+      "currentEqualsPrimary": true
+    },
+    {
+      "path": "docs/validation/failure-gate-core-migration/inputs/failure-gate-core6/tasks/core6-01-i.md.txt",
+      "primaryDigest": "677cf2eae7ce0a2724177ab3bdb616702465886b620a8449ac028cf0437467d1",
+      "primaryBytes": 12894,
+      "immutableDeliveryExact": true,
+      "currentDigest": "677cf2eae7ce0a2724177ab3bdb616702465886b620a8449ac028cf0437467d1",
+      "currentBytes": 12894,
+      "currentEqualsPrimary": true
+    },
+    {
+      "path": "docs/validation/failure-gate-core-migration/inputs/failure-gate-core6/tasks/core6-01-v.md.txt",
+      "primaryDigest": "d29dd35c18f74112adf2e33bafa7956e845a5b39756e30ff507badba9dbd3e09",
+      "primaryBytes": 14817,
+      "immutableDeliveryExact": true,
+      "currentDigest": "d29dd35c18f74112adf2e33bafa7956e845a5b39756e30ff507badba9dbd3e09",
+      "currentBytes": 14817,
+      "currentEqualsPrimary": true
+    },
+    {
+      "path": "docs/validation/failure-gate-core-migration/inputs/failure-gate-core6/tasks/core6-02-i.md.txt",
+      "primaryDigest": "c2b1cf656a66e894b2763419467a2bf22a94d976ebe3a6efe1d24e4d5ba43f0d",
+      "primaryBytes": 13416,
+      "immutableDeliveryExact": true,
+      "currentDigest": "c2b1cf656a66e894b2763419467a2bf22a94d976ebe3a6efe1d24e4d5ba43f0d",
+      "currentBytes": 13416,
+      "currentEqualsPrimary": true
+    },
+    {
+      "path": "docs/validation/failure-gate-core-migration/inputs/failure-gate-core6/tasks/core6-02-v.md.txt",
+      "primaryDigest": "8da3f67f15f82adbc9566f026728ddf34038b386334305ce803dcac3fc0e7336",
+      "primaryBytes": 15369,
+      "immutableDeliveryExact": true,
+      "currentDigest": "8da3f67f15f82adbc9566f026728ddf34038b386334305ce803dcac3fc0e7336",
+      "currentBytes": 15369,
+      "currentEqualsPrimary": true
+    },
+    {
+      "path": "docs/validation/failure-gate-core-migration/inputs/failure-gate-core6/tasks/core6-03-i.md.txt",
+      "primaryDigest": "b2ab34ee15b5976ceffe6a69e47877b377447e58637362e40fdb27a8fff5a7a8",
+      "primaryBytes": 13514,
+      "immutableDeliveryExact": true,
+      "currentDigest": "b2ab34ee15b5976ceffe6a69e47877b377447e58637362e40fdb27a8fff5a7a8",
+      "currentBytes": 13514,
+      "currentEqualsPrimary": true
+    },
+    {
+      "path": "docs/validation/failure-gate-core-migration/inputs/failure-gate-core6/tasks/core6-03-v.md.txt",
+      "primaryDigest": "36f98ad4745958b9108a5e4cde768c699c744da7958edd18d411a5f6e84be716",
+      "primaryBytes": 15467,
+      "immutableDeliveryExact": true,
+      "currentDigest": "36f98ad4745958b9108a5e4cde768c699c744da7958edd18d411a5f6e84be716",
+      "currentBytes": 15467,
+      "currentEqualsPrimary": true
+    },
+    {
+      "path": "docs/validation/failure-gate-core-migration/inputs/failure-gate-core6/tasks/core6-04-i.md.txt",
+      "primaryDigest": "a61cfc4f98030ada755bb0438bb4e7a3f31b61431b0cb3ed42ac9d824ff20190",
+      "primaryBytes": 14041,
+      "immutableDeliveryExact": true,
+      "currentDigest": "a61cfc4f98030ada755bb0438bb4e7a3f31b61431b0cb3ed42ac9d824ff20190",
+      "currentBytes": 14041,
+      "currentEqualsPrimary": true
+    },
+    {
+      "path": "docs/validation/failure-gate-core-migration/inputs/failure-gate-core6/tasks/core6-04-v.md.txt",
+      "primaryDigest": "7e2729c23d57b61bc1636d75d7f4d908b605e89d5fbbfbf9757545ea7eaede4e",
+      "primaryBytes": 15994,
+      "immutableDeliveryExact": true,
+      "currentDigest": "7e2729c23d57b61bc1636d75d7f4d908b605e89d5fbbfbf9757545ea7eaede4e",
+      "currentBytes": 15994,
+      "currentEqualsPrimary": true
+    },
+    {
+      "path": "docs/validation/failure-gate-core-migration/inputs/failure-gate-core6/tasks/core6-05-i.md.txt",
+      "primaryDigest": "ecf3daa7abce56196c5cab0fd6d455f40c7a4bb8c19842ed9ebee98a2d4fc0b8",
+      "primaryBytes": 14030,
+      "immutableDeliveryExact": true,
+      "currentDigest": "ecf3daa7abce56196c5cab0fd6d455f40c7a4bb8c19842ed9ebee98a2d4fc0b8",
+      "currentBytes": 14030,
+      "currentEqualsPrimary": true
+    },
+    {
+      "path": "docs/validation/failure-gate-core-migration/inputs/failure-gate-core6/tasks/core6-05-v.md.txt",
+      "primaryDigest": "20357d190350bd0400af6113055403721209a66b43ef5de8ccb563bb6721e073",
+      "primaryBytes": 15983,
+      "immutableDeliveryExact": true,
+      "currentDigest": "20357d190350bd0400af6113055403721209a66b43ef5de8ccb563bb6721e073",
+      "currentBytes": 15983,
+      "currentEqualsPrimary": true
+    },
+    {
+      "path": "docs/validation/failure-gate-core-migration/inputs/failure-gate-core6/tasks/core6-06-i.md.txt",
+      "primaryDigest": "d32b471b7449860b0ad2f5002e3a89df64461170a13a364f265178c40d70248c",
+      "primaryBytes": 14071,
+      "immutableDeliveryExact": true,
+      "currentDigest": "d32b471b7449860b0ad2f5002e3a89df64461170a13a364f265178c40d70248c",
+      "currentBytes": 14071,
+      "currentEqualsPrimary": true
+    },
+    {
+      "path": "docs/validation/failure-gate-core-migration/inputs/failure-gate-core6/tasks/core6-06-v.md.txt",
+      "primaryDigest": "4f34c15df53d5f40d8353e9d64c455ff76405cf080e509b4bbd4e86214a816b1",
+      "primaryBytes": 16988,
+      "immutableDeliveryExact": true,
+      "currentDigest": "4f34c15df53d5f40d8353e9d64c455ff76405cf080e509b4bbd4e86214a816b1",
+      "currentBytes": 16988,
+      "currentEqualsPrimary": true
+    },
+    {
+      "path": "docs/validation/failure-gate-core-migration/inputs/install-failure-gate-core-v1.md.txt",
+      "primaryDigest": "e43e3d40f74cc501c594e709fa2d79617f1b166747ca0e34e64f731cb130a38f",
+      "primaryBytes": 41032,
+      "immutableDeliveryExact": true,
+      "currentDigest": "e43e3d40f74cc501c594e709fa2d79617f1b166747ca0e34e64f731cb130a38f",
+      "currentBytes": 41032,
+      "currentEqualsPrimary": true
+    },
+    {
+      "path": "docs/validation/failure-gate-core-migration/inputs/owner-migration-instruction.txt",
+      "primaryDigest": "8050ab1b5310a66e89c8336dd83615cbac90d11eebf218f7f1eb76944c073dd2",
+      "primaryBytes": 9112,
+      "immutableDeliveryExact": true,
+      "currentDigest": "8050ab1b5310a66e89c8336dd83615cbac90d11eebf218f7f1eb76944c073dd2",
+      "currentBytes": 9112,
+      "currentEqualsPrimary": true
+    },
+    {
+      "path": "docs/validation/failure-gate-core-migration/inventory.json",
+      "primaryDigest": "af4ec9eb8b80f6b59b15c14eb3284cf369dbcf20277927ff68e9057c4e30feb8",
+      "primaryBytes": 65593,
+      "immutableDeliveryExact": true,
+      "currentDigest": "af4ec9eb8b80f6b59b15c14eb3284cf369dbcf20277927ff68e9057c4e30feb8",
+      "currentBytes": 65593,
+      "currentEqualsPrimary": true
+    },
+    {
+      "path": "docs/validation/failure-gate-core-migration/reference-paths.json",
+      "primaryDigest": "a116c527ecc33b3490697c1c20a9f3cf3f282bb934780a532b801a83b7b61524",
+      "primaryBytes": 27781,
+      "immutableDeliveryExact": true,
+      "currentDigest": "a116c527ecc33b3490697c1c20a9f3cf3f282bb934780a532b801a83b7b61524",
+      "currentBytes": 27781,
+      "currentEqualsPrimary": true
+    },
+    {
+      "path": "docs/validation/failure-gate-core6/README.md",
+      "primaryDigest": "37cd036efec55b491785cee6f9f6b63da4de580ef9227764d7f0456ae05fb71a",
+      "primaryBytes": 8016,
+      "immutableDeliveryExact": true,
+      "currentDigest": "37cd036efec55b491785cee6f9f6b63da4de580ef9227764d7f0456ae05fb71a",
+      "currentBytes": 8016,
+      "currentEqualsPrimary": true
+    },
+    {
+      "path": "docs/validation/failure-gate-core6/authority-proposals.md",
+      "primaryDigest": "5488e204a92c6cdf1f9c3c2f0b93bb3b5a334ca9ac78d78ba1d8652a004ec955",
+      "primaryBytes": 6172,
+      "immutableDeliveryExact": true,
+      "currentDigest": "5488e204a92c6cdf1f9c3c2f0b93bb3b5a334ca9ac78d78ba1d8652a004ec955",
+      "currentBytes": 6172,
+      "currentEqualsPrimary": true
+    },
+    {
+      "path": "docs/validation/failure-gate-core6/backlog.json",
+      "primaryDigest": "bf68d4fa7f225c27b5e7d3ace7fb7ffd42ff4ea640822c96cded4615ce80843f",
+      "primaryBytes": 6974,
+      "immutableDeliveryExact": true,
+      "currentDigest": "bf68d4fa7f225c27b5e7d3ace7fb7ffd42ff4ea640822c96cded4615ce80843f",
+      "currentBytes": 6974,
+      "currentEqualsPrimary": true
+    },
+    {
+      "path": "docs/validation/failure-gate-core6/host-boundaries.md",
+      "primaryDigest": "b3ad1b337c3acfc443ec54bc7c88ad905a040dbef5e760100a8c30e5de744187",
+      "primaryBytes": 7493,
+      "immutableDeliveryExact": true,
+      "currentDigest": "b3ad1b337c3acfc443ec54bc7c88ad905a040dbef5e760100a8c30e5de744187",
+      "currentBytes": 7493,
+      "currentEqualsPrimary": true
+    },
+    {
+      "path": "docs/validation/failure-gate-core6/installation-manifest.json",
+      "primaryDigest": "49d34fe077d39045120a19de7f318c57af1094359b3d7f1cdf4f569f1181b0e1",
+      "primaryBytes": 63469,
+      "immutableDeliveryExact": true,
+      "currentDigest": "38256a48f3248175c6a2f65df0f7112f4c4a26207be67b41ea6fa2a8b9a82c8b",
+      "currentBytes": 65858,
+      "currentEqualsPrimary": false
+    },
+    {
+      "path": "docs/validation/failure-gate-core6/native-readback.json",
+      "primaryDigest": "30725cd3ef5f83e23b8356cf7fa43714fae4c00352d79490652dcc17b0eb2341",
+      "primaryBytes": 82350,
+      "immutableDeliveryExact": true,
+      "currentDigest": "30725cd3ef5f83e23b8356cf7fa43714fae4c00352d79490652dcc17b0eb2341",
+      "currentBytes": 82350,
+      "currentEqualsPrimary": true
+    },
+    {
+      "path": "docs/validation/failure-gate-core6/requirements.json",
+      "primaryDigest": "7210cd2a483adf27a7dfa580dccf5546c0fe4cc2067def1f0c82825eba3f27c9",
+      "primaryBytes": 28964,
+      "immutableDeliveryExact": true,
+      "currentDigest": "7210cd2a483adf27a7dfa580dccf5546c0fe4cc2067def1f0c82825eba3f27c9",
+      "currentBytes": 28964,
+      "currentEqualsPrimary": true
+    },
+    {
+      "path": "docs/validation/failure-gate-evidence-index.md",
+      "primaryDigest": "33d420190f6fd002f692572de3cc2ca5c5deb71b9aa975fce8aaa62b2b26215e",
+      "primaryBytes": 20714,
+      "immutableDeliveryExact": true,
+      "currentDigest": "33d420190f6fd002f692572de3cc2ca5c5deb71b9aa975fce8aaa62b2b26215e",
+      "currentBytes": 20714,
+      "currentEqualsPrimary": true
+    },
+    {
+      "path": "docs/validation/failure-gate-host-integration-inventory-approval.json",
+      "primaryDigest": "5c9e2090cf2620fd5e02d382e7bef78e4135517841297e667e5ae9ef8c2b6bb7",
+      "primaryBytes": 1335,
+      "immutableDeliveryExact": true,
+      "currentDigest": "5c9e2090cf2620fd5e02d382e7bef78e4135517841297e667e5ae9ef8c2b6bb7",
+      "currentBytes": 1335,
+      "currentEqualsPrimary": true
+    },
+    {
+      "path": "docs/validation/failure-gate-implementation.md",
+      "primaryDigest": "23ecde91fcfb9feee6df2d81648397abf4d4c336e77200de93fdd72ee5ed49d4",
+      "primaryBytes": 8514,
+      "immutableDeliveryExact": true,
+      "currentDigest": "23ecde91fcfb9feee6df2d81648397abf4d4c336e77200de93fdd72ee5ed49d4",
+      "currentBytes": 8514,
+      "currentEqualsPrimary": true
+    },
+    {
+      "path": "docs/validation/failure-gate-installation-approval.json",
+      "primaryDigest": "dd915735139f21fffecb035889774bb4f4d233f220ece49b54519aec4637a120",
+      "primaryBytes": 1410,
+      "immutableDeliveryExact": true,
+      "currentDigest": "dd915735139f21fffecb035889774bb4f4d233f220ece49b54519aec4637a120",
+      "currentBytes": 1410,
+      "currentEqualsPrimary": true
+    },
+    {
+      "path": "docs/validation/failure-gate-installer-acceptance-approval.json",
+      "primaryDigest": "4f54e755b2e8c696c554f0ee18730aee33bd3da4b96d958cd03909d68cc49ab2",
+      "primaryBytes": 677,
+      "immutableDeliveryExact": true,
+      "currentDigest": "4f54e755b2e8c696c554f0ee18730aee33bd3da4b96d958cd03909d68cc49ab2",
+      "currentBytes": 677,
+      "currentEqualsPrimary": true
+    },
+    {
+      "path": "docs/validation/failure-gate-policy.json",
+      "primaryDigest": "d945a2970c8721c23b658ea1cee51e6b6a89395280405adbba687614808610ac",
+      "primaryBytes": 2035,
+      "immutableDeliveryExact": true,
+      "currentDigest": "d945a2970c8721c23b658ea1cee51e6b6a89395280405adbba687614808610ac",
+      "currentBytes": 2035,
+      "currentEqualsPrimary": true
+    },
+    {
+      "path": "docs/validation/failure-gate-recovery-approval.json",
+      "primaryDigest": "8b1738ee97a78fc65d0f552b87baccf60b08546a135d120111f9728f7a84eb94",
+      "primaryBytes": 1034,
+      "immutableDeliveryExact": true,
+      "currentDigest": "8b1738ee97a78fc65d0f552b87baccf60b08546a135d120111f9728f7a84eb94",
+      "currentBytes": 1034,
+      "currentEqualsPrimary": true
+    },
+    {
+      "path": "docs/validation/failure-gate-reimplementation/piece-01/canonical-orchestration-reconciliation/delivery-binding.json",
+      "primaryDigest": "24641b78915907e8aefdc7c0dc5f5f30952e496a7149d4d61eedf2c3e980391b",
+      "primaryBytes": 7562,
+      "immutableDeliveryExact": true,
+      "currentDigest": "24641b78915907e8aefdc7c0dc5f5f30952e496a7149d4d61eedf2c3e980391b",
+      "currentBytes": 7562,
+      "currentEqualsPrimary": true
+    },
+    {
+      "path": "docs/validation/failure-gate-reimplementation/piece-01/canonical-orchestration-reconciliation/delivery-snapshot.sha256",
+      "primaryDigest": "cd45afd0e3d319c1270cf88737ffb4ffa3cd8d36736f1dcb8837ab9551b42cb6",
+      "primaryBytes": 36014,
+      "immutableDeliveryExact": true,
+      "currentDigest": "cd45afd0e3d319c1270cf88737ffb4ffa3cd8d36736f1dcb8837ab9551b42cb6",
+      "currentBytes": 36014,
+      "currentEqualsPrimary": true
+    },
+    {
+      "path": "docs/validation/failure-gate-reimplementation/piece-01/canonical-orchestration-reconciliation/evidence-impact.json",
+      "primaryDigest": "4e828c47b2b8f0d08105a473cd99290d22e3df812d54819ee5e57399fa23c17f",
+      "primaryBytes": 128472,
+      "immutableDeliveryExact": true,
+      "currentDigest": "4e828c47b2b8f0d08105a473cd99290d22e3df812d54819ee5e57399fa23c17f",
+      "currentBytes": 128472,
+      "currentEqualsPrimary": true
+    },
+    {
+      "path": "docs/validation/failure-gate-reimplementation/piece-01/canonical-orchestration-reconciliation/gaps.md",
+      "primaryDigest": "8c52f315c2f86a1a48a7b869a7ad024ec75dbbbda2e37a4b12c5ba1ef8bb6c0a",
+      "primaryBytes": 5926,
+      "immutableDeliveryExact": true,
+      "currentDigest": "8c52f315c2f86a1a48a7b869a7ad024ec75dbbbda2e37a4b12c5ba1ef8bb6c0a",
+      "currentBytes": 5926,
+      "currentEqualsPrimary": true
+    },
+    {
+      "path": "docs/validation/failure-gate-reimplementation/piece-01/canonical-orchestration-reconciliation/historical-archive-repair-evidence.json",
+      "primaryDigest": "261d0695046e88e67ad88faf32dac41a14b65a4a47957df7a7784e20020e9310",
+      "primaryBytes": 105226,
+      "immutableDeliveryExact": true,
+      "currentDigest": "261d0695046e88e67ad88faf32dac41a14b65a4a47957df7a7784e20020e9310",
+      "currentBytes": 105226,
+      "currentEqualsPrimary": true
+    },
+    {
+      "path": "docs/validation/failure-gate-reimplementation/piece-01/canonical-orchestration-reconciliation/historical-archive-repair.md",
+      "primaryDigest": "bf59545d81bc8de8e4770189db28f2df909d153832f3d32cd2ff2e0367ac206c",
+      "primaryBytes": 5324,
+      "immutableDeliveryExact": true,
+      "currentDigest": "bf59545d81bc8de8e4770189db28f2df909d153832f3d32cd2ff2e0367ac206c",
+      "currentBytes": 5324,
+      "currentEqualsPrimary": true
+    },
+    {
+      "path": "docs/validation/failure-gate-reimplementation/piece-01/canonical-orchestration-reconciliation/historical-inputs.json",
+      "primaryDigest": "9fca3eb813fca26884b7f310e3cc6a68ae293d064d06ed3d9a78e8d6975b5dbe",
+      "primaryBytes": 609437,
+      "immutableDeliveryExact": true,
+      "currentDigest": "9fca3eb813fca26884b7f310e3cc6a68ae293d064d06ed3d9a78e8d6975b5dbe",
+      "currentBytes": 609437,
+      "currentEqualsPrimary": true
+    },
+    {
+      "path": "docs/validation/failure-gate-reimplementation/piece-01/canonical-orchestration-reconciliation/independent-source-acceptance-evidence.json",
+      "primaryDigest": "4cbb37a2e914df8ce3db322040889a3a3f42f52e0fd4c1d829ef53789b07ac7a",
+      "primaryBytes": 596991,
+      "immutableDeliveryExact": true,
+      "currentDigest": "4cbb37a2e914df8ce3db322040889a3a3f42f52e0fd4c1d829ef53789b07ac7a",
+      "currentBytes": 596991,
+      "currentEqualsPrimary": true
+    },
+    {
+      "path": "docs/validation/failure-gate-reimplementation/piece-01/canonical-orchestration-reconciliation/independent-source-acceptance.md",
+      "primaryDigest": "95e98c5f6ca0a68959f6180d6b627639945c59bd5bd1f3d285455efdeb117498",
+      "primaryBytes": 16013,
+      "immutableDeliveryExact": true,
+      "currentDigest": "95e98c5f6ca0a68959f6180d6b627639945c59bd5bd1f3d285455efdeb117498",
+      "currentBytes": 16013,
+      "currentEqualsPrimary": true
+    },
+    {
+      "path": "docs/validation/failure-gate-reimplementation/piece-01/canonical-orchestration-reconciliation/installer-handoff.md",
+      "primaryDigest": "1e7f931adde89c1386527302bb08c528b1fd027e7dbe450907fba391c9c1b732",
+      "primaryBytes": 8691,
+      "immutableDeliveryExact": true,
+      "currentDigest": "1e7f931adde89c1386527302bb08c528b1fd027e7dbe450907fba391c9c1b732",
+      "currentBytes": 8691,
+      "currentEqualsPrimary": true
+    },
+    {
+      "path": "docs/validation/failure-gate-reimplementation/piece-01/canonical-orchestration-reconciliation/ledger.json",
+      "primaryDigest": "9027d4b01ad0526fada1c2e9936d5a533a52c194babc7dbebafd0f2a14a0991c",
+      "primaryBytes": 51848,
+      "immutableDeliveryExact": true,
+      "currentDigest": "9027d4b01ad0526fada1c2e9936d5a533a52c194babc7dbebafd0f2a14a0991c",
+      "currentBytes": 51848,
+      "currentEqualsPrimary": true
+    },
+    {
+      "path": "docs/validation/failure-gate-reimplementation/piece-01/canonical-orchestration-reconciliation/reconciliation.md",
+      "primaryDigest": "f267466889291de06c65505818ffd3909be9e98b7f258774d68ef5cf13c6493c",
+      "primaryBytes": 13684,
+      "immutableDeliveryExact": true,
+      "currentDigest": "f267466889291de06c65505818ffd3909be9e98b7f258774d68ef5cf13c6493c",
+      "currentBytes": 13684,
+      "currentEqualsPrimary": true
+    },
+    {
+      "path": "docs/validation/failure-gate-reimplementation/piece-01/canonical-orchestration-reconciliation/requirement-map.json",
+      "primaryDigest": "daf23dc5394354f8403d03f37da74cb43773b139a0868b0d6a432908401dccc1",
+      "primaryBytes": 918461,
+      "immutableDeliveryExact": true,
+      "currentDigest": "daf23dc5394354f8403d03f37da74cb43773b139a0868b0d6a432908401dccc1",
+      "currentBytes": 918461,
+      "currentEqualsPrimary": true
+    },
+    {
+      "path": "docs/validation/failure-gate-reimplementation/piece-01/canonical-orchestration-reconciliation/source-manifest.json",
+      "primaryDigest": "b5a91c65e26d004aa55a2bb26cbff8b05b42cd55f96481380777315b3764b5a9",
+      "primaryBytes": 483968,
+      "immutableDeliveryExact": true,
+      "currentDigest": "b5a91c65e26d004aa55a2bb26cbff8b05b42cd55f96481380777315b3764b5a9",
+      "currentBytes": 483968,
+      "currentEqualsPrimary": true
+    },
+    {
+      "path": "docs/validation/failure-gate-reimplementation/piece-01/policy-caller-inventory.md",
+      "primaryDigest": "0da10978bc84d4c2b1d9190148fdeb41ebb75ca20d20a93a67b6aefdbd114d76",
+      "primaryBytes": 11257,
+      "immutableDeliveryExact": true,
+      "currentDigest": "0da10978bc84d4c2b1d9190148fdeb41ebb75ca20d20a93a67b6aefdbd114d76",
+      "currentBytes": 11257,
+      "currentEqualsPrimary": true
+    },
+    {
+      "path": "docs/validation/failure-gate-reimplementation/piece-01/post-repair-independent-acceptance.md",
+      "primaryDigest": "a94e0173103141964c68e114e102c729b7c43c456b57438de563ad5c002e934f",
+      "primaryBytes": 32181,
+      "immutableDeliveryExact": true,
+      "currentDigest": "a94e0173103141964c68e114e102c729b7c43c456b57438de563ad5c002e934f",
+      "currentBytes": 32181,
+      "currentEqualsPrimary": true
+    },
+    {
+      "path": "docs/validation/failure-gate-test-format-approval.json",
+      "primaryDigest": "46b0a0728fee17611ae8555c68605116b9bc15bebcde7083cac5828813615498",
+      "primaryBytes": 981,
+      "immutableDeliveryExact": true,
+      "currentDigest": "46b0a0728fee17611ae8555c68605116b9bc15bebcde7083cac5828813615498",
+      "currentBytes": 981,
+      "currentEqualsPrimary": true
+    },
+    {
+      "path": "docs/validation/failure-gate-watchdog-evidence-approval.json",
+      "primaryDigest": "b50511cda2074b0a645db04c18b823464c601fbb981bfd43f7f7ebe313cd62a7",
+      "primaryBytes": 939,
+      "immutableDeliveryExact": true,
+      "currentDigest": "b50511cda2074b0a645db04c18b823464c601fbb981bfd43f7f7ebe313cd62a7",
+      "currentBytes": 939,
+      "currentEqualsPrimary": true
+    },
+    {
+      "path": "docs/validation/task-plans/failure-gate-core6/core6-01-i.md",
+      "primaryDigest": "35359b85bd50546c468e87bcc9221b58e10919e2f6888e37a3f7df5e19f90adf",
+      "primaryBytes": 28504,
+      "immutableDeliveryExact": true,
+      "currentDigest": "35359b85bd50546c468e87bcc9221b58e10919e2f6888e37a3f7df5e19f90adf",
+      "currentBytes": 28504,
+      "currentEqualsPrimary": true
+    },
+    {
+      "path": "docs/validation/task-plans/failure-gate-core6/definition-confirm.md",
+      "primaryDigest": "e1aac568c67d5e5767f839ee6a4bb5e203f6b075bf3e60c1c8231ff349039340",
+      "primaryBytes": 8508,
+      "immutableDeliveryExact": true,
+      "currentDigest": "e1aac568c67d5e5767f839ee6a4bb5e203f6b075bf3e60c1c8231ff349039340",
+      "currentBytes": 8508,
+      "currentEqualsPrimary": true
+    },
+    {
+      "path": "docs/validation/task-plans/failure-gate-core6/definition-install.md",
+      "primaryDigest": "a81509e37e77cd433cf27f041bdc38ffc6a35eb0c67aabc9f23f24e51da6e6b8",
+      "primaryBytes": 42919,
+      "immutableDeliveryExact": true,
+      "currentDigest": "a81509e37e77cd433cf27f041bdc38ffc6a35eb0c67aabc9f23f24e51da6e6b8",
+      "currentBytes": 42919,
+      "currentEqualsPrimary": true
+    },
+    {
+      "path": "docs/validation/task-plans/failure-gate-core6/verifier-proposal.md",
+      "primaryDigest": "137ba63261239efdf74afa855378aedcd68eae0646bc40b6549f717ec92777c3",
+      "primaryBytes": 29562,
+      "immutableDeliveryExact": true,
+      "currentDigest": "137ba63261239efdf74afa855378aedcd68eae0646bc40b6549f717ec92777c3",
+      "currentBytes": 29562,
+      "currentEqualsPrimary": true
+    },
+    {
+      "path": "lib/api-client-react/package.json",
+      "primaryDigest": "ae70f97a12d1f7e7cbb291b5ffd1d6893f0d7a0ff7721a21e615d47bccfad789",
+      "primaryBytes": 265,
+      "immutableDeliveryExact": true,
+      "currentDigest": "ae70f97a12d1f7e7cbb291b5ffd1d6893f0d7a0ff7721a21e615d47bccfad789",
+      "currentBytes": 265,
+      "currentEqualsPrimary": true
+    },
+    {
+      "path": "lib/api-spec/orval.config.ts",
+      "primaryDigest": "8b108559ad9c8bda8907f3b93d02cb2477041d8d9cd4ad4dd3f3c7263d8f1791",
+      "primaryBytes": 3136,
+      "immutableDeliveryExact": true,
+      "currentDigest": "8b108559ad9c8bda8907f3b93d02cb2477041d8d9cd4ad4dd3f3c7263d8f1791",
+      "currentBytes": 3136,
+      "currentEqualsPrimary": true
+    },
+    {
+      "path": "lib/api-spec/package.json",
+      "primaryDigest": "33a2031c7ede5cad80222d8b58d9d979443a139f53a69366080479644c41ed38",
+      "primaryBytes": 218,
+      "immutableDeliveryExact": true,
+      "currentDigest": "33a2031c7ede5cad80222d8b58d9d979443a139f53a69366080479644c41ed38",
+      "currentBytes": 218,
+      "currentEqualsPrimary": true
+    },
+    {
+      "path": "lib/api-zod/package.json",
+      "primaryDigest": "b38ad6e01a0b2bee1c92ae3ca7fdf4489d43683550e91fbca189e0a57bca54d9",
+      "primaryBytes": 291,
+      "immutableDeliveryExact": true,
+      "currentDigest": "b38ad6e01a0b2bee1c92ae3ca7fdf4489d43683550e91fbca189e0a57bca54d9",
+      "currentBytes": 291,
+      "currentEqualsPrimary": true
+    },
+    {
+      "path": "lib/db/drizzle.config.ts",
+      "primaryDigest": "57862221556f24a1accd28b283876930c403ad7c86b79d87cfb5c9c200ba6258",
+      "primaryBytes": 352,
+      "immutableDeliveryExact": true,
+      "currentDigest": "57862221556f24a1accd28b283876930c403ad7c86b79d87cfb5c9c200ba6258",
+      "currentBytes": 352,
+      "currentEqualsPrimary": true
+    },
+    {
+      "path": "lib/db/package.json",
+      "primaryDigest": "9c4e93f8f9f9fa57b581a4230c184d56a130a79ae36e377c2d4720edcbcbf15c",
+      "primaryBytes": 578,
+      "immutableDeliveryExact": true,
+      "currentDigest": "9c4e93f8f9f9fa57b581a4230c184d56a130a79ae36e377c2d4720edcbcbf15c",
+      "currentBytes": 578,
+      "currentEqualsPrimary": true
+    },
+    {
+      "path": "lib/integrations-openai-ai-server/package.json",
+      "primaryDigest": "413b5dfa691e70a477c9ca884c1b330f91ed8c003d4310548aee3c78218397da",
+      "primaryBytes": 438,
+      "immutableDeliveryExact": true,
+      "currentDigest": "413b5dfa691e70a477c9ca884c1b330f91ed8c003d4310548aee3c78218397da",
+      "currentBytes": 438,
+      "currentEqualsPrimary": true
+    },
+    {
+      "path": "lib/replit-auth-web/package.json",
+      "primaryDigest": "2ce51e7637d7f73a12c441e494675c6722366837e1a25fa4a156ea6043794b47",
+      "primaryBytes": 332,
+      "immutableDeliveryExact": true,
+      "currentDigest": "2ce51e7637d7f73a12c441e494675c6722366837e1a25fa4a156ea6043794b47",
+      "currentBytes": 332,
+      "currentEqualsPrimary": true
+    },
+    {
+      "path": "package.json",
+      "primaryDigest": "959946dcd0b7bb8139a72a66f189fd079443097c2e38825208a03b88baeabeed",
+      "primaryBytes": 1092,
+      "immutableDeliveryExact": true,
+      "currentDigest": "959946dcd0b7bb8139a72a66f189fd079443097c2e38825208a03b88baeabeed",
+      "currentBytes": 1092,
+      "currentEqualsPrimary": true
+    },
+    {
+      "path": "pnpm-workspace.yaml",
+      "primaryDigest": "eca3f132f1e94e1062b3c05d5b662cd00fea5d0d4f2c4ef61f6753711df233b5",
+      "primaryBytes": 6674,
+      "immutableDeliveryExact": true,
+      "currentDigest": "eca3f132f1e94e1062b3c05d5b662cd00fea5d0d4f2c4ef61f6753711df233b5",
+      "currentBytes": 6674,
+      "currentEqualsPrimary": true
+    },
+    {
+      "path": "replit.md",
+      "primaryDigest": "06fa5146701bc8d662ceefb62fbdc667793d3777a491c861be57e992f0ef773a",
+      "primaryBytes": 4867,
+      "immutableDeliveryExact": true,
+      "currentDigest": "06fa5146701bc8d662ceefb62fbdc667793d3777a491c861be57e992f0ef773a",
+      "currentBytes": 4867,
+      "currentEqualsPrimary": true
+    },
+    {
+      "path": "scripts/check-regression-guard.mjs",
+      "primaryDigest": "9e01ff9eaba4edfeac766dbe7e774ee252e09731818ffcc32db47c2fed0eee96",
+      "primaryBytes": 14432,
+      "immutableDeliveryExact": true,
+      "currentDigest": "9e01ff9eaba4edfeac766dbe7e774ee252e09731818ffcc32db47c2fed0eee96",
+      "currentBytes": 14432,
+      "currentEqualsPrimary": true
+    },
+    {
+      "path": "scripts/failure-gate-bootstrap.py",
+      "primaryDigest": "821027f96ed66408a716d66676a6b1ea2626b3a42a6813bd228f28e44f64e030",
+      "primaryBytes": 11490,
+      "immutableDeliveryExact": true,
+      "currentDigest": "821027f96ed66408a716d66676a6b1ea2626b3a42a6813bd228f28e44f64e030",
+      "currentBytes": 11490,
+      "currentEqualsPrimary": true
+    },
+    {
+      "path": "scripts/failure_gate/acceptance.py",
+      "primaryDigest": "e36f0c5c481d153cc630c459aeb6d2bd0b92a9375c7cf36af45e8eaec1d99d4a",
+      "primaryBytes": 2602,
+      "immutableDeliveryExact": true,
+      "currentDigest": "e36f0c5c481d153cc630c459aeb6d2bd0b92a9375c7cf36af45e8eaec1d99d4a",
+      "currentBytes": 2602,
+      "currentEqualsPrimary": true
+    },
+    {
+      "path": "scripts/failure_gate/bootstrap.py",
+      "primaryDigest": "d925b5d117ab60e4b7af546dd9feb27d3c47170d578682221bec44eb01e8d601",
+      "primaryBytes": 17819,
+      "immutableDeliveryExact": true,
+      "currentDigest": "d925b5d117ab60e4b7af546dd9feb27d3c47170d578682221bec44eb01e8d601",
+      "currentBytes": 17819,
+      "currentEqualsPrimary": true
+    },
+    {
+      "path": "scripts/failure_gate/cli.py",
+      "primaryDigest": "e39d601908afa7c09abf7c99a80025305b9339512a3c1253486ac4544d0e3219",
+      "primaryBytes": 3940,
+      "immutableDeliveryExact": true,
+      "currentDigest": "e39d601908afa7c09abf7c99a80025305b9339512a3c1253486ac4544d0e3219",
+      "currentBytes": 3940,
+      "currentEqualsPrimary": true
+    },
+    {
+      "path": "scripts/failure_gate/common.py",
+      "primaryDigest": "3b4c4ede196382f1dc07f935388a9a14a8ddc75fa32fc3e0f2e52d579e89ec9c",
+      "primaryBytes": 5882,
+      "immutableDeliveryExact": true,
+      "currentDigest": "3b4c4ede196382f1dc07f935388a9a14a8ddc75fa32fc3e0f2e52d579e89ec9c",
+      "currentBytes": 5882,
+      "currentEqualsPrimary": true
+    },
+    {
+      "path": "scripts/failure_gate/gate.py",
+      "primaryDigest": "1cb400f19f35a0df7a9792b549142cf8ce1bba9b4f1bce337fb85dc54746f259",
+      "primaryBytes": 44694,
+      "immutableDeliveryExact": true,
+      "currentDigest": "1cb400f19f35a0df7a9792b549142cf8ce1bba9b4f1bce337fb85dc54746f259",
+      "currentBytes": 44694,
+      "currentEqualsPrimary": true
+    },
+    {
+      "path": "scripts/failure_gate/handoff.py",
+      "primaryDigest": "d45f8119d8cc48cfe70d08bcd6ad597c804322b501120bb216b2fd126ca2406d",
+      "primaryBytes": 65256,
+      "immutableDeliveryExact": true,
+      "currentDigest": "d45f8119d8cc48cfe70d08bcd6ad597c804322b501120bb216b2fd126ca2406d",
+      "currentBytes": 65256,
+      "currentEqualsPrimary": true
+    },
+    {
+      "path": "scripts/failure_gate/register-test-bounds.mjs",
+      "primaryDigest": "894094258b8f416dc673f964a04a7d10e13d69e30720d805c076c2fd35b34143",
+      "primaryBytes": 552,
+      "immutableDeliveryExact": true,
+      "currentDigest": "894094258b8f416dc673f964a04a7d10e13d69e30720d805c076c2fd35b34143",
+      "currentBytes": 552,
+      "currentEqualsPrimary": true
+    },
+    {
+      "path": "scripts/failure_gate/run_codegen.py",
+      "primaryDigest": "6f08c909a2b7d4d005f07f242ab3c21680e85d0a93fd17325ed5b9b4fdfd5943",
+      "primaryBytes": 6653,
+      "immutableDeliveryExact": true,
+      "currentDigest": "6f08c909a2b7d4d005f07f242ab3c21680e85d0a93fd17325ed5b9b4fdfd5943",
+      "currentBytes": 6653,
+      "currentEqualsPrimary": true
+    },
+    {
+      "path": "scripts/failure_gate/run_pnpm.sh",
+      "primaryDigest": "3724b131c4943d2b1ff330a764eeaf56cde9ba7613313f85da6b939801d46a3d",
+      "primaryBytes": 533,
+      "immutableDeliveryExact": true,
+      "currentDigest": "3724b131c4943d2b1ff330a764eeaf56cde9ba7613313f85da6b939801d46a3d",
+      "currentBytes": 533,
+      "currentEqualsPrimary": true
+    },
+    {
+      "path": "scripts/failure_gate/run_writer.py",
+      "primaryDigest": "a70acaf3d3754c13ca02e356192f4ea4ed255ba789e6946d13c97660a051dd9c",
+      "primaryBytes": 6069,
+      "immutableDeliveryExact": true,
+      "currentDigest": "a70acaf3d3754c13ca02e356192f4ea4ed255ba789e6946d13c97660a051dd9c",
+      "currentBytes": 6069,
+      "currentEqualsPrimary": true
+    },
+    {
+      "path": "scripts/failure_gate/store.py",
+      "primaryDigest": "5439028213dea6d8350efe8f3a5e279c382bb18ab50357c279e5d9ce75dd1d9a",
+      "primaryBytes": 8885,
+      "immutableDeliveryExact": true,
+      "currentDigest": "5439028213dea6d8350efe8f3a5e279c382bb18ab50357c279e5d9ce75dd1d9a",
+      "currentBytes": 8885,
+      "currentEqualsPrimary": true
+    },
+    {
+      "path": "scripts/failure_gate/supervisor.py",
+      "primaryDigest": "b92f99fbc5a93ae921e5b620412a12f408bbb9480742fb3ae911ff5da665bf28",
+      "primaryBytes": 9156,
+      "immutableDeliveryExact": true,
+      "currentDigest": "b92f99fbc5a93ae921e5b620412a12f408bbb9480742fb3ae911ff5da665bf28",
+      "currentBytes": 9156,
+      "currentEqualsPrimary": true
+    },
+    {
+      "path": "scripts/failure_gate/test-bounds.mjs",
+      "primaryDigest": "010356b7c90eb0eca08a188650507c0e01301b14a8aa117a31ea7048bf5550c2",
+      "primaryBytes": 2540,
+      "immutableDeliveryExact": true,
+      "currentDigest": "010356b7c90eb0eca08a188650507c0e01301b14a8aa117a31ea7048bf5550c2",
+      "currentBytes": 2540,
+      "currentEqualsPrimary": true
+    },
+    {
+      "path": "scripts/failure_gate/tests.py",
+      "primaryDigest": "e16803cf052383c078735d4891b87e1aa7f31b59dfc4a55fc0d816761a2491f1",
+      "primaryBytes": 108664,
+      "immutableDeliveryExact": true,
+      "currentDigest": "e16803cf052383c078735d4891b87e1aa7f31b59dfc4a55fc0d816761a2491f1",
+      "currentBytes": 108664,
+      "currentEqualsPrimary": true
+    },
+    {
+      "path": "scripts/failure_gate/watchdog.py",
+      "primaryDigest": "1c4ce0dcf6fe6ad8d07f733582eb18b0eb5007c428164c2ace01f18ce118e974",
+      "primaryBytes": 9887,
+      "immutableDeliveryExact": true,
+      "currentDigest": "1c4ce0dcf6fe6ad8d07f733582eb18b0eb5007c428164c2ace01f18ce118e974",
+      "currentBytes": 9887,
+      "currentEqualsPrimary": true
+    },
+    {
+      "path": "scripts/package.json",
+      "primaryDigest": "4699bc7ea87558f3efbe3726180b41dd85311d3b47f4711e0663f565ee65a174",
+      "primaryBytes": 367,
+      "immutableDeliveryExact": true,
+      "currentDigest": "4699bc7ea87558f3efbe3726180b41dd85311d3b47f4711e0663f565ee65a174",
+      "currentBytes": 367,
+      "currentEqualsPrimary": true
+    },
+    {
+      "path": "scripts/post-merge.sh",
+      "primaryDigest": "fcab762be8addc1cff99ca3745b023103e807dde3d68914056c91d7a94579b25",
+      "primaryBytes": 151,
+      "immutableDeliveryExact": true,
+      "currentDigest": "fcab762be8addc1cff99ca3745b023103e807dde3d68914056c91d7a94579b25",
+      "currentBytes": 151,
+      "currentEqualsPrimary": true
+    },
+    {
+      "path": "scripts/test/failure-gate-core6-source-contract.mjs",
+      "primaryDigest": "aab5db897ff24b970a6fcef4b8ec00768f601ca514a426e56c89bd27a116dd02",
+      "primaryBytes": 24700,
+      "immutableDeliveryExact": true,
+      "currentDigest": "b76dbe4a08c6c1089fab91e9ba3de6795736f7b333b995209b2749df089be9ed",
+      "currentBytes": 26138,
+      "currentEqualsPrimary": false
+    },
+    {
+      "path": "scripts/test/failure-gate-core6-source.test.mjs",
+      "primaryDigest": "4611470644618c0b865651dd137bcc60b7c43a9cc30592186f148ea69916ce08",
+      "primaryBytes": 5746,
+      "immutableDeliveryExact": true,
+      "currentDigest": "c8756d1169fc0891b28ef155d64c82c69821d047b1aa518f2ee9b219a22ac3ba",
+      "currentBytes": 6584,
+      "currentEqualsPrimary": false
+    },
+    {
+      "path": "scripts/test/failure-gate-reimplementation-source.test.mjs",
+      "primaryDigest": "28571bd45a362ea123a12af8e737b6ce50e95b9b72ce80a52e31ede836129f5c",
+      "primaryBytes": 41840,
+      "immutableDeliveryExact": true,
+      "currentDigest": "28571bd45a362ea123a12af8e737b6ce50e95b9b72ce80a52e31ede836129f5c",
+      "currentBytes": 41840,
+      "currentEqualsPrimary": true
+    },
+    {
+      "path": "scripts/tsconfig.json",
+      "primaryDigest": "636dea76ed898c62e56d6657ed97bb3edc85feb0ea8256b5198849d5c6cf462a",
+      "primaryBytes": 157,
+      "immutableDeliveryExact": true,
+      "currentDigest": "636dea76ed898c62e56d6657ed97bb3edc85feb0ea8256b5198849d5c6cf462a",
+      "currentBytes": 157,
+      "currentEqualsPrimary": true
+    },
+    {
+      "path": "tsconfig.base.json",
+      "primaryDigest": "2dfaa6f6168f618e0e6deff048c17e4f5f73d59325bd935d471905ae6773585c",
+      "primaryBytes": 692,
+      "immutableDeliveryExact": true,
+      "currentDigest": "2dfaa6f6168f618e0e6deff048c17e4f5f73d59325bd935d471905ae6773585c",
+      "currentBytes": 692,
+      "currentEqualsPrimary": true
+    },
+    {
+      "path": "tsconfig.json",
+      "primaryDigest": "df948da56e771a91ec9ac2df98ef978cbdcfa8ae0229d7616af8af14a05b580c",
+      "primaryBytes": 352,
+      "immutableDeliveryExact": true,
+      "currentDigest": "df948da56e771a91ec9ac2df98ef978cbdcfa8ae0229d7616af8af14a05b580c",
+      "currentBytes": 352,
+      "currentEqualsPrimary": true
+    }
+  ],
+  "runtime": "NOT_RUN",
+  "admittedGraph": "NONE",
+  "approvalGranted": false
+}

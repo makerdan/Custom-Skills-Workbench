@@ -22,9 +22,10 @@
         "exactMemberBytes": true
       },
       "nativePrimary": "#167",
-      "nativeVerifier": null,
-      "stageAcceptance": "PENDING",
-      "requiredRealRuns": "NOT_APPLICABLE_AT_SOURCE_STAGE; deferred to 03–06"
+      "nativeVerifier": "#168",
+      "stageAcceptance": "VERIFIED_SOURCE_ONLY",
+      "requiredRealRuns": "NOT_APPLICABLE_AT_SOURCE_STAGE; deferred to 03–06",
+      "acceptanceEvidence": "docs/validation/failure-gate-core6/independent-source-review.md"
     },
     {
       "pair": "02",
@@ -137,5 +138,5 @@
       "requiredRealRuns": "Two consecutive genuinely authorized real-route runs per required enabled control/local caller, within original effective limits."
     }
   ],
-  "advancement": "Explicit invocation only, after independent accepted current stage, accessible actual delivery and applicable new authority. No later native tasks created; absent verifier remains unresolved; no automatic progression."
+  "advancement": "Explicit invocation only after independent accepted declared current stage, accessible actual delivery and genuine next-stage authority. Pair 01 actual verifier #168 linked to #167; later native tasks uncreated. No automatic progression or Pair 02 preparation in this assignment."
 }

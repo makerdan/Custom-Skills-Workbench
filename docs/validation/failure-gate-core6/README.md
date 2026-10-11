@@ -1,7 +1,9 @@
 # Failure Gate Core: Pair 01 source delivery
 
-This is discovery and inert source authorship, **not runtime readiness or
-independent acceptance**. The single installation/evidence index is
+This is discovery and inert source authorship, **not runtime readiness**.
+Current independent source acceptance is recorded separately in
+[pair-01-acceptance.md](pair-01-acceptance.md); no historical lifecycle label
+establishes it. The single installation/evidence index is
 [installation-manifest.json](installation-manifest.json); the single C01–C20
 matrix is [requirements.json](requirements.json). Every runtime row remains
 blocked/NOT_RUN with its responsible role and later gate.
@@ -22,17 +24,25 @@ Its exact description is preserved at
 implementation. The full tracked text equals the returned description, not the
 task transport wrapper or earlier staging draft.
 
-Searches for `CORE6-01`, `CORE6`, and `Verify Core Discovery` returned no created
+At the primary's historical delivery, searches for `CORE6-01`, `CORE6`, and `Verify Core Discovery` returned no created
 Pair 01 verifier. Its actual reference, dependency, full authoritative readback,
-finalization and linkage remain unavailable. Therefore **no successful dependent
-handoff is claimed**. The complete staged draft is preserved as
+finalization and linkage were unavailable at that snapshot. That observation
+remains in the unchanged primary native readback and historical manifest fields;
+it is not current. The complete staged draft is preserved as
 `docs/validation/task-plans/failure-gate-core6/verifier-proposal.md`, explicitly a
-proposal, not the missing authoritative `core6-01-v.md`.
+proposal, not the actual authoritative `core6-01-v.md`.
 
-The host planner/delivery owner must reconcile actual/uncertain task records
-before any separately authorized current verifier attachment, preserve its full
-persisted plan, and establish delivered-input readiness. No new task, duplicate,
-dependency write, native lifecycle change or later pair was created here.
+Current assigned verifier **#168** actually depends on **#167**. Its complete
+34,210-byte native description was preserved and compared exactly at
+`docs/validation/task-plans/failure-gate-core6/core6-01-v.md` before substantive
+verification; SHA-256
+`b4dd09530b335562f3f71b7a5c2868589bc57c0299ae0e5693c3c6d4fdff964b`.
+Primary delivery is actually accessible at Git object
+`39bb11e0fdf9623dd05e5c491f6f5205d6b3000a`; dependency alone was not treated as
+delivery. Current full native records/readbacks are in
+[verifier-native-readback.json](verifier-native-readback.json).
+No new task, duplicate, dependency write, native lifecycle change or later pair
+was created during this verification.
 The Pair 01 staging exception changes drafting location only.
 
 Native records and full definition prerequisite plans are retained in
@@ -77,6 +87,12 @@ post-repair independent acceptance are unavailable through the read interface,
 the prerequisite is **delivered / independently accepted status unestablished**,
 not declared accepted solely from lifecycle.
 
+The current verifier has independently assessed all eleven frozen source criteria
+against both complete plans and actual delivered Core. See the pair report for
+each actual result. This is new current source evidence, not an invented #166
+conversation receipt. Fresh non-author post-repair assessment is required before
+the final source-only disposition; actual definition/runtime authority is separate.
+
 ## Current source reconciliation and preserved history
 
 Current Core and the four supplied companion planning hashes match the frozen
@@ -117,7 +133,7 @@ Configured commands and numerical legacy defaults are not permissions.
 The new `.test.mjs` is discoverable by the existing scripts wildcard; this does
 not authorize that runner now. No package script was changed.
 
-The independent verifier owns
+The assigned independent verifier owns
 `docs/validation/failure-gate-core6/pair-01-acceptance.md`; the primary does not
 write a self-acceptance report there. Before substantive review and at report
 acceptance, recheck the complete actual plans, dependencies, canonical inputs and
@@ -126,6 +142,8 @@ authorized scoped repair, renew affected bindings and obtain genuinely independe
 post-repair acceptance. Missing delivery retains the same obligation and routes
 to the primary/delivery owner on explicit authorized resumption.
 
-No runtime readiness, source-stage independent acceptance, successor eligibility
-or ordinary cutover is claimed. Later work is already allocated to the preserved
+Current source-only disposition and its fresh independent readback are published
+in the pair report and single manifest/matrix. Pending records do not claim
+acceptance; final accepted records do not claim runtime readiness, successor
+authorization or ordinary cutover. Later work is already allocated to the preserved
 six-pair backlog; no extra follow-up cards are proposed by this inert delivery.

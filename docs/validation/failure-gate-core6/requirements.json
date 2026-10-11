@@ -1,13 +1,14 @@
 {
   "schema": "failure-gate-core6-outcome-matrix/v1",
   "stage": "discovery-inert-source",
-  "sourceAssessment": "PENDING_INDEPENDENT_VERIFICATION",
+  "sourceAssessment": "VERIFIED_SOURCE_ONLY",
   "runtime": "NOT_RUN",
   "environmentBinding": {
     "root": "/home/runner/workspace",
-    "head": "b0a4e309c1165abcf2a3c86300cb43736ca106f8",
+    "head": "39bb11e0fdf9623dd05e5c491f6f5205d6b3000a",
     "runtimeEnvironment": "UNAVAILABLE_NOT_PROBED",
-    "secrets": "NOT_READ"
+    "secrets": "NOT_READ",
+    "contentIdentity": "verifier-final-snapshot.json; actual dirty relevant bytes, not HEAD alone"
   },
   "rows": [
     {
@@ -18,14 +19,20 @@
       "coreRetainedOutcome": "Transactional unique permanent local IDs, namespaces, tombstones and restore non-reuse",
       "capability": "present",
       "availabilityMeaning": "Legacy source boundary is observable; installed current Core capability/authority is not established.",
-      "actualObserved": "Legacy source and configured interfaces exist; no current installed Core proof or store observation was performed.",
+      "actualObserved": "Core §§3/8 require permanent transactional IDs, tombstones, post-backup reconciliation and non-reuse. Legacy Store uses BEGIN IMMEDIATE/AUTOINCREMENT, a restored fence and backup source; source existence does not prove current namespace, tombstones or actual restore.",
       "assessment": "blocked",
-      "sourceAllocation": "authored; pending independent source assessment",
+      "sourceAllocation": "verified source allocation; independently accepted current source stage only, not installed runtime",
       "runtimeOutcome": "NOT_RUN",
       "binding": "scripts/failure_gate/store.py",
       "evidenceRef": "installation-manifest.json#inputBindings",
       "owner": "Storage custodian",
-      "nextAction": "Stage permanent namespace/tombstone reconciliation; independently prove actual isolated commits and restored non-reuse."
+      "nextAction": "Stage permanent namespace/tombstone reconciliation; independently prove actual isolated commits and restored non-reuse.",
+      "sourceEvidence": [
+        "pair-01-acceptance.md",
+        "verifier-source-observations.json",
+        "installation-manifest.json#inputBindings",
+        "independent-source-review.md"
+      ]
     },
     {
       "id": "C02",
@@ -35,14 +42,20 @@
       "coreRetainedOutcome": "One authoritative task record and one authorized registered tier; suspended/terminal tasks deny all",
       "capability": "present",
       "availabilityMeaning": "Legacy source boundary is observable; installed current Core capability/authority is not established.",
-      "actualObserved": "Legacy source and configured interfaces exist; no current installed Core proof or store observation was performed.",
+      "actualObserved": "Core §§3/4 require single authoritative task/tier and suspended/terminal denial. Legacy guard_plan/activation/run inspect stored state; current installed Core decisions are unprobed.",
       "assessment": "blocked",
-      "sourceAllocation": "authored; pending independent source assessment",
+      "sourceAllocation": "verified source allocation; independently accepted current source stage only, not installed runtime",
       "runtimeOutcome": "NOT_RUN",
       "binding": "scripts/failure_gate/gate.py",
       "evidenceRef": "installation-manifest.json#inputBindings",
       "owner": "Coordinator/registry custodian",
-      "nextAction": "Reconcile authoritative task model and fail-closed suspended/terminal tier decisions."
+      "nextAction": "Reconcile authoritative task model and fail-closed suspended/terminal tier decisions.",
+      "sourceEvidence": [
+        "pair-01-acceptance.md",
+        "verifier-source-observations.json",
+        "installation-manifest.json#inputBindings",
+        "independent-source-review.md"
+      ]
     },
     {
       "id": "C03",
@@ -52,14 +65,20 @@
       "coreRetainedOutcome": "Exact plan/decision/version/digest/tier/parameter/policy bindings; separate actual run snapshots",
       "capability": "present",
       "availabilityMeaning": "Legacy source boundary is observable; installed current Core capability/authority is not established.",
-      "actualObserved": "Legacy source and configured interfaces exist; no current installed Core proof or store observation was performed.",
+      "actualObserved": "Core §§3–5 bind exact task/plan/decision/version/digest/tier/parameters/policy separately from run inputs. Legacy guard_plan, snapshot and durable decision/run source exist; actual Core protected bindings are unestablished.",
       "assessment": "blocked",
-      "sourceAllocation": "authored; pending independent source assessment",
+      "sourceAllocation": "verified source allocation; independently accepted current source stage only, not installed runtime",
       "runtimeOutcome": "NOT_RUN",
       "binding": "scripts/failure_gate/gate.py",
       "evidenceRef": "installation-manifest.json#inputBindings",
       "owner": "Approval integration custodian",
-      "nextAction": "Bind current exact plan, policy, decision and tier definitions separately from run inputs."
+      "nextAction": "Bind current exact plan, policy, decision and tier definitions separately from run inputs.",
+      "sourceEvidence": [
+        "pair-01-acceptance.md",
+        "verifier-source-observations.json",
+        "installation-manifest.json#inputBindings",
+        "independent-source-review.md"
+      ]
     },
     {
       "id": "C04",
@@ -69,14 +88,20 @@
       "coreRetainedOutcome": "Authentic supported approval or approved deterministic policy; current decisions and atomic audit",
       "capability": "unavailable",
       "availabilityMeaning": "Legacy source boundary is observable; installed current Core capability/authority is not established.",
-      "actualObserved": "Historical owner receipts exist but bind prior sources/policy/episodes, not this Core operation.",
+      "actualObserved": "Actual prior installation/bootstrap receipts are historical source inputs only. Current governance UNKNOWN, adoption PENDING, deterministic policy PROPOSED_ONLY; actual Core approval ingestion/grant unavailable. Owner direction is migration scope, not operational permission.",
       "assessment": "blocked",
-      "sourceAllocation": "authored; pending independent source assessment",
+      "sourceAllocation": "verified source allocation; independently accepted current source stage only, not installed runtime",
       "runtimeOutcome": "NOT_RUN",
       "binding": "docs/validation/failure-gate-installation-approval.json",
       "evidenceRef": "installation-manifest.json#inputBindings",
       "owner": "Owner and approval integration custodian",
-      "nextAction": "Obtain authentic current adoption and exact supported decision ingestion; old receipt is historical only."
+      "nextAction": "Obtain authentic current adoption and exact supported decision ingestion; old receipt is historical only.",
+      "sourceEvidence": [
+        "pair-01-acceptance.md",
+        "verifier-source-observations.json",
+        "installation-manifest.json#inputBindings",
+        "independent-source-review.md"
+      ]
     },
     {
       "id": "C05",
@@ -86,14 +111,20 @@
       "coreRetainedOutcome": "Coverage-preserving registered checks and separate bounded pre-activation guards; no arbitrary tiers or all-tier sweeps",
       "capability": "present",
       "availabilityMeaning": "Legacy source boundary is observable; installed current Core capability/authority is not established.",
-      "actualObserved": "Legacy source and configured interfaces exist; no current installed Core proof or store observation was performed.",
+      "actualObserved": "Static/standard legacy tier definitions and real package scripts are observable; typecheck/test/Regression Guard/API/Workbench coverage remains unchanged. No authorized Core tier or bounded draft-guard launch selected.",
       "assessment": "blocked",
-      "sourceAllocation": "authored; pending independent source assessment",
+      "sourceAllocation": "verified source allocation; independently accepted current source stage only, not installed runtime",
       "runtimeOutcome": "NOT_RUN",
       "binding": "docs/validation/failure-gate-policy.json",
       "evidenceRef": "installation-manifest.json#inputBindings",
       "owner": "Registry/coverage custodian",
-      "nextAction": "Preserve complete package coverage and separately authorize bounded draft guards."
+      "nextAction": "Preserve complete package coverage and separately authorize bounded draft guards.",
+      "sourceEvidence": [
+        "pair-01-acceptance.md",
+        "verifier-source-observations.json",
+        "installation-manifest.json#inputBindings",
+        "independent-source-review.md"
+      ]
     },
     {
       "id": "C06",
@@ -103,14 +134,20 @@
       "coreRetainedOutcome": "Independently approved finite whole-entry, attempt/resource bounds and retained consumption/deadlines",
       "capability": "unavailable",
       "availabilityMeaning": "Legacy source boundary is observable; installed current Core capability/authority is not established.",
-      "actualObserved": "Legacy source and configured interfaces exist; no current installed Core proof or store observation was performed.",
+      "actualObserved": "Legacy bootstrap/supervisor contain numeric defaults and deadline lineage sources; these are not independent current budget approval. Effective Core bounds and retained private consumption remain UNESTABLISHED/unread, never reset.",
       "assessment": "blocked",
-      "sourceAllocation": "authored; pending independent source assessment",
+      "sourceAllocation": "verified source allocation; independently accepted current source stage only, not installed runtime",
       "runtimeOutcome": "NOT_RUN",
       "binding": "scripts/failure_gate/bootstrap.py",
       "evidenceRef": "installation-manifest.json#inputBindings",
       "owner": "Owner and budget custodian",
-      "nextAction": "Supply fresh independently approved finite values and original retained consumption/deadline lineage."
+      "nextAction": "Supply fresh independently approved finite values and original retained consumption/deadline lineage.",
+      "sourceEvidence": [
+        "pair-01-acceptance.md",
+        "verifier-source-observations.json",
+        "installation-manifest.json#inputBindings",
+        "independent-source-review.md"
+      ]
     },
     {
       "id": "C07",
@@ -120,14 +157,20 @@
       "coreRetainedOutcome": "Independent whole-entry supervisor and pre-dispatch registration covering stalls and owner/supervisor loss",
       "capability": "unavailable",
       "availabilityMeaning": "Legacy source boundary is observable; installed current Core capability/authority is not established.",
-      "actualObserved": "Legacy source and configured interfaces exist; no current installed Core proof or store observation was performed.",
+      "actualObserved": "Legacy supervisor.run records launch intent before watchdog registration and covers owner/watchdog state; bootstrap pins a full-v4 containment fixture. Independent safe Core first-proof carrier and actual loss/stall proof unavailable.",
       "assessment": "blocked",
-      "sourceAllocation": "authored; pending independent source assessment",
+      "sourceAllocation": "verified source allocation; independently accepted current source stage only, not installed runtime",
       "runtimeOutcome": "NOT_RUN",
       "binding": "scripts/failure_gate/supervisor.py",
       "evidenceRef": "installation-manifest.json#inputBindings",
       "owner": "Independent supervisor custodian",
-      "nextAction": "Provide independently safe first-proof carrier, pre-dispatch registration and owner/watchdog-loss proof."
+      "nextAction": "Provide independently safe first-proof carrier, pre-dispatch registration and owner/watchdog-loss proof.",
+      "sourceEvidence": [
+        "pair-01-acceptance.md",
+        "verifier-source-observations.json",
+        "installation-manifest.json#inputBindings",
+        "independent-source-review.md"
+      ]
     },
     {
       "id": "C08",
@@ -137,14 +180,20 @@
       "coreRetainedOutcome": "Exact transitive owned-child containment and bounded cleanup; uncertainty retains exclusion",
       "capability": "unavailable",
       "availabilityMeaning": "Legacy source boundary is observable; installed current Core capability/authority is not established.",
-      "actualObserved": "Legacy source and configured interfaces exist; no current installed Core proof or store observation was performed.",
+      "actualObserved": "Legacy watchdog source tracks owned incarnations/children and cleanup outcomes. Exact transitive installed containment, typed termination acknowledgement and uncertain-exclusion retention require later actual owned-tree proof; no process experiment performed.",
       "assessment": "blocked",
-      "sourceAllocation": "authored; pending independent source assessment",
+      "sourceAllocation": "verified source allocation; independently accepted current source stage only, not installed runtime",
       "runtimeOutcome": "NOT_RUN",
       "binding": "scripts/failure_gate/watchdog.py",
       "evidenceRef": "installation-manifest.json#inputBindings",
       "owner": "Containment custodian",
-      "nextAction": "Prove exact transitive incarnations and bounded owned cleanup without unrelated-process signals."
+      "nextAction": "Prove exact transitive incarnations and bounded owned cleanup without unrelated-process signals.",
+      "sourceEvidence": [
+        "pair-01-acceptance.md",
+        "verifier-source-observations.json",
+        "installation-manifest.json#inputBindings",
+        "independent-source-review.md"
+      ]
     },
     {
       "id": "C09",
@@ -154,14 +203,20 @@
       "coreRetainedOutcome": "Valid configuration/bounded reads, actual inputs/environment and complete native raw results; incomplete/late-zero rejects",
       "capability": "present",
       "availabilityMeaning": "Legacy source boundary is observable; installed current Core capability/authority is not established.",
-      "actualObserved": "Legacy source and configured interfaces exist; no current installed Core proof or store observation was performed.",
+      "actualObserved": "API test runner bundles beneath package root, aliases mocks/API-zod, forwards inherited output and uses status ?? 1, losing distinct signal at that adapter boundary. Actual native status/signal/count/discovery/capture/input identity is allocated to 03/04; no adapter run occurred.",
       "assessment": "blocked",
-      "sourceAllocation": "authored; pending independent source assessment",
+      "sourceAllocation": "verified source allocation; independently accepted current source stage only, not installed runtime",
       "runtimeOutcome": "NOT_RUN",
       "binding": "artifacts/api-server/test/run-tests.mjs",
       "evidenceRef": "installation-manifest.json#inputBindings",
       "owner": "Input/result adapter custodian",
-      "nextAction": "Retain actual status and signal, complete discovery/native results, input identity and typed capture acknowledgements."
+      "nextAction": "Retain actual status and signal, complete discovery/native results, input identity and typed capture acknowledgements.",
+      "sourceEvidence": [
+        "pair-01-acceptance.md",
+        "verifier-source-observations.json",
+        "installation-manifest.json#inputBindings",
+        "independent-source-review.md"
+      ]
     },
     {
       "id": "C10",
@@ -171,14 +226,20 @@
       "coreRetainedOutcome": "Atomic single-flight, queued revalidation, cross-task resource exclusion and child-aware release",
       "capability": "present",
       "availabilityMeaning": "Legacy source boundary is observable; installed current Core capability/authority is not established.",
-      "actualObserved": "Legacy source and configured interfaces exist; no current installed Core proof or store observation was performed.",
+      "actualObserved": "Legacy Store transaction and shared writer_lock source exist, but cooperative lock presence is not installed single-flight, queued revalidation or child-aware cross-task exclusion proof.",
       "assessment": "blocked",
-      "sourceAllocation": "authored; pending independent source assessment",
+      "sourceAllocation": "verified source allocation; independently accepted current source stage only, not installed runtime",
       "runtimeOutcome": "NOT_RUN",
       "binding": "scripts/failure_gate/store.py",
       "evidenceRef": "installation-manifest.json#inputBindings",
       "owner": "Coordination custodian",
-      "nextAction": "Prove installed single-flight, queued revocation and child-aware cross-task resource exclusion."
+      "nextAction": "Prove installed single-flight, queued revocation and child-aware cross-task resource exclusion.",
+      "sourceEvidence": [
+        "pair-01-acceptance.md",
+        "verifier-source-observations.json",
+        "installation-manifest.json#inputBindings",
+        "independent-source-review.md"
+      ]
     },
     {
       "id": "C11",
@@ -188,14 +249,20 @@
       "coreRetainedOutcome": "Minimal durable indexed decision/intent/confirmed-start/finish/denial/uncertainty evidence and bounded lookup",
       "capability": "present",
       "availabilityMeaning": "Legacy source boundary is observable; installed current Core capability/authority is not established.",
-      "actualObserved": "Legacy source and configured interfaces exist; no current installed Core proof or store observation was performed.",
+      "actualObserved": "Legacy store event/journal/run records and bounded inspect source exist. Current durable audit health, indexed denial/uncertainty/confirmed-start/finish and bounded lookup are not probed.",
       "assessment": "blocked",
-      "sourceAllocation": "authored; pending independent source assessment",
+      "sourceAllocation": "verified source allocation; independently accepted current source stage only, not installed runtime",
       "runtimeOutcome": "NOT_RUN",
       "binding": "scripts/failure_gate/store.py",
       "evidenceRef": "installation-manifest.json#inputBindings",
       "owner": "Evidence custodian",
-      "nextAction": "Prove atomic durable indexed intent/confirmed-start/finish/denial/uncertainty and bounded nonmutating lookup."
+      "nextAction": "Prove atomic durable indexed intent/confirmed-start/finish/denial/uncertainty and bounded nonmutating lookup.",
+      "sourceEvidence": [
+        "pair-01-acceptance.md",
+        "verifier-source-observations.json",
+        "installation-manifest.json#inputBindings",
+        "independent-source-review.md"
+      ]
     },
     {
       "id": "C12",
@@ -205,14 +272,20 @@
       "coreRetainedOutcome": "Raw failures and repair obligations retained; no ignores, provenance/flaky acceptance or lucky-retry erasure",
       "capability": "present",
       "availabilityMeaning": "Legacy source boundary is observable; installed current Core capability/authority is not established.",
-      "actualObserved": "Legacy source and configured interfaces exist; no current installed Core proof or store observation was performed.",
+      "actualObserved": "Core §6 explicitly rejects ignored failures, lucky retry erasure and flaky/provenance acceptance. Historical failed/blocked reports and repair records remain byte-bound; no current raw runtime result exists and no ignore is authorized.",
       "assessment": "blocked",
-      "sourceAllocation": "authored; pending independent source assessment",
+      "sourceAllocation": "verified source allocation; independently accepted current source stage only, not installed runtime",
       "runtimeOutcome": "NOT_RUN",
       "binding": "scripts/failure_gate/gate.py",
       "evidenceRef": "installation-manifest.json#inputBindings",
       "owner": "Failure/repair custodian",
-      "nextAction": "Replace legacy ignored-failure acceptance paths only at their authorized integration gate; retain failures and repairs."
+      "nextAction": "Replace legacy ignored-failure acceptance paths only at their authorized integration gate; retain failures and repairs.",
+      "sourceEvidence": [
+        "pair-01-acceptance.md",
+        "verifier-source-observations.json",
+        "installation-manifest.json#inputBindings",
+        "independent-source-review.md"
+      ]
     },
     {
       "id": "C13",
@@ -222,14 +295,20 @@
       "coreRetainedOutcome": "Current checked post-edit evidence and effective installed final-writer race proof",
       "capability": "present",
       "availabilityMeaning": "Legacy source boundary is observable; installed current Core capability/authority is not established.",
-      "actualObserved": "Legacy source and configured interfaces exist; no current installed Core proof or store observation was performed.",
+      "actualObserved": "Core §6 requires current checked inputs and effective installed final-writer races. Root/artifact/codegen/postMerge shared-writer wrappers are observable and preserved, not evidence of all accepted-state writers being isolated.",
       "assessment": "blocked",
-      "sourceAllocation": "authored; pending independent source assessment",
+      "sourceAllocation": "verified source allocation; independently accepted current source stage only, not installed runtime",
       "runtimeOutcome": "NOT_RUN",
       "binding": "scripts/failure_gate/run_writer.py",
       "evidenceRef": "installation-manifest.json#inputBindings",
       "owner": "Writer/isolation custodian",
-      "nextAction": "Inventory effective writers beyond cooperative wrappers; prove real installed final-writer race."
+      "nextAction": "Inventory effective writers beyond cooperative wrappers; prove real installed final-writer race.",
+      "sourceEvidence": [
+        "pair-01-acceptance.md",
+        "verifier-source-observations.json",
+        "installation-manifest.json#inputBindings",
+        "independent-source-review.md"
+      ]
     },
     {
       "id": "C14",
@@ -239,14 +318,20 @@
       "coreRetainedOutcome": "Separate authentic owner-direction closure, unchanged assessments/repairs and mode-aware readers",
       "capability": "present",
       "availabilityMeaning": "Legacy source boundary is observable; installed current Core capability/authority is not established.",
-      "actualObserved": "Legacy source and configured interfaces exist; no current installed Core proof or store observation was performed.",
+      "actualObserved": "Core §7 requires separate authentic owner_direction, unchanged assessments/repairs, safe permission release and mode-aware readers. Legacy owner_close source is observable; no closure or native lifecycle rewrite occurred.",
       "assessment": "blocked",
-      "sourceAllocation": "authored; pending independent source assessment",
+      "sourceAllocation": "verified source allocation; independently accepted current source stage only, not installed runtime",
       "runtimeOutcome": "NOT_RUN",
       "binding": "scripts/failure_gate/gate.py",
       "evidenceRef": "installation-manifest.json#inputBindings",
       "owner": "Closure/reader custodian",
-      "nextAction": "Prove authentic isolated owner direction, unchanged assessment/repairs and mode-aware prerequisites."
+      "nextAction": "Prove authentic isolated owner direction, unchanged assessment/repairs and mode-aware prerequisites.",
+      "sourceEvidence": [
+        "pair-01-acceptance.md",
+        "verifier-source-observations.json",
+        "installation-manifest.json#inputBindings",
+        "independent-source-review.md"
+      ]
     },
     {
       "id": "C15",
@@ -256,14 +341,20 @@
       "coreRetainedOutcome": "Durable restart and actual isolated host-format restore with post-backup IDs and old-writer fencing",
       "capability": "unavailable",
       "availabilityMeaning": "Legacy source boundary is observable; installed current Core capability/authority is not established.",
-      "actualObserved": "Legacy source and configured interfaces exist; no current installed Core proof or store observation was performed.",
+      "actualObserved": "Core §§8/9 require durable restart and actual authorized isolated host-format restore, post-backup IDs and old-writer fencing. Legacy checkpoint/restore_fenced source and historical archive are not private-state backup or actual restore proof.",
       "assessment": "blocked",
-      "sourceAllocation": "authored; pending independent source assessment",
+      "sourceAllocation": "verified source allocation; independently accepted current source stage only, not installed runtime",
       "runtimeOutcome": "NOT_RUN",
       "binding": "scripts/failure_gate/store.py",
       "evidenceRef": "installation-manifest.json#inputBindings",
       "owner": "Storage and restore authority owner",
-      "nextAction": "Authorize actual isolated host-format restore, reconcile post-backup IDs and fence old writers."
+      "nextAction": "Authorize actual isolated host-format restore, reconcile post-backup IDs and fence old writers.",
+      "sourceEvidence": [
+        "pair-01-acceptance.md",
+        "verifier-source-observations.json",
+        "installation-manifest.json#inputBindings",
+        "independent-source-review.md"
+      ]
     },
     {
       "id": "C16",
@@ -273,14 +364,20 @@
       "coreRetainedOutcome": "Separately authorized exact bounded retained-error recovery and durable acknowledgement; no resets or uncertain replacement",
       "capability": "unavailable",
       "availabilityMeaning": "Legacy source boundary is observable; installed current Core capability/authority is not established.",
-      "actualObserved": "Legacy source and configured interfaces exist; no current installed Core proof or store observation was performed.",
+      "actualObserved": "Core §8 requires separately authorized exact retained-error recovery and durable acknowledgement; no budget/history reset or uncertain replacement. Actual current retained incident and acknowledgement provider unavailable; no recovery attempted.",
       "assessment": "blocked",
-      "sourceAllocation": "authored; pending independent source assessment",
+      "sourceAllocation": "verified source allocation; independently accepted current source stage only, not installed runtime",
       "runtimeOutcome": "NOT_RUN",
       "binding": "scripts/failure_gate/bootstrap.py",
       "evidenceRef": "installation-manifest.json#inputBindings",
       "owner": "Recovery authority owner",
-      "nextAction": "Authorize exact incident-bound recovery and durable typed acknowledgement; retain uncertainty/accounting."
+      "nextAction": "Authorize exact incident-bound recovery and durable typed acknowledgement; retain uncertainty/accounting.",
+      "sourceEvidence": [
+        "pair-01-acceptance.md",
+        "verifier-source-observations.json",
+        "installation-manifest.json#inputBindings",
+        "independent-source-review.md"
+      ]
     },
     {
       "id": "C17",
@@ -290,14 +387,20 @@
       "coreRetainedOutcome": "Genuine independent callers, coverage/reports/authority preserved; no checked evidence or arbitrary-writer attestation",
       "capability": "present",
       "availabilityMeaning": "Legacy source boundary is observable; installed current Core capability/authority is not established.",
-      "actualObserved": "Legacy source and configured interfaces exist; no current installed Core proof or store observation was performed.",
+      "actualObserved": "Real root/artifact/library/scripts/dev/codegen/database/postMerge callers were read with exact argv and coverage. Cooperative shared writer coverage, Port Authority and independent reports/authority retained; these callers never become checked task evidence. Unknown remote launch boundary remains blocked.",
       "assessment": "blocked",
-      "sourceAllocation": "authored; pending independent source assessment",
+      "sourceAllocation": "verified source allocation; independently accepted current source stage only, not installed runtime",
       "runtimeOutcome": "NOT_RUN",
       "binding": "docs/validation/failure-gate-reimplementation/piece-01/policy-caller-inventory.md",
       "evidenceRef": "installation-manifest.json#inputBindings",
       "owner": "Caller integration custodian",
-      "nextAction": "Rebind actual source graphs and prove every required local caller twice under its own authority; no checked-evidence substitution."
+      "nextAction": "Rebind actual source graphs and prove every required local caller twice under its own authority; no checked-evidence substitution.",
+      "sourceEvidence": [
+        "pair-01-acceptance.md",
+        "verifier-source-observations.json",
+        "installation-manifest.json#inputBindings",
+        "independent-source-review.md"
+      ]
     },
     {
       "id": "C18",
@@ -305,16 +408,22 @@
       "nextGate": "All pairs",
       "coreSections": "9",
       "coreRetainedOutcome": "Complete finalized payloads, independently checked dependencies/delivery, unknown-write reconciliation and fresh post-repair acceptance before advancement",
-      "capability": "unavailable",
+      "capability": "present",
       "availabilityMeaning": "Legacy source boundary is observable; installed current Core capability/authority is not established.",
-      "actualObserved": "Complete primary #167 read back and preserved; actual dependency #166. No Pair 01 verifier found in exact series/title searches; staged verifier is a proposal only.",
+      "actualObserved": "Complete actual #167 and #168 descriptions equal tracked bytes; #168 depends on #167, primary delivery 39bb11e is accessible and original snapshots preserved. No immutable plan revision/atomic attachment guarantee claimed. Fresh non-author post-repair source assessment ACCEPTED source-only; future per-pair full readback remains required.",
       "assessment": "blocked",
-      "sourceAllocation": "authored; pending independent source assessment",
+      "sourceAllocation": "verified source allocation; independently accepted current source stage only, not installed runtime",
       "runtimeOutcome": "NOT_RUN",
-      "binding": "docs/validation/task-plans/failure-gate-core6/core6-01-i.md",
-      "evidenceRef": "installation-manifest.json#inputBindings",
+      "binding": "docs/validation/task-plans/failure-gate-core6/core6-01-i.md; docs/validation/task-plans/failure-gate-core6/core6-01-v.md; verifier-native-readback.json",
+      "evidenceRef": "verifier-native-readback.json#comparisons",
       "owner": "Host planner/delivery owner and independent verifier",
-      "nextAction": "Reconcile absent current verifier through the genuine task route, complete readback/dependency and accessible delivery; no replacement or invented ref."
+      "nextAction": "Retain exact full current plan/dependency/delivery and independent source acceptance; repeat actual full readbacks and fresh affected proof at every later pair. Native lifecycle and source acceptance authorize no local execution.",
+      "sourceEvidence": [
+        "pair-01-acceptance.md",
+        "verifier-source-observations.json",
+        "installation-manifest.json#inputBindings",
+        "independent-source-review.md"
+      ]
     },
     {
       "id": "C19",
@@ -324,14 +433,20 @@
       "coreRetainedOutcome": "Singular separately authorized ordinary cutover after full retained-scope proof; no competing authority or platform-completion dependency",
       "capability": "unavailable",
       "availabilityMeaning": "Legacy source boundary is observable; installed current Core capability/authority is not established.",
-      "actualObserved": "Legacy source and configured interfaces exist; no current installed Core proof or store observation was performed.",
+      "actualObserved": "Core §§1/2/9 and unchanged Pair 06 originals retain singular separately authorized cutover after retained-scope proof, no competing authority/platform-completion dependency. No successor creation, native lifecycle control or ordinary activation performed.",
       "assessment": "blocked",
-      "sourceAllocation": "authored; pending independent source assessment",
+      "sourceAllocation": "verified source allocation; independently accepted current source stage only, not installed runtime",
       "runtimeOutcome": "NOT_RUN",
       "binding": "scripts/failure_gate/cli.py",
       "evidenceRef": "installation-manifest.json#inputBindings",
       "owner": "Prior-governance owner and independent transition verifier",
-      "nextAction": "Retain prior authority; obtain independent pre-cutover acceptance, exact transition decision and independent post-transition acceptance."
+      "nextAction": "Retain prior authority; obtain independent pre-cutover acceptance, exact transition decision and independent post-transition acceptance.",
+      "sourceEvidence": [
+        "pair-01-acceptance.md",
+        "verifier-source-observations.json",
+        "installation-manifest.json#inputBindings",
+        "independent-source-review.md"
+      ]
     },
     {
       "id": "C20",
@@ -341,14 +456,20 @@
       "coreRetainedOutcome": "Explicit adopted profile/version and source reconciliation; historical records/grants preserved, only affected bindings/evidence renewed",
       "capability": "unavailable",
       "availabilityMeaning": "Legacy source boundary is observable; installed current Core capability/authority is not established.",
-      "actualObserved": "Core definition present at frozen planning digest; project still points to staged legacy tooling and v4 backlog. No current adoption or cutover receipt established.",
+      "actualObserved": "Current Core hash matches frozen planning version; all current canonical companions/reference closure pinned. Legacy changed orchestration/historical archive/handoff bindings independently renewed narrowly. Prior grants, failed reports and consumed accounting preserved; adopted Core authority remains PENDING.",
       "assessment": "blocked",
-      "sourceAllocation": "authored; pending independent source assessment",
+      "sourceAllocation": "verified source allocation; independently accepted current source stage only, not installed runtime",
       "runtimeOutcome": "NOT_RUN",
       "binding": "replit.md",
       "evidenceRef": "installation-manifest.json#inputBindings",
       "owner": "Canonical-source/profile owner",
-      "nextAction": "Resolve standalone Core adoption and conflicting current v4 backlog pointers without borrowing old authority."
+      "nextAction": "Resolve standalone Core adoption and conflicting current v4 backlog pointers without borrowing old authority.",
+      "sourceEvidence": [
+        "pair-01-acceptance.md",
+        "verifier-source-observations.json",
+        "installation-manifest.json#inputBindings",
+        "independent-source-review.md"
+      ]
     }
   ],
   "sourceCriteria": [
@@ -356,17 +477,19 @@
       "criterion": "Current discovery",
       "fixedExpectedOutcome": "Project and sources are accurately bound; unrelated historical evidence retained",
       "requiredProof": "Actual readbacks and current/frozen differences; no invented namespace or current-store state",
-      "actualObserved": "Current repository/root/HEAD and individual bytes established; current store/environment not probed. Historical snapshots retained.",
+      "actualObserved": "Actual root/origin/delivery commit and current individual inputs bound, actual complete #168/#167 dependency/readbacks observed, originals/history unchanged; no namespace/store/environment inferred.",
       "binding": "installation-manifest.json#inputBindings",
       "rawEvidence": [
-        "native-readback.json",
-        "installation-manifest.json#originalArchiveMemberComparisons",
-        "installation-manifest.json#historicalRepair"
+        "verifier-native-readback.json",
+        "verifier-source-observations.json",
+        "pair-01-gaps.md",
+        "pair-01-acceptance.md",
+        "independent-source-review.md"
       ],
-      "assessment": "blocked",
-      "assessmentReason": "Primary source observations available; independent current-source acceptance not yet supplied.",
+      "assessment": "verified",
+      "assessmentReason": "Verified for discovery/source only by actual fresh non-author post-repair context; see independent-source-review.md. Operational authority/runtime remains blocked/NOT_RUN.",
       "owner": "Independent verifier and delivery owner",
-      "nextAction": "Independently assess the delivered source-stage criteria against immutable obligations and actual readbacks; preserve missing runtime authority as deferred blockers, not source omissions or grants."
+      "nextAction": "Preserve accepted current source bindings; obtain applicable genuine operational authority and actual proof only at allocated later gates. No successor creation or activation here."
     },
     {
       "criterion": "Fixed standalone contract",
@@ -375,14 +498,16 @@
       "actualObserved": "All C01–C20 fixed outcomes mapped to actual Core sections; complete originals untouched; advanced exclusions explicit.",
       "binding": "installation-manifest.json#inputBindings",
       "rawEvidence": [
-        "native-readback.json",
-        "installation-manifest.json#originalArchiveMemberComparisons",
-        "installation-manifest.json#historicalRepair"
+        "verifier-native-readback.json",
+        "verifier-source-observations.json",
+        "pair-01-gaps.md",
+        "pair-01-acceptance.md",
+        "independent-source-review.md"
       ],
-      "assessment": "blocked",
-      "assessmentReason": "Primary source observations available; independent current-source acceptance not yet supplied.",
+      "assessment": "verified",
+      "assessmentReason": "Verified for discovery/source only by actual fresh non-author post-repair context; see independent-source-review.md. Operational authority/runtime remains blocked/NOT_RUN.",
       "owner": "Independent verifier and delivery owner",
-      "nextAction": "Independently assess the delivered source-stage criteria against immutable obligations and actual readbacks; preserve missing runtime authority as deferred blockers, not source omissions or grants."
+      "nextAction": "Preserve accepted current source bindings; obtain applicable genuine operational authority and actual proof only at allocated later gates. No successor creation or activation here."
     },
     {
       "criterion": "Authentic authority",
@@ -391,14 +516,16 @@
       "actualObserved": "UNKNOWN governance; standalone adoption/approval/supervisor/budgets unestablished, real owner/provider routes identified.",
       "binding": "installation-manifest.json#inputBindings",
       "rawEvidence": [
-        "native-readback.json",
-        "installation-manifest.json#originalArchiveMemberComparisons",
-        "installation-manifest.json#historicalRepair"
+        "verifier-native-readback.json",
+        "verifier-source-observations.json",
+        "pair-01-gaps.md",
+        "pair-01-acceptance.md",
+        "independent-source-review.md"
       ],
-      "assessment": "blocked",
-      "assessmentReason": "Primary source observations available; independent current-source acceptance not yet supplied.",
+      "assessment": "verified",
+      "assessmentReason": "Verified for discovery/source only by actual fresh non-author post-repair context; see independent-source-review.md. Operational authority/runtime remains blocked/NOT_RUN.",
       "owner": "Canonical-source/profile owner and approval integration custodian",
-      "nextAction": "Independently assess the delivered source-stage criteria against immutable obligations and actual readbacks; preserve missing runtime authority as deferred blockers, not source omissions or grants."
+      "nextAction": "Preserve accepted current source bindings; obtain applicable genuine operational authority and actual proof only at allocated later gates. No successor creation or activation here."
     },
     {
       "criterion": "Dependency exclusions",
@@ -407,30 +534,34 @@
       "actualObserved": "Finite examined alias/startup graph contains no direct reclaim launch; actual legacy v4/Port Authority closure and unknown remote boundaries are separately blocked.",
       "binding": "installation-manifest.json#inputBindings",
       "rawEvidence": [
-        "native-readback.json",
-        "installation-manifest.json#originalArchiveMemberComparisons",
-        "installation-manifest.json#historicalRepair"
+        "verifier-native-readback.json",
+        "verifier-source-observations.json",
+        "pair-01-gaps.md",
+        "pair-01-acceptance.md",
+        "independent-source-review.md"
       ],
-      "assessment": "blocked",
-      "assessmentReason": "Primary source observations available; independent current-source acceptance not yet supplied.",
+      "assessment": "verified",
+      "assessmentReason": "Verified for discovery/source only by actual fresh non-author post-repair context; see independent-source-review.md. Operational authority/runtime remains blocked/NOT_RUN.",
       "owner": "Caller/host integration custodian",
-      "nextAction": "Independently assess the delivered source-stage criteria against immutable obligations and actual readbacks; preserve missing runtime authority as deferred blockers, not source omissions or grants."
+      "nextAction": "Preserve accepted current source bindings; obtain applicable genuine operational authority and actual proof only at allocated later gates. No successor creation or activation here."
     },
     {
       "criterion": "Source-stage exit",
       "fixedExpectedOutcome": "Accurate complete proposal may accept as source/discovery; no runtime readiness",
       "requiredProof": "Inert guard source and independent current-source assessment; later authority blockers have named owner/action",
-      "actualObserved": "Source proposal/guard authored only, independent source acceptance pending and all runtime/ordinary transition proof NOT_RUN.",
+      "actualObserved": "Guard binds exact complete actual #168/#167; all original positive-first exact-reason negatives and added current verifier cases authored, NOT_RUN. Fresh non-author source context independently accepted this stage only; runtime and ordinary cutover NOT_RUN.",
       "binding": "installation-manifest.json#inputBindings",
       "rawEvidence": [
-        "native-readback.json",
-        "installation-manifest.json#originalArchiveMemberComparisons",
-        "installation-manifest.json#historicalRepair"
+        "verifier-native-readback.json",
+        "verifier-source-observations.json",
+        "pair-01-gaps.md",
+        "pair-01-acceptance.md",
+        "independent-source-review.md"
       ],
-      "assessment": "blocked",
-      "assessmentReason": "Primary source observations available; independent current-source acceptance not yet supplied.",
+      "assessment": "verified",
+      "assessmentReason": "Verified for discovery/source only by actual fresh non-author post-repair context; see independent-source-review.md. Operational authority/runtime remains blocked/NOT_RUN.",
       "owner": "Independent verifier and delivery owner",
-      "nextAction": "Independently assess the delivered source-stage criteria against immutable obligations and actual readbacks; preserve missing runtime authority as deferred blockers, not source omissions or grants."
+      "nextAction": "Preserve accepted current source bindings; obtain applicable genuine operational authority and actual proof only at allocated later gates. No successor creation or activation here."
     }
   ]
 }

@@ -390,6 +390,8 @@ const SOURCE_CRITERIA = [
 ];
 
 export const sha256 = text => createHash('sha256').update(text).digest('hex');
+const VERIFIER_PLAN = 'docs/validation/task-plans/failure-gate-core6/core6-01-v.md';
+const VERIFIER_HASH = 'b4dd09530b335562f3f71b7a5c2868589bc57c0299ae0e5693c3c6d4fdff964b';
 const deny = reason => { throw new Error(reason); };
 const requireValue = (condition, reason) => { if (!condition) deny(reason); };
 
@@ -431,20 +433,41 @@ export function validateSourceProposal({ manifest, matrix, backlog, texts }) {
   requireValue(manifest.historicalEvidenceAcceptedAsCurrent === false, 'HISTORICAL_PASS');
   requireValue(manifest.runtime === 'NOT_RUN' && manifest.cutover === 'NOT_RUN' &&
     matrix.runtime === 'NOT_RUN' &&
-    manifest.sourceAcceptance === 'PENDING_INDEPENDENT_VERIFICATION',
+    ['PENDING_INDEPENDENT_VERIFICATION', 'VERIFIED_SOURCE_ONLY'].includes(manifest.sourceAcceptance),
     'SOURCE_IS_NOT_RUNTIME');
+  // Structural evidence only. This helper never authenticates independent review
+  // or grants execution; actual external source readback is a separate gate.
+  if (manifest.sourceAcceptance === 'VERIFIED_SOURCE_ONLY') {
+    const review = manifest.sourceReview;
+    requireValue(review?.status === 'VERIFIED_SOURCE_ONLY' &&
+      review.runtime === 'NOT_RUN' && review.authorityGranted === false &&
+      review.report === 'docs/validation/failure-gate-core6/independent-source-review.md' &&
+      typeof texts[review.report] === 'string' &&
+      manifest.inputBindings.some(p => p.path === review.report &&
+        p.sha256 === sha256(texts[review.report])) &&
+      matrix.sourceAssessment === 'VERIFIED_SOURCE_ONLY' &&
+      matrix.sourceCriteria.every(row => row.assessment === 'verified') &&
+      backlog.pairs[0].stageAcceptance === 'VERIFIED_SOURCE_ONLY',
+      'SOURCE_ACCEPTANCE_EVIDENCE');
+  }
   requireValue(manifest.native.primary.ref === '#167' &&
     JSON.stringify(manifest.native.primary.dependsOn) === JSON.stringify(['#166']) &&
     manifest.native.primary.sha256 === EXPECTED.primaryHash &&
     sha256(texts[manifest.native.primary.plan]) === EXPECTED.primaryHash,
     'PRIMARY_PAYLOAD_BINDING');
-  // This exact delivery has no authoritative verifier. A staged draft is not one.
-  requireValue(manifest.native.verifier.ref === null &&
-    manifest.native.verifier.dependency === null &&
-    manifest.native.verifier.authoritativePlan === null &&
-    manifest.native.verifier.state === 'UNAVAILABLE_NOT_FOUND' &&
+  // Current complete persisted payload, not the primary's earlier absent-verifier
+  // observation or a staged draft. Lifecycle is not an acceptance receipt.
+  requireValue(manifest.native.verifier.ref === '#168' &&
+    manifest.native.verifier.dependency === '#167' &&
+    manifest.native.verifier.authoritativePlan === VERIFIER_PLAN &&
+    manifest.native.verifier.sha256 === VERIFIER_HASH &&
+    manifest.native.verifier.bytes === 34210 &&
+    manifest.native.verifier.persistedCompleteTextCompared === true &&
     Boolean(manifest.native.verifier.owner) && Boolean(manifest.native.verifier.nextAction),
     'VERIFIER_READINESS');
+  requireValue(typeof texts[VERIFIER_PLAN] === 'string' &&
+    Buffer.byteLength(texts[VERIFIER_PLAN]) === 34210 &&
+    sha256(texts[VERIFIER_PLAN]) === VERIFIER_HASH, 'VERIFIER_PAYLOAD_BINDING');
   const dependencyIds = ['legacy-bootstrap-closure', 'legacy-fixture-imports',
     'legacy-reclaim-cli', 'port-authority-provider', 'remote-boundary'];
   for (const id of dependencyIds) {
@@ -456,8 +479,10 @@ export function validateSourceProposal({ manifest, matrix, backlog, texts }) {
   }
   requireValue(backlog.pairs.length === 6 && backlog.pairs.every((p, i) =>
     p.pair === String(i + 1).padStart(2, '0') && p.stage === EXPECTED.stages[i] &&
-    p.nativeVerifier === null && p.nativePrimary === (i === 0 ? '#167' : null) &&
-    p.stageAcceptance === 'PENDING'), 'STAGE_ORDER_OR_ADVANCEMENT');
+    p.nativeVerifier === (i === 0 ? '#168' : null) &&
+    p.nativePrimary === (i === 0 ? '#167' : null) &&
+    (i === 0 ? ['PENDING', 'VERIFIED_SOURCE_ONLY'].includes(p.stageAcceptance) :
+      p.stageAcceptance === 'PENDING')), 'STAGE_ORDER_OR_ADVANCEMENT');
   const payloads = backlog.pairs.flatMap(p => [p.primary, p.verifier]);
   for (const expected of EXPECTED.payloads) {
     const matches = payloads.filter(p => p?.path === expected.path);
@@ -479,7 +504,8 @@ export function validateSourceProposal({ manifest, matrix, backlog, texts }) {
   requireValue(matrix.sourceCriteria.length === SOURCE_CRITERIA.length &&
     SOURCE_CRITERIA.every(expected => matrix.sourceCriteria.some(row =>
       Object.entries(expected).every(([key, value]) => row[key] === value) &&
-      row.assessment === 'blocked' && Boolean(row.owner) && Boolean(row.nextAction))),
+       ['blocked', 'verified'].includes(row.assessment) &&
+       Boolean(row.owner) && Boolean(row.nextAction))),
     'SOURCE_CRITERIA');
   for (const input of manifest.inputBindings) {
     if (input.availability === 'missing') continue;

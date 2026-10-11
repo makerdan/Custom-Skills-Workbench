@@ -160,10 +160,11 @@
       "inputBindings": "inputBindings"
     },
     "delivered": {
-      "state": "AUTHOR_WORKSPACE_ACCESSIBLE; successor delivery unestablished",
-      "snapshot": "delivery-snapshot.json (actual per-file bytes; no self-hash)",
-      "head": "b0a4e309c1165abcf2a3c86300cb43736ca106f8",
-      "binding": "Uncommitted authored paths separately hashed; no immutable delivery commit or atomic writer guarantee claimed."
+      "state": "PRIMARY_COMMITTED_AND_ACCESSIBLE; current verifier source authoring separately pinned",
+      "head": "39bb11e0fdf9623dd05e5c491f6f5205d6b3000a",
+      "snapshot": "delivery-snapshot.json (unchanged primary snapshot); verifier-snapshot.json (current per-file bytes, no self-hash)",
+      "binding": "All 118 original primary inputs and 132 delivered files equal their primary Git objects. Current scoped changes require new bindings; HEAD is not a dirty-content identity.",
+      "runtimeAcceptance": "NOT_RUN"
     }
   },
   "inputBindings": [
@@ -253,6 +254,11 @@
       "sha256": "5b7e1b668f20ccbb1fb44189d3a4fe146d9ac5a84c05b7571fe5e6d8fbc40528"
     },
     {
+      "path": "artifacts/api-server/build.mjs",
+      "bytes": 3455,
+      "sha256": "a268757bc319f2ccaf2f2661d6616ea9cab3c8d8bc45b46b0ebfdb2bc6180267"
+    },
+    {
       "path": "artifacts/api-server/package.json",
       "bytes": 1303,
       "sha256": "10d3435e9baa3063c001eb0c99bb892d5f7f4703bdf983b84b1b5a3e5b2cb1dc"
@@ -263,14 +269,44 @@
       "sha256": "fcefd64cbdf28cfb70790d1c15ecdaeaf50b27765036b6315a3e864bb1c81fed"
     },
     {
+      "path": "artifacts/api-server/tsconfig.json",
+      "bytes": 404,
+      "sha256": "0b4d8606d69440a7298ecc4d013c7fb452d33b5910ebd52eb2c8cfd5382c486d"
+    },
+    {
       "path": "artifacts/mockup-sandbox/package.json",
       "bytes": 2626,
       "sha256": "6d7a4e524d6459da8287ea95386be8112814a015a0b58ed34a232e72963180b5"
     },
     {
+      "path": "artifacts/mockup-sandbox/tsconfig.json",
+      "bytes": 513,
+      "sha256": "bd0a1d0c1afa46c590350664a29d7848f6ccb91cfbd76426c40798437369fbf0"
+    },
+    {
+      "path": "artifacts/mockup-sandbox/vite.config.ts",
+      "bytes": 1636,
+      "sha256": "9f4c336d4cb10b99e276456b63599c2b2e0be2c5c417d8cad271bf9d8b2f8832"
+    },
+    {
       "path": "artifacts/skills-workbench/package.json",
       "bytes": 3276,
       "sha256": "0627bf53216ce8f113175d6c7371d14a85d43e85fa1c86744cebcc4766c3db84"
+    },
+    {
+      "path": "artifacts/skills-workbench/tsconfig.json",
+      "bytes": 587,
+      "sha256": "90b6e41e1a69bac786aeee2674b58d7fd99756d5f3d10c62cf7ce3a4f7e81064"
+    },
+    {
+      "path": "artifacts/skills-workbench/vite.config.ts",
+      "bytes": 1825,
+      "sha256": "be796e15e159f9a40e3cdf30a8a660093354a0e327a0e3bd89f55f2a4f124bd9"
+    },
+    {
+      "path": "artifacts/skills-workbench/vitest.config.ts",
+      "bytes": 434,
+      "sha256": "06a5fe5847f8c47167a72a8a4b38a563c12d1d9bad714157cbca1bf1dd5c24fd"
     },
     {
       "path": "docs/validation/failure-gate-bootstrap-approval.json",
@@ -428,6 +464,61 @@
       "sha256": "a116c527ecc33b3490697c1c20a9f3cf3f282bb934780a532b801a83b7b61524"
     },
     {
+      "path": "docs/validation/failure-gate-core6/README.md",
+      "bytes": 9206,
+      "sha256": "ad4baa7b96d800e4ba1468a5b620fdbd494583e297e584cc43cfe805922214e1"
+    },
+    {
+      "path": "docs/validation/failure-gate-core6/authority-proposals.md",
+      "bytes": 6172,
+      "sha256": "5488e204a92c6cdf1f9c3c2f0b93bb3b5a334ca9ac78d78ba1d8652a004ec955"
+    },
+    {
+      "path": "docs/validation/failure-gate-core6/delivery-snapshot.json",
+      "bytes": 61789,
+      "sha256": "dcd8699573a41f576ba18f92723399ad7f811ffd42e927f73a7f2db49b6350d0"
+    },
+    {
+      "path": "docs/validation/failure-gate-core6/host-boundaries.md",
+      "bytes": 7493,
+      "sha256": "b3ad1b337c3acfc443ec54bc7c88ad905a040dbef5e760100a8c30e5de744187"
+    },
+    {
+      "path": "docs/validation/failure-gate-core6/independent-source-review.md",
+      "bytes": 16680,
+      "sha256": "fbf1b424ad053b0dae459264bc5bb575be8e16a8e21053370cf411b7223a36dd"
+    },
+    {
+      "path": "docs/validation/failure-gate-core6/native-readback.json",
+      "bytes": 82350,
+      "sha256": "30725cd3ef5f83e23b8356cf7fa43714fae4c00352d79490652dcc17b0eb2341"
+    },
+    {
+      "path": "docs/validation/failure-gate-core6/pair-01-acceptance.md",
+      "bytes": 14242,
+      "sha256": "11fd1dc5403cd28092d5fc9fef56db5ffe0677292231253d1a8c4862b0612191"
+    },
+    {
+      "path": "docs/validation/failure-gate-core6/pair-01-gaps.md",
+      "bytes": 6443,
+      "sha256": "0040093a04efc24353d1607b8eb585e4efefef3bab42a56a432d4ea3a65a1f3d"
+    },
+    {
+      "path": "docs/validation/failure-gate-core6/verifier-native-readback.json",
+      "bytes": 183076,
+      "sha256": "0abe5930d398ec8501b9ddfe2f4401e1770296b4b80349df5b644904a3449f41"
+    },
+    {
+      "path": "docs/validation/failure-gate-core6/verifier-snapshot.json",
+      "bytes": 26528,
+      "sha256": "2eff243f8d53c6112cfac6a61b1ead07d22153e471c803ef68f36be8980bd98d"
+    },
+    {
+      "path": "docs/validation/failure-gate-core6/verifier-source-observations.json",
+      "bytes": 119978,
+      "sha256": "9626f78c7ca0c7a53d0f08b9a734d347a1d9af229e6dbefca672f27fde32d58d"
+    },
+    {
       "path": "docs/validation/failure-gate-evidence-index.md",
       "bytes": 20714,
       "sha256": "33d420190f6fd002f692572de3cc2ca5c5deb71b9aa975fce8aaa62b2b26215e"
@@ -553,6 +644,11 @@
       "sha256": "b50511cda2074b0a645db04c18b823464c601fbb981bfd43f7f7ebe313cd62a7"
     },
     {
+      "path": "docs/validation/task-plans/failure-gate-core6/core6-01-v.md",
+      "bytes": 34210,
+      "sha256": "b4dd09530b335562f3f71b7a5c2868589bc57c0299ae0e5693c3c6d4fdff964b"
+    },
+    {
       "path": "lib/api-client-react/package.json",
       "bytes": 265,
       "sha256": "ae70f97a12d1f7e7cbb291b5ffd1d6893f0d7a0ff7721a21e615d47bccfad789"
@@ -571,6 +667,11 @@
       "path": "lib/api-zod/package.json",
       "bytes": 291,
       "sha256": "b38ad6e01a0b2bee1c92ae3ca7fdf4489d43683550e91fbca189e0a57bca54d9"
+    },
+    {
+      "path": "lib/db/drizzle.config.ts",
+      "bytes": 352,
+      "sha256": "57862221556f24a1accd28b283876930c403ad7c86b79d87cfb5c9c200ba6258"
     },
     {
       "path": "lib/db/package.json",
@@ -606,6 +707,11 @@
       "path": "scripts/check-regression-guard.mjs",
       "bytes": 14432,
       "sha256": "9e01ff9eaba4edfeac766dbe7e774ee252e09731818ffcc32db47c2fed0eee96"
+    },
+    {
+      "path": "scripts/failure-gate-bootstrap.py",
+      "bytes": 11490,
+      "sha256": "821027f96ed66408a716d66676a6b1ea2626b3a42a6813bd228f28e44f64e030"
     },
     {
       "path": "scripts/failure_gate/acceptance.py",
@@ -693,19 +799,19 @@
       "sha256": "fcab762be8addc1cff99ca3745b023103e807dde3d68914056c91d7a94579b25"
     },
     {
+      "path": "scripts/test/failure-gate-core6-source-contract.mjs",
+      "bytes": 26348,
+      "sha256": "f5b4437de01e94ae05d61154e05f0461c01bce79c4f8c5a763bc38af0896dbd8"
+    },
+    {
+      "path": "scripts/test/failure-gate-core6-source.test.mjs",
+      "bytes": 6584,
+      "sha256": "c8756d1169fc0891b28ef155d64c82c69821d047b1aa518f2ee9b219a22ac3ba"
+    },
+    {
       "path": "scripts/test/failure-gate-reimplementation-source.test.mjs",
       "bytes": 41840,
       "sha256": "28571bd45a362ea123a12af8e737b6ce50e95b9b72ce80a52e31ede836129f5c"
-    },
-    {
-      "path": "tsconfig.json",
-      "bytes": 352,
-      "sha256": "df948da56e771a91ec9ac2df98ef978cbdcfa8ae0229d7616af8af14a05b580c"
-    },
-    {
-      "path": "tsconfig.base.json",
-      "bytes": 692,
-      "sha256": "2dfaa6f6168f618e0e6deff048c17e4f5f73d59325bd935d471905ae6773585c"
     },
     {
       "path": "scripts/tsconfig.json",
@@ -713,49 +819,14 @@
       "sha256": "636dea76ed898c62e56d6657ed97bb3edc85feb0ea8256b5198849d5c6cf462a"
     },
     {
-      "path": "artifacts/api-server/tsconfig.json",
-      "bytes": 404,
-      "sha256": "0b4d8606d69440a7298ecc4d013c7fb452d33b5910ebd52eb2c8cfd5382c486d"
+      "path": "tsconfig.base.json",
+      "bytes": 692,
+      "sha256": "2dfaa6f6168f618e0e6deff048c17e4f5f73d59325bd935d471905ae6773585c"
     },
     {
-      "path": "artifacts/skills-workbench/tsconfig.json",
-      "bytes": 587,
-      "sha256": "90b6e41e1a69bac786aeee2674b58d7fd99756d5f3d10c62cf7ce3a4f7e81064"
-    },
-    {
-      "path": "artifacts/skills-workbench/vite.config.ts",
-      "bytes": 1825,
-      "sha256": "be796e15e159f9a40e3cdf30a8a660093354a0e327a0e3bd89f55f2a4f124bd9"
-    },
-    {
-      "path": "artifacts/skills-workbench/vitest.config.ts",
-      "bytes": 434,
-      "sha256": "06a5fe5847f8c47167a72a8a4b38a563c12d1d9bad714157cbca1bf1dd5c24fd"
-    },
-    {
-      "path": "artifacts/mockup-sandbox/vite.config.ts",
-      "bytes": 1636,
-      "sha256": "9f4c336d4cb10b99e276456b63599c2b2e0be2c5c417d8cad271bf9d8b2f8832"
-    },
-    {
-      "path": "artifacts/mockup-sandbox/tsconfig.json",
-      "bytes": 513,
-      "sha256": "bd0a1d0c1afa46c590350664a29d7848f6ccb91cfbd76426c40798437369fbf0"
-    },
-    {
-      "path": "scripts/failure-gate-bootstrap.py",
-      "bytes": 11490,
-      "sha256": "821027f96ed66408a716d66676a6b1ea2626b3a42a6813bd228f28e44f64e030"
-    },
-    {
-      "path": "lib/db/drizzle.config.ts",
+      "path": "tsconfig.json",
       "bytes": 352,
-      "sha256": "57862221556f24a1accd28b283876930c403ad7c86b79d87cfb5c9c200ba6258"
-    },
-    {
-      "path": "artifacts/api-server/build.mjs",
-      "bytes": 3455,
-      "sha256": "a268757bc319f2ccaf2f2661d6616ea9cab3c8d8bc45b46b0ebfdb2bc6180267"
+      "sha256": "df948da56e771a91ec9ac2df98ef978cbdcfa8ae0229d7616af8af14a05b580c"
     }
   ],
   "originalArchiveMemberComparisons": [
@@ -893,38 +964,47 @@
       "sha256": "35359b85bd50546c468e87bcc9221b58e10919e2f6888e37a3f7df5e19f90adf",
       "bytes": 28504,
       "persistedCompleteTextCompared": true,
-      "updatedAt": "2026-10-11T18:28:02.055Z",
+      "updatedAt": "2026-10-11T18:38:45.501Z",
       "finalization": "Persisted assigned plan observed. Immutable revision/final-write receipt unavailable; no stronger finalization asserted."
     },
     "verifier": {
-      "ref": null,
-      "dependency": null,
-      "authoritativePlan": null,
+      "ref": "#168",
+      "dependency": "#167",
+      "dependsOn": [
+        "#167"
+      ],
+      "authoritativePlan": "docs/validation/task-plans/failure-gate-core6/core6-01-v.md",
       "expectedTrackedPath": "docs/validation/task-plans/failure-gate-core6/core6-01-v.md",
-      "state": "UNAVAILABLE_NOT_FOUND",
+      "state": "IN_PROGRESS",
+      "sha256": "b4dd09530b335562f3f71b7a5c2868589bc57c0299ae0e5693c3c6d4fdff964b",
+      "bytes": 34210,
+      "persistedCompleteTextCompared": true,
+      "updatedAt": "2026-10-11T18:47:54.889Z",
       "proposal": "docs/validation/task-plans/failure-gate-core6/verifier-proposal.md",
       "proposalSha256": "137ba63261239efdf74afa855378aedcd68eae0646bc40b6549f717ec92777c3",
-      "owner": "Host planner/delivery owner",
-      "nextAction": "Reconcile existing/uncertain records using complete primary binding before separately authorized current verifier linkage; preserve its exact full persisted text at the expected tracked path and verify actual dependency/readiness. Do not guess a ref or duplicate a running obligation."
+      "owner": "Assigned independent verifier and host delivery owner",
+      "nextAction": "Retain exact complete current plan/dependency/delivery and independent source acceptance; future per-pair readbacks and genuine next-stage authority remain required. No successor prepared here.",
+      "finalization": "Complete actual persisted description observed; immutable platform plan revision and atomic attachment guarantees NOT_EXPOSED."
     },
-    "readback": "native-readback.json",
+    "readback": "verifier-native-readback.json",
     "stagingException": {
       "scope": "Pair 01 only",
       "ownerSelection": "Allow one-pair staging exception (recommended)",
       "effect": "Reconciled .local drafts allowed; complete tracked authoritative payload preservation before substantive work. No approval, finalization, readback, delivery or runtime exception.",
       "primaryPreserved": true,
-      "verifierAuthoritativeReadback": "UNAVAILABLE; only complete draft proposal preserved"
+      "verifierAuthoritativeReadback": "Exact complete #168 preserved and compared byte-for-byte before substantive review"
     },
     "duplicateBinding": {
-      "encoding": "JSON array v1; exact bytes, no scope alias equivalence assumed",
+      "encoding": "JSON array router-verification-key/v1; exact bytes",
       "components": [
+        "router-verification-key/v1",
         "https://github.com/makerdan/Custom-Skills-Workbench",
         "failure-gate-core",
-        "current-project-task-interface/#167",
+        "Custom-Skills-Workbench/project-tasks/#167",
         "35359b85bd50546c468e87bcc9221b58e10919e2f6888e37a3f7df5e19f90adf",
-        "Pair 01 standalone Core discovery/inert source; C04/C17/C18/C20 plus all retained-outcome allocation"
+        "CORE6-01;standalone-Core-v1;discovery-source;C04-C17-C18-C20;all-C01-C20-allocation;independent-audit-scoped-source-repair;no-runtime"
       ],
-      "state": "PROPOSED_BINDING_ONLY; no verifier attachment or atomic exclusion"
+      "state": "Recorded complete native #168 obligation binding; no atomic creation/idempotency receipt claimed"
     },
     "release": "Documented isolated task work/merge separation; dependency not a delivery guarantee. No dependency was added or changed here."
   },
@@ -1004,7 +1084,7 @@
   "backlog": "backlog.json",
   "runtime": "NOT_RUN",
   "cutover": "NOT_RUN",
-  "sourceAcceptance": "PENDING_INDEPENDENT_VERIFICATION",
+  "sourceAcceptance": "VERIFIED_SOURCE_ONLY",
   "historicalEvidenceAcceptedAsCurrent": false,
   "storeObservation": {
     "state": "unavailable",
@@ -1317,11 +1397,19 @@
     "sourceDelivery": "README.md",
     "hostBoundaries": "host-boundaries.md",
     "authorityProposals": "authority-proposals.md",
-    "nativeReadback": "native-readback.json",
+    "nativeReadback": "verifier-native-readback.json",
     "requirements": "requirements.json",
     "backlog": "backlog.json",
     "guardSource": "scripts/test/failure-gate-core6-source-contract.mjs",
-    "guardCases": "scripts/test/failure-gate-core6-source.test.mjs"
+    "guardCases": "scripts/test/failure-gate-core6-source.test.mjs",
+    "historicalNativeReadback": "native-readback.json",
+    "gapList": "pair-01-gaps.md",
+    "pairReport": "pair-01-acceptance.md",
+    "verifierObservations": "verifier-source-observations.json",
+    "verifierSnapshot": "verifier-final-snapshot.json",
+    "independentReview": "independent-source-review.md",
+    "independentPublicationReadback": "independent-publication-readback.md",
+    "verifierReviewedSnapshot": "verifier-snapshot.json"
   },
   "frozenCompanionComparisons": [
     {
@@ -1365,10 +1453,10 @@
       "sha256": "e1aac568c67d5e5767f839ee6a4bb5e203f6b075bf3e60c1c8231ff349039340",
       "fullCopyEqual": true
     },
-    "sourceAssessment": "Primary compared complete original installer/confirmation criteria to actual delivered canonical Core, as recorded in README; original frozen candidate differs only by explicit retained-scope/handoff clarifications.",
-    "independentAcceptance": "UNESTABLISHED; merged states and observed dependency are not authenticated confirmation/post-repair acceptance receipts.",
+    "sourceAssessment": "Assigned verifier independently read both complete original definition plans, compared frozen candidate/full installed Core and assessed all nine plus two confirmation criteria; see pair-01-acceptance.md. No substantive omission identified.",
+    "independentAcceptance": "CURRENT_SOURCE_VERIFIED_BY_FRESH_NON_AUTHOR_CONTEXT against all eleven original criteria; no historical #166 conversation/receipt or runtime acceptance claimed.",
     "owner": "Independent definition confirmer/host delivery owner",
-    "nextAction": "Supply actual independent confirmation result or authorized independent source acceptance against the complete original plans and delivered Core; do not install a duplicate definition or borrow execution permission."
+    "nextAction": "Preserve current source acceptance bindings; genuine adoption/operational permission and installed runtime proof remain at their actual later gates. Do not duplicate the definition."
   },
   "sourceClosureRoles": {
     "normative": "Only .agents/skills/failure-gate-core/SKILL.md",
@@ -1377,6 +1465,223 @@
     "host": "Package scripts/configs, legacy runtime source/approval receipts and project instructions: observed capabilities, not Core approvals or acceptance."
   },
   "lastNativeReadback": {
+    "route": "getProjectTask",
+    "records": [
+      {
+        "bytes": 42919,
+        "dependsOn": [],
+        "ref": "#165",
+        "sha256": "a81509e37e77cd433cf27f041bdc38ffc6a35eb0c67aabc9f23f24e51da6e6b8",
+        "updatedAt": "2026-10-11T18:20:35.904Z",
+        "path": "docs/validation/task-plans/failure-gate-core6/definition-install.md",
+        "completeNativeToTrackedEqual": true,
+        "state": "MERGED",
+        "lifecycleProvesAcceptance": false
+      },
+      {
+        "bytes": 8508,
+        "dependsOn": [
+          "#165"
+        ],
+        "ref": "#166",
+        "sha256": "e1aac568c67d5e5767f839ee6a4bb5e203f6b075bf3e60c1c8231ff349039340",
+        "updatedAt": "2026-10-11T18:22:05.080Z",
+        "path": "docs/validation/task-plans/failure-gate-core6/definition-confirm.md",
+        "completeNativeToTrackedEqual": true,
+        "state": "MERGED",
+        "lifecycleProvesAcceptance": false
+      },
+      {
+        "bytes": 28504,
+        "dependsOn": [
+          "#166"
+        ],
+        "ref": "#167",
+        "sha256": "35359b85bd50546c468e87bcc9221b58e10919e2f6888e37a3f7df5e19f90adf",
+        "updatedAt": "2026-10-11T18:38:45.501Z",
+        "path": "docs/validation/task-plans/failure-gate-core6/core6-01-i.md",
+        "completeNativeToTrackedEqual": true,
+        "state": "MERGED",
+        "lifecycleProvesAcceptance": false
+      },
+      {
+        "bytes": 34210,
+        "dependsOn": [
+          "#167"
+        ],
+        "ref": "#168",
+        "sha256": "b4dd09530b335562f3f71b7a5c2868589bc57c0299ae0e5693c3c6d4fdff964b",
+        "updatedAt": "2026-10-11T18:47:54.889Z",
+        "path": "docs/validation/task-plans/failure-gate-core6/core6-01-v.md",
+        "completeNativeToTrackedEqual": true,
+        "state": "IN_PROGRESS",
+        "lifecycleProvesAcceptance": false
+      }
+    ],
+    "primaryRef": "#167",
+    "verifierRef": "#168",
+    "completeDescriptionsUnchanged": true,
+    "actualDependency": [
+      "#167"
+    ],
+    "raw": "verifier-native-readback.json",
+    "atomicFinalizationGuarantee": false,
+    "reportAcceptance": "Complete actual #167/#168 descriptions re-read and exact; current dependencies unchanged; raw appended in verifier-native-readback.json#reportAcceptanceReadback"
+  },
+  "verifierExecution": {
+    "stage": "discovery-inert-source",
+    "ref": "#168",
+    "dependsOn": [
+      "#167"
+    ],
+    "entryHead": "39bb11e0fdf9623dd05e5c491f6f5205d6b3000a",
+    "entryWorkingTree": "Clean before preserving assigned verifier plan",
+    "nativePlanBindings": {
+      "#165": {
+        "bytes": 42919,
+        "dependsOn": [],
+        "ref": "#165",
+        "sha256": "a81509e37e77cd433cf27f041bdc38ffc6a35eb0c67aabc9f23f24e51da6e6b8",
+        "updatedAt": "2026-10-11T18:20:35.904Z"
+      },
+      "#166": {
+        "bytes": 8508,
+        "dependsOn": [
+          "#165"
+        ],
+        "ref": "#166",
+        "sha256": "e1aac568c67d5e5767f839ee6a4bb5e203f6b075bf3e60c1c8231ff349039340",
+        "updatedAt": "2026-10-11T18:22:05.080Z"
+      },
+      "#167": {
+        "bytes": 28504,
+        "dependsOn": [
+          "#166"
+        ],
+        "ref": "#167",
+        "sha256": "35359b85bd50546c468e87bcc9221b58e10919e2f6888e37a3f7df5e19f90adf",
+        "updatedAt": "2026-10-11T18:38:45.501Z"
+      },
+      "#168": {
+        "bytes": 34210,
+        "dependsOn": [
+          "#167"
+        ],
+        "ref": "#168",
+        "sha256": "b4dd09530b335562f3f71b7a5c2868589bc57c0299ae0e5693c3c6d4fdff964b",
+        "updatedAt": "2026-10-11T18:47:54.889Z"
+      }
+    },
+    "completeComparisons": [
+      {
+        "bytes": 42919,
+        "dependsOn": [],
+        "ref": "#165",
+        "sha256": "a81509e37e77cd433cf27f041bdc38ffc6a35eb0c67aabc9f23f24e51da6e6b8",
+        "updatedAt": "2026-10-11T18:20:35.904Z",
+        "path": "docs/validation/task-plans/failure-gate-core6/definition-install.md",
+        "completeNativeToTrackedEqual": true,
+        "state": "MERGED",
+        "lifecycleProvesAcceptance": false
+      },
+      {
+        "bytes": 8508,
+        "dependsOn": [
+          "#165"
+        ],
+        "ref": "#166",
+        "sha256": "e1aac568c67d5e5767f839ee6a4bb5e203f6b075bf3e60c1c8231ff349039340",
+        "updatedAt": "2026-10-11T18:22:05.080Z",
+        "path": "docs/validation/task-plans/failure-gate-core6/definition-confirm.md",
+        "completeNativeToTrackedEqual": true,
+        "state": "MERGED",
+        "lifecycleProvesAcceptance": false
+      },
+      {
+        "bytes": 28504,
+        "dependsOn": [
+          "#166"
+        ],
+        "ref": "#167",
+        "sha256": "35359b85bd50546c468e87bcc9221b58e10919e2f6888e37a3f7df5e19f90adf",
+        "updatedAt": "2026-10-11T18:38:45.501Z",
+        "path": "docs/validation/task-plans/failure-gate-core6/core6-01-i.md",
+        "completeNativeToTrackedEqual": true,
+        "state": "MERGED",
+        "lifecycleProvesAcceptance": false
+      },
+      {
+        "bytes": 34210,
+        "dependsOn": [
+          "#167"
+        ],
+        "ref": "#168",
+        "sha256": "b4dd09530b335562f3f71b7a5c2868589bc57c0299ae0e5693c3c6d4fdff964b",
+        "updatedAt": "2026-10-11T18:47:54.889Z",
+        "path": "docs/validation/task-plans/failure-gate-core6/core6-01-v.md",
+        "completeNativeToTrackedEqual": true,
+        "state": "IN_PROGRESS",
+        "lifecycleProvesAcceptance": false
+      }
+    ],
+    "stagingException": "Pair 01 only; complete native descriptions preserved and read back before substantive source audit; no operational exception",
+    "localIntakeNormalization": "Removed task-number heading and blank separator; trailing whitespace normalized only for local-body comparison. Native-to-tracked comparison is exact, without normalization.",
+    "immutableRevisionReceipt": "NOT_EXPOSED",
+    "authority": "Inert assigned source review only; local ID NONE; admitted executable graph NONE",
+    "acceptance": "VERIFIED_SOURCE_ONLY; actual independent-source-review.md, final publication readback separately required"
+  },
+  "historicalPrimaryNative": {
+    "primary": {
+      "ref": "#167",
+      "dependsOn": [
+        "#166"
+      ],
+      "plan": "docs/validation/task-plans/failure-gate-core6/core6-01-i.md",
+      "sha256": "35359b85bd50546c468e87bcc9221b58e10919e2f6888e37a3f7df5e19f90adf",
+      "bytes": 28504,
+      "persistedCompleteTextCompared": true,
+      "updatedAt": "2026-10-11T18:28:02.055Z",
+      "finalization": "Persisted assigned plan observed. Immutable revision/final-write receipt unavailable; no stronger finalization asserted."
+    },
+    "verifier": {
+      "ref": null,
+      "dependency": null,
+      "authoritativePlan": null,
+      "expectedTrackedPath": "docs/validation/task-plans/failure-gate-core6/core6-01-v.md",
+      "state": "UNAVAILABLE_NOT_FOUND",
+      "proposal": "docs/validation/task-plans/failure-gate-core6/verifier-proposal.md",
+      "proposalSha256": "137ba63261239efdf74afa855378aedcd68eae0646bc40b6549f717ec92777c3",
+      "owner": "Host planner/delivery owner",
+      "nextAction": "Reconcile existing/uncertain records using complete primary binding before separately authorized current verifier linkage; preserve its exact full persisted text at the expected tracked path and verify actual dependency/readiness. Do not guess a ref or duplicate a running obligation."
+    },
+    "readback": "native-readback.json",
+    "stagingException": {
+      "scope": "Pair 01 only",
+      "ownerSelection": "Allow one-pair staging exception (recommended)",
+      "effect": "Reconciled .local drafts allowed; complete tracked authoritative payload preservation before substantive work. No approval, finalization, readback, delivery or runtime exception.",
+      "primaryPreserved": true,
+      "verifierAuthoritativeReadback": "UNAVAILABLE; only complete draft proposal preserved"
+    },
+    "duplicateBinding": {
+      "encoding": "JSON array v1; exact bytes, no scope alias equivalence assumed",
+      "components": [
+        "https://github.com/makerdan/Custom-Skills-Workbench",
+        "failure-gate-core",
+        "current-project-task-interface/#167",
+        "35359b85bd50546c468e87bcc9221b58e10919e2f6888e37a3f7df5e19f90adf",
+        "Pair 01 standalone Core discovery/inert source; C04/C17/C18/C20 plus all retained-outcome allocation"
+      ],
+      "state": "PROPOSED_BINDING_ONLY; no verifier attachment or atomic exclusion"
+    },
+    "release": "Documented isolated task work/merge separation; dependency not a delivery guarantee. No dependency was added or changed here."
+  },
+  "historicalPrimaryDeliveredBaseline": {
+    "state": "AUTHOR_WORKSPACE_ACCESSIBLE; successor delivery unestablished",
+    "snapshot": "delivery-snapshot.json (actual per-file bytes; no self-hash)",
+    "head": "b0a4e309c1165abcf2a3c86300cb43736ca106f8",
+    "binding": "Uncommitted authored paths separately hashed; no immutable delivery commit or atomic writer guarantee claimed."
+  },
+  "historicalPrimaryLastNativeReadback": {
     "primaryRef": "#167",
     "descriptionUnchanged": true,
     "dependsOn": [
@@ -1387,5 +1692,16 @@
       "#167 only; no matching verifier observed"
     ],
     "atomicFinalizationGuarantee": false
+  },
+  "sourceReview": {
+    "status": "VERIFIED_SOURCE_ONLY",
+    "route": "Actual fresh independent non-repair-author source context core6-source-independent; assigned task step 5",
+    "report": "docs/validation/failure-gate-core6/independent-source-review.md",
+    "reviewedSnapshot": "docs/validation/failure-gate-core6/verifier-snapshot.json",
+    "finalSnapshot": "docs/validation/failure-gate-core6/verifier-final-snapshot.json",
+    "publicationReadback": "docs/validation/failure-gate-core6/independent-publication-readback.md",
+    "returnedDecision": "ACCEPTED — discovery / inert source stage only",
+    "runtime": "NOT_RUN",
+    "authorityGranted": false
   }
 }

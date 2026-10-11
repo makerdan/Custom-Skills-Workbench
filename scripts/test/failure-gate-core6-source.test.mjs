@@ -38,6 +38,7 @@ function fixture() {
     if (input.availability !== 'missing') texts[input.path] = read(input.path);
   }
   texts[manifest.native.primary.plan] = read(manifest.native.primary.plan);
+  texts[manifest.native.verifier.authoritativePlan] = read(manifest.native.verifier.authoritativePlan);
   return { manifest, matrix, backlog, texts };
 }
 
@@ -116,8 +117,22 @@ mutation('one runtime row cannot be discharged by source availability',
   'SOURCE_IS_NOT_RUNTIME', f => {
     f.matrix.rows.find(r => r.id === 'C13').assessment = 'verified';
   });
-mutation('native lifecycle cannot invent the absent verifier', 'VERIFIER_READINESS', f => {
+mutation('native lifecycle cannot substitute an invented verifier', 'VERIFIER_READINESS', f => {
   f.manifest.native.verifier.ref = '#invented';
+});
+mutation('current verifier requires its actual predecessor', 'VERIFIER_READINESS', f => {
+  f.manifest.native.verifier.dependency = '#166';
+});
+mutation('missing actual persisted verifier is not a draft binding', 'VERIFIER_PAYLOAD_BINDING', f => {
+  delete f.texts[f.manifest.native.verifier.authoritativePlan];
+});
+mutation('truncated actual persisted verifier is not complete', 'VERIFIER_PAYLOAD_BINDING', f => {
+  const path = f.manifest.native.verifier.authoritativePlan;
+  f.texts[path] = f.texts[path].slice(0, -1);
+});
+mutation('source acceptance requires separately bound review evidence', 'SOURCE_ACCEPTANCE_EVIDENCE', f => {
+  f.manifest.sourceAcceptance = 'VERIFIED_SOURCE_ONLY';
+  delete f.manifest.sourceReview;
 });
 mutation('06-I cannot silently perform the transition', 'STAGE_ORDER_OR_ADVANCEMENT', f => {
   f.backlog.pairs[5].stage = '06-I ordinary cutover';
