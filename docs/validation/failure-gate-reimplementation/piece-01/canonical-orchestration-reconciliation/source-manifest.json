@@ -3,7 +3,7 @@
   "scope": "Current canonical/resource/caller closure and three baselines; ordinary text/Git/hash readback only",
   "deliveredGuard": {
     "path": "scripts/test/failure-gate-reimplementation-source.test.mjs",
-    "sha256": "93048bef8b4bfb44097886fea8aec9b75c3f80b49839a7d99757c2eda4b8e3dc",
+    "sha256": "28571bd45a362ea123a12af8e737b6ce50e95b9b72ce80a52e31ede836129f5c",
     "role": "Changed inert source bound separately from pre-edit historical guard",
     "outcome": "NOT_RUN"
   },
@@ -6690,10 +6690,19 @@
   },
   "archivalInputs": {
     "path": "docs/validation/failure-gate-reimplementation/piece-01/canonical-orchestration-reconciliation/historical-inputs.json",
-    "sha256": "154ea01e6c0df2de25738df47b441e574a920f86babe532b3c9c9c974e072f9a",
+    "sha256": "9fca3eb813fca26884b7f310e3cc6a68ae293d064d06ed3d9a78e8d6975b5dbe",
     "baseline": "58c8ded8493a3fce4e2441c226b6ca552cbad674",
     "canonical": false,
     "executionAuthority": false
+  },
+  "archiveRepair": {
+    "entryCommit": "c190990008a5bc51a328c46bfd7302461461796a",
+    "report": "docs/validation/failure-gate-reimplementation/piece-01/canonical-orchestration-reconciliation/historical-archive-repair.md",
+    "evidence": "docs/validation/failure-gate-reimplementation/piece-01/canonical-orchestration-reconciliation/historical-archive-repair-evidence.json",
+    "meaning": "Complete historical text restoration and new current archive/guard bindings; original input baselines and preservation vector retained.",
+    "independentAcceptance": "PENDING",
+    "priorIndependentResult": "FAILED",
+    "selfAcceptance": false
   },
   "preservationInputs": [
     {

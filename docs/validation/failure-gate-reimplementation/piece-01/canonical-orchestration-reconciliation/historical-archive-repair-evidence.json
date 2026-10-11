@@ -1,0 +1,2658 @@
+{
+  "schema": 1,
+  "report": "docs/validation/failure-gate-reimplementation/piece-01/canonical-orchestration-reconciliation/historical-archive-repair.md",
+  "authorization": {
+    "source": "Current direct owner message",
+    "literal": "I want you to fix the historical archives no matter what",
+    "scope": "Repair complete historical archive contents and affected inert guard/delivery bindings; no execution or independent self-acceptance"
+  },
+  "entryCommit": "c190990008a5bc51a328c46bfd7302461461796a",
+  "historicalBaseline": "58c8ded8493a3fce4e2441c226b6ca552cbad674",
+  "originalStageADelivery": "3473b2c76f0f450fbbc9a0b73efef80704507e45",
+  "repairResult": {
+    "sourceRestoration": "IMPLEMENTED",
+    "authorReadback": "COMPLETE_BYTE_IDENTITY_AND_LITERAL_READBACK",
+    "independentAcceptance": "PENDING",
+    "priorIndependentResult": "FAILED",
+    "oldIndependentResult": "BLOCKED",
+    "guardOutcome": "NOT_RUN",
+    "fixtureOutcome": "NOT_RUN",
+    "runtimeOutcome": "NOT_RUN"
+  },
+  "changes": {
+    "archiveFields": [
+      {
+        "source": ".agents/skills/failure-gate-v4/reference/implementation.md",
+        "fields": [
+          "text"
+        ],
+        "restoredBytes": 835
+      },
+      {
+        "source": "docs/validation/failure-gate-reimplementation-specification.md",
+        "fields": [
+          "text"
+        ],
+        "restoredBytes": 5490
+      }
+    ],
+    "otherArchiveEntriesUnchanged": true,
+    "sourceDigestOrLocatorRebase": false,
+    "archiveMetadataUnchanged": {
+      "schema": true,
+      "kind": true,
+      "canonical": true,
+      "authority": true,
+      "execution": true,
+      "baseline": true,
+      "meaning": true
+    },
+    "guardChanges": [
+      "Rebind both fixed whole-archive pins",
+      "Require archive.text and loaded texts equality",
+      "Author exact missing-13-line implementation prefix mutation",
+      "Author exact missing-52-line specification prefix mutation"
+    ],
+    "assertionsWeakened": false
+  },
+  "beforeBindings": {
+    "archiveSha256": "154ea01e6c0df2de25738df47b441e574a920f86babe532b3c9c9c974e072f9a",
+    "guardSha256": "93048bef8b4bfb44097886fea8aec9b75c3f80b49839a7d99757c2eda4b8e3dc",
+    "currentDeliverySnapshotSha256": "6e7eeab4c1e8702d7725764e543d13b105a3bf7b3f2349eca6e8c6d5a120f9e9",
+    "currentDeliverySnapshotLocator": "c190990008a5bc51a328c46bfd7302461461796a:docs/validation/failure-gate-reimplementation/piece-01/canonical-orchestration-reconciliation/delivery-snapshot.sha256"
+  },
+  "afterBindings": {
+    "archiveSha256": "9fca3eb813fca26884b7f310e3cc6a68ae293d064d06ed3d9a78e8d6975b5dbe",
+    "guardSha256": "28571bd45a362ea123a12af8e737b6ce50e95b9b72ce80a52e31ede836129f5c",
+    "archiveManifestMatches": true,
+    "guardManifestMatches": true,
+    "archivePinOccurrences": 2,
+    "outputs": [
+      {
+        "path": "docs/validation/failure-gate-reimplementation/piece-01/canonical-orchestration-reconciliation/historical-inputs.json",
+        "sha256": "9fca3eb813fca26884b7f310e3cc6a68ae293d064d06ed3d9a78e8d6975b5dbe",
+        "bytes": 609437
+      },
+      {
+        "path": "docs/validation/failure-gate-reimplementation/piece-01/canonical-orchestration-reconciliation/source-manifest.json",
+        "sha256": "b5a91c65e26d004aa55a2bb26cbff8b05b42cd55f96481380777315b3764b5a9",
+        "bytes": 483968
+      },
+      {
+        "path": "docs/validation/failure-gate-reimplementation/piece-01/canonical-orchestration-reconciliation/delivery-binding.json",
+        "sha256": "24641b78915907e8aefdc7c0dc5f5f30952e496a7149d4d61eedf2c3e980391b",
+        "bytes": 7562
+      },
+      {
+        "path": "docs/validation/failure-gate-reimplementation/piece-01/canonical-orchestration-reconciliation/evidence-impact.json",
+        "sha256": "4e828c47b2b8f0d08105a473cd99290d22e3df812d54819ee5e57399fa23c17f",
+        "bytes": 128472
+      },
+      {
+        "path": "docs/validation/failure-gate-reimplementation/piece-01/canonical-orchestration-reconciliation/reconciliation.md",
+        "sha256": "f267466889291de06c65505818ffd3909be9e98b7f258774d68ef5cf13c6493c",
+        "bytes": 13684
+      },
+      {
+        "path": "docs/validation/failure-gate-reimplementation/piece-01/canonical-orchestration-reconciliation/installer-handoff.md",
+        "sha256": "1e7f931adde89c1386527302bb08c528b1fd027e7dbe450907fba391c9c1b732",
+        "bytes": 8691
+      },
+      {
+        "path": "docs/validation/failure-gate-reimplementation/piece-01/canonical-orchestration-reconciliation/historical-archive-repair.md",
+        "sha256": "bf59545d81bc8de8e4770189db28f2df909d153832f3d32cd2ff2e0367ac206c",
+        "bytes": 5324
+      },
+      {
+        "path": "scripts/test/failure-gate-reimplementation-source.test.mjs",
+        "sha256": "28571bd45a362ea123a12af8e737b6ce50e95b9b72ce80a52e31ede836129f5c",
+        "bytes": 41840
+      }
+    ]
+  },
+  "archiveReadback": [
+    {
+      "source": ".agents/skills/failure-gate-v4/SKILL.md",
+      "locator": "58c8ded8493a3fce4e2441c226b6ca552cbad674:.agents/skills/failure-gate-v4/SKILL.md",
+      "declaredSha256": "01cb480f8a68437d4006b52bb5a8d93c50e645993cc7a830e3ba7343f9e41d7e",
+      "immutableSha256": "01cb480f8a68437d4006b52bb5a8d93c50e645993cc7a830e3ba7343f9e41d7e",
+      "actualTextSha256": "01cb480f8a68437d4006b52bb5a8d93c50e645993cc7a830e3ba7343f9e41d7e",
+      "bytes": 33591,
+      "completeBytes": true,
+      "shaMatches": true,
+      "locatorMatches": true,
+      "metadataUnchanged": true
+    },
+    {
+      "source": ".agents/skills/failure-gate-v4/reference/acceptance.md",
+      "locator": "58c8ded8493a3fce4e2441c226b6ca552cbad674:.agents/skills/failure-gate-v4/reference/acceptance.md",
+      "declaredSha256": "a1a225cc650d711b9b359151cd608016a5aa334d1daac80a359a7611b532b91b",
+      "immutableSha256": "a1a225cc650d711b9b359151cd608016a5aa334d1daac80a359a7611b532b91b",
+      "actualTextSha256": "a1a225cc650d711b9b359151cd608016a5aa334d1daac80a359a7611b532b91b",
+      "bytes": 50531,
+      "completeBytes": true,
+      "shaMatches": true,
+      "locatorMatches": true,
+      "metadataUnchanged": true
+    },
+    {
+      "source": ".agents/skills/failure-gate-v4/reference/authorized-continuation.md",
+      "locator": "58c8ded8493a3fce4e2441c226b6ca552cbad674:.agents/skills/failure-gate-v4/reference/authorized-continuation.md",
+      "declaredSha256": "a937781de51c00071ce94fdd92c804476c0841c05ecdb5657d588fe2398a0e4b",
+      "immutableSha256": "a937781de51c00071ce94fdd92c804476c0841c05ecdb5657d588fe2398a0e4b",
+      "actualTextSha256": "a937781de51c00071ce94fdd92c804476c0841c05ecdb5657d588fe2398a0e4b",
+      "bytes": 8365,
+      "completeBytes": true,
+      "shaMatches": true,
+      "locatorMatches": true,
+      "metadataUnchanged": true
+    },
+    {
+      "source": ".agents/skills/failure-gate-v4/reference/evidence-and-recovery.md",
+      "locator": "58c8ded8493a3fce4e2441c226b6ca552cbad674:.agents/skills/failure-gate-v4/reference/evidence-and-recovery.md",
+      "declaredSha256": "91a06ce5ed37eb161c45c440f26cdf42256ddf2265e64f17c47e7ccc03c49075",
+      "immutableSha256": "91a06ce5ed37eb161c45c440f26cdf42256ddf2265e64f17c47e7ccc03c49075",
+      "actualTextSha256": "91a06ce5ed37eb161c45c440f26cdf42256ddf2265e64f17c47e7ccc03c49075",
+      "bytes": 14678,
+      "completeBytes": true,
+      "shaMatches": true,
+      "locatorMatches": true,
+      "metadataUnchanged": true
+    },
+    {
+      "source": ".agents/skills/failure-gate-v4/reference/execution-monitoring.md",
+      "locator": "58c8ded8493a3fce4e2441c226b6ca552cbad674:.agents/skills/failure-gate-v4/reference/execution-monitoring.md",
+      "declaredSha256": "9759842ae03a7f5cb5206a0e3f583c99a6cb7dcd4ff5e44570c6188c47d2f563",
+      "immutableSha256": "9759842ae03a7f5cb5206a0e3f583c99a6cb7dcd4ff5e44570c6188c47d2f563",
+      "actualTextSha256": "9759842ae03a7f5cb5206a0e3f583c99a6cb7dcd4ff5e44570c6188c47d2f563",
+      "bytes": 17740,
+      "completeBytes": true,
+      "shaMatches": true,
+      "locatorMatches": true,
+      "metadataUnchanged": true
+    },
+    {
+      "source": ".agents/skills/failure-gate-v4/reference/implementation-autonomy-examples.md",
+      "locator": "58c8ded8493a3fce4e2441c226b6ca552cbad674:.agents/skills/failure-gate-v4/reference/implementation-autonomy-examples.md",
+      "declaredSha256": "0988107994ac055910a5707f878bd4ddabe5761d75501209bef4ec5c28755865",
+      "immutableSha256": "0988107994ac055910a5707f878bd4ddabe5761d75501209bef4ec5c28755865",
+      "actualTextSha256": "0988107994ac055910a5707f878bd4ddabe5761d75501209bef4ec5c28755865",
+      "bytes": 2698,
+      "completeBytes": true,
+      "shaMatches": true,
+      "locatorMatches": true,
+      "metadataUnchanged": true
+    },
+    {
+      "source": ".agents/skills/failure-gate-v4/reference/implementation-autonomy.md",
+      "locator": "58c8ded8493a3fce4e2441c226b6ca552cbad674:.agents/skills/failure-gate-v4/reference/implementation-autonomy.md",
+      "declaredSha256": "bec680505840b5dfa9a80cae1fd8c5e22985cb041a981fc5f70b66bdabf162e3",
+      "immutableSha256": "bec680505840b5dfa9a80cae1fd8c5e22985cb041a981fc5f70b66bdabf162e3",
+      "actualTextSha256": "bec680505840b5dfa9a80cae1fd8c5e22985cb041a981fc5f70b66bdabf162e3",
+      "bytes": 3325,
+      "completeBytes": true,
+      "shaMatches": true,
+      "locatorMatches": true,
+      "metadataUnchanged": true
+    },
+    {
+      "source": ".agents/skills/failure-gate-v4/reference/implementation.md",
+      "locator": "58c8ded8493a3fce4e2441c226b6ca552cbad674:.agents/skills/failure-gate-v4/reference/implementation.md",
+      "declaredSha256": "b9d139c767d2dd474f4abae311cde111e29087fec8090007d5d8cb6f5a06b43d",
+      "immutableSha256": "b9d139c767d2dd474f4abae311cde111e29087fec8090007d5d8cb6f5a06b43d",
+      "actualTextSha256": "b9d139c767d2dd474f4abae311cde111e29087fec8090007d5d8cb6f5a06b43d",
+      "bytes": 57677,
+      "completeBytes": true,
+      "shaMatches": true,
+      "locatorMatches": true,
+      "metadataUnchanged": true
+    },
+    {
+      "source": ".agents/skills/failure-gate-v4/reference/owner-directed-closure.md",
+      "locator": "58c8ded8493a3fce4e2441c226b6ca552cbad674:.agents/skills/failure-gate-v4/reference/owner-directed-closure.md",
+      "declaredSha256": "9dff9d6e28e10b70224755d63a0f1aeb44be9f789c47a5700bab86dc46d3b4e4",
+      "immutableSha256": "9dff9d6e28e10b70224755d63a0f1aeb44be9f789c47a5700bab86dc46d3b4e4",
+      "actualTextSha256": "9dff9d6e28e10b70224755d63a0f1aeb44be9f789c47a5700bab86dc46d3b4e4",
+      "bytes": 9031,
+      "completeBytes": true,
+      "shaMatches": true,
+      "locatorMatches": true,
+      "metadataUnchanged": true
+    },
+    {
+      "source": ".agents/skills/failure-gate-v4/reference/runtime-reclaim.md",
+      "locator": "58c8ded8493a3fce4e2441c226b6ca552cbad674:.agents/skills/failure-gate-v4/reference/runtime-reclaim.md",
+      "declaredSha256": "bceea11fe66e7d4ef0433ee8306f87f3ec5cdc1520215fdf59393afcbbedb51f",
+      "immutableSha256": "bceea11fe66e7d4ef0433ee8306f87f3ec5cdc1520215fdf59393afcbbedb51f",
+      "actualTextSha256": "bceea11fe66e7d4ef0433ee8306f87f3ec5cdc1520215fdf59393afcbbedb51f",
+      "bytes": 23857,
+      "completeBytes": true,
+      "shaMatches": true,
+      "locatorMatches": true,
+      "metadataUnchanged": true
+    },
+    {
+      "source": ".agents/skills/failure-gate-v4/reference/staging-and-lifecycle.md",
+      "locator": "58c8ded8493a3fce4e2441c226b6ca552cbad674:.agents/skills/failure-gate-v4/reference/staging-and-lifecycle.md",
+      "declaredSha256": "a9ab52d787e44c7aa4e199c8662882521d8ccf0ef8a6de0706c7853b5fa69800",
+      "immutableSha256": "a9ab52d787e44c7aa4e199c8662882521d8ccf0ef8a6de0706c7853b5fa69800",
+      "actualTextSha256": "a9ab52d787e44c7aa4e199c8662882521d8ccf0ef8a6de0706c7853b5fa69800",
+      "bytes": 12335,
+      "completeBytes": true,
+      "shaMatches": true,
+      "locatorMatches": true,
+      "metadataUnchanged": true
+    },
+    {
+      "source": ".agents/skills/failure-gate-v4/reference/task-plan-template.md",
+      "locator": "58c8ded8493a3fce4e2441c226b6ca552cbad674:.agents/skills/failure-gate-v4/reference/task-plan-template.md",
+      "declaredSha256": "655df610db8ae2763bbab46449473168a8df1fe8dad41ee00308230036226842",
+      "immutableSha256": "655df610db8ae2763bbab46449473168a8df1fe8dad41ee00308230036226842",
+      "actualTextSha256": "655df610db8ae2763bbab46449473168a8df1fe8dad41ee00308230036226842",
+      "bytes": 1356,
+      "completeBytes": true,
+      "shaMatches": true,
+      "locatorMatches": true,
+      "metadataUnchanged": true
+    },
+    {
+      "source": ".agents/skills/failure-gate-v4/reference/validation-budgets.md",
+      "locator": "58c8ded8493a3fce4e2441c226b6ca552cbad674:.agents/skills/failure-gate-v4/reference/validation-budgets.md",
+      "declaredSha256": "62c19d7ef9cbedf9505ba45b3d45460fa909126db30a83fbeb43fa2ae7a09866",
+      "immutableSha256": "62c19d7ef9cbedf9505ba45b3d45460fa909126db30a83fbeb43fa2ae7a09866",
+      "actualTextSha256": "62c19d7ef9cbedf9505ba45b3d45460fa909126db30a83fbeb43fa2ae7a09866",
+      "bytes": 21279,
+      "completeBytes": true,
+      "shaMatches": true,
+      "locatorMatches": true,
+      "metadataUnchanged": true
+    },
+    {
+      "source": ".agents/skills/paired-task-orchestration/SKILL.md",
+      "locator": "58c8ded8493a3fce4e2441c226b6ca552cbad674:.agents/skills/paired-task-orchestration/SKILL.md",
+      "declaredSha256": "87ae488d875b3efa227114d298e79b4b23a43367a5efff224cfee5b49cb68127",
+      "immutableSha256": "87ae488d875b3efa227114d298e79b4b23a43367a5efff224cfee5b49cb68127",
+      "actualTextSha256": "87ae488d875b3efa227114d298e79b4b23a43367a5efff224cfee5b49cb68127",
+      "bytes": 21719,
+      "completeBytes": true,
+      "shaMatches": true,
+      "locatorMatches": true,
+      "metadataUnchanged": true
+    },
+    {
+      "source": ".agents/skills/paired-task-orchestration/references/acceptance-and-confirmation.md",
+      "locator": "58c8ded8493a3fce4e2441c226b6ca552cbad674:.agents/skills/paired-task-orchestration/references/acceptance-and-confirmation.md",
+      "declaredSha256": "863c9dcc9596b1986c6d2389eb0ffb1a0c001f5d75442667b8e61d8c7cfb2c9b",
+      "immutableSha256": "863c9dcc9596b1986c6d2389eb0ffb1a0c001f5d75442667b8e61d8c7cfb2c9b",
+      "actualTextSha256": "863c9dcc9596b1986c6d2389eb0ffb1a0c001f5d75442667b8e61d8c7cfb2c9b",
+      "bytes": 10151,
+      "completeBytes": true,
+      "shaMatches": true,
+      "locatorMatches": true,
+      "metadataUnchanged": true
+    },
+    {
+      "source": ".agents/skills/paired-task-orchestration/references/host-hook-contract.md",
+      "locator": "58c8ded8493a3fce4e2441c226b6ca552cbad674:.agents/skills/paired-task-orchestration/references/host-hook-contract.md",
+      "declaredSha256": "f8ff73d3318c677aa11797da2d66f540844e8a14d355ffb0548af69a6f342c85",
+      "immutableSha256": "f8ff73d3318c677aa11797da2d66f540844e8a14d355ffb0548af69a6f342c85",
+      "actualTextSha256": "f8ff73d3318c677aa11797da2d66f540844e8a14d355ffb0548af69a6f342c85",
+      "bytes": 10312,
+      "completeBytes": true,
+      "shaMatches": true,
+      "locatorMatches": true,
+      "metadataUnchanged": true
+    },
+    {
+      "source": ".agents/skills/paired-task-orchestration/references/series-state-and-handoff.md",
+      "locator": "58c8ded8493a3fce4e2441c226b6ca552cbad674:.agents/skills/paired-task-orchestration/references/series-state-and-handoff.md",
+      "declaredSha256": "63e30f6dfd7ca3d410384f618b58848de6e02d69ad53132f8e7bbfadf7fabdf0",
+      "immutableSha256": "63e30f6dfd7ca3d410384f618b58848de6e02d69ad53132f8e7bbfadf7fabdf0",
+      "actualTextSha256": "63e30f6dfd7ca3d410384f618b58848de6e02d69ad53132f8e7bbfadf7fabdf0",
+      "bytes": 12494,
+      "completeBytes": true,
+      "shaMatches": true,
+      "locatorMatches": true,
+      "metadataUnchanged": true
+    },
+    {
+      "source": ".agents/skills/port-authority/SKILL.md",
+      "locator": "58c8ded8493a3fce4e2441c226b6ca552cbad674:.agents/skills/port-authority/SKILL.md",
+      "declaredSha256": "33d6cd82ee6a66486d6b8e87507c1aebe2877ae84a1da27fed8cba39aec78e0e",
+      "immutableSha256": "33d6cd82ee6a66486d6b8e87507c1aebe2877ae84a1da27fed8cba39aec78e0e",
+      "actualTextSha256": "33d6cd82ee6a66486d6b8e87507c1aebe2877ae84a1da27fed8cba39aec78e0e",
+      "bytes": 30396,
+      "completeBytes": true,
+      "shaMatches": true,
+      "locatorMatches": true,
+      "metadataUnchanged": true
+    },
+    {
+      "source": ".agents/skills/port-authority/reference/runtime-contract.md",
+      "locator": "58c8ded8493a3fce4e2441c226b6ca552cbad674:.agents/skills/port-authority/reference/runtime-contract.md",
+      "declaredSha256": "8508f871bc90fa456850aa10df6b6ab9698ba83b1f43b6613b51b6be6909f85d",
+      "immutableSha256": "8508f871bc90fa456850aa10df6b6ab9698ba83b1f43b6613b51b6be6909f85d",
+      "actualTextSha256": "8508f871bc90fa456850aa10df6b6ab9698ba83b1f43b6613b51b6be6909f85d",
+      "bytes": 49343,
+      "completeBytes": true,
+      "shaMatches": true,
+      "locatorMatches": true,
+      "metadataUnchanged": true
+    },
+    {
+      "source": ".agents/skills/regression-guard/SKILL.md",
+      "locator": "58c8ded8493a3fce4e2441c226b6ca552cbad674:.agents/skills/regression-guard/SKILL.md",
+      "declaredSha256": "99b8edc59eeac835656b1098402d18b53525163fd763e18f832c6ebda2f91285",
+      "immutableSha256": "99b8edc59eeac835656b1098402d18b53525163fd763e18f832c6ebda2f91285",
+      "actualTextSha256": "99b8edc59eeac835656b1098402d18b53525163fd763e18f832c6ebda2f91285",
+      "bytes": 20467,
+      "completeBytes": true,
+      "shaMatches": true,
+      "locatorMatches": true,
+      "metadataUnchanged": true
+    },
+    {
+      "source": ".agents/skills/skill-application-router/SKILL.md",
+      "locator": "58c8ded8493a3fce4e2441c226b6ca552cbad674:.agents/skills/skill-application-router/SKILL.md",
+      "declaredSha256": "49e3db86b0f5b8c7efba871d7404c40336cb3caf544427a429065b1088f6586f",
+      "immutableSha256": "49e3db86b0f5b8c7efba871d7404c40336cb3caf544427a429065b1088f6586f",
+      "actualTextSha256": "49e3db86b0f5b8c7efba871d7404c40336cb3caf544427a429065b1088f6586f",
+      "bytes": 23381,
+      "completeBytes": true,
+      "shaMatches": true,
+      "locatorMatches": true,
+      "metadataUnchanged": true
+    },
+    {
+      "source": ".agents/skills/skill-application-router/references/delivery-reconciliation.md",
+      "locator": "58c8ded8493a3fce4e2441c226b6ca552cbad674:.agents/skills/skill-application-router/references/delivery-reconciliation.md",
+      "declaredSha256": "fd908bd54a3d2db4d25cc6a3f2e6fbdfece0e9276a28e02db48d5dcfdfa3f3ca",
+      "immutableSha256": "fd908bd54a3d2db4d25cc6a3f2e6fbdfece0e9276a28e02db48d5dcfdfa3f3ca",
+      "actualTextSha256": "fd908bd54a3d2db4d25cc6a3f2e6fbdfece0e9276a28e02db48d5dcfdfa3f3ca",
+      "bytes": 11454,
+      "completeBytes": true,
+      "shaMatches": true,
+      "locatorMatches": true,
+      "metadataUnchanged": true
+    },
+    {
+      "source": ".agents/skills/skill-application-router/references/handoff-binding-and-recovery.md",
+      "locator": "58c8ded8493a3fce4e2441c226b6ca552cbad674:.agents/skills/skill-application-router/references/handoff-binding-and-recovery.md",
+      "declaredSha256": "7e95d74645e0c1184b2ae24488ffd5936237fb6fc1d9596734a3e57bb1fe0ff5",
+      "immutableSha256": "7e95d74645e0c1184b2ae24488ffd5936237fb6fc1d9596734a3e57bb1fe0ff5",
+      "actualTextSha256": "7e95d74645e0c1184b2ae24488ffd5936237fb6fc1d9596734a3e57bb1fe0ff5",
+      "bytes": 13829,
+      "completeBytes": true,
+      "shaMatches": true,
+      "locatorMatches": true,
+      "metadataUnchanged": true
+    },
+    {
+      "source": ".agents/skills/skill-application-router/references/installation-verification-plan.md",
+      "locator": "58c8ded8493a3fce4e2441c226b6ca552cbad674:.agents/skills/skill-application-router/references/installation-verification-plan.md",
+      "declaredSha256": "99bc98079967ed47f8f524c187b9823fc99dddca55d4b61a9220dcbb5b3f8cb9",
+      "immutableSha256": "99bc98079967ed47f8f524c187b9823fc99dddca55d4b61a9220dcbb5b3f8cb9",
+      "actualTextSha256": "99bc98079967ed47f8f524c187b9823fc99dddca55d4b61a9220dcbb5b3f8cb9",
+      "bytes": 23323,
+      "completeBytes": true,
+      "shaMatches": true,
+      "locatorMatches": true,
+      "metadataUnchanged": true
+    },
+    {
+      "source": ".agents/skills/skill-application-router/references/router-task-handoff-acceptance.md",
+      "locator": "58c8ded8493a3fce4e2441c226b6ca552cbad674:.agents/skills/skill-application-router/references/router-task-handoff-acceptance.md",
+      "declaredSha256": "811bc5201d5067a4dc09d74c73880c4798f3407d7955182a923c95b3b897c849",
+      "immutableSha256": "811bc5201d5067a4dc09d74c73880c4798f3407d7955182a923c95b3b897c849",
+      "actualTextSha256": "811bc5201d5067a4dc09d74c73880c4798f3407d7955182a923c95b3b897c849",
+      "bytes": 16089,
+      "completeBytes": true,
+      "shaMatches": true,
+      "locatorMatches": true,
+      "metadataUnchanged": true
+    },
+    {
+      "source": ".agents/skills/failure-gate-v4/reference/adapters/posix-writer-lock/README.md",
+      "locator": "58c8ded8493a3fce4e2441c226b6ca552cbad674:.agents/skills/failure-gate-v4/reference/adapters/posix-writer-lock/README.md",
+      "declaredSha256": "3d635b1ae2307beb79e2369a616ac7b2a9d28bedec6daf80655fd1d4aa9a39d2",
+      "immutableSha256": "3d635b1ae2307beb79e2369a616ac7b2a9d28bedec6daf80655fd1d4aa9a39d2",
+      "actualTextSha256": "3d635b1ae2307beb79e2369a616ac7b2a9d28bedec6daf80655fd1d4aa9a39d2",
+      "bytes": 7987,
+      "completeBytes": true,
+      "shaMatches": true,
+      "locatorMatches": true,
+      "metadataUnchanged": true
+    },
+    {
+      "source": "docs/validation/failure-gate-reimplementation/piece-01/native-primary-plan.md",
+      "locator": "58c8ded8493a3fce4e2441c226b6ca552cbad674:docs/validation/failure-gate-reimplementation/piece-01/native-primary-plan.md",
+      "declaredSha256": "57aefbee9236ce08533ef3d21d9d8d082387bbb1661463b9b7495de9987deb90",
+      "immutableSha256": "57aefbee9236ce08533ef3d21d9d8d082387bbb1661463b9b7495de9987deb90",
+      "actualTextSha256": "57aefbee9236ce08533ef3d21d9d8d082387bbb1661463b9b7495de9987deb90",
+      "bytes": 24232,
+      "completeBytes": true,
+      "shaMatches": true,
+      "locatorMatches": true,
+      "metadataUnchanged": true
+    },
+    {
+      "source": "docs/validation/failure-gate-reimplementation-specification.md",
+      "locator": "58c8ded8493a3fce4e2441c226b6ca552cbad674:docs/validation/failure-gate-reimplementation-specification.md",
+      "declaredSha256": "7bd8aadd6007ed7c01f118d6cbb83d70ea52d79cecfc6eaafc2234ee869eb026",
+      "immutableSha256": "7bd8aadd6007ed7c01f118d6cbb83d70ea52d79cecfc6eaafc2234ee869eb026",
+      "actualTextSha256": "7bd8aadd6007ed7c01f118d6cbb83d70ea52d79cecfc6eaafc2234ee869eb026",
+      "bytes": 59658,
+      "completeBytes": true,
+      "shaMatches": true,
+      "locatorMatches": true,
+      "metadataUnchanged": true
+    }
+  ],
+  "literalReadback": [
+    {
+      "source": ".agents/skills/failure-gate-v4/SKILL.md",
+      "units": 64,
+      "literalMatches": 64,
+      "mismatches": []
+    },
+    {
+      "source": ".agents/skills/failure-gate-v4/reference/acceptance.md",
+      "units": 198,
+      "literalMatches": 198,
+      "mismatches": []
+    },
+    {
+      "source": ".agents/skills/failure-gate-v4/reference/authorized-continuation.md",
+      "units": 27,
+      "literalMatches": 27,
+      "mismatches": []
+    },
+    {
+      "source": ".agents/skills/failure-gate-v4/reference/evidence-and-recovery.md",
+      "units": 30,
+      "literalMatches": 30,
+      "mismatches": []
+    },
+    {
+      "source": ".agents/skills/failure-gate-v4/reference/execution-monitoring.md",
+      "units": 41,
+      "literalMatches": 41,
+      "mismatches": []
+    },
+    {
+      "source": ".agents/skills/failure-gate-v4/reference/implementation-autonomy-examples.md",
+      "units": 13,
+      "literalMatches": 13,
+      "mismatches": []
+    },
+    {
+      "source": ".agents/skills/failure-gate-v4/reference/implementation-autonomy.md",
+      "units": 11,
+      "literalMatches": 11,
+      "mismatches": []
+    },
+    {
+      "source": ".agents/skills/failure-gate-v4/reference/implementation.md",
+      "units": 113,
+      "literalMatches": 113,
+      "mismatches": []
+    },
+    {
+      "source": ".agents/skills/failure-gate-v4/reference/owner-directed-closure.md",
+      "units": 20,
+      "literalMatches": 20,
+      "mismatches": []
+    },
+    {
+      "source": ".agents/skills/failure-gate-v4/reference/runtime-reclaim.md",
+      "units": 61,
+      "literalMatches": 61,
+      "mismatches": []
+    },
+    {
+      "source": ".agents/skills/failure-gate-v4/reference/staging-and-lifecycle.md",
+      "units": 25,
+      "literalMatches": 25,
+      "mismatches": []
+    },
+    {
+      "source": ".agents/skills/failure-gate-v4/reference/task-plan-template.md",
+      "units": 5,
+      "literalMatches": 5,
+      "mismatches": []
+    },
+    {
+      "source": ".agents/skills/failure-gate-v4/reference/validation-budgets.md",
+      "units": 47,
+      "literalMatches": 47,
+      "mismatches": []
+    },
+    {
+      "source": ".agents/skills/paired-task-orchestration/SKILL.md",
+      "units": 95,
+      "literalMatches": 95,
+      "mismatches": []
+    },
+    {
+      "source": ".agents/skills/paired-task-orchestration/references/acceptance-and-confirmation.md",
+      "units": 58,
+      "literalMatches": 58,
+      "mismatches": []
+    },
+    {
+      "source": ".agents/skills/paired-task-orchestration/references/host-hook-contract.md",
+      "units": 54,
+      "literalMatches": 54,
+      "mismatches": []
+    },
+    {
+      "source": ".agents/skills/paired-task-orchestration/references/series-state-and-handoff.md",
+      "units": 49,
+      "literalMatches": 49,
+      "mismatches": []
+    },
+    {
+      "source": ".agents/skills/port-authority/SKILL.md",
+      "units": 122,
+      "literalMatches": 122,
+      "mismatches": []
+    },
+    {
+      "source": ".agents/skills/port-authority/reference/runtime-contract.md",
+      "units": 146,
+      "literalMatches": 146,
+      "mismatches": []
+    },
+    {
+      "source": ".agents/skills/regression-guard/SKILL.md",
+      "units": 93,
+      "literalMatches": 93,
+      "mismatches": []
+    },
+    {
+      "source": ".agents/skills/skill-application-router/SKILL.md",
+      "units": 72,
+      "literalMatches": 72,
+      "mismatches": []
+    },
+    {
+      "source": ".agents/skills/skill-application-router/references/delivery-reconciliation.md",
+      "units": 50,
+      "literalMatches": 50,
+      "mismatches": []
+    },
+    {
+      "source": ".agents/skills/skill-application-router/references/handoff-binding-and-recovery.md",
+      "units": 28,
+      "literalMatches": 28,
+      "mismatches": []
+    },
+    {
+      "source": ".agents/skills/skill-application-router/references/installation-verification-plan.md",
+      "units": 69,
+      "literalMatches": 69,
+      "mismatches": []
+    },
+    {
+      "source": ".agents/skills/skill-application-router/references/router-task-handoff-acceptance.md",
+      "units": 55,
+      "literalMatches": 55,
+      "mismatches": []
+    },
+    {
+      "source": ".agents/skills/failure-gate-v4/reference/adapters/posix-writer-lock/README.md",
+      "units": 16,
+      "literalMatches": 16,
+      "mismatches": []
+    },
+    {
+      "source": "docs/validation/failure-gate-reimplementation/piece-01/native-primary-plan.md",
+      "units": 78,
+      "literalMatches": 78,
+      "mismatches": []
+    },
+    {
+      "source": "docs/validation/failure-gate-reimplementation-specification.md",
+      "units": 321,
+      "literalMatches": 321,
+      "mismatches": []
+    }
+  ],
+  "preservation": {
+    "count": 250,
+    "entries": [
+      {
+        "path": ".agents/skills/failure-gate-v4/README.md",
+        "sha256": "840121477f13cb44746f1853e9e62b6b5bf151982c1ffd5a81b5abde52e81608",
+        "unchanged": true,
+        "originalPinMatches": true
+      },
+      {
+        "path": ".agents/skills/failure-gate-v4/RELEASE-NOTES.md",
+        "sha256": "19c56e2f391989673e0aac05ac137d8a48141f7898464f3e3e88158c206fabbb",
+        "unchanged": true,
+        "originalPinMatches": true
+      },
+      {
+        "path": ".agents/skills/failure-gate-v4/SKILL.md",
+        "sha256": "01cb480f8a68437d4006b52bb5a8d93c50e645993cc7a830e3ba7343f9e41d7e",
+        "unchanged": true,
+        "originalPinMatches": true
+      },
+      {
+        "path": ".agents/skills/failure-gate-v4/SOURCE-MANIFEST.json",
+        "sha256": "3859660438d2bda784b8ff6fdb13ebac36fc26a98d659e450af62895f855f1d1",
+        "unchanged": true,
+        "originalPinMatches": true
+      },
+      {
+        "path": ".agents/skills/failure-gate-v4/SOURCE-VERIFICATION.json",
+        "sha256": "3f9c80c6fcd006055890a522deaedccf957af7794041a53f86273c2b4678fc66",
+        "unchanged": true,
+        "originalPinMatches": true
+      },
+      {
+        "path": ".agents/skills/failure-gate-v4/reference/acceptance.md",
+        "sha256": "a1a225cc650d711b9b359151cd608016a5aa334d1daac80a359a7611b532b91b",
+        "unchanged": true,
+        "originalPinMatches": true
+      },
+      {
+        "path": ".agents/skills/failure-gate-v4/reference/adapters/posix-writer-lock/README.md",
+        "sha256": "3d635b1ae2307beb79e2369a616ac7b2a9d28bedec6daf80655fd1d4aa9a39d2",
+        "unchanged": true,
+        "originalPinMatches": true
+      },
+      {
+        "path": ".agents/skills/failure-gate-v4/reference/adapters/posix-writer-lock/tests/test_writer_lock.py",
+        "sha256": "777035d2a9ceae4c976734125869686b9d713f0dec008dba18692e119a8eedb8",
+        "unchanged": true,
+        "originalPinMatches": true
+      },
+      {
+        "path": ".agents/skills/failure-gate-v4/reference/adapters/posix-writer-lock/writer_lock.py",
+        "sha256": "791a20ee9909127f2d03b577a6573cc382317cf8a58a898f146a89db5befe503",
+        "unchanged": true,
+        "originalPinMatches": true
+      },
+      {
+        "path": ".agents/skills/failure-gate-v4/reference/authorized-continuation.md",
+        "sha256": "a937781de51c00071ce94fdd92c804476c0841c05ecdb5657d588fe2398a0e4b",
+        "unchanged": true,
+        "originalPinMatches": true
+      },
+      {
+        "path": ".agents/skills/failure-gate-v4/reference/evidence-and-recovery.md",
+        "sha256": "91a06ce5ed37eb161c45c440f26cdf42256ddf2265e64f17c47e7ccc03c49075",
+        "unchanged": true,
+        "originalPinMatches": true
+      },
+      {
+        "path": ".agents/skills/failure-gate-v4/reference/execution-monitoring.md",
+        "sha256": "9759842ae03a7f5cb5206a0e3f583c99a6cb7dcd4ff5e44570c6188c47d2f563",
+        "unchanged": true,
+        "originalPinMatches": true
+      },
+      {
+        "path": ".agents/skills/failure-gate-v4/reference/implementation-autonomy-examples.md",
+        "sha256": "0988107994ac055910a5707f878bd4ddabe5761d75501209bef4ec5c28755865",
+        "unchanged": true,
+        "originalPinMatches": true
+      },
+      {
+        "path": ".agents/skills/failure-gate-v4/reference/implementation-autonomy.md",
+        "sha256": "bec680505840b5dfa9a80cae1fd8c5e22985cb041a981fc5f70b66bdabf162e3",
+        "unchanged": true,
+        "originalPinMatches": true
+      },
+      {
+        "path": ".agents/skills/failure-gate-v4/reference/implementation.md",
+        "sha256": "b9d139c767d2dd474f4abae311cde111e29087fec8090007d5d8cb6f5a06b43d",
+        "unchanged": true,
+        "originalPinMatches": true
+      },
+      {
+        "path": ".agents/skills/failure-gate-v4/reference/owner-directed-closure.md",
+        "sha256": "9dff9d6e28e10b70224755d63a0f1aeb44be9f789c47a5700bab86dc46d3b4e4",
+        "unchanged": true,
+        "originalPinMatches": true
+      },
+      {
+        "path": ".agents/skills/failure-gate-v4/reference/runtime-reclaim.md",
+        "sha256": "bceea11fe66e7d4ef0433ee8306f87f3ec5cdc1520215fdf59393afcbbedb51f",
+        "unchanged": true,
+        "originalPinMatches": true
+      },
+      {
+        "path": ".agents/skills/failure-gate-v4/reference/staging-and-lifecycle.md",
+        "sha256": "a9ab52d787e44c7aa4e199c8662882521d8ccf0ef8a6de0706c7853b5fa69800",
+        "unchanged": true,
+        "originalPinMatches": true
+      },
+      {
+        "path": ".agents/skills/failure-gate-v4/reference/task-plan-template.md",
+        "sha256": "655df610db8ae2763bbab46449473168a8df1fe8dad41ee00308230036226842",
+        "unchanged": true,
+        "originalPinMatches": true
+      },
+      {
+        "path": ".agents/skills/failure-gate-v4/reference/validation-budgets.md",
+        "sha256": "62c19d7ef9cbedf9505ba45b3d45460fa909126db30a83fbeb43fa2ae7a09866",
+        "unchanged": true,
+        "originalPinMatches": true
+      },
+      {
+        "path": ".agents/skills/failure-gate-v4/scripts/run-authoring-tests.py",
+        "sha256": "41a46efbba39b87ca72d1ba69af617aed223430de508479be3a709ebd50040d7",
+        "unchanged": true,
+        "originalPinMatches": true
+      },
+      {
+        "path": ".agents/skills/failure-gate-v4/tests/authoring_supervision.py",
+        "sha256": "c759dee01e36b2ea0acee65d80b7e2a0d2b0977725f52d09dc6ccf2d672a7698",
+        "unchanged": true,
+        "originalPinMatches": true
+      },
+      {
+        "path": ".agents/skills/failure-gate-v4/tests/test_activation_policy_guidance.py",
+        "sha256": "de8f609fe222255d68c471c86d3735d983fabc4ca54583f9aadd7858f72a6e44",
+        "unchanged": true,
+        "originalPinMatches": true
+      },
+      {
+        "path": ".agents/skills/failure-gate-v4/tests/test_audit_regressions.py",
+        "sha256": "f27ec34c92cbac232df86d31dc909784e8c2ed27bacc91a733df050a9fec0df9",
+        "unchanged": true,
+        "originalPinMatches": true
+      },
+      {
+        "path": ".agents/skills/failure-gate-v4/tests/test_authorized_continuation.py",
+        "sha256": "b527434f87f37a36f1fcbea9f0946ac8f5c1d6a1ddab3b3b0712d6b21dfb24d0",
+        "unchanged": true,
+        "originalPinMatches": true
+      },
+      {
+        "path": ".agents/skills/failure-gate-v4/tests/test_implementation_autonomy_guidance.py",
+        "sha256": "b3bd85cb778552cc26c0dfa3e6ab175b641adb036b251d41bcec7363c6d26d7f",
+        "unchanged": true,
+        "originalPinMatches": true
+      },
+      {
+        "path": ".agents/skills/failure-gate-v4/tests/test_runtime_reclaim_contract.py",
+        "sha256": "4c4d5d589b662642e8eef20347af34514a0cb6fb657b0eb81e61fcd7626b2bbd",
+        "unchanged": true,
+        "originalPinMatches": true
+      },
+      {
+        "path": ".agents/skills/failure-gate-v4/tests/test_staging_lifecycle.py",
+        "sha256": "ac1e3a013980d051e99ee182b5ae2200497af19d415d76c64961365742020381",
+        "unchanged": true,
+        "originalPinMatches": true
+      },
+      {
+        "path": ".agents/skills/failure-gate-v4/tests/test_validation_budgets.py",
+        "sha256": "75823a4f3b274a58b7312b77409c722df5a89136be71f98fc026b36f068c26e2",
+        "unchanged": true,
+        "originalPinMatches": true
+      },
+      {
+        "path": ".agents/skills/paired-task-orchestration/SKILL.md",
+        "sha256": "4969e8a40b2db21c1e2309e55158b682b81f4269fdae62b6d23e1cb86bb8cd0f",
+        "unchanged": true,
+        "originalPinMatches": true
+      },
+      {
+        "path": ".agents/skills/paired-task-orchestration/references/acceptance-and-confirmation.md",
+        "sha256": "802e160b21502b08eafeffd98bd97c713cf587ca8f058a57cc8e96324bf5c415",
+        "unchanged": true,
+        "originalPinMatches": true
+      },
+      {
+        "path": ".agents/skills/paired-task-orchestration/references/host-hook-contract.md",
+        "sha256": "bfd9cce8553cb1a6a67dbee60b265e2ad4e01a3227050ff261b8d4b39ade3185",
+        "unchanged": true,
+        "originalPinMatches": true
+      },
+      {
+        "path": ".agents/skills/paired-task-orchestration/references/series-state-and-handoff.md",
+        "sha256": "90a7e8357bdb3dec3a47015336fdc3ae128422f426563c55f559a927d812e4c6",
+        "unchanged": true,
+        "originalPinMatches": true
+      },
+      {
+        "path": ".agents/skills/port-authority/SKILL.md",
+        "sha256": "33d6cd82ee6a66486d6b8e87507c1aebe2877ae84a1da27fed8cba39aec78e0e",
+        "unchanged": true,
+        "originalPinMatches": true
+      },
+      {
+        "path": ".agents/skills/port-authority/reference/runtime-contract.md",
+        "sha256": "8508f871bc90fa456850aa10df6b6ab9698ba83b1f43b6613b51b6be6909f85d",
+        "unchanged": true,
+        "originalPinMatches": true
+      },
+      {
+        "path": ".agents/skills/port-authority/scripts/free-ports.mjs",
+        "sha256": "d31d5817fe4635e7e586631be91846cc26ba6683337399d2b969b1fd223cda4f",
+        "unchanged": true,
+        "originalPinMatches": true
+      },
+      {
+        "path": ".agents/skills/port-authority/scripts/host-capabilities.mjs",
+        "sha256": "cde66e139ecbb541f168edf34adbf6583369fd14e6c0590b9f67716fc0514061",
+        "unchanged": true,
+        "originalPinMatches": true
+      },
+      {
+        "path": ".agents/skills/port-authority/scripts/runtime-environment.mjs",
+        "sha256": "ded3050e2f4505bfc192378ae031f059ba0d6361f1ea3a4c0b7f36beb40bfc4e",
+        "unchanged": true,
+        "originalPinMatches": true
+      },
+      {
+        "path": ".agents/skills/port-authority/scripts/validation-lock.mjs",
+        "sha256": "d819f38df10b914751471066e36239d843cdbfd3aaa5540563047f9ca49797bb",
+        "unchanged": true,
+        "originalPinMatches": true
+      },
+      {
+        "path": ".agents/skills/port-authority/tests/hardening.test.mjs",
+        "sha256": "80c2f81388c217fa03af8ed3fc05185b0fd1128ab9d2261657d07babaf093486",
+        "unchanged": true,
+        "originalPinMatches": true
+      },
+      {
+        "path": ".agents/skills/regression-guard/SKILL.md",
+        "sha256": "99b8edc59eeac835656b1098402d18b53525163fd763e18f832c6ebda2f91285",
+        "unchanged": true,
+        "originalPinMatches": true
+      },
+      {
+        "path": ".agents/skills/skill-application-router/CHANGELOG.md",
+        "sha256": "5fdc24c93ff3db13866f6d80e37df10f780be4fa292b5476e4818cf1e6885b51",
+        "unchanged": true,
+        "originalPinMatches": true
+      },
+      {
+        "path": ".agents/skills/skill-application-router/README.md",
+        "sha256": "873ea815bfbd1d0f88834e0e2c6a5b66b69d39bc21681f21d4bfa51bb1da6a12",
+        "unchanged": true,
+        "originalPinMatches": true
+      },
+      {
+        "path": ".agents/skills/skill-application-router/SKILL.md",
+        "sha256": "49e3db86b0f5b8c7efba871d7404c40336cb3caf544427a429065b1088f6586f",
+        "unchanged": true,
+        "originalPinMatches": true
+      },
+      {
+        "path": ".agents/skills/skill-application-router/references/custom-skill-command-manifest.json",
+        "sha256": "4b143695c17095a9321e024b540ebb0459088cb6851507e83a9322ae72d3644c",
+        "unchanged": true,
+        "originalPinMatches": true
+      },
+      {
+        "path": ".agents/skills/skill-application-router/references/custom-skill-commands.md",
+        "sha256": "b65b8d5ff288b289fc7ab0ca2d11cc9bd45ae7a0cc6d22045d73016208260bd2",
+        "unchanged": true,
+        "originalPinMatches": true
+      },
+      {
+        "path": ".agents/skills/skill-application-router/references/delivery-reconciliation.md",
+        "sha256": "fd908bd54a3d2db4d25cc6a3f2e6fbdfece0e9276a28e02db48d5dcfdfa3f3ca",
+        "unchanged": true,
+        "originalPinMatches": true
+      },
+      {
+        "path": ".agents/skills/skill-application-router/references/handoff-binding-and-recovery.md",
+        "sha256": "7e95d74645e0c1184b2ae24488ffd5936237fb6fc1d9596734a3e57bb1fe0ff5",
+        "unchanged": true,
+        "originalPinMatches": true
+      },
+      {
+        "path": ".agents/skills/skill-application-router/references/installation-verification-plan.md",
+        "sha256": "99bc98079967ed47f8f524c187b9823fc99dddca55d4b61a9220dcbb5b3f8cb9",
+        "unchanged": true,
+        "originalPinMatches": true
+      },
+      {
+        "path": ".agents/skills/skill-application-router/references/router-task-handoff-acceptance.md",
+        "sha256": "811bc5201d5067a4dc09d74c73880c4798f3407d7955182a923c95b3b897c849",
+        "unchanged": true,
+        "originalPinMatches": true
+      },
+      {
+        "path": ".replit",
+        "sha256": "5b7e1b668f20ccbb1fb44189d3a4fe146d9ac5a84c05b7571fe5e6d8fbc40528",
+        "unchanged": true,
+        "originalPinMatches": true
+      },
+      {
+        "path": "artifacts/api-server/.replit-artifact/artifact.toml",
+        "sha256": "e461708bfe50f6eb964fa755cf0c6ba813c19392be055d5ef96c729aa0173539",
+        "unchanged": true,
+        "originalPinMatches": true
+      },
+      {
+        "path": "artifacts/api-server/build.mjs",
+        "sha256": "a268757bc319f2ccaf2f2661d6616ea9cab3c8d8bc45b46b0ebfdb2bc6180267",
+        "unchanged": true,
+        "originalPinMatches": true
+      },
+      {
+        "path": "artifacts/api-server/package.json",
+        "sha256": "10d3435e9baa3063c001eb0c99bb892d5f7f4703bdf983b84b1b5a3e5b2cb1dc",
+        "unchanged": true,
+        "originalPinMatches": true
+      },
+      {
+        "path": "artifacts/api-server/test/run-tests.mjs",
+        "sha256": "fcefd64cbdf28cfb70790d1c15ecdaeaf50b27765036b6315a3e864bb1c81fed",
+        "unchanged": true,
+        "originalPinMatches": true
+      },
+      {
+        "path": "artifacts/mockup-sandbox/.replit-artifact/artifact.toml",
+        "sha256": "e259a07aa72cd0a1d06c141f4aa00c16aa6942443ddf17b7cb59e88a9882f4f9",
+        "unchanged": true,
+        "originalPinMatches": true
+      },
+      {
+        "path": "artifacts/mockup-sandbox/generateMockupComponents.mjs",
+        "sha256": "a509408a6757064516650955c3fddc75b0bdd4c83d7a7e7297d9e9430dbd0954",
+        "unchanged": true,
+        "originalPinMatches": true
+      },
+      {
+        "path": "artifacts/mockup-sandbox/mockupPreviewPlugin.ts",
+        "sha256": "a46ba54eddf5238ca7be361625d655eb2744e0d34521456567a02eb65261b462",
+        "unchanged": true,
+        "originalPinMatches": true
+      },
+      {
+        "path": "artifacts/mockup-sandbox/package.json",
+        "sha256": "6d7a4e524d6459da8287ea95386be8112814a015a0b58ed34a232e72963180b5",
+        "unchanged": true,
+        "originalPinMatches": true
+      },
+      {
+        "path": "artifacts/mockup-sandbox/vite.config.ts",
+        "sha256": "9f4c336d4cb10b99e276456b63599c2b2e0be2c5c417d8cad271bf9d8b2f8832",
+        "unchanged": true,
+        "originalPinMatches": true
+      },
+      {
+        "path": "artifacts/skills-workbench/.replit-artifact/artifact.toml",
+        "sha256": "9e9d1e619fe99cdeff4f003799b61cc79366101694e737d4d4d3d4bba37eac9f",
+        "unchanged": true,
+        "originalPinMatches": true
+      },
+      {
+        "path": "artifacts/skills-workbench/package.json",
+        "sha256": "0627bf53216ce8f113175d6c7371d14a85d43e85fa1c86744cebcc4766c3db84",
+        "unchanged": true,
+        "originalPinMatches": true
+      },
+      {
+        "path": "artifacts/skills-workbench/vite.config.ts",
+        "sha256": "be796e15e159f9a40e3cdf30a8a660093354a0e327a0e3bd89f55f2a4f124bd9",
+        "unchanged": true,
+        "originalPinMatches": true
+      },
+      {
+        "path": "artifacts/skills-workbench/vitest.config.ts",
+        "sha256": "06a5fe5847f8c47167a72a8a4b38a563c12d1d9bad714157cbca1bf1dd5c24fd",
+        "unchanged": true,
+        "originalPinMatches": true
+      },
+      {
+        "path": "docs/validation/failure-gate-capabilities.json",
+        "sha256": "8897219580b372b934592e18f022471d5fa78ede58603d25af4b8144aa7616a7",
+        "unchanged": true,
+        "originalPinMatches": true
+      },
+      {
+        "path": "docs/validation/failure-gate-evidence-index.md",
+        "sha256": "33d420190f6fd002f692572de3cc2ca5c5deb71b9aa975fce8aaa62b2b26215e",
+        "unchanged": true,
+        "originalPinMatches": true
+      },
+      {
+        "path": "docs/validation/failure-gate-policy.json",
+        "sha256": "d945a2970c8721c23b658ea1cee51e6b6a89395280405adbba687614808610ac",
+        "unchanged": true,
+        "originalPinMatches": true
+      },
+      {
+        "path": "docs/validation/failure-gate-reimplementation-manifest.json",
+        "sha256": "481cb2a5cea350130a8effbf52f2fa618fc8d52ea3eb21ff8e588e902a1bfabe",
+        "unchanged": true,
+        "originalPinMatches": true
+      },
+      {
+        "path": "docs/validation/failure-gate-reimplementation-obligation-ledger.md",
+        "sha256": "2e03001be690144d50ce2d33ae0964df1ca14bbd95c605b80782a9a1a4c40bf9",
+        "unchanged": true,
+        "originalPinMatches": true
+      },
+      {
+        "path": "docs/validation/failure-gate-reimplementation-specification.md",
+        "sha256": "7bd8aadd6007ed7c01f118d6cbb83d70ea52d79cecfc6eaafc2234ee869eb026",
+        "unchanged": true,
+        "originalPinMatches": true
+      },
+      {
+        "path": "docs/validation/failure-gate-reimplementation-supersession.md",
+        "sha256": "9c6d05a1b916ea01f9965e399088ba67b99a4cc52fda0512511e64478113d6eb",
+        "unchanged": true,
+        "originalPinMatches": true
+      },
+      {
+        "path": "docs/validation/failure-gate-reimplementation/piece-01/capability-manifest.json",
+        "sha256": "3729248077828c39a71b47961213bb25138f75cdff709172c75c465b8389292b",
+        "unchanged": true,
+        "originalPinMatches": true
+      },
+      {
+        "path": "docs/validation/failure-gate-reimplementation/piece-01/delivery-binding.json",
+        "sha256": "d369beabdff8d0f785b8306d4d9826954edb8fefadc85a796f3af5bc90302607",
+        "unchanged": true,
+        "originalPinMatches": true
+      },
+      {
+        "path": "docs/validation/failure-gate-reimplementation/piece-01/delivery-readback.json",
+        "sha256": "94450c93caad3070e999b9b2fa052e3e4996437f4f71944f362591fc7f4058a7",
+        "unchanged": true,
+        "originalPinMatches": true
+      },
+      {
+        "path": "docs/validation/failure-gate-reimplementation/piece-01/delivery-snapshot.sha256",
+        "sha256": "ec25919aa2157012f64aacb965d38c471230bb50754ca7d844f55d8be97f5330",
+        "unchanged": true,
+        "originalPinMatches": true
+      },
+      {
+        "path": "docs/validation/failure-gate-reimplementation/piece-01/discovery-report.md",
+        "sha256": "d2e5c90a96e20673cb0d0eb14cdb6079e50f93a5a0cc80f5aac93e7eb3e2d3b7",
+        "unchanged": true,
+        "originalPinMatches": true
+      },
+      {
+        "path": "docs/validation/failure-gate-reimplementation/piece-01/evidence-index.md",
+        "sha256": "6510767e59436a1345b2bd237a1f6bfce531be39cf5c3c15b5318979b197deeb",
+        "unchanged": true,
+        "originalPinMatches": true
+      },
+      {
+        "path": "docs/validation/failure-gate-reimplementation/piece-01/installation-proposal.md",
+        "sha256": "82b7a6dc6ad08a0028bb244997592a0cb7b54777454ef47c853e464547a9cff9",
+        "unchanged": true,
+        "originalPinMatches": true
+      },
+      {
+        "path": "docs/validation/failure-gate-reimplementation/piece-01/installer-handoff.md",
+        "sha256": "83ac6d2be2349a412c27d779cd8eb1056b1d7eac33376e45815ffb485ae06822",
+        "unchanged": true,
+        "originalPinMatches": true
+      },
+      {
+        "path": "docs/validation/failure-gate-reimplementation/piece-01/ledger/source-01.json",
+        "sha256": "c3456402fe90c18ff775709082a509af41338649e6a8ac246ce7bb280744cfd7",
+        "unchanged": true,
+        "originalPinMatches": true
+      },
+      {
+        "path": "docs/validation/failure-gate-reimplementation/piece-01/ledger/source-02.json",
+        "sha256": "7394b0e832abf9182b4b37dc5f34973a8da28ba5cc779e63c5b38f5d356e5afa",
+        "unchanged": true,
+        "originalPinMatches": true
+      },
+      {
+        "path": "docs/validation/failure-gate-reimplementation/piece-01/ledger/source-03.json",
+        "sha256": "5fe3a5944937aa5ac9b54af01c28cdcb66a1bd6caee8f695f1563a3cb45514ec",
+        "unchanged": true,
+        "originalPinMatches": true
+      },
+      {
+        "path": "docs/validation/failure-gate-reimplementation/piece-01/ledger/source-04.json",
+        "sha256": "7130621e8ae771106b35ee4d7af2028fc919e8f35435d57e0ac2cb0fa4f467a6",
+        "unchanged": true,
+        "originalPinMatches": true
+      },
+      {
+        "path": "docs/validation/failure-gate-reimplementation/piece-01/ledger/source-05.json",
+        "sha256": "a4a35969956b75938fe46051715f674e7a8b8f77bdc2da5c3f3fc5112d1963bc",
+        "unchanged": true,
+        "originalPinMatches": true
+      },
+      {
+        "path": "docs/validation/failure-gate-reimplementation/piece-01/ledger/source-06.json",
+        "sha256": "9048f2f29fd2b2acd18276e8c6750baa2f11037b461a682c47eb2bd42e3f4ace",
+        "unchanged": true,
+        "originalPinMatches": true
+      },
+      {
+        "path": "docs/validation/failure-gate-reimplementation/piece-01/ledger/source-07.json",
+        "sha256": "9914f2ba4596d5c3788100bc534970062901b51272a9290b84bfa26944852a69",
+        "unchanged": true,
+        "originalPinMatches": true
+      },
+      {
+        "path": "docs/validation/failure-gate-reimplementation/piece-01/ledger/source-08.json",
+        "sha256": "a982b5b5c25cd396c9c1778da10f49ce3d1a48457748a612125e1147beebc0e1",
+        "unchanged": true,
+        "originalPinMatches": true
+      },
+      {
+        "path": "docs/validation/failure-gate-reimplementation/piece-01/ledger/source-09.json",
+        "sha256": "6dc8789aa88979a73684d84dcb1a56893a05070acf886cf24e72ffc619e8e9ae",
+        "unchanged": true,
+        "originalPinMatches": true
+      },
+      {
+        "path": "docs/validation/failure-gate-reimplementation/piece-01/ledger/source-10.json",
+        "sha256": "a96587e25e3c708a28cd86aa8f0d8d2ac767e500ce061a35adf8544bf9cf2996",
+        "unchanged": true,
+        "originalPinMatches": true
+      },
+      {
+        "path": "docs/validation/failure-gate-reimplementation/piece-01/ledger/source-11.json",
+        "sha256": "2b4eb9f89086c993ac90017a7c285e8a04165666c5b552ffd73cdf8d4132fda6",
+        "unchanged": true,
+        "originalPinMatches": true
+      },
+      {
+        "path": "docs/validation/failure-gate-reimplementation/piece-01/ledger/source-12.json",
+        "sha256": "5b9b9701f2b11aa9bc06fa78de7ef31fa43735b00f86e86189b20baace43815b",
+        "unchanged": true,
+        "originalPinMatches": true
+      },
+      {
+        "path": "docs/validation/failure-gate-reimplementation/piece-01/ledger/source-13.json",
+        "sha256": "b7b81b6b5de711bc62b9875e678840f4b1721d359d02522a83614efe65a8417f",
+        "unchanged": true,
+        "originalPinMatches": true
+      },
+      {
+        "path": "docs/validation/failure-gate-reimplementation/piece-01/ledger/source-14.json",
+        "sha256": "9290d57cb76abfb2f69cf0d624224f66b76e8395dd8ac9603777f85a3fff34fc",
+        "unchanged": true,
+        "originalPinMatches": true
+      },
+      {
+        "path": "docs/validation/failure-gate-reimplementation/piece-01/ledger/source-15.json",
+        "sha256": "288834b72bfa58308f2540b4fec14a6fdf35851e04272afa5f00bfd52c8e8ccd",
+        "unchanged": true,
+        "originalPinMatches": true
+      },
+      {
+        "path": "docs/validation/failure-gate-reimplementation/piece-01/ledger/source-16.json",
+        "sha256": "dc03e6ba0b25188cdcd54d6c8b8effe0317e837c42efe0a448fad645339400d6",
+        "unchanged": true,
+        "originalPinMatches": true
+      },
+      {
+        "path": "docs/validation/failure-gate-reimplementation/piece-01/ledger/source-17.json",
+        "sha256": "e3a635febd793ed2b86534c136591cd2c999a0c71ac1b22699b5db580390adc7",
+        "unchanged": true,
+        "originalPinMatches": true
+      },
+      {
+        "path": "docs/validation/failure-gate-reimplementation/piece-01/ledger/source-18.json",
+        "sha256": "25eb221e3b09bc9c0e418b349e4de73b6e91ee85db81342770377ca38343b387",
+        "unchanged": true,
+        "originalPinMatches": true
+      },
+      {
+        "path": "docs/validation/failure-gate-reimplementation/piece-01/ledger/source-19.json",
+        "sha256": "ee6c48bd301a7d39d9f817d74708e87d646864aaa955531e9718bb9e7346e6c6",
+        "unchanged": true,
+        "originalPinMatches": true
+      },
+      {
+        "path": "docs/validation/failure-gate-reimplementation/piece-01/ledger/source-20.json",
+        "sha256": "c0b9fb1bf1d4c89eedde55754a58d836571f5e124480950b2af5e382336ee19c",
+        "unchanged": true,
+        "originalPinMatches": true
+      },
+      {
+        "path": "docs/validation/failure-gate-reimplementation/piece-01/ledger/source-21.json",
+        "sha256": "fd3b993a79fa33d1bc90d7178b92d22f86eba54a53060b60e1988a340fc7d232",
+        "unchanged": true,
+        "originalPinMatches": true
+      },
+      {
+        "path": "docs/validation/failure-gate-reimplementation/piece-01/ledger/source-22.json",
+        "sha256": "bdd4c5005208d2197ee0b0e6a0ec49d8f07f674c345b51f7a6386274d6a64e96",
+        "unchanged": true,
+        "originalPinMatches": true
+      },
+      {
+        "path": "docs/validation/failure-gate-reimplementation/piece-01/ledger/source-23.json",
+        "sha256": "08a3f8832ee1e9d23a46564a793921aeb26575746068de309f99e3a523dc92fc",
+        "unchanged": true,
+        "originalPinMatches": true
+      },
+      {
+        "path": "docs/validation/failure-gate-reimplementation/piece-01/ledger/source-24.json",
+        "sha256": "8b8ca963e314adb90e0e642141899861c8ad1725d6fb551b0ac49b5c3bf5958b",
+        "unchanged": true,
+        "originalPinMatches": true
+      },
+      {
+        "path": "docs/validation/failure-gate-reimplementation/piece-01/ledger/source-25.json",
+        "sha256": "e7a780cc90f7f774590ba315b0470a6d77fc8813ad4016442463e6738a63412e",
+        "unchanged": true,
+        "originalPinMatches": true
+      },
+      {
+        "path": "docs/validation/failure-gate-reimplementation/piece-01/ledger/source-26.json",
+        "sha256": "a64f9d00bb20aaf99e30b96585a87c63a382a3283cd369c08dacd3bed11d4ff0",
+        "unchanged": true,
+        "originalPinMatches": true
+      },
+      {
+        "path": "docs/validation/failure-gate-reimplementation/piece-01/ledger/source-27.json",
+        "sha256": "20c6f58725a2054bebaefdca4a3893ae5f0c36fa6a44188135aa8d9744e8c7cf",
+        "unchanged": true,
+        "originalPinMatches": true
+      },
+      {
+        "path": "docs/validation/failure-gate-reimplementation/piece-01/ledger/source-28.json",
+        "sha256": "26c9c07a26c44fb0db3b5694165d7d57edcbb1b67c7771ea5502f223c5ae2684",
+        "unchanged": true,
+        "originalPinMatches": true
+      },
+      {
+        "path": "docs/validation/failure-gate-reimplementation/piece-01/native-primary-closeout-readback.json",
+        "sha256": "b37310c5c460bc31471267b50584afeb9c8a22fe14919569bada71701b1728c2",
+        "unchanged": true,
+        "originalPinMatches": true
+      },
+      {
+        "path": "docs/validation/failure-gate-reimplementation/piece-01/native-primary-plan.md",
+        "sha256": "57aefbee9236ce08533ef3d21d9d8d082387bbb1661463b9b7495de9987deb90",
+        "unchanged": true,
+        "originalPinMatches": true
+      },
+      {
+        "path": "docs/validation/failure-gate-reimplementation/piece-01/native-primary-readback.json",
+        "sha256": "f2a29d58736325b6e42da711d906acba9d765dc71edb077f977d389e9a9b6c6f",
+        "unchanged": true,
+        "originalPinMatches": true
+      },
+      {
+        "path": "docs/validation/failure-gate-reimplementation/piece-01/native-verifier-plan.md",
+        "sha256": "900b951ab6fdb17cf781ee0d735df144187752190eed71083c70efbe17731be1",
+        "unchanged": true,
+        "originalPinMatches": true
+      },
+      {
+        "path": "docs/validation/failure-gate-reimplementation/piece-01/policy-caller-inventory.md",
+        "sha256": "0da10978bc84d4c2b1d9190148fdeb41ebb75ca20d20a93a67b6aefdbd114d76",
+        "unchanged": true,
+        "originalPinMatches": true
+      },
+      {
+        "path": "docs/validation/failure-gate-reimplementation/piece-01/post-repair-independent-acceptance-entry.json",
+        "sha256": "0532d79e1a4d073b25666359bc9b27fae6a1869db880122939b192bd39d1232c",
+        "unchanged": true,
+        "originalPinMatches": true
+      },
+      {
+        "path": "docs/validation/failure-gate-reimplementation/piece-01/post-repair-independent-acceptance-evidence.json",
+        "sha256": "02c545c1ed5f24d364d76aea2dd59c3ca354bdec4a0e4cb284a68b03ca6ae7b5",
+        "unchanged": true,
+        "originalPinMatches": true
+      },
+      {
+        "path": "docs/validation/failure-gate-reimplementation/piece-01/post-repair-independent-acceptance-final-native.json",
+        "sha256": "066e5cc2fc70e2d290e6ed98248172a123767d0b54553ea2a82174c298fce950",
+        "unchanged": true,
+        "originalPinMatches": true
+      },
+      {
+        "path": "docs/validation/failure-gate-reimplementation/piece-01/post-repair-independent-acceptance-inputs.json",
+        "sha256": "87f83c17172dfe1f6d797b78692a2bb1ed9ffecaeed8a67db9fd729d07c67a6b",
+        "unchanged": true,
+        "originalPinMatches": true
+      },
+      {
+        "path": "docs/validation/failure-gate-reimplementation/piece-01/post-repair-independent-acceptance-ledger-readback.json",
+        "sha256": "0580ce37d88d84ed20884cdee6df464ac911de8a719a404a3dcd36e0812c39d4",
+        "unchanged": true,
+        "originalPinMatches": true
+      },
+      {
+        "path": "docs/validation/failure-gate-reimplementation/piece-01/post-repair-independent-acceptance-publication-sync.json",
+        "sha256": "d446aeeb37ba87d955b781f3fa7e3e69c73d81c91a347981d09bb2534017e73a",
+        "unchanged": true,
+        "originalPinMatches": true
+      },
+      {
+        "path": "docs/validation/failure-gate-reimplementation/piece-01/post-repair-independent-acceptance-search.json",
+        "sha256": "57342badcb99b0af3307065cbd6bd5c22d0ff03e18f1cbfe8ec36a54d82df42d",
+        "unchanged": true,
+        "originalPinMatches": true
+      },
+      {
+        "path": "docs/validation/failure-gate-reimplementation/piece-01/post-repair-independent-acceptance-source-readback.json",
+        "sha256": "4447de7c8df9bdc59ac99d6bc2d364a64801d09852ea6b338be91f095d82402f",
+        "unchanged": true,
+        "originalPinMatches": true
+      },
+      {
+        "path": "docs/validation/failure-gate-reimplementation/piece-01/post-repair-independent-acceptance.md",
+        "sha256": "a94e0173103141964c68e114e102c729b7c43c456b57438de563ad5c002e934f",
+        "unchanged": true,
+        "originalPinMatches": true
+      },
+      {
+        "path": "docs/validation/failure-gate-reimplementation/piece-01/requirement-ledger.json",
+        "sha256": "da85a60aebed35361bb84f379a652d2ba060c0f4a57dde0ecfc21248c4b5bdd3",
+        "unchanged": true,
+        "originalPinMatches": true
+      },
+      {
+        "path": "docs/validation/failure-gate-reimplementation/piece-01/requirement-ledger.md",
+        "sha256": "9c19d44447dbd26eb4c44f89e4b0add3d64774bcdbded17fa089fe3c177defca",
+        "unchanged": true,
+        "originalPinMatches": true
+      },
+      {
+        "path": "docs/validation/failure-gate-reimplementation/piece-01/source-manifest.json",
+        "sha256": "8963c913a594e37ef10db6418dfe03d887a639fd1bcd0ae28b153f63f81b04a5",
+        "unchanged": true,
+        "originalPinMatches": true
+      },
+      {
+        "path": "docs/validation/failure-gate-reimplementation/piece-01/verification-allocation-policy.json",
+        "sha256": "e78f42a568a44d159a95c90ca8d76593adb91d7e92b0a65d78176cb580699f65",
+        "unchanged": true,
+        "originalPinMatches": true
+      },
+      {
+        "path": "docs/validation/failure-gate-reimplementation/piece-01/verification-binding.json",
+        "sha256": "a85238656ba44947d6b69fad96c25177bfe25958c6953d5a332fdf882d030931",
+        "unchanged": true,
+        "originalPinMatches": true
+      },
+      {
+        "path": "docs/validation/failure-gate-reimplementation/piece-01/verification-delivery-readback.txt",
+        "sha256": "36f5c9545a90e2afe532efdbe598f38c389a2910fff5950dafe09905a5a65b09",
+        "unchanged": true,
+        "originalPinMatches": true
+      },
+      {
+        "path": "docs/validation/failure-gate-reimplementation/piece-01/verification-entry-readback.json",
+        "sha256": "26019323c009cbfa7197bf649742828791f2c870c9632f4d99b61d48027f0c4a",
+        "unchanged": true,
+        "originalPinMatches": true
+      },
+      {
+        "path": "docs/validation/failure-gate-reimplementation/piece-01/verification-final-native-readback.json",
+        "sha256": "09bdbd53d99d92facc0622a59b0bc3c85974710b9ced17eeda8248b54206c87c",
+        "unchanged": true,
+        "originalPinMatches": true
+      },
+      {
+        "path": "docs/validation/failure-gate-reimplementation/piece-01/verification-gaps.md",
+        "sha256": "11b98b96701afc57da474f3ae4eb6389c1dbcfc668f1953afe0b714af2b85e3f",
+        "unchanged": true,
+        "originalPinMatches": true
+      },
+      {
+        "path": "docs/validation/failure-gate-reimplementation/piece-01/verification-gate-readback.json",
+        "sha256": "338c057cbab7a810961a2278dc8885fd9cebc538fed738ed36ca1a4029aa6be3",
+        "unchanged": true,
+        "originalPinMatches": true
+      },
+      {
+        "path": "docs/validation/failure-gate-reimplementation/piece-01/verification-host-inventory.md",
+        "sha256": "f2f0152076fa8511d314c1aa9b20da478eafd6dd0fc9905174edecc7ce45aa6a",
+        "unchanged": true,
+        "originalPinMatches": true
+      },
+      {
+        "path": "docs/validation/failure-gate-reimplementation/piece-01/verification-ledger-readback.json",
+        "sha256": "1507388f8433a5942f6e80e04da11c5cc60c8ece2a5a3dcac0c66481055446de",
+        "unchanged": true,
+        "originalPinMatches": true
+      },
+      {
+        "path": "docs/validation/failure-gate-reimplementation/piece-01/verification-ledger.json",
+        "sha256": "1ae92a55ed033e205a8418392501955adf10bac43f14eac45fb62922a229f79b",
+        "unchanged": true,
+        "originalPinMatches": true
+      },
+      {
+        "path": "docs/validation/failure-gate-reimplementation/piece-01/verification-ledger/source-01.json",
+        "sha256": "eb28eef599a8395fb87930edf646072c70481470d0fdbfdc660ff974049ceb1f",
+        "unchanged": true,
+        "originalPinMatches": true
+      },
+      {
+        "path": "docs/validation/failure-gate-reimplementation/piece-01/verification-ledger/source-02.json",
+        "sha256": "86d0958f9c697cad0f4736c0fdf634e566979cad9a47533f9303bca420632df3",
+        "unchanged": true,
+        "originalPinMatches": true
+      },
+      {
+        "path": "docs/validation/failure-gate-reimplementation/piece-01/verification-ledger/source-03.json",
+        "sha256": "af239d4290961c3536f3d26e13399c1b1643e41cf384c44ff5949e42d3de3ee3",
+        "unchanged": true,
+        "originalPinMatches": true
+      },
+      {
+        "path": "docs/validation/failure-gate-reimplementation/piece-01/verification-ledger/source-04.json",
+        "sha256": "bcb51a0293c61a4a62b961b7aecf154679c5a1dae9f32b836f16676834f663c4",
+        "unchanged": true,
+        "originalPinMatches": true
+      },
+      {
+        "path": "docs/validation/failure-gate-reimplementation/piece-01/verification-ledger/source-05.json",
+        "sha256": "963e62c4989f9a205e8d169c7f7a53c17e6d5ef6edea20aef1c412926cf40ff1",
+        "unchanged": true,
+        "originalPinMatches": true
+      },
+      {
+        "path": "docs/validation/failure-gate-reimplementation/piece-01/verification-ledger/source-06.json",
+        "sha256": "09ae8c162d2382995df01e1a550194eab748ef4729d052ad71f6614012e47685",
+        "unchanged": true,
+        "originalPinMatches": true
+      },
+      {
+        "path": "docs/validation/failure-gate-reimplementation/piece-01/verification-ledger/source-07.json",
+        "sha256": "b0842225ebd0ce1d53b9a9536a88b030255686ab61eff05275d733a495a153ea",
+        "unchanged": true,
+        "originalPinMatches": true
+      },
+      {
+        "path": "docs/validation/failure-gate-reimplementation/piece-01/verification-ledger/source-08.json",
+        "sha256": "e76adb90ffd7b241c29ab71a66b89687189029b773f89a5c5bc009294b190a49",
+        "unchanged": true,
+        "originalPinMatches": true
+      },
+      {
+        "path": "docs/validation/failure-gate-reimplementation/piece-01/verification-ledger/source-09.json",
+        "sha256": "748e1b138e3cfb1b5d743e86412e426e12ea4397b597cc92cfbd53da7841ce5f",
+        "unchanged": true,
+        "originalPinMatches": true
+      },
+      {
+        "path": "docs/validation/failure-gate-reimplementation/piece-01/verification-ledger/source-10.json",
+        "sha256": "eba971741abad51463553f5ba40944e773384a8e38f85bc04ac349225c47292b",
+        "unchanged": true,
+        "originalPinMatches": true
+      },
+      {
+        "path": "docs/validation/failure-gate-reimplementation/piece-01/verification-ledger/source-11.json",
+        "sha256": "97d6dea58efb5a15a03749f24d59cc51a3f20a3748e1ec518a2c2dc13a65d9dd",
+        "unchanged": true,
+        "originalPinMatches": true
+      },
+      {
+        "path": "docs/validation/failure-gate-reimplementation/piece-01/verification-ledger/source-12.json",
+        "sha256": "d765c7f413bc61d6cc56feedd18772c6017d729cfbcb4ec24d0379438ead31b2",
+        "unchanged": true,
+        "originalPinMatches": true
+      },
+      {
+        "path": "docs/validation/failure-gate-reimplementation/piece-01/verification-ledger/source-13.json",
+        "sha256": "88029347d5c6737c5b8f318f8d841415764be2a1b7eabc4d7624669132751a9c",
+        "unchanged": true,
+        "originalPinMatches": true
+      },
+      {
+        "path": "docs/validation/failure-gate-reimplementation/piece-01/verification-ledger/source-14.json",
+        "sha256": "2f99d0ac0ba595367496d47f3efde1ad807339b56486ec61839b63e5099903c7",
+        "unchanged": true,
+        "originalPinMatches": true
+      },
+      {
+        "path": "docs/validation/failure-gate-reimplementation/piece-01/verification-ledger/source-15.json",
+        "sha256": "865c40a5b05a4577a263afa1397370f799c7d7c84f966a301b629e7711002bbc",
+        "unchanged": true,
+        "originalPinMatches": true
+      },
+      {
+        "path": "docs/validation/failure-gate-reimplementation/piece-01/verification-ledger/source-16.json",
+        "sha256": "1836819d7d5db7434e02e7264c3fe3a18747e7a6e94dec76babfbd8d0030805e",
+        "unchanged": true,
+        "originalPinMatches": true
+      },
+      {
+        "path": "docs/validation/failure-gate-reimplementation/piece-01/verification-ledger/source-17.json",
+        "sha256": "bb78adadef3f951cd0fae36b81ce885c6d3c805479801a2dac78e02809718235",
+        "unchanged": true,
+        "originalPinMatches": true
+      },
+      {
+        "path": "docs/validation/failure-gate-reimplementation/piece-01/verification-ledger/source-18.json",
+        "sha256": "ae6c1d31f2b7036e35c5fc56efb898e237ed077159430ac128278a30e1bed780",
+        "unchanged": true,
+        "originalPinMatches": true
+      },
+      {
+        "path": "docs/validation/failure-gate-reimplementation/piece-01/verification-ledger/source-19.json",
+        "sha256": "329faacff913e754b543bf21083903c7c7fd2a784deecac5efca3e2e475bb7a4",
+        "unchanged": true,
+        "originalPinMatches": true
+      },
+      {
+        "path": "docs/validation/failure-gate-reimplementation/piece-01/verification-ledger/source-20.json",
+        "sha256": "bcc50a5ef462d14d019468a3a653831fc57c0513bd384fd5e3045e7355783b90",
+        "unchanged": true,
+        "originalPinMatches": true
+      },
+      {
+        "path": "docs/validation/failure-gate-reimplementation/piece-01/verification-ledger/source-21.json",
+        "sha256": "3394fbed229813a5f910492b842976c8002f8e103ab4ae06476777c7dfb7aff6",
+        "unchanged": true,
+        "originalPinMatches": true
+      },
+      {
+        "path": "docs/validation/failure-gate-reimplementation/piece-01/verification-ledger/source-22.json",
+        "sha256": "d9f0d451364dd4e25cf04449f232ca5e0f6a8eb36b2735dba32a30e3426edf44",
+        "unchanged": true,
+        "originalPinMatches": true
+      },
+      {
+        "path": "docs/validation/failure-gate-reimplementation/piece-01/verification-ledger/source-23.json",
+        "sha256": "132c48b7f737daa4959b30f77a570fb468ec737549ee7cefcc18b50045c7dcf1",
+        "unchanged": true,
+        "originalPinMatches": true
+      },
+      {
+        "path": "docs/validation/failure-gate-reimplementation/piece-01/verification-ledger/source-24.json",
+        "sha256": "836b00ffefe9355b81d16c31d8d8068efdd3e989bb2e30aa14291331dc80ed68",
+        "unchanged": true,
+        "originalPinMatches": true
+      },
+      {
+        "path": "docs/validation/failure-gate-reimplementation/piece-01/verification-ledger/source-25.json",
+        "sha256": "d74fc627f774aafc662bec3d7dd609764ac9f446aed2928d34c60d131d86a1df",
+        "unchanged": true,
+        "originalPinMatches": true
+      },
+      {
+        "path": "docs/validation/failure-gate-reimplementation/piece-01/verification-ledger/source-26.json",
+        "sha256": "f48f361196b42becb0137d0291fcfd8a10e6232eecc200887deeee543d4df8ab",
+        "unchanged": true,
+        "originalPinMatches": true
+      },
+      {
+        "path": "docs/validation/failure-gate-reimplementation/piece-01/verification-ledger/source-27.json",
+        "sha256": "cfb762fba90d47ba00ac2d234d2e40f9c6f6cb57e8da6946c017bb342be9943b",
+        "unchanged": true,
+        "originalPinMatches": true
+      },
+      {
+        "path": "docs/validation/failure-gate-reimplementation/piece-01/verification-ledger/source-28.json",
+        "sha256": "87eaafc1120d89f145ae8bed7c48d1ebf819226e6add2eaad802a97a9434461b",
+        "unchanged": true,
+        "originalPinMatches": true
+      },
+      {
+        "path": "docs/validation/failure-gate-reimplementation/piece-01/verification-snapshot.sha256",
+        "sha256": "132057b46b8a9e4a3f9f954afde559d5aebd4e10f1a4c5b4dbefd47a24ca5200",
+        "unchanged": true,
+        "originalPinMatches": true
+      },
+      {
+        "path": "docs/validation/failure-gate-reimplementation/piece-01/verification-source-readback.json",
+        "sha256": "4c833be218e0a15fc683757f27afe886f49ff4186531b88f27c628494caab893",
+        "unchanged": true,
+        "originalPinMatches": true
+      },
+      {
+        "path": "docs/validation/failure-gate-reimplementation/piece-01/verification.md",
+        "sha256": "8afe5034c882f20b0ab1903f7ae6b58fc0240d24afd003b4363045ad8d107670",
+        "unchanged": true,
+        "originalPinMatches": true
+      },
+      {
+        "path": "docs/validation/failure-gate-v4-series-checkpoint.md",
+        "sha256": "64ece0e5de96729dcc1fc4a08c5eca6e29ae0fe1bec9b0a17a1b005ecc1fbc05",
+        "unchanged": true,
+        "originalPinMatches": true
+      },
+      {
+        "path": "docs/validation/failure-gate-v4-task-series.md",
+        "sha256": "0b99207b78e74d2f7a5f6dfd98dcf3d348ae13cdb8eb7ceb14f8e013a9d8a5c6",
+        "unchanged": true,
+        "originalPinMatches": true
+      },
+      {
+        "path": "docs/validation/paired-orchestration-update/installer-handoff.md",
+        "sha256": "5ba3d734dd76f84c59c9a3dba6d6c56816a1f838a4c4c7e1603e5ef2adedb4ff",
+        "unchanged": true,
+        "originalPinMatches": true
+      },
+      {
+        "path": "docs/validation/paired-orchestration-update/source-manifest.json",
+        "sha256": "48fd329e762478832d84581d12a988b3d8cec1d6ee6cc22bdbf4dcbf8aecaca6",
+        "unchanged": true,
+        "originalPinMatches": true
+      },
+      {
+        "path": "docs/validation/task-plans/failure-gate-reimplementation/fg-r01-canonical-orchestration-reconciliation.md",
+        "sha256": "58dabab10ed3873cf1c2a7f391246f78060bbe050c7c6f5bff2359a98f6b072e",
+        "unchanged": true,
+        "originalPinMatches": true
+      },
+      {
+        "path": "docs/validation/task-plans/failure-gate-reimplementation/fg-r01-i.md",
+        "sha256": "810f4ad93f10bf4d0e9055752cf1808fd74cfc39af174223acf0b6ce4e82da60",
+        "unchanged": true,
+        "originalPinMatches": true
+      },
+      {
+        "path": "docs/validation/task-plans/failure-gate-reimplementation/fg-r01-post-repair-acceptance.md",
+        "sha256": "6eda5140cb31c9a1c7e1fa92203f078d92fceea39050464c7e9101ace10ca5e6",
+        "unchanged": true,
+        "originalPinMatches": true
+      },
+      {
+        "path": "docs/validation/task-plans/failure-gate-reimplementation/fg-r01-v.md",
+        "sha256": "d2560eaa3702bf6e0c3254f2bfc3bd0b26b3f3e6091da390a97be3bac454d96d",
+        "unchanged": true,
+        "originalPinMatches": true
+      },
+      {
+        "path": "docs/validation/task-plans/failure-gate-reimplementation/fg-r02-i.md",
+        "sha256": "83c397ded1f0ad8cb8882896f434bfe839c181ba761fbdc90eb8d6adc7073c10",
+        "unchanged": true,
+        "originalPinMatches": true
+      },
+      {
+        "path": "docs/validation/task-plans/failure-gate-reimplementation/fg-r02-v.md",
+        "sha256": "4db8ae8a608c7866fde0bffea3c19dc8df3811eac1ca9d499fe2344bc02cfb68",
+        "unchanged": true,
+        "originalPinMatches": true
+      },
+      {
+        "path": "docs/validation/task-plans/failure-gate-reimplementation/fg-r03-i.md",
+        "sha256": "856012514ec41aed86144654493c9a28853886e2322ceb99a3dbb0f73e060bc4",
+        "unchanged": true,
+        "originalPinMatches": true
+      },
+      {
+        "path": "docs/validation/task-plans/failure-gate-reimplementation/fg-r03-v.md",
+        "sha256": "bc7dd6514acf72ec9b419226383fe7c7ae25960ae7721e0233aef4f00b5c4313",
+        "unchanged": true,
+        "originalPinMatches": true
+      },
+      {
+        "path": "docs/validation/task-plans/failure-gate-reimplementation/fg-r04-i.md",
+        "sha256": "dc3729953c0577a2c85e6396d5827316215d24bd9f1430646f90449bb44360a5",
+        "unchanged": true,
+        "originalPinMatches": true
+      },
+      {
+        "path": "docs/validation/task-plans/failure-gate-reimplementation/fg-r04-v.md",
+        "sha256": "985a8f2627455a71335e99f3ba3e760b37cf29e211244e7fd9ec55da53e24c10",
+        "unchanged": true,
+        "originalPinMatches": true
+      },
+      {
+        "path": "docs/validation/task-plans/failure-gate-reimplementation/fg-r05-i.md",
+        "sha256": "35c8da9c37318de9d88a15521eb98596f0dd8362d80d59a89aeb8518d1c24a70",
+        "unchanged": true,
+        "originalPinMatches": true
+      },
+      {
+        "path": "docs/validation/task-plans/failure-gate-reimplementation/fg-r05-v.md",
+        "sha256": "4cb7a50c4e68b79b0c93c0d86f28d69ba009d7994ab37df75d6343aee8aa335d",
+        "unchanged": true,
+        "originalPinMatches": true
+      },
+      {
+        "path": "docs/validation/task-plans/failure-gate-reimplementation/fg-r06-i.md",
+        "sha256": "49efb478ea8f8d384c16f12ca8a34799bc2ab25a8e705e67b864b3362421bac5",
+        "unchanged": true,
+        "originalPinMatches": true
+      },
+      {
+        "path": "docs/validation/task-plans/failure-gate-reimplementation/fg-r06-v.md",
+        "sha256": "304c138b0ece2359ce244d1b715fd89b7ac7c53223fedb4a26e3dd61be4fa3c4",
+        "unchanged": true,
+        "originalPinMatches": true
+      },
+      {
+        "path": "docs/validation/task-plans/failure-gate-reimplementation/fg-r07-i.md",
+        "sha256": "297fff172dede3be36250982072951d28ae27efa8946d0785e753e8dee8e1982",
+        "unchanged": true,
+        "originalPinMatches": true
+      },
+      {
+        "path": "docs/validation/task-plans/failure-gate-reimplementation/fg-r07-v.md",
+        "sha256": "d7338892ff2dd368ac0b5dde045a9118e3739836a4948f07c8d9c5bfd967c8a2",
+        "unchanged": true,
+        "originalPinMatches": true
+      },
+      {
+        "path": "docs/validation/task-plans/failure-gate-reimplementation/fg-r08-i.md",
+        "sha256": "7350948be0433a2610ee64701dfddec9504fad32e21916700eb1d18a6dd109df",
+        "unchanged": true,
+        "originalPinMatches": true
+      },
+      {
+        "path": "docs/validation/task-plans/failure-gate-reimplementation/fg-r08-v.md",
+        "sha256": "9fecc9a9371bbdbf0215c8297822707f7e6e04c25971f4922abf97b4184dc1c5",
+        "unchanged": true,
+        "originalPinMatches": true
+      },
+      {
+        "path": "docs/validation/task-plans/failure-gate-reimplementation/fg-r09-i.md",
+        "sha256": "fcfdb0c8ec25c9c346644774d825a7ece47e9a618196c0d815d69770a0314f78",
+        "unchanged": true,
+        "originalPinMatches": true
+      },
+      {
+        "path": "docs/validation/task-plans/failure-gate-reimplementation/fg-r09-v.md",
+        "sha256": "d590b86bec3a61a24adc9888e9631ed34cf83f28f06d526ed78b0f8786361135",
+        "unchanged": true,
+        "originalPinMatches": true
+      },
+      {
+        "path": "docs/validation/task-plans/failure-gate-reimplementation/fg-r10-i.md",
+        "sha256": "d205e4df9985c2cdea119aa600b3804f710f85f9bcf0675bd954508c6e73e098",
+        "unchanged": true,
+        "originalPinMatches": true
+      },
+      {
+        "path": "docs/validation/task-plans/failure-gate-reimplementation/fg-r10-v.md",
+        "sha256": "4d953625fa48e787a9c7c185264cb5adfed6c1c271be2b5d4f90b7ed445262e8",
+        "unchanged": true,
+        "originalPinMatches": true
+      },
+      {
+        "path": "docs/validation/task-plans/failure-gate-reimplementation/fg-r11-i.md",
+        "sha256": "68a70ee4d4993ace0bfd31d54332ca8085f2ff3c880f40769dab1e68b1cbefe9",
+        "unchanged": true,
+        "originalPinMatches": true
+      },
+      {
+        "path": "docs/validation/task-plans/failure-gate-reimplementation/fg-r11-v.md",
+        "sha256": "1fe72244d7539437238ecdd5075044350c4710322ca5d8d619ced7a742bb9736",
+        "unchanged": true,
+        "originalPinMatches": true
+      },
+      {
+        "path": "docs/validation/task-plans/failure-gate-reimplementation/fg-r12-i.md",
+        "sha256": "bd0e55203c7d3ab93bef2798f742d84dddf93380578c6edcddf2b70c483a9bf4",
+        "unchanged": true,
+        "originalPinMatches": true
+      },
+      {
+        "path": "docs/validation/task-plans/failure-gate-reimplementation/fg-r12-v.md",
+        "sha256": "b6bef2c70135c94b695e587257aa1f54ca5b72c1ea3cded7e80967e6583fcd57",
+        "unchanged": true,
+        "originalPinMatches": true
+      },
+      {
+        "path": "docs/validation/task-plans/failure-gate-reimplementation/fg-r13-i.md",
+        "sha256": "1190daa376d262c11ccafc03109f6199019fbc088a6d20dbf539c1732a6a31c5",
+        "unchanged": true,
+        "originalPinMatches": true
+      },
+      {
+        "path": "docs/validation/task-plans/failure-gate-reimplementation/fg-r13-v.md",
+        "sha256": "463d9a777a54fdcd4be7336ef870703d186051fff98926bb8560d77b569b0827",
+        "unchanged": true,
+        "originalPinMatches": true
+      },
+      {
+        "path": "docs/validation/task-plans/failure-gate-reimplementation/fg-r14-i.md",
+        "sha256": "bc90a8ab85bc540578b96a6fa1f92ec788f9d54bcf09e10dbf7ec9924f3774b5",
+        "unchanged": true,
+        "originalPinMatches": true
+      },
+      {
+        "path": "docs/validation/task-plans/failure-gate-reimplementation/fg-r14-v.md",
+        "sha256": "fa225dd9202aed19a7e366a3d2cb3d960bbb1152089ab2920621a225260ef1e3",
+        "unchanged": true,
+        "originalPinMatches": true
+      },
+      {
+        "path": "docs/validation/task-plans/failure-gate-reimplementation/fg-r15-i.md",
+        "sha256": "91d2cf76420cebafbe45cec716d06562ec8f58c85f2c9f0d62f95d2d4a2360d5",
+        "unchanged": true,
+        "originalPinMatches": true
+      },
+      {
+        "path": "docs/validation/task-plans/failure-gate-reimplementation/fg-r15-v.md",
+        "sha256": "97bebefd31c253f038210173f2005d2b11568c61a6e04a6f4fa345070a21a108",
+        "unchanged": true,
+        "originalPinMatches": true
+      },
+      {
+        "path": "docs/validation/task-plans/failure-gate-reimplementation/fg-r16-i.md",
+        "sha256": "781de0cf83ed07bf60d3033fedc690c50fa5c650859982f0ea768dadc0b1bf7d",
+        "unchanged": true,
+        "originalPinMatches": true
+      },
+      {
+        "path": "docs/validation/task-plans/failure-gate-reimplementation/fg-r16-v.md",
+        "sha256": "163cd19eda739977b14b51bf73f0d11acda18f89d3c2a9a9b4f9a465e3f827d6",
+        "unchanged": true,
+        "originalPinMatches": true
+      },
+      {
+        "path": "docs/validation/task-plans/failure-gate-reimplementation/fg-r17-i.md",
+        "sha256": "77a5b5a3a1e5c1bdb7ccada42d88ab4bc1b8dee2c41e787701713a3e356faf4c",
+        "unchanged": true,
+        "originalPinMatches": true
+      },
+      {
+        "path": "docs/validation/task-plans/failure-gate-reimplementation/fg-r17-v.md",
+        "sha256": "26e0da9eb45e62e4ec1617cb94ce4e9fadff4f056d4ba5ed566b9ecf6e07f42f",
+        "unchanged": true,
+        "originalPinMatches": true
+      },
+      {
+        "path": "docs/validation/task-plans/failure-gate-reimplementation/fg-r18-i.md",
+        "sha256": "d53a9807d75f1e2b84055b64df2e043984379192155e85544b87db43b2239b3a",
+        "unchanged": true,
+        "originalPinMatches": true
+      },
+      {
+        "path": "docs/validation/task-plans/failure-gate-reimplementation/fg-r18-v.md",
+        "sha256": "55bbd627c26149effb58da6c7736a15577b7c97889e06e22c72c13d1dbe3ba89",
+        "unchanged": true,
+        "originalPinMatches": true
+      },
+      {
+        "path": "lib/api-client-react/package.json",
+        "sha256": "ae70f97a12d1f7e7cbb291b5ffd1d6893f0d7a0ff7721a21e615d47bccfad789",
+        "unchanged": true,
+        "originalPinMatches": true
+      },
+      {
+        "path": "lib/api-spec/orval.config.ts",
+        "sha256": "8b108559ad9c8bda8907f3b93d02cb2477041d8d9cd4ad4dd3f3c7263d8f1791",
+        "unchanged": true,
+        "originalPinMatches": true
+      },
+      {
+        "path": "lib/api-spec/package.json",
+        "sha256": "33a2031c7ede5cad80222d8b58d9d979443a139f53a69366080479644c41ed38",
+        "unchanged": true,
+        "originalPinMatches": true
+      },
+      {
+        "path": "lib/api-zod/package.json",
+        "sha256": "b38ad6e01a0b2bee1c92ae3ca7fdf4489d43683550e91fbca189e0a57bca54d9",
+        "unchanged": true,
+        "originalPinMatches": true
+      },
+      {
+        "path": "lib/db/drizzle.config.ts",
+        "sha256": "57862221556f24a1accd28b283876930c403ad7c86b79d87cfb5c9c200ba6258",
+        "unchanged": true,
+        "originalPinMatches": true
+      },
+      {
+        "path": "lib/db/package.json",
+        "sha256": "9c4e93f8f9f9fa57b581a4230c184d56a130a79ae36e377c2d4720edcbcbf15c",
+        "unchanged": true,
+        "originalPinMatches": true
+      },
+      {
+        "path": "lib/integrations-openai-ai-server/package.json",
+        "sha256": "413b5dfa691e70a477c9ca884c1b330f91ed8c003d4310548aee3c78218397da",
+        "unchanged": true,
+        "originalPinMatches": true
+      },
+      {
+        "path": "lib/replit-auth-web/package.json",
+        "sha256": "2ce51e7637d7f73a12c441e494675c6722366837e1a25fa4a156ea6043794b47",
+        "unchanged": true,
+        "originalPinMatches": true
+      },
+      {
+        "path": "package.json",
+        "sha256": "959946dcd0b7bb8139a72a66f189fd079443097c2e38825208a03b88baeabeed",
+        "unchanged": true,
+        "originalPinMatches": true
+      },
+      {
+        "path": "pnpm-workspace.yaml",
+        "sha256": "eca3f132f1e94e1062b3c05d5b662cd00fea5d0d4f2c4ef61f6753711df233b5",
+        "unchanged": true,
+        "originalPinMatches": true
+      },
+      {
+        "path": "replit.md",
+        "sha256": "06fa5146701bc8d662ceefb62fbdc667793d3777a491c861be57e992f0ef773a",
+        "unchanged": true,
+        "originalPinMatches": true
+      },
+      {
+        "path": "scripts/check-regression-guard.mjs",
+        "sha256": "9e01ff9eaba4edfeac766dbe7e774ee252e09731818ffcc32db47c2fed0eee96",
+        "unchanged": true,
+        "originalPinMatches": true
+      },
+      {
+        "path": "scripts/check-runtime-ports.mjs",
+        "sha256": "90e9da1246e79cc161ffffe75ce8d21458d5d784e1c607d54a5c3f57ea0d4897",
+        "unchanged": true,
+        "originalPinMatches": true
+      },
+      {
+        "path": "scripts/failure-gate-bootstrap.py",
+        "sha256": "821027f96ed66408a716d66676a6b1ea2626b3a42a6813bd228f28e44f64e030",
+        "unchanged": true,
+        "originalPinMatches": true
+      },
+      {
+        "path": "scripts/failure-gate-completion-recheck.py",
+        "sha256": "248940a42b3f5cfd94428d14dc0537f6b02ccf9e6100a0b86b2b21e39d0b916d",
+        "unchanged": true,
+        "originalPinMatches": true
+      },
+      {
+        "path": "scripts/failure-gate-continuation.py",
+        "sha256": "b5c36ded6d4cebf330b45db987414a11be47cc5131bf985beede8daf0fb89548",
+        "unchanged": true,
+        "originalPinMatches": true
+      },
+      {
+        "path": "scripts/failure-gate-format-recheck.py",
+        "sha256": "e7a20db8bf6587e6a2b110be7ca8bd398d99223bf0f0c4c460626f2c02a0e253",
+        "unchanged": true,
+        "originalPinMatches": true
+      },
+      {
+        "path": "scripts/failure-gate-install.py",
+        "sha256": "172d923f08fc4eb3b200023bc5819d8a69cfaa2a4ec4c800f8b93d6f76183a6b",
+        "unchanged": true,
+        "originalPinMatches": true
+      },
+      {
+        "path": "scripts/failure-gate-installer-acceptance.py",
+        "sha256": "acd39e128a5b590eebe60388b4a34529a8f0833d50dc446053fed879bee090ee",
+        "unchanged": true,
+        "originalPinMatches": true
+      },
+      {
+        "path": "scripts/failure-gate-watchdog-diagnostic.py",
+        "sha256": "98c148b80c27a0e9753d723f62b1a81e60349b2360037838e69f721f29402a45",
+        "unchanged": true,
+        "originalPinMatches": true
+      },
+      {
+        "path": "scripts/failure_gate/acceptance.py",
+        "sha256": "e36f0c5c481d153cc630c459aeb6d2bd0b92a9375c7cf36af45e8eaec1d99d4a",
+        "unchanged": true,
+        "originalPinMatches": true
+      },
+      {
+        "path": "scripts/failure_gate/bootstrap.py",
+        "sha256": "d925b5d117ab60e4b7af546dd9feb27d3c47170d578682221bec44eb01e8d601",
+        "unchanged": true,
+        "originalPinMatches": true
+      },
+      {
+        "path": "scripts/failure_gate/cli.py",
+        "sha256": "e39d601908afa7c09abf7c99a80025305b9339512a3c1253486ac4544d0e3219",
+        "unchanged": true,
+        "originalPinMatches": true
+      },
+      {
+        "path": "scripts/failure_gate/common.py",
+        "sha256": "3b4c4ede196382f1dc07f935388a9a14a8ddc75fa32fc3e0f2e52d579e89ec9c",
+        "unchanged": true,
+        "originalPinMatches": true
+      },
+      {
+        "path": "scripts/failure_gate/gate.py",
+        "sha256": "1cb400f19f35a0df7a9792b549142cf8ce1bba9b4f1bce337fb85dc54746f259",
+        "unchanged": true,
+        "originalPinMatches": true
+      },
+      {
+        "path": "scripts/failure_gate/handoff.py",
+        "sha256": "d45f8119d8cc48cfe70d08bcd6ad597c804322b501120bb216b2fd126ca2406d",
+        "unchanged": true,
+        "originalPinMatches": true
+      },
+      {
+        "path": "scripts/failure_gate/register-test-bounds.mjs",
+        "sha256": "894094258b8f416dc673f964a04a7d10e13d69e30720d805c076c2fd35b34143",
+        "unchanged": true,
+        "originalPinMatches": true
+      },
+      {
+        "path": "scripts/failure_gate/run_codegen.py",
+        "sha256": "6f08c909a2b7d4d005f07f242ab3c21680e85d0a93fd17325ed5b9b4fdfd5943",
+        "unchanged": true,
+        "originalPinMatches": true
+      },
+      {
+        "path": "scripts/failure_gate/run_pnpm.sh",
+        "sha256": "3724b131c4943d2b1ff330a764eeaf56cde9ba7613313f85da6b939801d46a3d",
+        "unchanged": true,
+        "originalPinMatches": true
+      },
+      {
+        "path": "scripts/failure_gate/run_writer.py",
+        "sha256": "a70acaf3d3754c13ca02e356192f4ea4ed255ba789e6946d13c97660a051dd9c",
+        "unchanged": true,
+        "originalPinMatches": true
+      },
+      {
+        "path": "scripts/failure_gate/store.py",
+        "sha256": "5439028213dea6d8350efe8f3a5e279c382bb18ab50357c279e5d9ce75dd1d9a",
+        "unchanged": true,
+        "originalPinMatches": true
+      },
+      {
+        "path": "scripts/failure_gate/supervisor.py",
+        "sha256": "b92f99fbc5a93ae921e5b620412a12f408bbb9480742fb3ae911ff5da665bf28",
+        "unchanged": true,
+        "originalPinMatches": true
+      },
+      {
+        "path": "scripts/failure_gate/test-bounds.mjs",
+        "sha256": "010356b7c90eb0eca08a188650507c0e01301b14a8aa117a31ea7048bf5550c2",
+        "unchanged": true,
+        "originalPinMatches": true
+      },
+      {
+        "path": "scripts/failure_gate/tests.py",
+        "sha256": "e16803cf052383c078735d4891b87e1aa7f31b59dfc4a55fc0d816761a2491f1",
+        "unchanged": true,
+        "originalPinMatches": true
+      },
+      {
+        "path": "scripts/failure_gate/watchdog.py",
+        "sha256": "1c4ce0dcf6fe6ad8d07f733582eb18b0eb5007c428164c2ace01f18ce118e974",
+        "unchanged": true,
+        "originalPinMatches": true
+      },
+      {
+        "path": "scripts/package.json",
+        "sha256": "4699bc7ea87558f3efbe3726180b41dd85311d3b47f4711e0663f565ee65a174",
+        "unchanged": true,
+        "originalPinMatches": true
+      },
+      {
+        "path": "scripts/post-merge.sh",
+        "sha256": "fcab762be8addc1cff99ca3745b023103e807dde3d68914056c91d7a94579b25",
+        "unchanged": true,
+        "originalPinMatches": true
+      },
+      {
+        "path": "scripts/src/workspace-skill-sync.mjs",
+        "sha256": "78658a73b866de1548fd0fa36b17c21fce1ae3b94c084aa4a0505d5dadf6c3e2",
+        "unchanged": true,
+        "originalPinMatches": true
+      },
+      {
+        "path": "scripts/test/paired-planner-staging-source.test.mjs",
+        "sha256": "0e15d3302692b5fc7e84a574231e8248c32740c30c497afd69f25e32a3c8cecf",
+        "unchanged": true,
+        "originalPinMatches": true
+      },
+      {
+        "path": "tsconfig.base.json",
+        "sha256": "2dfaa6f6168f618e0e6deff048c17e4f5f73d59325bd935d471905ae6773585c",
+        "unchanged": true,
+        "originalPinMatches": true
+      },
+      {
+        "path": "tsconfig.json",
+        "sha256": "df948da56e771a91ec9ac2df98ef978cbdcfa8ae0229d7616af8af14a05b580c",
+        "unchanged": true,
+        "originalPinMatches": true
+      },
+      {
+        "path": "docs/validation/failure-gate-reimplementation/piece-01/canonical-orchestration-reconciliation/independent-source-acceptance.md",
+        "sha256": "95e98c5f6ca0a68959f6180d6b627639945c59bd5bd1f3d285455efdeb117498",
+        "unchanged": true
+      },
+      {
+        "path": "docs/validation/failure-gate-reimplementation/piece-01/canonical-orchestration-reconciliation/independent-source-acceptance-evidence.json",
+        "sha256": "4cbb37a2e914df8ce3db322040889a3a3f42f52e0fd4c1d829ef53789b07ac7a",
+        "unchanged": true
+      }
+    ],
+    "allRetained": true,
+    "meaning": "248 original preservation inputs plus both independent FAILED report/evidence files remain entry-identical"
+  },
+  "currentSourceBindingReadback": [
+    {
+      "path": ".agents/skills/failure-gate-v4/README.md",
+      "matches": true
+    },
+    {
+      "path": ".agents/skills/failure-gate-v4/RELEASE-NOTES.md",
+      "matches": true
+    },
+    {
+      "path": ".agents/skills/failure-gate-v4/SKILL.md",
+      "matches": true
+    },
+    {
+      "path": ".agents/skills/failure-gate-v4/SOURCE-MANIFEST.json",
+      "matches": true
+    },
+    {
+      "path": ".agents/skills/failure-gate-v4/SOURCE-VERIFICATION.json",
+      "matches": true
+    },
+    {
+      "path": ".agents/skills/failure-gate-v4/reference/acceptance.md",
+      "matches": true
+    },
+    {
+      "path": ".agents/skills/failure-gate-v4/reference/adapters/posix-writer-lock/README.md",
+      "matches": true
+    },
+    {
+      "path": ".agents/skills/failure-gate-v4/reference/adapters/posix-writer-lock/tests/test_writer_lock.py",
+      "matches": true
+    },
+    {
+      "path": ".agents/skills/failure-gate-v4/reference/adapters/posix-writer-lock/writer_lock.py",
+      "matches": true
+    },
+    {
+      "path": ".agents/skills/failure-gate-v4/reference/authorized-continuation.md",
+      "matches": true
+    },
+    {
+      "path": ".agents/skills/failure-gate-v4/reference/evidence-and-recovery.md",
+      "matches": true
+    },
+    {
+      "path": ".agents/skills/failure-gate-v4/reference/execution-monitoring.md",
+      "matches": true
+    },
+    {
+      "path": ".agents/skills/failure-gate-v4/reference/implementation-autonomy-examples.md",
+      "matches": true
+    },
+    {
+      "path": ".agents/skills/failure-gate-v4/reference/implementation-autonomy.md",
+      "matches": true
+    },
+    {
+      "path": ".agents/skills/failure-gate-v4/reference/implementation.md",
+      "matches": true
+    },
+    {
+      "path": ".agents/skills/failure-gate-v4/reference/owner-directed-closure.md",
+      "matches": true
+    },
+    {
+      "path": ".agents/skills/failure-gate-v4/reference/runtime-reclaim.md",
+      "matches": true
+    },
+    {
+      "path": ".agents/skills/failure-gate-v4/reference/staging-and-lifecycle.md",
+      "matches": true
+    },
+    {
+      "path": ".agents/skills/failure-gate-v4/reference/task-plan-template.md",
+      "matches": true
+    },
+    {
+      "path": ".agents/skills/failure-gate-v4/reference/validation-budgets.md",
+      "matches": true
+    },
+    {
+      "path": ".agents/skills/failure-gate-v4/scripts/run-authoring-tests.py",
+      "matches": true
+    },
+    {
+      "path": ".agents/skills/failure-gate-v4/tests/authoring_supervision.py",
+      "matches": true
+    },
+    {
+      "path": ".agents/skills/failure-gate-v4/tests/test_activation_policy_guidance.py",
+      "matches": true
+    },
+    {
+      "path": ".agents/skills/failure-gate-v4/tests/test_audit_regressions.py",
+      "matches": true
+    },
+    {
+      "path": ".agents/skills/failure-gate-v4/tests/test_authorized_continuation.py",
+      "matches": true
+    },
+    {
+      "path": ".agents/skills/failure-gate-v4/tests/test_implementation_autonomy_guidance.py",
+      "matches": true
+    },
+    {
+      "path": ".agents/skills/failure-gate-v4/tests/test_runtime_reclaim_contract.py",
+      "matches": true
+    },
+    {
+      "path": ".agents/skills/failure-gate-v4/tests/test_staging_lifecycle.py",
+      "matches": true
+    },
+    {
+      "path": ".agents/skills/failure-gate-v4/tests/test_validation_budgets.py",
+      "matches": true
+    },
+    {
+      "path": ".agents/skills/paired-task-orchestration/SKILL.md",
+      "matches": true
+    },
+    {
+      "path": ".agents/skills/paired-task-orchestration/references/acceptance-and-confirmation.md",
+      "matches": true
+    },
+    {
+      "path": ".agents/skills/paired-task-orchestration/references/host-hook-contract.md",
+      "matches": true
+    },
+    {
+      "path": ".agents/skills/paired-task-orchestration/references/series-state-and-handoff.md",
+      "matches": true
+    },
+    {
+      "path": ".agents/skills/port-authority/SKILL.md",
+      "matches": true
+    },
+    {
+      "path": ".agents/skills/port-authority/reference/runtime-contract.md",
+      "matches": true
+    },
+    {
+      "path": ".agents/skills/port-authority/scripts/free-ports.mjs",
+      "matches": true
+    },
+    {
+      "path": ".agents/skills/port-authority/scripts/host-capabilities.mjs",
+      "matches": true
+    },
+    {
+      "path": ".agents/skills/port-authority/scripts/runtime-environment.mjs",
+      "matches": true
+    },
+    {
+      "path": ".agents/skills/port-authority/scripts/validation-lock.mjs",
+      "matches": true
+    },
+    {
+      "path": ".agents/skills/port-authority/tests/hardening.test.mjs",
+      "matches": true
+    },
+    {
+      "path": ".agents/skills/regression-guard/SKILL.md",
+      "matches": true
+    },
+    {
+      "path": ".agents/skills/skill-application-router/CHANGELOG.md",
+      "matches": true
+    },
+    {
+      "path": ".agents/skills/skill-application-router/README.md",
+      "matches": true
+    },
+    {
+      "path": ".agents/skills/skill-application-router/SKILL.md",
+      "matches": true
+    },
+    {
+      "path": ".agents/skills/skill-application-router/references/custom-skill-command-manifest.json",
+      "matches": true
+    },
+    {
+      "path": ".agents/skills/skill-application-router/references/custom-skill-commands.md",
+      "matches": true
+    },
+    {
+      "path": ".agents/skills/skill-application-router/references/delivery-reconciliation.md",
+      "matches": true
+    },
+    {
+      "path": ".agents/skills/skill-application-router/references/handoff-binding-and-recovery.md",
+      "matches": true
+    },
+    {
+      "path": ".agents/skills/skill-application-router/references/installation-verification-plan.md",
+      "matches": true
+    },
+    {
+      "path": ".agents/skills/skill-application-router/references/router-task-handoff-acceptance.md",
+      "matches": true
+    },
+    {
+      "path": ".replit",
+      "matches": true
+    },
+    {
+      "path": "artifacts/api-server/.replit-artifact/artifact.toml",
+      "matches": true
+    },
+    {
+      "path": "artifacts/api-server/build.mjs",
+      "matches": true
+    },
+    {
+      "path": "artifacts/api-server/package.json",
+      "matches": true
+    },
+    {
+      "path": "artifacts/api-server/test/run-tests.mjs",
+      "matches": true
+    },
+    {
+      "path": "artifacts/mockup-sandbox/.replit-artifact/artifact.toml",
+      "matches": true
+    },
+    {
+      "path": "artifacts/mockup-sandbox/generateMockupComponents.mjs",
+      "matches": true
+    },
+    {
+      "path": "artifacts/mockup-sandbox/mockupPreviewPlugin.ts",
+      "matches": true
+    },
+    {
+      "path": "artifacts/mockup-sandbox/package.json",
+      "matches": true
+    },
+    {
+      "path": "artifacts/mockup-sandbox/vite.config.ts",
+      "matches": true
+    },
+    {
+      "path": "artifacts/skills-workbench/.replit-artifact/artifact.toml",
+      "matches": true
+    },
+    {
+      "path": "artifacts/skills-workbench/package.json",
+      "matches": true
+    },
+    {
+      "path": "artifacts/skills-workbench/vite.config.ts",
+      "matches": true
+    },
+    {
+      "path": "artifacts/skills-workbench/vitest.config.ts",
+      "matches": true
+    },
+    {
+      "path": "docs/validation/failure-gate-capabilities.json",
+      "matches": true
+    },
+    {
+      "path": "docs/validation/failure-gate-evidence-index.md",
+      "matches": true
+    },
+    {
+      "path": "docs/validation/failure-gate-policy.json",
+      "matches": true
+    },
+    {
+      "path": "docs/validation/failure-gate-reimplementation-manifest.json",
+      "matches": true
+    },
+    {
+      "path": "docs/validation/failure-gate-reimplementation-obligation-ledger.md",
+      "matches": true
+    },
+    {
+      "path": "docs/validation/failure-gate-reimplementation-specification.md",
+      "matches": true
+    },
+    {
+      "path": "docs/validation/failure-gate-reimplementation-supersession.md",
+      "matches": true
+    },
+    {
+      "path": "docs/validation/failure-gate-v4-series-checkpoint.md",
+      "matches": true
+    },
+    {
+      "path": "docs/validation/failure-gate-v4-task-series.md",
+      "matches": true
+    },
+    {
+      "path": "docs/validation/task-plans/failure-gate-reimplementation/fg-r01-i.md",
+      "matches": true
+    },
+    {
+      "path": "docs/validation/task-plans/failure-gate-reimplementation/fg-r01-v.md",
+      "matches": true
+    },
+    {
+      "path": "lib/api-client-react/package.json",
+      "matches": true
+    },
+    {
+      "path": "lib/api-spec/orval.config.ts",
+      "matches": true
+    },
+    {
+      "path": "lib/api-spec/package.json",
+      "matches": true
+    },
+    {
+      "path": "lib/api-zod/package.json",
+      "matches": true
+    },
+    {
+      "path": "lib/db/drizzle.config.ts",
+      "matches": true
+    },
+    {
+      "path": "lib/db/package.json",
+      "matches": true
+    },
+    {
+      "path": "lib/integrations-openai-ai-server/package.json",
+      "matches": true
+    },
+    {
+      "path": "lib/replit-auth-web/package.json",
+      "matches": true
+    },
+    {
+      "path": "package.json",
+      "matches": true
+    },
+    {
+      "path": "pnpm-workspace.yaml",
+      "matches": true
+    },
+    {
+      "path": "replit.md",
+      "matches": true
+    },
+    {
+      "path": "scripts/check-regression-guard.mjs",
+      "matches": true
+    },
+    {
+      "path": "scripts/check-runtime-ports.mjs",
+      "matches": true
+    },
+    {
+      "path": "scripts/failure-gate-bootstrap.py",
+      "matches": true
+    },
+    {
+      "path": "scripts/failure-gate-completion-recheck.py",
+      "matches": true
+    },
+    {
+      "path": "scripts/failure-gate-continuation.py",
+      "matches": true
+    },
+    {
+      "path": "scripts/failure-gate-format-recheck.py",
+      "matches": true
+    },
+    {
+      "path": "scripts/failure-gate-install.py",
+      "matches": true
+    },
+    {
+      "path": "scripts/failure-gate-installer-acceptance.py",
+      "matches": true
+    },
+    {
+      "path": "scripts/failure-gate-watchdog-diagnostic.py",
+      "matches": true
+    },
+    {
+      "path": "scripts/failure_gate/acceptance.py",
+      "matches": true
+    },
+    {
+      "path": "scripts/failure_gate/bootstrap.py",
+      "matches": true
+    },
+    {
+      "path": "scripts/failure_gate/cli.py",
+      "matches": true
+    },
+    {
+      "path": "scripts/failure_gate/common.py",
+      "matches": true
+    },
+    {
+      "path": "scripts/failure_gate/gate.py",
+      "matches": true
+    },
+    {
+      "path": "scripts/failure_gate/handoff.py",
+      "matches": true
+    },
+    {
+      "path": "scripts/failure_gate/register-test-bounds.mjs",
+      "matches": true
+    },
+    {
+      "path": "scripts/failure_gate/run_codegen.py",
+      "matches": true
+    },
+    {
+      "path": "scripts/failure_gate/run_pnpm.sh",
+      "matches": true
+    },
+    {
+      "path": "scripts/failure_gate/run_writer.py",
+      "matches": true
+    },
+    {
+      "path": "scripts/failure_gate/store.py",
+      "matches": true
+    },
+    {
+      "path": "scripts/failure_gate/supervisor.py",
+      "matches": true
+    },
+    {
+      "path": "scripts/failure_gate/test-bounds.mjs",
+      "matches": true
+    },
+    {
+      "path": "scripts/failure_gate/tests.py",
+      "matches": true
+    },
+    {
+      "path": "scripts/failure_gate/watchdog.py",
+      "matches": true
+    },
+    {
+      "path": "scripts/package.json",
+      "matches": true
+    },
+    {
+      "path": "scripts/post-merge.sh",
+      "matches": true
+    },
+    {
+      "path": "scripts/src/workspace-skill-sync.mjs",
+      "matches": true
+    },
+    {
+      "path": "tsconfig.base.json",
+      "matches": true
+    },
+    {
+      "path": "tsconfig.json",
+      "matches": true
+    }
+  ],
+  "regression": {
+    "source": "scripts/test/failure-gate-reimplementation-source.test.mjs",
+    "fixtures": [
+      "historical implementation opening contract removed",
+      "historical specification opening stages removed"
+    ],
+    "expected": "Reject either omitted historical prefix with immutable complete-source digests retained",
+    "authoring": "AUTHORED",
+    "execution": "NOT_RUN",
+    "positiveBaseline": "Original complete-source identity assertions retained; repaired actual archive text now matches all 28 declared immutable source identities. Guard itself not invoked."
+  },
+  "evidenceImpact": {
+    "affectedCriteria": [
+      "REC-02",
+      "REC-05",
+      "REC-06"
+    ],
+    "affectedCurrentClaims": [
+      "A4 guard",
+      "A6 output freshness",
+      "A5 revised handoff"
+    ],
+    "disposition": "Repaired source delivered; fresh authorized non-author exact-snapshot assessment required, no renewed current acceptance",
+    "priorFindings": "F-01/F-02 preserved in their original immutable independent report; not rewritten to PASS"
+  },
+  "outputSnapshot": {
+    "path": "docs/validation/failure-gate-reimplementation/piece-01/canonical-orchestration-reconciliation/delivery-snapshot.sha256",
+    "policy": "Rebind only seven authorized existing mutable outputs; add repair report/evidence and preserved independent report/evidence; reject unrelated drift. Snapshot excludes itself. Current snapshot digest deliberately omitted here to avoid evidence/snapshot circular hashing.",
+    "originalSnapshotPreservedAt": "3473b2c76f0f450fbbc9a0b73efef80704507e45:docs/validation/failure-gate-reimplementation/piece-01/canonical-orchestration-reconciliation/delivery-snapshot.sha256"
+  },
+  "stage": {
+    "control": "STAGED",
+    "governance": "UNKNOWN",
+    "localId": null,
+    "tier": null,
+    "grant": null,
+    "decision": null,
+    "effectiveConsumed": "UNESTABLISHED",
+    "effectiveRemaining": "UNESTABLISHED",
+    "guards": "NOT_RUN",
+    "fixtures": "NOT_RUN",
+    "checks": "NOT_RUN",
+    "imports": "NOT_RUN",
+    "syntaxChecks": "NOT_RUN",
+    "runtime": "NOT_RUN",
+    "projectExecutionPerformed": false,
+    "storeOrAllocatorAccess": false,
+    "nativeIntegrationOrSubmissionOperation": false,
+    "canonicalSkillEdit": false,
+    "protectedPlanEdit": false,
+    "priorAssessmentEdit": false,
+    "selfAcceptance": false,
+    "piece02Advancement": false
+  },
+  "reviewerBoundary": {
+    "repairAuthorIsIndependentOfThisRepair": false,
+    "priorIndependentReportStillHistorical": true,
+    "nextAction": "Separately authorized distinct non-author reviewer re-reads exact repaired output and affected criteria; no task auto-created"
+  },
+  "deferredRuntime": {
+    "proof": 5,
+    "restore": 15,
+    "reclaim": 17,
+    "callersAndCutover": 18
+  },
+  "limitations": [
+    "Ordinary actual bytes/Git/text/JSON/hash readback only, no project check execution",
+    "No global writer isolation, current native approval, authenticated reviewer attestation or runtime proof claimed",
+    "Source repair completion is not independent acceptance or permission to advance"
+  ]
+}

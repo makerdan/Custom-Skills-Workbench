@@ -103,3 +103,20 @@ Piece02 preparation, activation, recovery/reclaim, merge or deployment.
 
 Even later successful source acceptance would not authorize advancement under
 the current instruction. Resume only on the applicable explicit owner invocation.
+
+## Subsequent archive repair handoff
+
+The original Stage A delivery was independently assessed as FAILED for F-01/F-02.
+That report/evidence and the older BLOCKED report remain unchanged. On the owner's
+subsequent explicit repair request, the two historical archive entries were
+restored from their exact immutable complete sources, the guard pins and targeted
+regression fixtures were updated without weakening source-digest assertions,
+and current delivery bindings were deliberately republished.
+
+Read [historical-archive-repair.md](historical-archive-repair.md) and
+`historical-archive-repair-evidence.json` together with the revised current
+snapshot. This is repair-author evidence only. The repair author cannot issue
+fresh independent acceptance. Re-assess affected REC-02/REC-05/REC-06 and
+dependent guard/freshness/handoff claims in a separately authorized non-author
+context. All guards and fixtures remain NOT_RUN; no runtime or advancement
+permission follows from this handoff.

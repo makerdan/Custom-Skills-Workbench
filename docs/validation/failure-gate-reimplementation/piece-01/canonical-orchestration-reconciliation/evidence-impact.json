@@ -2210,5 +2210,37 @@
   "inheritedApprovals": [],
   "inheritedAcceptance": [],
   "laterNativeCards": [],
-  "independentAcceptance": "PENDING"
+  "independentAcceptance": "PENDING",
+  "archiveRepair": {
+    "entryCommit": "c190990008a5bc51a328c46bfd7302461461796a",
+    "cause": "Independent F-01/F-02: two archived historical texts omitted substantive opening sections while retaining complete-source digests.",
+    "affectedCriteria": ["REC-02", "REC-05", "REC-06"],
+    "sourceChanges": [
+      {
+        "path": "docs/validation/failure-gate-reimplementation/piece-01/canonical-orchestration-reconciliation/historical-inputs.json",
+        "beforeSha256": "154ea01e6c0df2de25738df47b441e574a920f86babe532b3c9c9c974e072f9a",
+        "afterSha256": "9fca3eb813fca26884b7f310e3cc6a68ae293d064d06ed3d9a78e8d6975b5dbe",
+        "disposition": "Restore actual complete immutable text; retain all original complete-source digests and locators."
+      },
+      {
+        "path": "scripts/test/failure-gate-reimplementation-source.test.mjs",
+        "beforeSha256": "93048bef8b4bfb44097886fea8aec9b75c3f80b49839a7d99757c2eda4b8e3dc",
+        "afterSha256": "28571bd45a362ea123a12af8e737b6ce50e95b9b72ce80a52e31ede836129f5c",
+        "disposition": "Rebind both archive-file pins, retain historical positives and digest assertions, author two exact omission mutations; NOT_RUN."
+      }
+    ],
+    "dependentClaims": [
+      {"claim": "A4 current guard/source evidence", "disposition": "invalidate-current-claim; fresh independent source assessment required"},
+      {"claim": "A6 current output/source freshness", "disposition": "rebind current outputs; old immutable snapshots preserved, no inherited acceptance"},
+      {"claim": "A5 current handoff and delivery", "disposition": "append repair provenance and revised-output readiness; original native observations remain historical"},
+      {"claim": "A1/A2/A3/A7 unaffected historical inputs and literal allocations", "disposition": "preserve exact unchanged bytes at their own snapshots; no blanket renewed current pass"}
+    ],
+    "priorIndependentReport": "docs/validation/failure-gate-reimplementation/piece-01/canonical-orchestration-reconciliation/independent-source-acceptance.md",
+    "priorIndependentResult": "FAILED",
+    "priorReportDisposition": "preserve-at-old-snapshot; both prior report and evidence remain unchanged",
+    "repairEvidence": "docs/validation/failure-gate-reimplementation/piece-01/canonical-orchestration-reconciliation/historical-archive-repair-evidence.json",
+    "repairIndependentAcceptance": "PENDING",
+    "selfAcceptance": false,
+    "guardOutcome": "NOT_RUN"
+  }
 }

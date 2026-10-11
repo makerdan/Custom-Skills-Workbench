@@ -109,5 +109,27 @@
   "inheritedApprovals": [],
   "inheritedAcceptance": [],
   "laterNativeCards": [],
-  "independentAcceptance": "PENDING"
+  "independentAcceptance": "PENDING",
+  "archiveRepair": {
+    "ownerDirection": "I want you to fix the historical archives no matter what",
+    "source": "Current direct owner message after independent FAILED assessment",
+    "scope": "Restore complete historical archive text and affected inert guard/delivery bindings only; no check execution, authority relaxation or independent self-acceptance.",
+    "entryCommit": "c190990008a5bc51a328c46bfd7302461461796a",
+    "originalStageADelivery": "3473b2c76f0f450fbbc9a0b73efef80704507e45",
+    "priorSnapshot": {
+      "immutableLocator": "3473b2c76f0f450fbbc9a0b73efef80704507e45:docs/validation/failure-gate-reimplementation/piece-01/canonical-orchestration-reconciliation/delivery-snapshot.sha256",
+      "sha256": "6e7eeab4c1e8702d7725764e543d13b105a3bf7b3f2349eca6e8c6d5a120f9e9",
+      "meaning": "Original failed-review input snapshot, preserved historically; not the repaired current output."
+    },
+    "report": "docs/validation/failure-gate-reimplementation/piece-01/canonical-orchestration-reconciliation/historical-archive-repair.md",
+    "evidence": "docs/validation/failure-gate-reimplementation/piece-01/canonical-orchestration-reconciliation/historical-archive-repair-evidence.json",
+    "priorIndependentReport": "docs/validation/failure-gate-reimplementation/piece-01/canonical-orchestration-reconciliation/independent-source-acceptance.md",
+    "priorIndependentResult": "FAILED",
+    "originalFieldsMeaning": "Original Stage A authorization/native history remain historical; this owner direction authorizes only this later source repair.",
+    "repairAuthorIsIndependentReviewer": false,
+    "repairIndependentAcceptance": "PENDING",
+    "executionAuthorized": false,
+    "selfAcceptance": false,
+    "piece02Prepared": false
+  }
 }

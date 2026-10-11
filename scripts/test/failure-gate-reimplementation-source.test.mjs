@@ -45,7 +45,7 @@ function loadDelivery() {
   // Pin the entire archive independently; live source equality belongs below.
   const archiveBytes = read(`${reconciliation}historical-inputs.json`);
   assert.equal(sha(archiveBytes),
-    "154ea01e6c0df2de25738df47b441e574a920f86babe532b3c9c9c974e072f9a");
+    "9fca3eb813fca26884b7f310e3cc6a68ae293d064d06ed3d9a78e8d6975b5dbe");
   const archive = JSON.parse(archiveBytes.toString("utf8"));
   return {
     index,
@@ -68,6 +68,7 @@ function verifyDelivery(data) {
   assert.deepEqual(data.archive.sources.map((s) => s.source).sort(), [...expectedSources].sort());
   for (const source of data.archive.sources) {
     assert.equal(source.immutableLocator, `${data.archive.baseline}:${source.source}`);
+    assert.equal(source.text, texts[source.source], "archive and loaded text must retain the same complete bytes");
     assert.equal(source.sha256, sha(Buffer.from(texts[source.source])));
     assert.equal(source.sha256, index.sources.find((s) => s.source === source.source).sourceSha256);
   }
@@ -185,6 +186,18 @@ test("frozen historical allocation and fixed source-only/native bindings", optio
 });
 
 const unsafeMutations = [
+  ["historical implementation opening contract removed", (d) => {
+    const source = d.archive.sources.find((s) =>
+      s.source === ".agents/skills/failure-gate-v4/reference/implementation.md");
+    source.text = source.text.split("\n").slice(13).join("\n");
+    d.texts[source.source] = source.text;
+  }],
+  ["historical specification opening stages removed", (d) => {
+    const source = d.archive.sources.find((s) =>
+      s.source === "docs/validation/failure-gate-reimplementation-specification.md");
+    source.text = source.text.split("\n").slice(52).join("\n");
+    d.texts[source.source] = source.text;
+  }],
   ["removed canonical acceptance shard", (d) => {
     const n = d.index.sources.findIndex((s) => s.source.endsWith("/reference/acceptance.md"));
     d.index.sources.splice(n, 1); d.shards.splice(n, 1);
@@ -464,7 +477,7 @@ function verifyCurrent(data, original, repair) {
   assert.equal(manifest.preEditGuard.sha256,
     "a7de68f30c57928459342917d26dd18405347cab6d6661b6876749718d58bfdc");
   assert.equal(manifest.archivalInputs.sha256,
-    "154ea01e6c0df2de25738df47b441e574a920f86babe532b3c9c9c974e072f9a");
+    "9fca3eb813fca26884b7f310e3cc6a68ae293d064d06ed3d9a78e8d6975b5dbe");
   assert.equal(manifest.relatedPlannerGuard.sha256,
     "0e15d3302692b5fc7e84a574231e8248c32740c30c497afd69f25e32a3c8cecf");
   assert.equal(manifest.relatedPlannerGuard.repairSnapshotMember, false);

@@ -193,3 +193,17 @@ progression, merge or deployment occurred.
 
 **Stop here:** authoring delivery is ready for the later independently authorized
 source assessment. No REC-01–09 acceptance is self-issued; REC-08 remains PENDING.
+
+## Subsequent owner-directed archive repair
+
+The above is the original Stage A delivery narrative. The later independent
+assessment found F-01/F-02 and withheld source acceptance; its FAILED report and
+evidence remain unchanged at their original snapshot. The owner subsequently
+requested repair of the historical archives.
+
+[historical-archive-repair.md](historical-archive-repair.md) and its evidence bind
+the complete restored historical bytes and deliberately revised current output
+identities. The original Stage A output snapshot remains available at its
+immutable Git locator. This supplement renews no independent acceptance,
+runtime result or Piece 02 permission. A distinct authorized non-author reviewer
+is still required for the repaired source.
