@@ -5,9 +5,9 @@ description: Task API constraints when durable plans cannot be written under ign
 
 The file-based bulk task creator requires plans under `.local/tasks/`, even though its documented parameter examples do not make that enforcement obvious. It rejects tracked documentation paths.
 
-**Why:** This conflicts with the workspace's durable-deliverable constraint. Do not copy deliverable plans into the ignored directory to satisfy the API.
+**Why:** Ignored intake files cannot be the sole durable plans or archive. Some earlier scopes also forbade any `.local` intake copy; preserve that prohibition where it actually applies rather than treating it as universal.
 
-**How to apply:** Keep full plans in tracked project documentation. When explicitly authorized to create tasks and the inline follow-up route is applicable, it accepts descriptions only up to 4,000 characters. Create concise scoped descriptions referencing the tracked full plans, then use the task update route's inline description to persist the full plans. A task update returns summary metadata, not necessarily its description; verify content through task readback.
+**How to apply:** Keep complete authoritative inputs outside `.local` and prove the full native persisted plan, not just an intake copy. The Core migration permits the supported same-batch alias/dependency route; transient task-plan intake copies are not its sole archive. That route successfully preserved complete large plans and resolved the real dependency in one creation call. Never replace a required same-batch pair with separate follow-up creation and later updates. Where an older scope prohibits intake copies and an inline follow-up route is actually applicable, it accepts descriptions only up to 4,000 characters; persist the full description through the supported update route and verify it through full task readback. An update response's summary metadata alone is insufficient.
 
 The host's Plan-mode write restriction can reject tracked plan-file writes through both patch and write callbacks, even when planning instructions allow plan authoring.
 
