@@ -1,0 +1,141 @@
+{
+  "schema": "core6-backlog/v1",
+  "originalObligations": "docs/validation/failure-gate-core-migration/inputs/failure-gate-core6/complete-six-pair-plan.md.txt",
+  "authoritativeMigrationDirection": "docs/validation/failure-gate-core-migration/inputs/owner-migration-instruction.txt",
+  "reconciliation": "Standalone Core v1 is normative; original v4-derived wording and reference lists are historical only. Every retained outcome/criterion and complete payload remains unchanged. Later executable plans must undergo authorized reconciliation/full readback, not execute originals as an adopted v4 profile.",
+  "pairs": [
+    {
+      "pair": "01",
+      "stage": "Discovery/inert source",
+      "primary": {
+        "member": "failure-gate-core6/tasks/core6-01-i.md",
+        "path": "docs/validation/failure-gate-core-migration/inputs/failure-gate-core6/tasks/core6-01-i.md.txt",
+        "bytes": 12894,
+        "sha256": "677cf2eae7ce0a2724177ab3bdb616702465886b620a8449ac028cf0437467d1",
+        "exactMemberBytes": true
+      },
+      "verifier": {
+        "member": "failure-gate-core6/tasks/core6-01-v.md",
+        "path": "docs/validation/failure-gate-core-migration/inputs/failure-gate-core6/tasks/core6-01-v.md.txt",
+        "bytes": 14817,
+        "sha256": "d29dd35c18f74112adf2e33bafa7956e845a5b39756e30ff507badba9dbd3e09",
+        "exactMemberBytes": true
+      },
+      "nativePrimary": "#167",
+      "nativeVerifier": null,
+      "stageAcceptance": "PENDING",
+      "requiredRealRuns": "NOT_APPLICABLE_AT_SOURCE_STAGE; deferred to 03–06"
+    },
+    {
+      "pair": "02",
+      "stage": "Inert foundations",
+      "primary": {
+        "member": "failure-gate-core6/tasks/core6-02-i.md",
+        "path": "docs/validation/failure-gate-core-migration/inputs/failure-gate-core6/tasks/core6-02-i.md.txt",
+        "bytes": 13416,
+        "sha256": "c2b1cf656a66e894b2763419467a2bf22a94d976ebe3a6efe1d24e4d5ba43f0d",
+        "exactMemberBytes": true
+      },
+      "verifier": {
+        "member": "failure-gate-core6/tasks/core6-02-v.md",
+        "path": "docs/validation/failure-gate-core-migration/inputs/failure-gate-core6/tasks/core6-02-v.md.txt",
+        "bytes": 15369,
+        "sha256": "8da3f67f15f82adbc9566f026728ddf34038b386334305ce803dcac3fc0e7336",
+        "exactMemberBytes": true
+      },
+      "nativePrimary": null,
+      "nativeVerifier": null,
+      "stageAcceptance": "PENDING",
+      "requiredRealRuns": "NOT_APPLICABLE_AT_SOURCE_STAGE; deferred to 03–06"
+    },
+    {
+      "pair": "03",
+      "stage": "Separately authorized actual bootstrap",
+      "primary": {
+        "member": "failure-gate-core6/tasks/core6-03-i.md",
+        "path": "docs/validation/failure-gate-core-migration/inputs/failure-gate-core6/tasks/core6-03-i.md.txt",
+        "bytes": 13514,
+        "sha256": "b2ab34ee15b5976ceffe6a69e47877b377447e58637362e40fdb27a8fff5a7a8",
+        "exactMemberBytes": true
+      },
+      "verifier": {
+        "member": "failure-gate-core6/tasks/core6-03-v.md",
+        "path": "docs/validation/failure-gate-core-migration/inputs/failure-gate-core6/tasks/core6-03-v.md.txt",
+        "bytes": 15467,
+        "sha256": "36f98ad4745958b9108a5e4cde768c699c744da7958edd18d411a5f6e84be716",
+        "exactMemberBytes": true
+      },
+      "nativePrimary": null,
+      "nativeVerifier": null,
+      "stageAcceptance": "PENDING",
+      "requiredRealRuns": "Two consecutive genuinely authorized real-route runs per required enabled control/local caller, within original effective limits."
+    },
+    {
+      "pair": "04",
+      "stage": "Bootstrap integration; no ordinary cutover",
+      "primary": {
+        "member": "failure-gate-core6/tasks/core6-04-i.md",
+        "path": "docs/validation/failure-gate-core-migration/inputs/failure-gate-core6/tasks/core6-04-i.md.txt",
+        "bytes": 14041,
+        "sha256": "a61cfc4f98030ada755bb0438bb4e7a3f31b61431b0cb3ed42ac9d824ff20190",
+        "exactMemberBytes": true
+      },
+      "verifier": {
+        "member": "failure-gate-core6/tasks/core6-04-v.md",
+        "path": "docs/validation/failure-gate-core-migration/inputs/failure-gate-core6/tasks/core6-04-v.md.txt",
+        "bytes": 15994,
+        "sha256": "7e2729c23d57b61bc1636d75d7f4d908b605e89d5fbbfbf9757545ea7eaede4e",
+        "exactMemberBytes": true
+      },
+      "nativePrimary": null,
+      "nativeVerifier": null,
+      "stageAcceptance": "PENDING",
+      "requiredRealRuns": "Two consecutive genuinely authorized real-route runs per required enabled control/local caller, within original effective limits."
+    },
+    {
+      "pair": "05",
+      "stage": "Separately bounded completion/recovery/isolated restore",
+      "primary": {
+        "member": "failure-gate-core6/tasks/core6-05-i.md",
+        "path": "docs/validation/failure-gate-core-migration/inputs/failure-gate-core6/tasks/core6-05-i.md.txt",
+        "bytes": 14030,
+        "sha256": "ecf3daa7abce56196c5cab0fd6d455f40c7a4bb8c19842ed9ebee98a2d4fc0b8",
+        "exactMemberBytes": true
+      },
+      "verifier": {
+        "member": "failure-gate-core6/tasks/core6-05-v.md",
+        "path": "docs/validation/failure-gate-core-migration/inputs/failure-gate-core6/tasks/core6-05-v.md.txt",
+        "bytes": 15983,
+        "sha256": "20357d190350bd0400af6113055403721209a66b43ef5de8ccb563bb6721e073",
+        "exactMemberBytes": true
+      },
+      "nativePrimary": null,
+      "nativeVerifier": null,
+      "stageAcceptance": "PENDING",
+      "requiredRealRuns": "Two consecutive genuinely authorized real-route runs per required enabled control/local caller, within original effective limits."
+    },
+    {
+      "pair": "06",
+      "stage": "06-I preparation; 06-V independent pre-cutover acceptance, genuine transition decision, independent post-transition acceptance",
+      "primary": {
+        "member": "failure-gate-core6/tasks/core6-06-i.md",
+        "path": "docs/validation/failure-gate-core-migration/inputs/failure-gate-core6/tasks/core6-06-i.md.txt",
+        "bytes": 14071,
+        "sha256": "d32b471b7449860b0ad2f5002e3a89df64461170a13a364f265178c40d70248c",
+        "exactMemberBytes": true
+      },
+      "verifier": {
+        "member": "failure-gate-core6/tasks/core6-06-v.md",
+        "path": "docs/validation/failure-gate-core-migration/inputs/failure-gate-core6/tasks/core6-06-v.md.txt",
+        "bytes": 16988,
+        "sha256": "4f34c15df53d5f40d8353e9d64c455ff76405cf080e509b4bbd4e86214a816b1",
+        "exactMemberBytes": true
+      },
+      "nativePrimary": null,
+      "nativeVerifier": null,
+      "stageAcceptance": "PENDING",
+      "requiredRealRuns": "Two consecutive genuinely authorized real-route runs per required enabled control/local caller, within original effective limits."
+    }
+  ],
+  "advancement": "Explicit invocation only, after independent accepted current stage, accessible actual delivery and applicable new authority. No later native tasks created; absent verifier remains unresolved; no automatic progression."
+}
