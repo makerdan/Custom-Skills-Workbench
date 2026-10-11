@@ -32,3 +32,9 @@ Historical native rich-text descriptions can flatten a Markdown criterion table 
 **Why:** Treating the missing pipes as missing criteria would incorrectly discard intact original obligations.
 
 **How to apply:** Preserve exact byte bindings for both records. Compare each original cell's content through an explicitly recorded formatting-only normalization, and retain the immutable source and original methods; normalization is not byte parity, acceptance or amendment authority.
+
+The native task read interface exposes full descriptions and lifecycle timestamps, but no immutable plan revision. For an existing-primary Router handoff, assess its permitted committed published-plan equivalent rather than automatically requiring an unavailable revision field.
+
+**Why:** A completed primary can publish its complete native plan in its actual immutable delivery commit; continuing to use its pre-delivery UNESTABLISHED observation can unnecessarily prevent the independent verifier from being prepared.
+
+**How to apply:** Establish actual committed publication/final-write evidence, independently compare the entire published primary plan with the current authoritative native description, and bracket attachment with full primary reads. Retain the exact immutable locator and comparison. Disclose absent native receipts and non-atomic linkage; do not inherit another series's scoped exception. A historical snapshot, two identical reads, or a Merged label alone is insufficient. If publication/finalization equivalence cannot be established, preserve the blocker.
