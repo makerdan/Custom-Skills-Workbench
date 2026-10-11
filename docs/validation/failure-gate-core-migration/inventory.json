@@ -1,0 +1,1309 @@
+{
+  "schema": 1,
+  "operation": "actual migration intake and pre-destructive inventory, not a runtime installation or proposal",
+  "projectRoot": "/home/runner/workspace",
+  "preMigrationCommit": "43410e1c9ca715b7304f95b08df1590d22c2f256",
+  "authoritativeUserInstruction": "attached_assets/Pasted-Replace-this-project-s-legacy-Failure-Gate-installation_1791738362827.txt",
+  "canonicalCoreDestination": ".agents/skills/failure-gate-core/SKILL.md",
+  "canonicalCorePresent": false,
+  "normativeContract": "Supplied standalone Core v1; full-v4 sources are historical or prior governing controls, not new Core normative dependencies. C01-C20 and all fixed pair outcomes must be preserved.",
+  "nativePrerequisite": "BLOCKED in Build session: require actual same-batch definition install/confirm pair, alias-resolved dependency and complete persisted readback. No task writes attempted.",
+  "legacyDestructionPerformed": false,
+  "ordinaryCutoverPerformed": false,
+  "workspaceMirrors": "Platform-managed; not read as authority or edited. Publication/provisioning belongs to workspace owner.",
+  "inputPackages": [
+    {
+      "path": "attached_assets/Pasted-Replace-this-project-s-legacy-Failure-Gate-installation_1791738362827.txt",
+      "bytes": 9112,
+      "sha256": "8050ab1b5310a66e89c8336dd83615cbac90d11eebf218f7f1eb76944c073dd2"
+    },
+    {
+      "path": "attached_assets/failure-gate-core-v1_(10.11.2025)_1791738398343.zip",
+      "bytes": 59077,
+      "sha256": "a9d278ebc61ee49db068a93be1296e031834b9a92c040880798b70e9ae678ac4",
+      "members": [
+        {
+          "path": ".agents/skills/failure-gate-core/SKILL.md",
+          "bytes": 24930,
+          "sha256": "7e28718ca68a3f666a4895f1131c386e2fa66f8afbae5ef40ba2384de2636dbd"
+        },
+        {
+          "path": "failure-gate-core-v1/AUTHORING-SPECIFICATION.md",
+          "bytes": 35580,
+          "sha256": "79f67f1a09023816e692606e7d599c6aad2fc7fdc7dea586cb07c10e38cfec35"
+        },
+        {
+          "path": "failure-gate-core-v1/README.md",
+          "bytes": 2920,
+          "sha256": "dbc11be98d5d4164dc1ff499fb5ca9676e039b016b8ef5b7c3ac2a2e1461f7db"
+        },
+        {
+          "path": "failure-gate-core-v1/SOURCE-READBACK.json",
+          "bytes": 518,
+          "sha256": "062547cc4a2eba57f749a1d4bff5071c0d1c0a364682b6248f20807bd38564d4"
+        },
+        {
+          "path": "failure-gate-core-v1/install-confirm-pair.json",
+          "bytes": 48373,
+          "sha256": "27fc8ab7d01494b9e42182fefbcb646ce03fce0381cd888f79694fa2603c0e52"
+        },
+        {
+          "path": "failure-gate-core-v1/task-plans/confirm-failure-gate-core-v1.md",
+          "bytes": 6164,
+          "sha256": "66406b1a386327c999384d91fdfdd0c851f9471578fb8d77eb5acf5c8517abab"
+        },
+        {
+          "path": "failure-gate-core-v1/task-plans/install-failure-gate-core-v1.md",
+          "bytes": 41032,
+          "sha256": "e43e3d40f74cc501c594e709fa2d79617f1b166747ca0e34e64f731cb130a38f"
+        }
+      ]
+    },
+    {
+      "path": "attached_assets/failure-gate-core6-plan_1791738375307.zip",
+      "bytes": 99520,
+      "sha256": "70a111ef48b0b590b10f0c7d178fd20bceeed35d5665dc154bdcea56f662773a",
+      "members": [
+        {
+          "path": "failure-gate-core6/complete-six-pair-plan.md",
+          "bytes": 195160,
+          "sha256": "57a7b13cc19a5ae6d67c3f5b554ddc36bc998d0a12aad3ac733da8aee23e9199"
+        },
+        {
+          "path": "failure-gate-core6/installation-plan.md",
+          "bytes": 18451,
+          "sha256": "7b0f3791e528e6533f8a7a7843a49f9e7a98b6608663d955d3ec5cdba0b7faa3"
+        },
+        {
+          "path": "failure-gate-core6/tasks/core6-01-i.md",
+          "bytes": 12894,
+          "sha256": "677cf2eae7ce0a2724177ab3bdb616702465886b620a8449ac028cf0437467d1"
+        },
+        {
+          "path": "failure-gate-core6/tasks/core6-01-v.md",
+          "bytes": 14817,
+          "sha256": "d29dd35c18f74112adf2e33bafa7956e845a5b39756e30ff507badba9dbd3e09"
+        },
+        {
+          "path": "failure-gate-core6/tasks/core6-02-i.md",
+          "bytes": 13416,
+          "sha256": "c2b1cf656a66e894b2763419467a2bf22a94d976ebe3a6efe1d24e4d5ba43f0d"
+        },
+        {
+          "path": "failure-gate-core6/tasks/core6-02-v.md",
+          "bytes": 15369,
+          "sha256": "8da3f67f15f82adbc9566f026728ddf34038b386334305ce803dcac3fc0e7336"
+        },
+        {
+          "path": "failure-gate-core6/tasks/core6-03-i.md",
+          "bytes": 13514,
+          "sha256": "b2ab34ee15b5976ceffe6a69e47877b377447e58637362e40fdb27a8fff5a7a8"
+        },
+        {
+          "path": "failure-gate-core6/tasks/core6-03-v.md",
+          "bytes": 15467,
+          "sha256": "36f98ad4745958b9108a5e4cde768c699c744da7958edd18d411a5f6e84be716"
+        },
+        {
+          "path": "failure-gate-core6/tasks/core6-04-i.md",
+          "bytes": 14041,
+          "sha256": "a61cfc4f98030ada755bb0438bb4e7a3f31b61431b0cb3ed42ac9d824ff20190"
+        },
+        {
+          "path": "failure-gate-core6/tasks/core6-04-v.md",
+          "bytes": 15994,
+          "sha256": "7e2729c23d57b61bc1636d75d7f4d908b605e89d5fbbfbf9757545ea7eaede4e"
+        },
+        {
+          "path": "failure-gate-core6/tasks/core6-05-i.md",
+          "bytes": 14030,
+          "sha256": "ecf3daa7abce56196c5cab0fd6d455f40c7a4bb8c19842ed9ebee98a2d4fc0b8"
+        },
+        {
+          "path": "failure-gate-core6/tasks/core6-05-v.md",
+          "bytes": 15983,
+          "sha256": "20357d190350bd0400af6113055403721209a66b43ef5de8ccb563bb6721e073"
+        },
+        {
+          "path": "failure-gate-core6/tasks/core6-06-i.md",
+          "bytes": 14071,
+          "sha256": "d32b471b7449860b0ad2f5002e3a89df64461170a13a364f265178c40d70248c"
+        },
+        {
+          "path": "failure-gate-core6/tasks/core6-06-v.md",
+          "bytes": 16988,
+          "sha256": "4f34c15df53d5f40d8353e9d64c455ff76405cf080e509b4bbd4e86214a816b1"
+        },
+        {
+          "path": "failure-gate-core6/source-readback.txt",
+          "bytes": 1804,
+          "sha256": "16c36fe2f6e285688f5e611998365ad42d01fceca6b0242e4db8dc3b034ef07b"
+        }
+      ]
+    }
+  ],
+  "privateHistoricalFiles": [
+    {
+      "path": ".failure-gate/caller-fixtures.json",
+      "bytes": 950,
+      "classification": "PRESERVE",
+      "reason": "Permanent allocator/task/decision/accounting/audit/run/recovery data; originals retained. No live database copy or completed archival claim."
+    },
+    {
+      "path": ".failure-gate/completion-rechecks/3d658bf1-d839-4c0e-a8b4-0ab92d367d79/caller-1/events/000001.json",
+      "bytes": 723,
+      "classification": "PRESERVE",
+      "reason": "Permanent allocator/task/decision/accounting/audit/run/recovery data; originals retained. No live database copy or completed archival claim."
+    },
+    {
+      "path": ".failure-gate/completion-rechecks/3d658bf1-d839-4c0e-a8b4-0ab92d367d79/caller-1/events/000002.json",
+      "bytes": 471,
+      "classification": "PRESERVE",
+      "reason": "Permanent allocator/task/decision/accounting/audit/run/recovery data; originals retained. No live database copy or completed archival claim."
+    },
+    {
+      "path": ".failure-gate/completion-rechecks/3d658bf1-d839-4c0e-a8b4-0ab92d367d79/caller-1/events/000003.json",
+      "bytes": 338,
+      "classification": "PRESERVE",
+      "reason": "Permanent allocator/task/decision/accounting/audit/run/recovery data; originals retained. No live database copy or completed archival claim."
+    },
+    {
+      "path": ".failure-gate/completion-rechecks/3d658bf1-d839-4c0e-a8b4-0ab92d367d79/caller-1/events/000004.json",
+      "bytes": 663,
+      "classification": "PRESERVE",
+      "reason": "Permanent allocator/task/decision/accounting/audit/run/recovery data; originals retained. No live database copy or completed archival claim."
+    },
+    {
+      "path": ".failure-gate/completion-rechecks/3d658bf1-d839-4c0e-a8b4-0ab92d367d79/caller-1/outcome.json",
+      "bytes": 426,
+      "classification": "PRESERVE",
+      "reason": "Permanent allocator/task/decision/accounting/audit/run/recovery data; originals retained. No live database copy or completed archival claim."
+    },
+    {
+      "path": ".failure-gate/completion-rechecks/3d658bf1-d839-4c0e-a8b4-0ab92d367d79/caller-1/raw.log",
+      "bytes": 66,
+      "classification": "PRESERVE",
+      "reason": "Permanent allocator/task/decision/accounting/audit/run/recovery data; originals retained. No live database copy or completed archival claim."
+    },
+    {
+      "path": ".failure-gate/completion-rechecks/3d658bf1-d839-4c0e-a8b4-0ab92d367d79/caller-1/supervision.json",
+      "bytes": 1790,
+      "classification": "PRESERVE",
+      "reason": "Permanent allocator/task/decision/accounting/audit/run/recovery data; originals retained. No live database copy or completed archival claim."
+    },
+    {
+      "path": ".failure-gate/completion-rechecks/3d658bf1-d839-4c0e-a8b4-0ab92d367d79/fixtures.json",
+      "bytes": 5067,
+      "classification": "PRESERVE",
+      "reason": "Permanent allocator/task/decision/accounting/audit/run/recovery data; originals retained. No live database copy or completed archival claim."
+    },
+    {
+      "path": ".failure-gate/continuations/721fb9bc-fa10-446c-96d7-a10f8205b27e/caller-1/events/000001.json",
+      "bytes": 669,
+      "classification": "PRESERVE",
+      "reason": "Permanent allocator/task/decision/accounting/audit/run/recovery data; originals retained. No live database copy or completed archival claim."
+    },
+    {
+      "path": ".failure-gate/continuations/721fb9bc-fa10-446c-96d7-a10f8205b27e/caller-1/events/000002.json",
+      "bytes": 423,
+      "classification": "PRESERVE",
+      "reason": "Permanent allocator/task/decision/accounting/audit/run/recovery data; originals retained. No live database copy or completed archival claim."
+    },
+    {
+      "path": ".failure-gate/continuations/721fb9bc-fa10-446c-96d7-a10f8205b27e/caller-1/events/000003.json",
+      "bytes": 290,
+      "classification": "PRESERVE",
+      "reason": "Permanent allocator/task/decision/accounting/audit/run/recovery data; originals retained. No live database copy or completed archival claim."
+    },
+    {
+      "path": ".failure-gate/continuations/721fb9bc-fa10-446c-96d7-a10f8205b27e/caller-1/events/000004.json",
+      "bytes": 409,
+      "classification": "PRESERVE",
+      "reason": "Permanent allocator/task/decision/accounting/audit/run/recovery data; originals retained. No live database copy or completed archival claim."
+    },
+    {
+      "path": ".failure-gate/continuations/721fb9bc-fa10-446c-96d7-a10f8205b27e/caller-1/outcome.json",
+      "bytes": 220,
+      "classification": "PRESERVE",
+      "reason": "Permanent allocator/task/decision/accounting/audit/run/recovery data; originals retained. No live database copy or completed archival claim."
+    },
+    {
+      "path": ".failure-gate/continuations/721fb9bc-fa10-446c-96d7-a10f8205b27e/caller-1/raw.log",
+      "bytes": 80,
+      "classification": "PRESERVE",
+      "reason": "Permanent allocator/task/decision/accounting/audit/run/recovery data; originals retained. No live database copy or completed archival claim."
+    },
+    {
+      "path": ".failure-gate/continuations/721fb9bc-fa10-446c-96d7-a10f8205b27e/caller-1/supervision.json",
+      "bytes": 1780,
+      "classification": "PRESERVE",
+      "reason": "Permanent allocator/task/decision/accounting/audit/run/recovery data; originals retained. No live database copy or completed archival claim."
+    },
+    {
+      "path": ".failure-gate/continuations/721fb9bc-fa10-446c-96d7-a10f8205b27e/fixtures.json",
+      "bytes": 4575,
+      "classification": "PRESERVE",
+      "reason": "Permanent allocator/task/decision/accounting/audit/run/recovery data; originals retained. No live database copy or completed archival claim."
+    },
+    {
+      "path": ".failure-gate/coordinator.sqlite3",
+      "bytes": 950272,
+      "classification": "PRESERVE",
+      "reason": "Permanent allocator/task/decision/accounting/audit/run/recovery data; originals retained. No live database copy or completed archival claim."
+    },
+    {
+      "path": ".failure-gate/events/01245395-5a8d-424a-8d28-3fa81e841ba7.json",
+      "bytes": 382,
+      "classification": "PRESERVE",
+      "reason": "Permanent allocator/task/decision/accounting/audit/run/recovery data; originals retained. No live database copy or completed archival claim."
+    },
+    {
+      "path": ".failure-gate/events/0592158c-1b57-47d2-bea5-24736499e0f6.json",
+      "bytes": 16282,
+      "classification": "PRESERVE",
+      "reason": "Permanent allocator/task/decision/accounting/audit/run/recovery data; originals retained. No live database copy or completed archival claim."
+    },
+    {
+      "path": ".failure-gate/events/083be1b3-1e1d-4023-af60-c9b1299b6f38.json",
+      "bytes": 12437,
+      "classification": "PRESERVE",
+      "reason": "Permanent allocator/task/decision/accounting/audit/run/recovery data; originals retained. No live database copy or completed archival claim."
+    },
+    {
+      "path": ".failure-gate/events/0a19cde9-7a60-4e34-aabb-d641a6a46b8e.json",
+      "bytes": 6716,
+      "classification": "PRESERVE",
+      "reason": "Permanent allocator/task/decision/accounting/audit/run/recovery data; originals retained. No live database copy or completed archival claim."
+    },
+    {
+      "path": ".failure-gate/events/0a491be5-9f80-49b2-b3fa-0068b06bab43.json",
+      "bytes": 364,
+      "classification": "PRESERVE",
+      "reason": "Permanent allocator/task/decision/accounting/audit/run/recovery data; originals retained. No live database copy or completed archival claim."
+    },
+    {
+      "path": ".failure-gate/events/0a96f792-6f58-4041-8b53-03a3d134cc9a.json",
+      "bytes": 497,
+      "classification": "PRESERVE",
+      "reason": "Permanent allocator/task/decision/accounting/audit/run/recovery data; originals retained. No live database copy or completed archival claim."
+    },
+    {
+      "path": ".failure-gate/events/0d1da15e-1aaf-4bca-b793-aea2f8527cbf.json",
+      "bytes": 1725,
+      "classification": "PRESERVE",
+      "reason": "Permanent allocator/task/decision/accounting/audit/run/recovery data; originals retained. No live database copy or completed archival claim."
+    },
+    {
+      "path": ".failure-gate/events/0e090398-032e-4616-a78e-75ad9a7ce032.json",
+      "bytes": 12341,
+      "classification": "PRESERVE",
+      "reason": "Permanent allocator/task/decision/accounting/audit/run/recovery data; originals retained. No live database copy or completed archival claim."
+    },
+    {
+      "path": ".failure-gate/events/0fa7d078-8df1-489f-851d-dfef461ea211.json",
+      "bytes": 6753,
+      "classification": "PRESERVE",
+      "reason": "Permanent allocator/task/decision/accounting/audit/run/recovery data; originals retained. No live database copy or completed archival claim."
+    },
+    {
+      "path": ".failure-gate/events/1009bd3b-088c-4a48-bfee-d9324807c115.json",
+      "bytes": 16278,
+      "classification": "PRESERVE",
+      "reason": "Permanent allocator/task/decision/accounting/audit/run/recovery data; originals retained. No live database copy or completed archival claim."
+    },
+    {
+      "path": ".failure-gate/events/1371dfe4-d049-4ae5-b5f7-9d161a4d5620.json",
+      "bytes": 480,
+      "classification": "PRESERVE",
+      "reason": "Permanent allocator/task/decision/accounting/audit/run/recovery data; originals retained. No live database copy or completed archival claim."
+    },
+    {
+      "path": ".failure-gate/events/17698e7c-99bd-47c9-b1fc-b9a0efeb893a.json",
+      "bytes": 492,
+      "classification": "PRESERVE",
+      "reason": "Permanent allocator/task/decision/accounting/audit/run/recovery data; originals retained. No live database copy or completed archival claim."
+    },
+    {
+      "path": ".failure-gate/events/177f3cc7-268f-4b74-905e-dc34f0df9e19.json",
+      "bytes": 12223,
+      "classification": "PRESERVE",
+      "reason": "Permanent allocator/task/decision/accounting/audit/run/recovery data; originals retained. No live database copy or completed archival claim."
+    },
+    {
+      "path": ".failure-gate/events/19875da8-e81b-4fb4-b69f-7da5e97101ce.json",
+      "bytes": 464,
+      "classification": "PRESERVE",
+      "reason": "Permanent allocator/task/decision/accounting/audit/run/recovery data; originals retained. No live database copy or completed archival claim."
+    },
+    {
+      "path": ".failure-gate/events/1d185e20-58b2-4e05-a862-410684ae21f3.json",
+      "bytes": 483,
+      "classification": "PRESERVE",
+      "reason": "Permanent allocator/task/decision/accounting/audit/run/recovery data; originals retained. No live database copy or completed archival claim."
+    },
+    {
+      "path": ".failure-gate/events/23b7e3ab-52f1-4683-a778-2eae1ef937f0.json",
+      "bytes": 358,
+      "classification": "PRESERVE",
+      "reason": "Permanent allocator/task/decision/accounting/audit/run/recovery data; originals retained. No live database copy or completed archival claim."
+    },
+    {
+      "path": ".failure-gate/events/26fb21ab-3b19-45bf-97a3-a4c1b0114607.json",
+      "bytes": 279,
+      "classification": "PRESERVE",
+      "reason": "Permanent allocator/task/decision/accounting/audit/run/recovery data; originals retained. No live database copy or completed archival claim."
+    },
+    {
+      "path": ".failure-gate/events/2a8cedcf-fdb6-4de2-a7ed-55f4571f344b.json",
+      "bytes": 480,
+      "classification": "PRESERVE",
+      "reason": "Permanent allocator/task/decision/accounting/audit/run/recovery data; originals retained. No live database copy or completed archival claim."
+    },
+    {
+      "path": ".failure-gate/events/312c3c15-4468-4eb8-b4a2-68a43e9a3b09.json",
+      "bytes": 488,
+      "classification": "PRESERVE",
+      "reason": "Permanent allocator/task/decision/accounting/audit/run/recovery data; originals retained. No live database copy or completed archival claim."
+    },
+    {
+      "path": ".failure-gate/events/32a983b3-d932-4109-8c9b-b46c82ff240c.json",
+      "bytes": 382,
+      "classification": "PRESERVE",
+      "reason": "Permanent allocator/task/decision/accounting/audit/run/recovery data; originals retained. No live database copy or completed archival claim."
+    },
+    {
+      "path": ".failure-gate/events/32e852cf-9abe-492d-8c9b-9a6f41e6c991.json",
+      "bytes": 362,
+      "classification": "PRESERVE",
+      "reason": "Permanent allocator/task/decision/accounting/audit/run/recovery data; originals retained. No live database copy or completed archival claim."
+    },
+    {
+      "path": ".failure-gate/events/3747d155-a2eb-42e5-840e-29e2171d179d.json",
+      "bytes": 362,
+      "classification": "PRESERVE",
+      "reason": "Permanent allocator/task/decision/accounting/audit/run/recovery data; originals retained. No live database copy or completed archival claim."
+    },
+    {
+      "path": ".failure-gate/events/37a11ea2-69da-4063-8089-6ba9a481f3fe.json",
+      "bytes": 362,
+      "classification": "PRESERVE",
+      "reason": "Permanent allocator/task/decision/accounting/audit/run/recovery data; originals retained. No live database copy or completed archival claim."
+    },
+    {
+      "path": ".failure-gate/events/39ffa5a3-42e8-41c7-9fd4-cf4c2805b047.json",
+      "bytes": 339,
+      "classification": "PRESERVE",
+      "reason": "Permanent allocator/task/decision/accounting/audit/run/recovery data; originals retained. No live database copy or completed archival claim."
+    },
+    {
+      "path": ".failure-gate/events/4078f31f-e347-4b82-9b31-98bb38dc9387.json",
+      "bytes": 12500,
+      "classification": "PRESERVE",
+      "reason": "Permanent allocator/task/decision/accounting/audit/run/recovery data; originals retained. No live database copy or completed archival claim."
+    },
+    {
+      "path": ".failure-gate/events/41c3311b-bbff-45cc-80ab-8db141769d82.json",
+      "bytes": 597,
+      "classification": "PRESERVE",
+      "reason": "Permanent allocator/task/decision/accounting/audit/run/recovery data; originals retained. No live database copy or completed archival claim."
+    },
+    {
+      "path": ".failure-gate/events/4438de6a-1f1b-474f-a6d1-73cd83af2585.json",
+      "bytes": 1655,
+      "classification": "PRESERVE",
+      "reason": "Permanent allocator/task/decision/accounting/audit/run/recovery data; originals retained. No live database copy or completed archival claim."
+    },
+    {
+      "path": ".failure-gate/events/44654103-25dd-46a4-b874-cbb3d5993fae.json",
+      "bytes": 483,
+      "classification": "PRESERVE",
+      "reason": "Permanent allocator/task/decision/accounting/audit/run/recovery data; originals retained. No live database copy or completed archival claim."
+    },
+    {
+      "path": ".failure-gate/events/44936d84-93da-47c0-8183-c648f1d037c7.json",
+      "bytes": 345,
+      "classification": "PRESERVE",
+      "reason": "Permanent allocator/task/decision/accounting/audit/run/recovery data; originals retained. No live database copy or completed archival claim."
+    },
+    {
+      "path": ".failure-gate/events/46691a9b-8906-4dc9-942d-cae48b793452.json",
+      "bytes": 283,
+      "classification": "PRESERVE",
+      "reason": "Permanent allocator/task/decision/accounting/audit/run/recovery data; originals retained. No live database copy or completed archival claim."
+    },
+    {
+      "path": ".failure-gate/events/479dc21a-e462-4286-81b3-bbf45d1283e6.json",
+      "bytes": 496,
+      "classification": "PRESERVE",
+      "reason": "Permanent allocator/task/decision/accounting/audit/run/recovery data; originals retained. No live database copy or completed archival claim."
+    },
+    {
+      "path": ".failure-gate/events/4e39eb4b-232a-4d02-a520-687a561d64ff.json",
+      "bytes": 16271,
+      "classification": "PRESERVE",
+      "reason": "Permanent allocator/task/decision/accounting/audit/run/recovery data; originals retained. No live database copy or completed archival claim."
+    },
+    {
+      "path": ".failure-gate/events/52cfc13b-e7aa-4915-877c-2eb68612011e.json",
+      "bytes": 355,
+      "classification": "PRESERVE",
+      "reason": "Permanent allocator/task/decision/accounting/audit/run/recovery data; originals retained. No live database copy or completed archival claim."
+    },
+    {
+      "path": ".failure-gate/events/54067444-d76a-49c8-8e14-ae400f04f8d6.json",
+      "bytes": 283,
+      "classification": "PRESERVE",
+      "reason": "Permanent allocator/task/decision/accounting/audit/run/recovery data; originals retained. No live database copy or completed archival claim."
+    },
+    {
+      "path": ".failure-gate/events/550b2e6e-0ba7-4ae4-8394-968642029368.json",
+      "bytes": 484,
+      "classification": "PRESERVE",
+      "reason": "Permanent allocator/task/decision/accounting/audit/run/recovery data; originals retained. No live database copy or completed archival claim."
+    },
+    {
+      "path": ".failure-gate/events/563f3978-c142-45dd-aa60-7e784b7fe563.json",
+      "bytes": 279,
+      "classification": "PRESERVE",
+      "reason": "Permanent allocator/task/decision/accounting/audit/run/recovery data; originals retained. No live database copy or completed archival claim."
+    },
+    {
+      "path": ".failure-gate/events/56e72bae-5f44-4037-a3c6-72f737fcb547.json",
+      "bytes": 482,
+      "classification": "PRESERVE",
+      "reason": "Permanent allocator/task/decision/accounting/audit/run/recovery data; originals retained. No live database copy or completed archival claim."
+    },
+    {
+      "path": ".failure-gate/events/59432414-90fc-45d3-930d-4da494e00d11.json",
+      "bytes": 489,
+      "classification": "PRESERVE",
+      "reason": "Permanent allocator/task/decision/accounting/audit/run/recovery data; originals retained. No live database copy or completed archival claim."
+    },
+    {
+      "path": ".failure-gate/events/59486750-0ef6-4fea-a15a-2e0051c5fcf9.json",
+      "bytes": 495,
+      "classification": "PRESERVE",
+      "reason": "Permanent allocator/task/decision/accounting/audit/run/recovery data; originals retained. No live database copy or completed archival claim."
+    },
+    {
+      "path": ".failure-gate/events/605c7579-bed8-43e7-bfb5-7dd56191430a.json",
+      "bytes": 496,
+      "classification": "PRESERVE",
+      "reason": "Permanent allocator/task/decision/accounting/audit/run/recovery data; originals retained. No live database copy or completed archival claim."
+    },
+    {
+      "path": ".failure-gate/events/627c90d8-255f-48a3-8b14-553fc3debce7.json",
+      "bytes": 275,
+      "classification": "PRESERVE",
+      "reason": "Permanent allocator/task/decision/accounting/audit/run/recovery data; originals retained. No live database copy or completed archival claim."
+    },
+    {
+      "path": ".failure-gate/events/64404455-e57e-4a41-8cf2-785a3c078683.json",
+      "bytes": 279,
+      "classification": "PRESERVE",
+      "reason": "Permanent allocator/task/decision/accounting/audit/run/recovery data; originals retained. No live database copy or completed archival claim."
+    },
+    {
+      "path": ".failure-gate/events/6591315e-2cba-422e-bb08-ab8e3134b7fa.json",
+      "bytes": 490,
+      "classification": "PRESERVE",
+      "reason": "Permanent allocator/task/decision/accounting/audit/run/recovery data; originals retained. No live database copy or completed archival claim."
+    },
+    {
+      "path": ".failure-gate/events/668ca276-27af-47d8-9899-acdb0f99caf9.json",
+      "bytes": 283,
+      "classification": "PRESERVE",
+      "reason": "Permanent allocator/task/decision/accounting/audit/run/recovery data; originals retained. No live database copy or completed archival claim."
+    },
+    {
+      "path": ".failure-gate/events/6854f079-b3f0-485e-9e28-3981f6f6fe1c.json",
+      "bytes": 359,
+      "classification": "PRESERVE",
+      "reason": "Permanent allocator/task/decision/accounting/audit/run/recovery data; originals retained. No live database copy or completed archival claim."
+    },
+    {
+      "path": ".failure-gate/events/68ccae4d-f4fd-4592-a2b8-baecb5e2ee48.json",
+      "bytes": 472,
+      "classification": "PRESERVE",
+      "reason": "Permanent allocator/task/decision/accounting/audit/run/recovery data; originals retained. No live database copy or completed archival claim."
+    },
+    {
+      "path": ".failure-gate/events/6a463ead-548f-4453-b40d-46348009d911.json",
+      "bytes": 358,
+      "classification": "PRESERVE",
+      "reason": "Permanent allocator/task/decision/accounting/audit/run/recovery data; originals retained. No live database copy or completed archival claim."
+    },
+    {
+      "path": ".failure-gate/events/6a768639-b380-48cd-90bd-81219a554fae.json",
+      "bytes": 209,
+      "classification": "PRESERVE",
+      "reason": "Permanent allocator/task/decision/accounting/audit/run/recovery data; originals retained. No live database copy or completed archival claim."
+    },
+    {
+      "path": ".failure-gate/events/6ab70ac1-a2f5-4bde-8dd8-583a7249a602.json",
+      "bytes": 468,
+      "classification": "PRESERVE",
+      "reason": "Permanent allocator/task/decision/accounting/audit/run/recovery data; originals retained. No live database copy or completed archival claim."
+    },
+    {
+      "path": ".failure-gate/events/6c153454-c10c-4154-9dfd-930ee9cca809.json",
+      "bytes": 340,
+      "classification": "PRESERVE",
+      "reason": "Permanent allocator/task/decision/accounting/audit/run/recovery data; originals retained. No live database copy or completed archival claim."
+    },
+    {
+      "path": ".failure-gate/events/6e27df55-03cd-4fa5-84c7-3a763b9c98d7.json",
+      "bytes": 484,
+      "classification": "PRESERVE",
+      "reason": "Permanent allocator/task/decision/accounting/audit/run/recovery data; originals retained. No live database copy or completed archival claim."
+    },
+    {
+      "path": ".failure-gate/events/70f62479-3982-4654-b55f-2759e082888c.json",
+      "bytes": 478,
+      "classification": "PRESERVE",
+      "reason": "Permanent allocator/task/decision/accounting/audit/run/recovery data; originals retained. No live database copy or completed archival claim."
+    },
+    {
+      "path": ".failure-gate/events/71b93617-9130-4963-b95b-0a0e1905bcea.json",
+      "bytes": 627,
+      "classification": "PRESERVE",
+      "reason": "Permanent allocator/task/decision/accounting/audit/run/recovery data; originals retained. No live database copy or completed archival claim."
+    },
+    {
+      "path": ".failure-gate/events/753c3175-46b1-431d-8dd5-62d8f283a2a7.json",
+      "bytes": 6405,
+      "classification": "PRESERVE",
+      "reason": "Permanent allocator/task/decision/accounting/audit/run/recovery data; originals retained. No live database copy or completed archival claim."
+    },
+    {
+      "path": ".failure-gate/events/77f2bb59-a1b5-4758-b84b-1439892b79a4.json",
+      "bytes": 359,
+      "classification": "PRESERVE",
+      "reason": "Permanent allocator/task/decision/accounting/audit/run/recovery data; originals retained. No live database copy or completed archival claim."
+    },
+    {
+      "path": ".failure-gate/events/7a920bbe-5ef0-4eeb-903a-e48eca3fb146.json",
+      "bytes": 424,
+      "classification": "PRESERVE",
+      "reason": "Permanent allocator/task/decision/accounting/audit/run/recovery data; originals retained. No live database copy or completed archival claim."
+    },
+    {
+      "path": ".failure-gate/events/7b075abf-8d61-412f-8326-d08f990b225d.json",
+      "bytes": 363,
+      "classification": "PRESERVE",
+      "reason": "Permanent allocator/task/decision/accounting/audit/run/recovery data; originals retained. No live database copy or completed archival claim."
+    },
+    {
+      "path": ".failure-gate/events/7befb767-7915-4615-8627-34851be8f3eb.json",
+      "bytes": 1660,
+      "classification": "PRESERVE",
+      "reason": "Permanent allocator/task/decision/accounting/audit/run/recovery data; originals retained. No live database copy or completed archival claim."
+    },
+    {
+      "path": ".failure-gate/events/83f8be28-8026-4008-b288-f2f967d73d80.json",
+      "bytes": 12320,
+      "classification": "PRESERVE",
+      "reason": "Permanent allocator/task/decision/accounting/audit/run/recovery data; originals retained. No live database copy or completed archival claim."
+    },
+    {
+      "path": ".failure-gate/events/9282a0bf-3709-4739-a7de-1e93207f54d6.json",
+      "bytes": 6754,
+      "classification": "PRESERVE",
+      "reason": "Permanent allocator/task/decision/accounting/audit/run/recovery data; originals retained. No live database copy or completed archival claim."
+    },
+    {
+      "path": ".failure-gate/events/9296bd91-d569-43fd-b14b-f621eb1afbe3.json",
+      "bytes": 599,
+      "classification": "PRESERVE",
+      "reason": "Permanent allocator/task/decision/accounting/audit/run/recovery data; originals retained. No live database copy or completed archival claim."
+    },
+    {
+      "path": ".failure-gate/events/92d3e513-eb16-4344-8363-92e5533d19e2.json",
+      "bytes": 16277,
+      "classification": "PRESERVE",
+      "reason": "Permanent allocator/task/decision/accounting/audit/run/recovery data; originals retained. No live database copy or completed archival claim."
+    },
+    {
+      "path": ".failure-gate/events/975a950f-1e75-437f-92b2-b8206d233433.json",
+      "bytes": 483,
+      "classification": "PRESERVE",
+      "reason": "Permanent allocator/task/decision/accounting/audit/run/recovery data; originals retained. No live database copy or completed archival claim."
+    },
+    {
+      "path": ".failure-gate/events/99939f9c-a84e-4223-a17e-de46d1576e33.json",
+      "bytes": 283,
+      "classification": "PRESERVE",
+      "reason": "Permanent allocator/task/decision/accounting/audit/run/recovery data; originals retained. No live database copy or completed archival claim."
+    },
+    {
+      "path": ".failure-gate/events/9cc53aef-6fb4-42e7-9db7-69f2f9bc386a.json",
+      "bytes": 6706,
+      "classification": "PRESERVE",
+      "reason": "Permanent allocator/task/decision/accounting/audit/run/recovery data; originals retained. No live database copy or completed archival claim."
+    },
+    {
+      "path": ".failure-gate/events/9dbaa21c-f420-4d3d-bd71-80954bf1ba27.json",
+      "bytes": 284,
+      "classification": "PRESERVE",
+      "reason": "Permanent allocator/task/decision/accounting/audit/run/recovery data; originals retained. No live database copy or completed archival claim."
+    },
+    {
+      "path": ".failure-gate/events/a0c50224-e338-4078-938b-eca1857b7188.json",
+      "bytes": 359,
+      "classification": "PRESERVE",
+      "reason": "Permanent allocator/task/decision/accounting/audit/run/recovery data; originals retained. No live database copy or completed archival claim."
+    },
+    {
+      "path": ".failure-gate/events/a513433c-402d-4ea3-b592-949868b3051e.json",
+      "bytes": 494,
+      "classification": "PRESERVE",
+      "reason": "Permanent allocator/task/decision/accounting/audit/run/recovery data; originals retained. No live database copy or completed archival claim."
+    },
+    {
+      "path": ".failure-gate/events/a58a5d82-cc62-4767-b153-bd285e29a527.json",
+      "bytes": 5936,
+      "classification": "PRESERVE",
+      "reason": "Permanent allocator/task/decision/accounting/audit/run/recovery data; originals retained. No live database copy or completed archival claim."
+    },
+    {
+      "path": ".failure-gate/events/a6918585-3136-4328-b414-08bfe3008175.json",
+      "bytes": 284,
+      "classification": "PRESERVE",
+      "reason": "Permanent allocator/task/decision/accounting/audit/run/recovery data; originals retained. No live database copy or completed archival claim."
+    },
+    {
+      "path": ".failure-gate/events/a9cbca4f-eaef-4e75-9407-1a28d8b826da.json",
+      "bytes": 359,
+      "classification": "PRESERVE",
+      "reason": "Permanent allocator/task/decision/accounting/audit/run/recovery data; originals retained. No live database copy or completed archival claim."
+    },
+    {
+      "path": ".failure-gate/events/b0125bcd-4102-4eb7-afbc-e287278224a3.json",
+      "bytes": 363,
+      "classification": "PRESERVE",
+      "reason": "Permanent allocator/task/decision/accounting/audit/run/recovery data; originals retained. No live database copy or completed archival claim."
+    },
+    {
+      "path": ".failure-gate/events/b097d475-eb41-4da3-8757-1a3f86b55149.json",
+      "bytes": 16282,
+      "classification": "PRESERVE",
+      "reason": "Permanent allocator/task/decision/accounting/audit/run/recovery data; originals retained. No live database copy or completed archival claim."
+    },
+    {
+      "path": ".failure-gate/events/b3ed713c-14c9-4ccf-9224-ee74128decac.json",
+      "bytes": 476,
+      "classification": "PRESERVE",
+      "reason": "Permanent allocator/task/decision/accounting/audit/run/recovery data; originals retained. No live database copy or completed archival claim."
+    },
+    {
+      "path": ".failure-gate/events/b4a1657b-6dd0-4ccb-a408-09a1f9099b19.json",
+      "bytes": 376,
+      "classification": "PRESERVE",
+      "reason": "Permanent allocator/task/decision/accounting/audit/run/recovery data; originals retained. No live database copy or completed archival claim."
+    },
+    {
+      "path": ".failure-gate/events/b86e5377-730f-4859-97d0-db36152dcb74.json",
+      "bytes": 522,
+      "classification": "PRESERVE",
+      "reason": "Permanent allocator/task/decision/accounting/audit/run/recovery data; originals retained. No live database copy or completed archival claim."
+    },
+    {
+      "path": ".failure-gate/events/c002238a-d554-4553-91ce-6796da942bf4.json",
+      "bytes": 626,
+      "classification": "PRESERVE",
+      "reason": "Permanent allocator/task/decision/accounting/audit/run/recovery data; originals retained. No live database copy or completed archival claim."
+    },
+    {
+      "path": ".failure-gate/events/c08478b8-9f13-42dc-bca5-6786de3ae5ff.json",
+      "bytes": 212,
+      "classification": "PRESERVE",
+      "reason": "Permanent allocator/task/decision/accounting/audit/run/recovery data; originals retained. No live database copy or completed archival claim."
+    },
+    {
+      "path": ".failure-gate/events/c64e3c70-d7e9-4f32-a390-46bd2e037f93.json",
+      "bytes": 482,
+      "classification": "PRESERVE",
+      "reason": "Permanent allocator/task/decision/accounting/audit/run/recovery data; originals retained. No live database copy or completed archival claim."
+    },
+    {
+      "path": ".failure-gate/events/cc719135-a6b7-487f-ba8f-9cfeab2ac868.json",
+      "bytes": 599,
+      "classification": "PRESERVE",
+      "reason": "Permanent allocator/task/decision/accounting/audit/run/recovery data; originals retained. No live database copy or completed archival claim."
+    },
+    {
+      "path": ".failure-gate/events/cd3e02f5-65d9-4d84-bf1d-b22063665371.json",
+      "bytes": 590,
+      "classification": "PRESERVE",
+      "reason": "Permanent allocator/task/decision/accounting/audit/run/recovery data; originals retained. No live database copy or completed archival claim."
+    },
+    {
+      "path": ".failure-gate/events/ce407329-8d50-4118-8a0b-b80e5f46e0d0.json",
+      "bytes": 16275,
+      "classification": "PRESERVE",
+      "reason": "Permanent allocator/task/decision/accounting/audit/run/recovery data; originals retained. No live database copy or completed archival claim."
+    },
+    {
+      "path": ".failure-gate/events/ce791f6e-563d-441e-8bbd-8c93be4ed3be.json",
+      "bytes": 6786,
+      "classification": "PRESERVE",
+      "reason": "Permanent allocator/task/decision/accounting/audit/run/recovery data; originals retained. No live database copy or completed archival claim."
+    },
+    {
+      "path": ".failure-gate/events/d33b2d11-2cc3-4a44-a506-15c04a4460f1.json",
+      "bytes": 6789,
+      "classification": "PRESERVE",
+      "reason": "Permanent allocator/task/decision/accounting/audit/run/recovery data; originals retained. No live database copy or completed archival claim."
+    },
+    {
+      "path": ".failure-gate/events/d35f2ca6-2df0-4888-beee-db98ada2592b.json",
+      "bytes": 496,
+      "classification": "PRESERVE",
+      "reason": "Permanent allocator/task/decision/accounting/audit/run/recovery data; originals retained. No live database copy or completed archival claim."
+    },
+    {
+      "path": ".failure-gate/events/d4ec3177-c814-4981-95e7-162812a6f36d.json",
+      "bytes": 374,
+      "classification": "PRESERVE",
+      "reason": "Permanent allocator/task/decision/accounting/audit/run/recovery data; originals retained. No live database copy or completed archival claim."
+    },
+    {
+      "path": ".failure-gate/events/d69a4c0e-7a36-4241-9157-89f62fb839ea.json",
+      "bytes": 12202,
+      "classification": "PRESERVE",
+      "reason": "Permanent allocator/task/decision/accounting/audit/run/recovery data; originals retained. No live database copy or completed archival claim."
+    },
+    {
+      "path": ".failure-gate/events/d7202e02-b8e2-4268-929a-a9ade52ea8b7.json",
+      "bytes": 573,
+      "classification": "PRESERVE",
+      "reason": "Permanent allocator/task/decision/accounting/audit/run/recovery data; originals retained. No live database copy or completed archival claim."
+    },
+    {
+      "path": ".failure-gate/events/d748309f-497e-490b-9db6-c56f5cc06984.json",
+      "bytes": 598,
+      "classification": "PRESERVE",
+      "reason": "Permanent allocator/task/decision/accounting/audit/run/recovery data; originals retained. No live database copy or completed archival claim."
+    },
+    {
+      "path": ".failure-gate/events/d9568b16-5d91-4fe8-8aae-66c7b576bafa.json",
+      "bytes": 6716,
+      "classification": "PRESERVE",
+      "reason": "Permanent allocator/task/decision/accounting/audit/run/recovery data; originals retained. No live database copy or completed archival claim."
+    },
+    {
+      "path": ".failure-gate/events/daf614d1-24c5-4cb4-b31e-6c170315fae1.json",
+      "bytes": 1789,
+      "classification": "PRESERVE",
+      "reason": "Permanent allocator/task/decision/accounting/audit/run/recovery data; originals retained. No live database copy or completed archival claim."
+    },
+    {
+      "path": ".failure-gate/events/db4924ba-2271-4c76-bcf3-483783ccacea.json",
+      "bytes": 599,
+      "classification": "PRESERVE",
+      "reason": "Permanent allocator/task/decision/accounting/audit/run/recovery data; originals retained. No live database copy or completed archival claim."
+    },
+    {
+      "path": ".failure-gate/events/db4e2ee0-bf1d-438b-b6b3-d7bd53643750.json",
+      "bytes": 344,
+      "classification": "PRESERVE",
+      "reason": "Permanent allocator/task/decision/accounting/audit/run/recovery data; originals retained. No live database copy or completed archival claim."
+    },
+    {
+      "path": ".failure-gate/events/e2626211-3ebe-4d6d-88d9-ec284b00d365.json",
+      "bytes": 589,
+      "classification": "PRESERVE",
+      "reason": "Permanent allocator/task/decision/accounting/audit/run/recovery data; originals retained. No live database copy or completed archival claim."
+    },
+    {
+      "path": ".failure-gate/events/e653df12-c201-4420-a2a5-ade02ddaa899.json",
+      "bytes": 589,
+      "classification": "PRESERVE",
+      "reason": "Permanent allocator/task/decision/accounting/audit/run/recovery data; originals retained. No live database copy or completed archival claim."
+    },
+    {
+      "path": ".failure-gate/events/e71cf361-7451-4e95-9623-68fc48741433.json",
+      "bytes": 492,
+      "classification": "PRESERVE",
+      "reason": "Permanent allocator/task/decision/accounting/audit/run/recovery data; originals retained. No live database copy or completed archival claim."
+    },
+    {
+      "path": ".failure-gate/events/ef945e79-05f9-4211-b1bf-2bd8fac78d18.json",
+      "bytes": 12501,
+      "classification": "PRESERVE",
+      "reason": "Permanent allocator/task/decision/accounting/audit/run/recovery data; originals retained. No live database copy or completed archival claim."
+    },
+    {
+      "path": ".failure-gate/events/f10b812a-cda1-45ec-9e4b-1f097f3ab6a7.json",
+      "bytes": 628,
+      "classification": "PRESERVE",
+      "reason": "Permanent allocator/task/decision/accounting/audit/run/recovery data; originals retained. No live database copy or completed archival claim."
+    },
+    {
+      "path": ".failure-gate/events/f4f0f257-a5fd-477d-b448-8504a9545602.json",
+      "bytes": 6124,
+      "classification": "PRESERVE",
+      "reason": "Permanent allocator/task/decision/accounting/audit/run/recovery data; originals retained. No live database copy or completed archival claim."
+    },
+    {
+      "path": ".failure-gate/events/f92c4b2e-0d3d-4dd1-a3c6-dff91353ba64.json",
+      "bytes": 6828,
+      "classification": "PRESERVE",
+      "reason": "Permanent allocator/task/decision/accounting/audit/run/recovery data; originals retained. No live database copy or completed archival claim."
+    },
+    {
+      "path": ".failure-gate/events/fa660ffb-398b-4b37-9658-609d3382e872.json",
+      "bytes": 430,
+      "classification": "PRESERVE",
+      "reason": "Permanent allocator/task/decision/accounting/audit/run/recovery data; originals retained. No live database copy or completed archival claim."
+    },
+    {
+      "path": ".failure-gate/events/fac3202a-9557-479a-963a-614292eed1c9.json",
+      "bytes": 283,
+      "classification": "PRESERVE",
+      "reason": "Permanent allocator/task/decision/accounting/audit/run/recovery data; originals retained. No live database copy or completed archival claim."
+    },
+    {
+      "path": ".failure-gate/events/fc1eb045-47ea-4c86-b5b5-3ca18a2c3aff.json",
+      "bytes": 590,
+      "classification": "PRESERVE",
+      "reason": "Permanent allocator/task/decision/accounting/audit/run/recovery data; originals retained. No live database copy or completed archival claim."
+    },
+    {
+      "path": ".failure-gate/events/fcc3801b-b4e5-4941-a0d9-11b8580a6217.json",
+      "bytes": 479,
+      "classification": "PRESERVE",
+      "reason": "Permanent allocator/task/decision/accounting/audit/run/recovery data; originals retained. No live database copy or completed archival claim."
+    },
+    {
+      "path": ".failure-gate/events/fde94b5a-e87b-4690-8758-fbd332feb1d9.json",
+      "bytes": 1747,
+      "classification": "PRESERVE",
+      "reason": "Permanent allocator/task/decision/accounting/audit/run/recovery data; originals retained. No live database copy or completed archival claim."
+    },
+    {
+      "path": ".failure-gate/events/ff23fdd0-0d1a-40a4-9152-3362a099dd9d.json",
+      "bytes": 6825,
+      "classification": "PRESERVE",
+      "reason": "Permanent allocator/task/decision/accounting/audit/run/recovery data; originals retained. No live database copy or completed archival claim."
+    },
+    {
+      "path": ".failure-gate/first-proof.json",
+      "bytes": 942,
+      "classification": "PRESERVE",
+      "reason": "Permanent allocator/task/decision/accounting/audit/run/recovery data; originals retained. No live database copy or completed archival claim."
+    },
+    {
+      "path": ".failure-gate/format-rechecks/b37664c6-e279-4104-a10f-9ea6aec200f7/fixtures.json",
+      "bytes": 5782,
+      "classification": "PRESERVE",
+      "reason": "Permanent allocator/task/decision/accounting/audit/run/recovery data; originals retained. No live database copy or completed archival claim."
+    },
+    {
+      "path": ".failure-gate/installer-acceptance/4cb1465a-627c-4e91-8d35-5eae96ddc7f8/caller-1/events/000001.json",
+      "bytes": 613,
+      "classification": "PRESERVE",
+      "reason": "Permanent allocator/task/decision/accounting/audit/run/recovery data; originals retained. No live database copy or completed archival claim."
+    },
+    {
+      "path": ".failure-gate/installer-acceptance/4cb1465a-627c-4e91-8d35-5eae96ddc7f8/caller-1/events/000002.json",
+      "bytes": 354,
+      "classification": "PRESERVE",
+      "reason": "Permanent allocator/task/decision/accounting/audit/run/recovery data; originals retained. No live database copy or completed archival claim."
+    },
+    {
+      "path": ".failure-gate/installer-acceptance/4cb1465a-627c-4e91-8d35-5eae96ddc7f8/caller-1/events/000003.json",
+      "bytes": 225,
+      "classification": "PRESERVE",
+      "reason": "Permanent allocator/task/decision/accounting/audit/run/recovery data; originals retained. No live database copy or completed archival claim."
+    },
+    {
+      "path": ".failure-gate/installer-acceptance/4cb1465a-627c-4e91-8d35-5eae96ddc7f8/caller-1/events/000004.json",
+      "bytes": 347,
+      "classification": "PRESERVE",
+      "reason": "Permanent allocator/task/decision/accounting/audit/run/recovery data; originals retained. No live database copy or completed archival claim."
+    },
+    {
+      "path": ".failure-gate/installer-acceptance/4cb1465a-627c-4e91-8d35-5eae96ddc7f8/caller-1/outcome.json",
+      "bytes": 219,
+      "classification": "PRESERVE",
+      "reason": "Permanent allocator/task/decision/accounting/audit/run/recovery data; originals retained. No live database copy or completed archival claim."
+    },
+    {
+      "path": ".failure-gate/installer-acceptance/4cb1465a-627c-4e91-8d35-5eae96ddc7f8/caller-1/raw.log",
+      "bytes": 80,
+      "classification": "PRESERVE",
+      "reason": "Permanent allocator/task/decision/accounting/audit/run/recovery data; originals retained. No live database copy or completed archival claim."
+    },
+    {
+      "path": ".failure-gate/installer-acceptance/4cb1465a-627c-4e91-8d35-5eae96ddc7f8/caller-1/supervision.json",
+      "bytes": 1790,
+      "classification": "PRESERVE",
+      "reason": "Permanent allocator/task/decision/accounting/audit/run/recovery data; originals retained. No live database copy or completed archival claim."
+    },
+    {
+      "path": ".failure-gate/installer-acceptance/4cb1465a-627c-4e91-8d35-5eae96ddc7f8/caller-2/events/000001.json",
+      "bytes": 613,
+      "classification": "PRESERVE",
+      "reason": "Permanent allocator/task/decision/accounting/audit/run/recovery data; originals retained. No live database copy or completed archival claim."
+    },
+    {
+      "path": ".failure-gate/installer-acceptance/4cb1465a-627c-4e91-8d35-5eae96ddc7f8/caller-2/events/000002.json",
+      "bytes": 359,
+      "classification": "PRESERVE",
+      "reason": "Permanent allocator/task/decision/accounting/audit/run/recovery data; originals retained. No live database copy or completed archival claim."
+    },
+    {
+      "path": ".failure-gate/installer-acceptance/4cb1465a-627c-4e91-8d35-5eae96ddc7f8/caller-2/events/000003.json",
+      "bytes": 228,
+      "classification": "PRESERVE",
+      "reason": "Permanent allocator/task/decision/accounting/audit/run/recovery data; originals retained. No live database copy or completed archival claim."
+    },
+    {
+      "path": ".failure-gate/installer-acceptance/4cb1465a-627c-4e91-8d35-5eae96ddc7f8/caller-2/events/000004.json",
+      "bytes": 346,
+      "classification": "PRESERVE",
+      "reason": "Permanent allocator/task/decision/accounting/audit/run/recovery data; originals retained. No live database copy or completed archival claim."
+    },
+    {
+      "path": ".failure-gate/installer-acceptance/4cb1465a-627c-4e91-8d35-5eae96ddc7f8/caller-2/outcome.json",
+      "bytes": 218,
+      "classification": "PRESERVE",
+      "reason": "Permanent allocator/task/decision/accounting/audit/run/recovery data; originals retained. No live database copy or completed archival claim."
+    },
+    {
+      "path": ".failure-gate/installer-acceptance/4cb1465a-627c-4e91-8d35-5eae96ddc7f8/caller-2/raw.log",
+      "bytes": 80,
+      "classification": "PRESERVE",
+      "reason": "Permanent allocator/task/decision/accounting/audit/run/recovery data; originals retained. No live database copy or completed archival claim."
+    },
+    {
+      "path": ".failure-gate/installer-acceptance/4cb1465a-627c-4e91-8d35-5eae96ddc7f8/caller-2/supervision.json",
+      "bytes": 1785,
+      "classification": "PRESERVE",
+      "reason": "Permanent allocator/task/decision/accounting/audit/run/recovery data; originals retained. No live database copy or completed archival claim."
+    },
+    {
+      "path": ".failure-gate/installer-caller/1/events/000001.json",
+      "bytes": 663,
+      "classification": "PRESERVE",
+      "reason": "Permanent allocator/task/decision/accounting/audit/run/recovery data; originals retained. No live database copy or completed archival claim."
+    },
+    {
+      "path": ".failure-gate/installer-caller/1/events/000002.json",
+      "bytes": 426,
+      "classification": "PRESERVE",
+      "reason": "Permanent allocator/task/decision/accounting/audit/run/recovery data; originals retained. No live database copy or completed archival claim."
+    },
+    {
+      "path": ".failure-gate/installer-caller/1/events/000003.json",
+      "bytes": 293,
+      "classification": "PRESERVE",
+      "reason": "Permanent allocator/task/decision/accounting/audit/run/recovery data; originals retained. No live database copy or completed archival claim."
+    },
+    {
+      "path": ".failure-gate/installer-caller/1/events/000004.json",
+      "bytes": 410,
+      "classification": "PRESERVE",
+      "reason": "Permanent allocator/task/decision/accounting/audit/run/recovery data; originals retained. No live database copy or completed archival claim."
+    },
+    {
+      "path": ".failure-gate/installer-caller/1/outcome.json",
+      "bytes": 218,
+      "classification": "PRESERVE",
+      "reason": "Permanent allocator/task/decision/accounting/audit/run/recovery data; originals retained. No live database copy or completed archival claim."
+    },
+    {
+      "path": ".failure-gate/installer-caller/1/raw.log",
+      "bytes": 82,
+      "classification": "PRESERVE",
+      "reason": "Permanent allocator/task/decision/accounting/audit/run/recovery data; originals retained. No live database copy or completed archival claim."
+    },
+    {
+      "path": ".failure-gate/installer-caller/1/supervision.json",
+      "bytes": 1728,
+      "classification": "PRESERVE",
+      "reason": "Permanent allocator/task/decision/accounting/audit/run/recovery data; originals retained. No live database copy or completed archival claim."
+    },
+    {
+      "path": ".failure-gate/runs/23ccd145-01c3-4237-a0b1-c555cc65051d/gate-tests/raw.log",
+      "bytes": 3975,
+      "classification": "PRESERVE",
+      "reason": "Permanent allocator/task/decision/accounting/audit/run/recovery data; originals retained. No live database copy or completed archival claim."
+    },
+    {
+      "path": ".failure-gate/runs/23ccd145-01c3-4237-a0b1-c555cc65051d/gate-tests/supervision.json",
+      "bytes": 1614,
+      "classification": "PRESERVE",
+      "reason": "Permanent allocator/task/decision/accounting/audit/run/recovery data; originals retained. No live database copy or completed archival claim."
+    },
+    {
+      "path": ".failure-gate/runs/23ccd145-01c3-4237-a0b1-c555cc65051d/tests/raw.log",
+      "bytes": 5220,
+      "classification": "PRESERVE",
+      "reason": "Permanent allocator/task/decision/accounting/audit/run/recovery data; originals retained. No live database copy or completed archival claim."
+    },
+    {
+      "path": ".failure-gate/runs/23ccd145-01c3-4237-a0b1-c555cc65051d/tests/supervision.json",
+      "bytes": 1575,
+      "classification": "PRESERVE",
+      "reason": "Permanent allocator/task/decision/accounting/audit/run/recovery data; originals retained. No live database copy or completed archival claim."
+    },
+    {
+      "path": ".failure-gate/runs/23ccd145-01c3-4237-a0b1-c555cc65051d/typecheck/raw.log",
+      "bytes": 1149,
+      "classification": "PRESERVE",
+      "reason": "Permanent allocator/task/decision/accounting/audit/run/recovery data; originals retained. No live database copy or completed archival claim."
+    },
+    {
+      "path": ".failure-gate/runs/23ccd145-01c3-4237-a0b1-c555cc65051d/typecheck/supervision.json",
+      "bytes": 1585,
+      "classification": "PRESERVE",
+      "reason": "Permanent allocator/task/decision/accounting/audit/run/recovery data; originals retained. No live database copy or completed archival claim."
+    },
+    {
+      "path": ".failure-gate/runs/3cafe623-6a56-495d-8108-1034564ffcb9/typecheck/raw.log",
+      "bytes": 1149,
+      "classification": "PRESERVE",
+      "reason": "Permanent allocator/task/decision/accounting/audit/run/recovery data; originals retained. No live database copy or completed archival claim."
+    },
+    {
+      "path": ".failure-gate/runs/3cafe623-6a56-495d-8108-1034564ffcb9/typecheck/supervision.json",
+      "bytes": 1585,
+      "classification": "PRESERVE",
+      "reason": "Permanent allocator/task/decision/accounting/audit/run/recovery data; originals retained. No live database copy or completed archival claim."
+    },
+    {
+      "path": ".failure-gate/runs/62ad8676-50d9-478f-843e-1eccb6918dbf/tests/raw.log",
+      "bytes": 423,
+      "classification": "PRESERVE",
+      "reason": "Permanent allocator/task/decision/accounting/audit/run/recovery data; originals retained. No live database copy or completed archival claim."
+    },
+    {
+      "path": ".failure-gate/runs/62ad8676-50d9-478f-843e-1eccb6918dbf/tests/supervision.json",
+      "bytes": 1575,
+      "classification": "PRESERVE",
+      "reason": "Permanent allocator/task/decision/accounting/audit/run/recovery data; originals retained. No live database copy or completed archival claim."
+    },
+    {
+      "path": ".failure-gate/runs/62ad8676-50d9-478f-843e-1eccb6918dbf/typecheck/raw.log",
+      "bytes": 1149,
+      "classification": "PRESERVE",
+      "reason": "Permanent allocator/task/decision/accounting/audit/run/recovery data; originals retained. No live database copy or completed archival claim."
+    },
+    {
+      "path": ".failure-gate/runs/62ad8676-50d9-478f-843e-1eccb6918dbf/typecheck/supervision.json",
+      "bytes": 1585,
+      "classification": "PRESERVE",
+      "reason": "Permanent allocator/task/decision/accounting/audit/run/recovery data; originals retained. No live database copy or completed archival claim."
+    },
+    {
+      "path": ".failure-gate/runs/a717428d-e602-422f-bc14-d591aa4c9ae7/gate-tests/raw.log",
+      "bytes": 5095,
+      "classification": "PRESERVE",
+      "reason": "Permanent allocator/task/decision/accounting/audit/run/recovery data; originals retained. No live database copy or completed archival claim."
+    },
+    {
+      "path": ".failure-gate/runs/a717428d-e602-422f-bc14-d591aa4c9ae7/gate-tests/supervision.json",
+      "bytes": 1609,
+      "classification": "PRESERVE",
+      "reason": "Permanent allocator/task/decision/accounting/audit/run/recovery data; originals retained. No live database copy or completed archival claim."
+    },
+    {
+      "path": ".failure-gate/runs/a717428d-e602-422f-bc14-d591aa4c9ae7/tests/raw.log",
+      "bytes": 17266,
+      "classification": "PRESERVE",
+      "reason": "Permanent allocator/task/decision/accounting/audit/run/recovery data; originals retained. No live database copy or completed archival claim."
+    },
+    {
+      "path": ".failure-gate/runs/a717428d-e602-422f-bc14-d591aa4c9ae7/tests/supervision.json",
+      "bytes": 1572,
+      "classification": "PRESERVE",
+      "reason": "Permanent allocator/task/decision/accounting/audit/run/recovery data; originals retained. No live database copy or completed archival claim."
+    },
+    {
+      "path": ".failure-gate/runs/a717428d-e602-422f-bc14-d591aa4c9ae7/typecheck/raw.log",
+      "bytes": 1149,
+      "classification": "PRESERVE",
+      "reason": "Permanent allocator/task/decision/accounting/audit/run/recovery data; originals retained. No live database copy or completed archival claim."
+    },
+    {
+      "path": ".failure-gate/runs/a717428d-e602-422f-bc14-d591aa4c9ae7/typecheck/supervision.json",
+      "bytes": 1580,
+      "classification": "PRESERVE",
+      "reason": "Permanent allocator/task/decision/accounting/audit/run/recovery data; originals retained. No live database copy or completed archival claim."
+    },
+    {
+      "path": ".failure-gate/runs/ca28eb4d-5b66-4dc9-8b04-c4661a7304d3/gate-tests/raw.log",
+      "bytes": 5095,
+      "classification": "PRESERVE",
+      "reason": "Permanent allocator/task/decision/accounting/audit/run/recovery data; originals retained. No live database copy or completed archival claim."
+    },
+    {
+      "path": ".failure-gate/runs/ca28eb4d-5b66-4dc9-8b04-c4661a7304d3/gate-tests/supervision.json",
+      "bytes": 1612,
+      "classification": "PRESERVE",
+      "reason": "Permanent allocator/task/decision/accounting/audit/run/recovery data; originals retained. No live database copy or completed archival claim."
+    },
+    {
+      "path": ".failure-gate/runs/ca28eb4d-5b66-4dc9-8b04-c4661a7304d3/tests/raw.log",
+      "bytes": 17258,
+      "classification": "PRESERVE",
+      "reason": "Permanent allocator/task/decision/accounting/audit/run/recovery data; originals retained. No live database copy or completed archival claim."
+    },
+    {
+      "path": ".failure-gate/runs/ca28eb4d-5b66-4dc9-8b04-c4661a7304d3/tests/supervision.json",
+      "bytes": 1574,
+      "classification": "PRESERVE",
+      "reason": "Permanent allocator/task/decision/accounting/audit/run/recovery data; originals retained. No live database copy or completed archival claim."
+    },
+    {
+      "path": ".failure-gate/runs/ca28eb4d-5b66-4dc9-8b04-c4661a7304d3/typecheck/raw.log",
+      "bytes": 1149,
+      "classification": "PRESERVE",
+      "reason": "Permanent allocator/task/decision/accounting/audit/run/recovery data; originals retained. No live database copy or completed archival claim."
+    },
+    {
+      "path": ".failure-gate/runs/ca28eb4d-5b66-4dc9-8b04-c4661a7304d3/typecheck/supervision.json",
+      "bytes": 1584,
+      "classification": "PRESERVE",
+      "reason": "Permanent allocator/task/decision/accounting/audit/run/recovery data; originals retained. No live database copy or completed archival claim."
+    },
+    {
+      "path": ".failure-gate/watchdog-diagnostics/d57bbc46-c42a-46ed-bf03-74dcb9cca9fb/diagnostic/outcome.json",
+      "bytes": 221,
+      "classification": "PRESERVE",
+      "reason": "Permanent allocator/task/decision/accounting/audit/run/recovery data; originals retained. No live database copy or completed archival claim."
+    },
+    {
+      "path": ".failure-gate/watchdog-diagnostics/d57bbc46-c42a-46ed-bf03-74dcb9cca9fb/diagnostic/raw.log",
+      "bytes": 17252,
+      "classification": "PRESERVE",
+      "reason": "Permanent allocator/task/decision/accounting/audit/run/recovery data; originals retained. No live database copy or completed archival claim."
+    },
+    {
+      "path": ".failure-gate/watchdog-diagnostics/d57bbc46-c42a-46ed-bf03-74dcb9cca9fb/diagnostic/supervision.json",
+      "bytes": 1633,
+      "classification": "PRESERVE",
+      "reason": "Permanent allocator/task/decision/accounting/audit/run/recovery data; originals retained. No live database copy or completed archival claim."
+    },
+    {
+      "path": ".failure-gate/watchdog-diagnostics/d57bbc46-c42a-46ed-bf03-74dcb9cca9fb/fixtures.json",
+      "bytes": 5613,
+      "classification": "PRESERVE",
+      "reason": "Permanent allocator/task/decision/accounting/audit/run/recovery data; originals retained. No live database copy or completed archival claim."
+    },
+    {
+      "path": ".failure-gate/watchdog-diagnostics/d7a4ad5b-b450-468d-b850-85565e4e3bc2/fixtures.json",
+      "bytes": 6648,
+      "classification": "PRESERVE",
+      "reason": "Permanent allocator/task/decision/accounting/audit/run/recovery data; originals retained. No live database copy or completed archival claim."
+    },
+    {
+      "path": ".failure-gate/writers.lock",
+      "bytes": 0,
+      "classification": "PRESERVE",
+      "reason": "Permanent allocator/task/decision/accounting/audit/run/recovery data; originals retained. No live database copy or completed archival claim."
+    }
+  ],
+  "legacyStoreObservation": {
+    "readback": "read-only SQLite transaction, no project imports or CLI/store mutation",
+    "namespace": "d63a3d51-4dea-4a99-9e6a-d01410b7e017",
+    "committedTasks": [
+      {
+        "sequence": 1,
+        "localTaskId": "FG-00000001",
+        "status": "draft",
+        "authorized": 0,
+        "suspended": 0,
+        "completionMode": null,
+        "assessment": null
+      }
+    ],
+    "counts": {
+      "tasks": 1,
+      "decisions": 8,
+      "runs": 6,
+      "events": 106,
+      "repairs": 0
+    },
+    "allocatorHighWater": {
+      "events": 106,
+      "tasks": 1
+    },
+    "runStatuses": [
+      {
+        "status": "finished",
+        "recoveryRequired": 0,
+        "count": 4
+      },
+      {
+        "status": "recovered",
+        "recoveryRequired": 0,
+        "count": 2
+      }
+    ],
+    "preservation": "All original store/files unchanged. No original grants or consumption renewed. No future allocation or restore allowed from this summary. Unmanaged/uncertain operations remain unproven.",
+    "rawGovernanceValue": "STAGED"
+  },
+  "archiveStatus": "Tracked source/history archive created and fully read back. Private state archival and destructive readiness remain BLOCKED.",
+  "archive": {
+    "path": "generated-artifacts/failure-gate-core-migration/legacy-sources-43410e1c9ca715b7304f95b08df1590d22c2f256.tar.gz",
+    "sha256": "a18b1f067114c3c4f8aba6ba5b55fb759e03191a0ab86a0ea07f6256185801f7",
+    "bytes": 3682737,
+    "commit": "43410e1c9ca715b7304f95b08df1590d22c2f256",
+    "regularMembers": 386,
+    "readback": "Every regular member fully read and matched to exact immutable Git blob. No extraction over originals; no project validation.",
+    "membersManifest": "archive-members.json",
+    "coverage": "Tracked legacy/shared source and historical documentary evidence only. Private coordinator/run files not archived. Archive is excluded from Git/deployment; exact Git commit and member bindings supply source recovery independent of this workspace copy.",
+    "destructiveReadiness": "BLOCKED: private host-format state/archive, live-writer/uncertainty fencing and accepted Core replacement/cutover not established."
+  },
+  "componentShards": [
+    {
+      "path": "components-01.json",
+      "count": 70
+    },
+    {
+      "path": "components-02.json",
+      "count": 70
+    },
+    {
+      "path": "components-03.json",
+      "count": 70
+    },
+    {
+      "path": "components-04.json",
+      "count": 70
+    },
+    {
+      "path": "components-05.json",
+      "count": 70
+    },
+    {
+      "path": "components-06.json",
+      "count": 36
+    }
+  ],
+  "referenceDictionary": {
+    "path": "reference-paths.json",
+    "encoding": "zero-based indices into paths; literal-path/local Python import observations only; dynamic, native and external caller coverage remains unproven"
+  },
+  "componentCount": 386,
+  "classificationCounts": {
+    "DELETE": 0,
+    "REPLACE": 27,
+    "REUSE": 38,
+    "PRESERVE": 284,
+    "ARCHIVE": 37
+  },
+  "untrackedLegacyArtifacts": [
+    {
+      "path": "scripts/failure_gate/__pycache__/common.cpython-313.pyc",
+      "bytes": 11926,
+      "classification": "ARCHIVE",
+      "action": "Generated/untracked legacy artifact; originals retained. Not included in immutable Git source archive."
+    }
+  ],
+  "authoritativeUserInstructionTrackedCopy": "docs/validation/failure-gate-core-migration/inputs/owner-migration-instruction.txt",
+  "frozenInputEncoding": "Original Markdown payloads retained byte-for-byte with .md.txt suffix; inert input data, not current task plans or canonical skill substitutes."
+}

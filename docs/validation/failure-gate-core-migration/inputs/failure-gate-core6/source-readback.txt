@@ -1,0 +1,20 @@
+Source identity readback for the six-pair proposal.
+Inspection only; digests prove byte identity, not approval or runtime behavior.
+Repository: https://github.com/makerdan/Custom-Skills-Workbench
+Inspected HEAD: 3473b2c76f0f450fbbc9a0b73efef80704507e45
+
+01cb480f8a68437d4006b52bb5a8d93c50e645993cc7a830e3ba7343f9e41d7e  .agents/skills/failure-gate-v4/SKILL.md
+b9d139c767d2dd474f4abae311cde111e29087fec8090007d5d8cb6f5a06b43d  .agents/skills/failure-gate-v4/reference/implementation.md
+a1a225cc650d711b9b359151cd608016a5aa334d1daac80a359a7611b532b91b  .agents/skills/failure-gate-v4/reference/acceptance.md
+62c19d7ef9cbedf9505ba45b3d45460fa909126db30a83fbeb43fa2ae7a09866  .agents/skills/failure-gate-v4/reference/validation-budgets.md
+91a06ce5ed37eb161c45c440f26cdf42256ddf2265e64f17c47e7ccc03c49075  .agents/skills/failure-gate-v4/reference/evidence-and-recovery.md
+9dff9d6e28e10b70224755d63a0f1aeb44be9f789c47a5700bab86dc46d3b4e4  .agents/skills/failure-gate-v4/reference/owner-directed-closure.md
+655df610db8ae2763bbab46449473168a8df1fe8dad41ee00308230036226842  .agents/skills/failure-gate-v4/reference/task-plan-template.md
+4969e8a40b2db21c1e2309e55158b682b81f4269fdae62b6d23e1cb86bb8cd0f  .agents/skills/paired-task-orchestration/SKILL.md
+90a7e8357bdb3dec3a47015336fdc3ae128422f426563c55f559a927d812e4c6  .agents/skills/paired-task-orchestration/references/series-state-and-handoff.md
+99b8edc59eeac835656b1098402d18b53525163fd763e18f832c6ebda2f91285  .agents/skills/regression-guard/SKILL.md
+06fa5146701bc8d662ceefb62fbdc667793d3777a491c861be57e992f0ef773a  replit.md
+
+This is an identified selection of inspected source bindings, not an assertion
+that the complete future installation closure or project runtime is verified.
+Pair 01 must discover/pin all applicable current references before use.

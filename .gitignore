@@ -59,3 +59,6 @@ Thumbs.db
 
 # Project-local Failure Gate state (tracked tooling/docs live elsewhere).
 /.failure-gate/
+
+# Generated private migration archives; tracked manifests retain recovery bindings.
+/generated-artifacts/

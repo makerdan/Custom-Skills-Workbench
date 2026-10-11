@@ -1,0 +1,113 @@
+[REGRESSION-GUARD] Classification: security-privacy, data-integrity, concurrency-lifecycle, compatibility-contract. Guard: covered — scripts/test/failure-gate-core6-cutover.test.mjs.
+
+# CORE6-06-V — Independently verify and repair: Accept the Core installation and authorize cutover
+
+<!-- regression-guard: required -->
+
+## Outcome and dependency
+
+Owner: fresh independent verifier context, not the primary author's success statement. Declared stage: Fresh retained-scope real-caller acceptance; singular separately authorized ordinary transition. Requirement allocation: Every C01-C20 retained requirement. Semantic predecessor: CORE6-06-I. Actual native dependency/readiness must be obtained through real interfaces; no fabricated task ref.
+
+## Binding, authority and shared limits
+
+Target: Custom Skills Workbench, https://github.com/makerdan/Custom-Skills-Workbench. Proposal identity: Custom-Skills-Workbench/failure-gate-core6/proposal-v1; inspected project snapshot 3473b2c76f0f450fbbc9a0b73efef80704507e45. Reconfirm identity and current controlling sources before use. This file is a complete proposed payload, NOT a created/approved/executed task. Platform task reference, local Gate ID, finalized revision/key/dependency, actual decision/grant, selected tier and independently approved budget values are UNASSIGNED. Never substitute this planning label or a Replit task number for a project-local authorization ID.
+
+The proposed Core profile retains C01-C20, but excludes automated progression, pre-existing/unrelated process reclaim, catalog/ignore acceptance, auxiliary diagnostics/flakiness/provenance/comparison dispatch, export/import, automated pruning and remote/distributed dispatch. Do not claim full v4 compliance or silently waive the unchanged full contract. Adopt the scoped profile and reconcile conflicting instructions through actual authority before reduced-profile execution. Bootstrap, policy adoption, recovery and ordinary cutover are separate decisions. Owned-work termination under its original grant and actual safe restore/non-reuse remain required.
+
+Preserve prior committed IDs/tombstones, native tasks, historical plans/reports, failures/repairs and consumed accounting. Reuse only independently supported current evidence. No old PASS, grant or owner closure establishes new acceptance. Every fixed outcome is independent of coding methods: routine in-scope programming needs no choice ledger or diary; material acceptance/scope/authority/safety/governing-plan changes use actual authorized amendment and fresh affected bindings.
+
+Only the authorized tier or named bounded bootstrap/recovery capability may launch. Pin the actual argv/roots/hooks/config branches/children and verify coverage, authentic decision and finite input/queue/step/startup/test/hook/teardown/termination/capture/parent limits before dispatch. Independently supervise the whole approved local tree; register before user dispatch; bound capture and verify typed stop/storage acknowledgements. No remote launches, unknown expansion, arbitrary passthrough, all-tier sweep, hidden retry, budget enlargement/reset, unhealthy-log fallback or unsafe hang experiment. Admission expiry does not abandon already owned work; uncertain lifecycle or recovery retains exclusion. Preserve genuine independent callers and their own coverage/authority without task metadata; their evidence never substitutes for a checked task run.
+
+## Native handoff, delivery and advancement
+
+Materialize only after separate authorization through verified actual task interfaces. Reconcile existing current/legacy tasks and partial/unknown writes before creating; an unknown timeout is not rollback. Use actual returned refs and normalized project/primary/finalized-plan/scope duplicate bindings. Confirm primary committed/finalized full readback before attaching its verifier; independently verify real dependencies and complete verifier payload. A dependency, title, Ready/Done/Merged label, digest metadata or source-file presence alone proves neither delivery nor acceptance. Check accessible actual inputs and re-read full plans around linkage, execution and report acceptance. No replacement for a running/unaccepted obligation, terminal-task reopening or lifecycle rewrite.
+
+At most one unfinished pair is current; later pairs remain backlog. A successor needs independently accepted current declared stage, actual accessible delivered inputs and applicable authorization. Resume on explicit invocation; no hook, polling, auto-approval/start/merge/deploy. Disposable .local submission copies are permitted only under actual applicable host-required-path authority with a complete authoritative tracked copy preserved/read back first; never initial drafting, sole copies, final deliverables or canonical sources. These files do not override separate workspace prohibitions.
+
+
+## Audit-first verification and scoped repair
+
+1. Read the complete actual primary/verifier plans, adopted profile, current canonical closure and delivered inputs in this verifier's environment. Freeze the criteria below; independently resolve methods against installed wiring without deriving easier criteria from installer output.
+
+2. Audit every assigned applicable outcome and publish the gap list BEFORE edits. Distinguish wrong/missing implementation, missing/stale proof and unavailable external authority. Record expected versus actual raw outcomes, evidence and verified/failed/blocked/justified-not-applicable status for every criterion.
+
+3. Repair missing/wrong delivered implementation or scoped source/doc records within this approved pair's boundaries. Pair 06 may repair retained-scope omissions across the installation. No unrelated product fixes, hidden policy change, budget renewal, invented authority or extra tier execution.
+
+4. Rebind repaired inputs and actual protected payload/decision through applicable amendment routes; invalidate affected evidence and renew required proof under genuine current limits. Correct expected denials/nonzero results are not bugs to repair to zero.
+
+5. Obtain a fresh authorized independent post-repair readback/review with current evidence. A repair author's self-review is insufficient. Use an available independent host/fresh context route; do not recursively create tasks. If unavailable, mark acceptance blocked and propose the exact missing review route.
+
+6. Record independent current pre-cutover acceptance of the delivered candidate, including renewed post-repair evidence. Until genuine separately scoped prior-governance cutover authorization is present, stop here with ordinary activation still pending. Neither this plan nor acceptance establishes cutover permission.
+
+7. With that actual authorization and verified current safety prerequisites, perform the singular ordinary-authority transition through the real supported route and its specifically approved bounded post-cutover smoke proof. Reconcile unknown/partial writes before any retry. Interruption leaves ordinary dispatch blocked until authentic scoped recovery; no invented rollback grant or competing ordinary authority.
+
+8. Obtain fresh independent post-transition acceptance with current inputs, records and actual smoke evidence; the transition author's self-review cannot pass this boundary. If the route is unavailable, report acceptance pending/blocked and the actual resulting authority state. Publish one final pair report and update the manifest/matrix with real evidence locators. Source is not runtime, bootstrap is not ordinary cutover, and administrative closure is not validation. No automatic successor, merge or deploy.
+
+The primary scope audited by this verifier is included in full below; its fixed acceptance matrix is unchanged.
+
+## Complete primary outcome scope
+
+1. Reconcile the complete adopted Core version against current canonical/project instructions, source closure, actual implementation/wiring, accepted earlier matrices and current environment. Invalidate only affected evidence and renew it through real applicable authority; full-v4 exclusions remain visible.
+
+2. Resolve remaining retained-scope omissions under approved overall installation scope. Preserve coverage, raw failures, original accounting and material amendment routes. Repaired inputs require renewed checks and fresh independent acceptance; do not fix unrelated app bugs.
+
+3. Exercise every required retained local checked and genuine independent caller under its actual authority and verified finite containment. Use real local IDs/approved plans/current selected-tier reports for checked callers. Each enabled control/caller requires two consecutive real authorized runs within approved repetitions.
+
+4. Verify current actual final-writer race, isolated restore/non-reuse, safe active/uncertain-run handling, durable telemetry and no excluded reclaim/remote dependency. Controlled denial fixtures do not replace these live proofs or authorize an all-tier sweep.
+
+5. Prepare the exact singular ordinary-route transition under prior governance: version/scope, intended old/new authority, eligibility, quiescence, conflict fencing, migration, admission checks, evidence and fail-closed interruption/recovery. Do not silently turn bootstrap success or policy adoption into cutover consent.
+
+6. Deliver the complete pre-cutover candidate, evidence and exact proposed transition to CORE6-06-V. Stop without changing ordinary authority. C19's actual transition/post-cutover proof remains pending by design; this primary's acceptance means complete candidate delivery, not an already enabled installation. The verifier must establish independent pre-cutover acceptance and genuine separately scoped cutover permission before any transition. Never leave two ordinary authorities, auto-merge, use project code to invoke platform completion, or reset prior history.
+
+## Fixed acceptance matrix
+
+| Criterion | Fixed expected outcome | Required proof / negative boundary |
+|---|---|---|
+| Complete Core coverage | Every retained C01-C20 requirement has current applicable independent evidence | Original/resolved matrix, actual current sources/host boundaries and renewed affected reports; installer summaries alone insufficient |
+| Real caller readiness | Required checked and independent callers each have real bounded two-run evidence under their own authority | Actual IDs/decision/caller/run/native report references; fixtures and external unknowns never called accepted |
+| Live non-reuse/writer safety | Actual current restore and installed final-writer proof remain applicable; uncertain owned work excluded | Actual drill/race/lifecycle records bound to current installed inputs, not old PASS labels |
+| Singular authorized cutover | Exactly one ordinary authority after real prior-governance consent and accepted preconditions | Authentic scoped transition reference, actual fenced old/new state and checked post-cutover results; partial/unknown writes remain blocked |
+| Final truthful assessment | Verified Core only when all applicable retained outcomes accepted; full v4 not claimed | Independent final report with fixed expected/raw outcomes, exclusions, cooperative limitations and unresolved owner/actions; platform lifecycle separate |
+
+For every row retain fixed expected/allowed outcome, actual observed result, source/implementation/environment binding, raw evidence reference, status and responsible next action. Shared evidence may serve multiple mapped criteria. Correct negative fixtures satisfy only their declared case; missing required live proof remains BLOCKED/NOT_RUN.
+
+## Deliverables and report
+
+Use the single installation manifest/evidence index and C01-C20 matrix at the later authorized project destination docs/validation/failure-gate-core6/. Primary handoff fields include actual delivered snapshot, changed paths, source/authority/limit bindings and unresolved gates; no duplicated installer diary is required. This pair's final report destination is docs/validation/failure-gate-core6/pair-06-acceptance.md (proposed, not installed). Retain actual code/schema/native reports/raw records where host policy requires; sanitize secrets.
+
+## Blocked/resume route
+
+The integration and prior-governance owners supply actual real caller/transition routes and scoped cutover permission. Required missing caller, writer, restore, containment or adoption proof blocks readiness. Preserve partial state and exact reconciliation action; no automatic recovery, repeat cutover, policy self-approval or fictitious full-v4 compliance. Continue independently permitted nonconflicting work. At a real boundary prepare the smallest concrete proposal: current source/plan bindings, actual authority owner/route, missing capability/input, permitted command graph or NONE, effective finite limits/remaining consumption or UNESTABLISHED, safety/admission, exact acceptance proof and exclusions. A proposal authorizes no task, launch, renewal, recovery, cutover or publication.
+
+## Task identity
+
+Planning label: CORE6-06-V. Actual platform ref/namespace/dependency/key/finalized digest: UNASSIGNED. Actual local Gate task or approved operation identity: NONE allocated by this proposal. Local task allocation may occur only through a genuinely authorized applicable allocator route; bootstrap/planning use their actual distinct operation identity and cannot invent an active local task.
+
+## Pre-existing failures to ignore
+
+None authorized. Initial Core has no ignore catalog or exception acceptance. Preserve actual historical failures and owned repairs. A passing retry proves neither provenance nor permission to ignore a failure; unresolved retained failures block validated completion.
+
+## Task-local environment observations
+
+Project source was inspected at 3473b2c76f0f450fbbc9a0b73efef80704507e45. No store, runtime, caller or budget state was probed by this proposal. Historical STAGED and the blocked Piece 01 source assessment are observations, not current execution authority. Reconfirm present state through permitted evidence before action.
+
+## Validation
+
+Actual executable validation is pending this task's separate approval and verified prerequisites. Resolve the exact registered tier or bounded bootstrap/recovery capability, actual command/selectors/transitive graph, authentic bound decision, independently approved effective finite values and remaining allowance before dispatch. Use the accepted safe carrier; no invented default timeout or generic shell authority. Missing authority, containment, logging, actual proof or independent acceptance blocks the affected readiness claim.
+
+All named tests are prospective authoring targets, not tests asserted to exist or pass. Fit them into the actual authorized retained coverage without tier escalation. Record raw failures/signals/expected injected outcomes and real host evidence separately from fixtures. Source/version/repair changes renew only affected applicable proof, without erasing history. No checks ran while writing this payload.
+
+## Regression Guard
+
+**Covers:** Complete Core coverage; Real caller readiness; Live non-reuse/writer safety; Singular authorized cutover; Final truthful assessment; scoped changes must not lose their fixed expected outcomes, current evidence or authority/lifecycle boundaries.
+**Test location:** scripts/test/failure-gate-core6-cutover.test.mjs — proposed host-boundary regression source, authored within this pair's approved scope; actual paths/runner mapping resolved against delivered host wiring before use.
+**What it checks:** Every retained C01-C20 requirement has current applicable independent evidence; Required checked and independent callers each have real bounded two-run evidence under their own authority; Actual current restore and installed final-writer proof remain applicable; uncertain owned work excluded; Exactly one ordinary authority after real prior-governance consent and accepted preconditions; Verified Core only when all applicable retained outcomes accepted; full v4 not claimed. Assert the negative cases at the actual owning boundary, not only counts/digests or installer labels. Source-only stages author concrete cases but execute nothing; actual bootstrap, writer-race, restore and caller proofs remain at their declared later gates.
+
+## Relevant files
+
+- .agents/skills/failure-gate-v4/SKILL.md and applicable canonical reference closure.
+- .agents/skills/paired-task-orchestration/SKILL.md and complete applicable references.
+- .agents/skills/skill-application-router/ canonical full-plan/binding/recovery/delivery rules.
+- .agents/skills/regression-guard/SKILL.md and current replit.md.
+- Existing failure-gate discovery/source-review history and actual scripts/failure_gate/ tooling discovered in the selected project.
+- Adopted Core profile, current manifest/matrix, actual prior pair evidence, proposed guard scripts/test/failure-gate-core6-cutover.test.mjs, and actual delivered source/test paths resolved before execution.

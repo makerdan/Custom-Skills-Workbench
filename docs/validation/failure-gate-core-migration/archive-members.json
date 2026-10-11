@@ -1,0 +1,2322 @@
+{
+  "schema": 1,
+  "commit": "43410e1c9ca715b7304f95b08df1590d22c2f256",
+  "members": [
+    {
+      "path": ".agents/memory/MEMORY.md",
+      "bytes": 1709,
+      "sha256": "5692a8ae7874b618bbcef0cd86c3c89eb1f7fbb938a3ebe1ca965d3c679a1725",
+      "gitBlob": "bda25bc84d14a6a59ff362be488e2fd00cdbd171"
+    },
+    {
+      "path": ".agents/memory/failure-gate-evidence-precedence.md",
+      "bytes": 1883,
+      "sha256": "105921e52a54c18f25e02628f735446a7372d6450fcb3841fbaec0106f0a3bb3",
+      "gitBlob": "7b0fecc33fe97c59bc460f44fff9869560f6cdff"
+    },
+    {
+      "path": ".agents/skills/ci-validation-parity/SKILL.md",
+      "bytes": 12044,
+      "sha256": "0032fdb9a316a2912d0bc6b6a2d6d8a1fc4147df2df27a82878be0bb35dacecd",
+      "gitBlob": "75e2cc18dd93fcabf6aee63ee647955a22ea3a47"
+    },
+    {
+      "path": ".agents/skills/failure-gate-v4/README.md",
+      "bytes": 22948,
+      "sha256": "840121477f13cb44746f1853e9e62b6b5bf151982c1ffd5a81b5abde52e81608",
+      "gitBlob": "f3e10eef53d431216ff48233b3f9fc998fbcede3"
+    },
+    {
+      "path": ".agents/skills/failure-gate-v4/RELEASE-NOTES.md",
+      "bytes": 3835,
+      "sha256": "19c56e2f391989673e0aac05ac137d8a48141f7898464f3e3e88158c206fabbb",
+      "gitBlob": "ec9a1ecf335a335f6a89cb065aa77bae7677bbcf"
+    },
+    {
+      "path": ".agents/skills/failure-gate-v4/SKILL.md",
+      "bytes": 33591,
+      "sha256": "01cb480f8a68437d4006b52bb5a8d93c50e645993cc7a830e3ba7343f9e41d7e",
+      "gitBlob": "f67968e3be182c399b473080ad8b5b4f9f2e2eba"
+    },
+    {
+      "path": ".agents/skills/failure-gate-v4/SOURCE-MANIFEST.json",
+      "bytes": 12257,
+      "sha256": "3859660438d2bda784b8ff6fdb13ebac36fc26a98d659e450af62895f855f1d1",
+      "gitBlob": "ea685951b9d53daa71a83accb4b51e6ea4914986"
+    },
+    {
+      "path": ".agents/skills/failure-gate-v4/SOURCE-VERIFICATION.json",
+      "bytes": 5442,
+      "sha256": "3f9c80c6fcd006055890a522deaedccf957af7794041a53f86273c2b4678fc66",
+      "gitBlob": "b6907f662a15ff1d45353a352b3a5976abeee6fa"
+    },
+    {
+      "path": ".agents/skills/failure-gate-v4/reference/acceptance.md",
+      "bytes": 50531,
+      "sha256": "a1a225cc650d711b9b359151cd608016a5aa334d1daac80a359a7611b532b91b",
+      "gitBlob": "1a3eec6f811a6e62a7c5e8768a630e75d0a88e2e"
+    },
+    {
+      "path": ".agents/skills/failure-gate-v4/reference/adapters/posix-writer-lock/README.md",
+      "bytes": 7987,
+      "sha256": "3d635b1ae2307beb79e2369a616ac7b2a9d28bedec6daf80655fd1d4aa9a39d2",
+      "gitBlob": "9192de172eaae7e68b9e065546c5dfcef8a21300"
+    },
+    {
+      "path": ".agents/skills/failure-gate-v4/reference/adapters/posix-writer-lock/tests/test_writer_lock.py",
+      "bytes": 6398,
+      "sha256": "777035d2a9ceae4c976734125869686b9d713f0dec008dba18692e119a8eedb8",
+      "gitBlob": "0e93efca6611a16a7adf3f125f611f13b9fb0dd0"
+    },
+    {
+      "path": ".agents/skills/failure-gate-v4/reference/adapters/posix-writer-lock/writer_lock.py",
+      "bytes": 6101,
+      "sha256": "791a20ee9909127f2d03b577a6573cc382317cf8a58a898f146a89db5befe503",
+      "gitBlob": "b9cee56af314a118134ff6d40a86ab30f54e4cb8"
+    },
+    {
+      "path": ".agents/skills/failure-gate-v4/reference/authorized-continuation.md",
+      "bytes": 8365,
+      "sha256": "a937781de51c00071ce94fdd92c804476c0841c05ecdb5657d588fe2398a0e4b",
+      "gitBlob": "ff3a8c54fbbb2df504e5f6be868028639c7b60d6"
+    },
+    {
+      "path": ".agents/skills/failure-gate-v4/reference/evidence-and-recovery.md",
+      "bytes": 14678,
+      "sha256": "91a06ce5ed37eb161c45c440f26cdf42256ddf2265e64f17c47e7ccc03c49075",
+      "gitBlob": "6f176ec9515135b90cbe4a2a01529077ba930073"
+    },
+    {
+      "path": ".agents/skills/failure-gate-v4/reference/execution-monitoring.md",
+      "bytes": 17740,
+      "sha256": "9759842ae03a7f5cb5206a0e3f583c99a6cb7dcd4ff5e44570c6188c47d2f563",
+      "gitBlob": "b15df67eca594d824c450afed45586da4b250b59"
+    },
+    {
+      "path": ".agents/skills/failure-gate-v4/reference/implementation-autonomy-examples.md",
+      "bytes": 2698,
+      "sha256": "0988107994ac055910a5707f878bd4ddabe5761d75501209bef4ec5c28755865",
+      "gitBlob": "576cdc94daa0cc658294cadf4acd9d0307c63237"
+    },
+    {
+      "path": ".agents/skills/failure-gate-v4/reference/implementation-autonomy.md",
+      "bytes": 3325,
+      "sha256": "bec680505840b5dfa9a80cae1fd8c5e22985cb041a981fc5f70b66bdabf162e3",
+      "gitBlob": "65fb7cd91184105992145219cbae72afd52d4734"
+    },
+    {
+      "path": ".agents/skills/failure-gate-v4/reference/implementation.md",
+      "bytes": 57677,
+      "sha256": "b9d139c767d2dd474f4abae311cde111e29087fec8090007d5d8cb6f5a06b43d",
+      "gitBlob": "df5eb3fedd567b02ea2b803a9045c223a5abd909"
+    },
+    {
+      "path": ".agents/skills/failure-gate-v4/reference/owner-directed-closure.md",
+      "bytes": 9031,
+      "sha256": "9dff9d6e28e10b70224755d63a0f1aeb44be9f789c47a5700bab86dc46d3b4e4",
+      "gitBlob": "692c8af4df759ad1f344a7cf635d7871f534116e"
+    },
+    {
+      "path": ".agents/skills/failure-gate-v4/reference/runtime-reclaim.md",
+      "bytes": 23857,
+      "sha256": "bceea11fe66e7d4ef0433ee8306f87f3ec5cdc1520215fdf59393afcbbedb51f",
+      "gitBlob": "786344ac659d857798fe8624416222917285bb57"
+    },
+    {
+      "path": ".agents/skills/failure-gate-v4/reference/staging-and-lifecycle.md",
+      "bytes": 12335,
+      "sha256": "a9ab52d787e44c7aa4e199c8662882521d8ccf0ef8a6de0706c7853b5fa69800",
+      "gitBlob": "d37befd7dc1138d84678b5355e98eb5ea435d07e"
+    },
+    {
+      "path": ".agents/skills/failure-gate-v4/reference/task-plan-template.md",
+      "bytes": 1356,
+      "sha256": "655df610db8ae2763bbab46449473168a8df1fe8dad41ee00308230036226842",
+      "gitBlob": "26b1335ea30500ad93863d8595f7adc17f7304d2"
+    },
+    {
+      "path": ".agents/skills/failure-gate-v4/reference/validation-budgets.md",
+      "bytes": 21279,
+      "sha256": "62c19d7ef9cbedf9505ba45b3d45460fa909126db30a83fbeb43fa2ae7a09866",
+      "gitBlob": "0fd410b1f431c81d9a9e71f5be1e130b3695acef"
+    },
+    {
+      "path": ".agents/skills/failure-gate-v4/scripts/run-authoring-tests.py",
+      "bytes": 2636,
+      "sha256": "41a46efbba39b87ca72d1ba69af617aed223430de508479be3a709ebd50040d7",
+      "gitBlob": "08c5f2eae1da5a51059fab7612093fd929ab9a1e"
+    },
+    {
+      "path": ".agents/skills/failure-gate-v4/tests/authoring_supervision.py",
+      "bytes": 11418,
+      "sha256": "c759dee01e36b2ea0acee65d80b7e2a0d2b0977725f52d09dc6ccf2d672a7698",
+      "gitBlob": "7230e4340dd7631c26accae6d252480adddeb1fd"
+    },
+    {
+      "path": ".agents/skills/failure-gate-v4/tests/test_activation_policy_guidance.py",
+      "bytes": 4531,
+      "sha256": "de8f609fe222255d68c471c86d3735d983fabc4ca54583f9aadd7858f72a6e44",
+      "gitBlob": "95203fa18cbc216a2f68a287dbf55a5a85f72afa"
+    },
+    {
+      "path": ".agents/skills/failure-gate-v4/tests/test_audit_regressions.py",
+      "bytes": 9759,
+      "sha256": "f27ec34c92cbac232df86d31dc909784e8c2ed27bacc91a733df050a9fec0df9",
+      "gitBlob": "7cbadae84414bfde97f110447f9f8ff5d6437551"
+    },
+    {
+      "path": ".agents/skills/failure-gate-v4/tests/test_authorized_continuation.py",
+      "bytes": 6692,
+      "sha256": "b527434f87f37a36f1fcbea9f0946ac8f5c1d6a1ddab3b3b0712d6b21dfb24d0",
+      "gitBlob": "14555ae62c95419b7848c9e195617119daf23499"
+    },
+    {
+      "path": ".agents/skills/failure-gate-v4/tests/test_implementation_autonomy_guidance.py",
+      "bytes": 4128,
+      "sha256": "b3bd85cb778552cc26c0dfa3e6ab175b641adb036b251d41bcec7363c6d26d7f",
+      "gitBlob": "ef2a10d403611e6207d11f93e257327abba7c6fe"
+    },
+    {
+      "path": ".agents/skills/failure-gate-v4/tests/test_runtime_reclaim_contract.py",
+      "bytes": 30166,
+      "sha256": "4c4d5d589b662642e8eef20347af34514a0cb6fb657b0eb81e61fcd7626b2bbd",
+      "gitBlob": "f20ef45bb8175493adac06edfb8ce04608b300bd"
+    },
+    {
+      "path": ".agents/skills/failure-gate-v4/tests/test_staging_lifecycle.py",
+      "bytes": 24668,
+      "sha256": "ac1e3a013980d051e99ee182b5ae2200497af19d415d76c64961365742020381",
+      "gitBlob": "5b842f6cd031841fdc876296f493a9fb2cc15548"
+    },
+    {
+      "path": ".agents/skills/failure-gate-v4/tests/test_validation_budgets.py",
+      "bytes": 28973,
+      "sha256": "75823a4f3b274a58b7312b77409c722df5a89136be71f98fc026b36f068c26e2",
+      "gitBlob": "819dbe0350037980be135c2ca486ce641a5944f0"
+    },
+    {
+      "path": ".agents/skills/install-github-actions/SKILL.md",
+      "bytes": 23420,
+      "sha256": "d34cd47ccb669f562a110285c2f34a0edb576c956ff8b262e25a59d37da3ccf5",
+      "gitBlob": "49788afb5330ca0b69117ce1fe5baeb82e9a7560"
+    },
+    {
+      "path": ".agents/skills/paired-task-orchestration/SKILL.md",
+      "bytes": 21651,
+      "sha256": "4969e8a40b2db21c1e2309e55158b682b81f4269fdae62b6d23e1cb86bb8cd0f",
+      "gitBlob": "7740452c576d589812c6db4c8c8fa0ec316bab37"
+    },
+    {
+      "path": ".agents/skills/port-authority/SKILL.md",
+      "bytes": 30396,
+      "sha256": "33d6cd82ee6a66486d6b8e87507c1aebe2877ae84a1da27fed8cba39aec78e0e",
+      "gitBlob": "979d7858f7199c7f5a104be418cd73b5a5cbbbb0"
+    },
+    {
+      "path": ".agents/skills/port-authority/reference/runtime-contract.md",
+      "bytes": 49343,
+      "sha256": "8508f871bc90fa456850aa10df6b6ab9698ba83b1f43b6613b51b6be6909f85d",
+      "gitBlob": "20018c4755f7b524419a657490ae461e8288ace2"
+    },
+    {
+      "path": ".agents/skills/port-authority/scripts/free-ports.mjs",
+      "bytes": 14686,
+      "sha256": "d31d5817fe4635e7e586631be91846cc26ba6683337399d2b969b1fd223cda4f",
+      "gitBlob": "1801457d70e6d699a65a85f2344b3c36d9d4fad1"
+    },
+    {
+      "path": ".agents/skills/port-authority/scripts/host-capabilities.mjs",
+      "bytes": 1446,
+      "sha256": "cde66e139ecbb541f168edf34adbf6583369fd14e6c0590b9f67716fc0514061",
+      "gitBlob": "bb59fcca5f00af71b5a9a7d7238d951433e19ddb"
+    },
+    {
+      "path": ".agents/skills/port-authority/tests/hardening.test.mjs",
+      "bytes": 75691,
+      "sha256": "80c2f81388c217fa03af8ed3fc05185b0fd1128ab9d2261657d07babaf093486",
+      "gitBlob": "edc32539fab167d4a364ed555e67810543d92a97"
+    },
+    {
+      "path": ".agents/skills/regression-guard/SKILL.md",
+      "bytes": 20467,
+      "sha256": "99b8edc59eeac835656b1098402d18b53525163fd763e18f832c6ebda2f91285",
+      "gitBlob": "9c2a9999f6f9e14aade969203556691bb63998f3"
+    },
+    {
+      "path": ".agents/skills/skill-application-router/SKILL.md",
+      "bytes": 23381,
+      "sha256": "49e3db86b0f5b8c7efba871d7404c40336cb3caf544427a429065b1088f6586f",
+      "gitBlob": "da37d6436362384b13633af991adc9c618feb8b1"
+    },
+    {
+      "path": ".agents/skills/skill-application-router/references/custom-skill-command-manifest.json",
+      "bytes": 2164,
+      "sha256": "4b143695c17095a9321e024b540ebb0459088cb6851507e83a9322ae72d3644c",
+      "gitBlob": "73f44bc5d41d6151659c4af1e29bfb094b924074"
+    },
+    {
+      "path": ".agents/skills/skill-application-router/references/custom-skill-commands.md",
+      "bytes": 23452,
+      "sha256": "b65b8d5ff288b289fc7ab0ca2d11cc9bd45ae7a0cc6d22045d73016208260bd2",
+      "gitBlob": "b6409ee85ce90cd74039a993bb6e20d3e937e9de"
+    },
+    {
+      "path": ".agents/skills/skill-application-router/references/installation-verification-plan.md",
+      "bytes": 23323,
+      "sha256": "99bc98079967ed47f8f524c187b9823fc99dddca55d4b61a9220dcbb5b3f8cb9",
+      "gitBlob": "818ed8fbd3aa65055d4a8667573b3897ac71959c"
+    },
+    {
+      "path": ".agents/skills/skill-install-confirmation/SKILL.md",
+      "bytes": 15816,
+      "sha256": "a613efe2bea3476b8770b665dd9f0b0b440a320f5aae627a79a815ea6cf6b82a",
+      "gitBlob": "924824620cc9c0a54d9eebc1768026c8966e42e7"
+    },
+    {
+      "path": ".gitignore",
+      "bytes": 1184,
+      "sha256": "30752444a0b9e8937cef9c25a945414bd607fe257a654acf7be3c486622fa43f",
+      "gitBlob": "a45b85126b711da1e360369839116edc41f81cd3"
+    },
+    {
+      "path": "artifacts/api-server/package.json",
+      "bytes": 1303,
+      "sha256": "10d3435e9baa3063c001eb0c99bb892d5f7f4703bdf983b84b1b5a3e5b2cb1dc",
+      "gitBlob": "61c04d58f4b580e106d839634863cedb67412f99"
+    },
+    {
+      "path": "artifacts/mockup-sandbox/generateMockupComponents.mjs",
+      "bytes": 3454,
+      "sha256": "a509408a6757064516650955c3fddc75b0bdd4c83d7a7e7297d9e9430dbd0954",
+      "gitBlob": "381ce3145650a4edef621d6083f378862ca001d9"
+    },
+    {
+      "path": "artifacts/mockup-sandbox/mockupPreviewPlugin.ts",
+      "bytes": 4704,
+      "sha256": "a46ba54eddf5238ca7be361625d655eb2744e0d34521456567a02eb65261b462",
+      "gitBlob": "1659132cf5b789f619aa28a42be5a1594cbe72db"
+    },
+    {
+      "path": "artifacts/mockup-sandbox/package.json",
+      "bytes": 2626,
+      "sha256": "6d7a4e524d6459da8287ea95386be8112814a015a0b58ed34a232e72963180b5",
+      "gitBlob": "2807ce52b2682cc8e7290fb60c13b4a022421fae"
+    },
+    {
+      "path": "artifacts/skills-workbench/package.json",
+      "bytes": 3276,
+      "sha256": "0627bf53216ce8f113175d6c7371d14a85d43e85fa1c86744cebcc4766c3db84",
+      "gitBlob": "155c9f0b4bc13d83eb64eb349d51e99bcd63ca76"
+    },
+    {
+      "path": "attached_assets/Pasted--Ordered-implementation-plan-1-Inventory-the-existing-c_1791255984797.txt",
+      "bytes": 9722,
+      "sha256": "e084f4a081298f80ef4a20c347c8cd544d833613298e66330d9b246d16f69a3f",
+      "gitBlob": "56e66b3b3b05d987cb8e8d4118e81145fd89ed46"
+    },
+    {
+      "path": "attached_assets/Pasted--REGRESSION-GUARD-Classification-not-applicable-Guard-s_1791407249689.txt",
+      "bytes": 39951,
+      "sha256": "827f83be1c45008872bb1f2c52b940e977b7217b38f755cad8bd985c2091d152",
+      "gitBlob": "8cb801f472b173e9c4e9d1585a580425dfcf7c70"
+    },
+    {
+      "path": "attached_assets/Pasted-Creation-time-dependency-amendment-replacement-definiti_1791407128181.txt",
+      "bytes": 17365,
+      "sha256": "03332b2baf8f7019249e457503a0c048124c573c0599fe57b8a0f4931cd48351",
+      "gitBlob": "2cd660a1e17f7b000c4392b95a7893e743ea6db4"
+    },
+    {
+      "path": "attached_assets/Pasted-Keep-Task-96-FG-02-I-blocked-and-perform-no-implementat_1791344645092.txt",
+      "bytes": 2628,
+      "sha256": "4034469553cf19b36aee175a928dbd34aae48ac8f9ef75f723b4ebf3dcea1285",
+      "gitBlob": "ba80e828a90c302fd80059565ef07be9147da582"
+    },
+    {
+      "path": "attached_assets/Pasted-Perform-read-only-discovery-only-to-locate-the-project-_1791344110610.txt",
+      "bytes": 2725,
+      "sha256": "b8eb23ae7b2c3f2b4302c1fef8eae2019698b718102ec72eb3be73070e6989a6",
+      "gitBlob": "95189830e0f87e74bd93fd6ab0f7929b15c2141a"
+    },
+    {
+      "path": "attached_assets/Pasted-Piece-01-Project-binding-contract-extraction-and-instal_1791259061084.txt",
+      "bytes": 2863,
+      "sha256": "2e34492c0eaae24ccef3730dd0eb9bd567355bddf8b74b09e39fe507b5806ad7",
+      "gitBlob": "ea3636cbb7248924b15de8db6afad08f4340033d"
+    },
+    {
+      "path": "attached_assets/Pasted-Use-the-attached-Failure-Gate-v4-piecemeal-implementati_1791259808268.txt",
+      "bytes": 2987,
+      "sha256": "cc1a9125cbab5ca683f4bb4c4352a36c229d2e09e245efe7d157e754cb6875c6",
+      "gitBlob": "3fa7d06fcbf66fa2593c7580c7d5fc1827512f1f"
+    },
+    {
+      "path": "attached_assets/Pasted-Yes-provided-as-a-project-local-read-only-inspection-ro_1791408139830.txt",
+      "bytes": 7154,
+      "sha256": "ddb912d1ff493818ba822faf8e73b8295f12da61b06fea5c8bfdb2eb26e060a8",
+      "gitBlob": "149ee6f176be7709374019d2ef0bc2aa09f8fd96"
+    },
+    {
+      "path": "attached_assets/Pasted-Yes-provided-as-a-project-local-read-only-inspection-ro_1791408216067.txt",
+      "bytes": 7154,
+      "sha256": "ddb912d1ff493818ba822faf8e73b8295f12da61b06fea5c8bfdb2eb26e060a8",
+      "gitBlob": "149ee6f176be7709374019d2ef0bc2aa09f8fd96"
+    },
+    {
+      "path": "attached_assets/failure-gate-v4-piecemeal-task-series_1791259976201.txt",
+      "bytes": 59658,
+      "sha256": "7bd8aadd6007ed7c01f118d6cbb83d70ea52d79cecfc6eaafc2234ee869eb026",
+      "gitBlob": "eafbdf5bb46fec305b399b027b5951093539bc1e"
+    },
+    {
+      "path": "attached_assets/revision-with-temporary-plan-drafts_1791689929772.patch",
+      "bytes": 36343,
+      "sha256": "31c00159167232491f6d89c9ce2d534bf7318daba4313e4ba9cd6559d426985c",
+      "gitBlob": "190c0e76912b72c9051de4c71bceb12d282d8b51"
+    },
+    {
+      "path": "attached_assets/revision-with-temporary-plan-drafts_1791692853511.patch",
+      "bytes": 18737,
+      "sha256": "1234fde99e9b258b74428d78b9b9043ad23343653a93d9699062832c79c67b3c",
+      "gitBlob": "5492189fdcdaeef274a6b03dbc3c1f58f7952458"
+    },
+    {
+      "path": "attached_assets/revision-with-temporary-plan-drafts_1791699214253.patch",
+      "bytes": 18737,
+      "sha256": "1234fde99e9b258b74428d78b9b9043ad23343653a93d9699062832c79c67b3c",
+      "gitBlob": "5492189fdcdaeef274a6b03dbc3c1f58f7952458"
+    },
+    {
+      "path": "attached_assets/revision_1791664086258.patch",
+      "bytes": 20798,
+      "sha256": "37d44582e1ffeadf8899a2f0714189645e58eae60a918acb8eefdb3021600e3f",
+      "gitBlob": "ef4f6c3b49720b10b1287951197af49c6e6637eb"
+    },
+    {
+      "path": "docs/paired-orchestration-patch-conflicts.md",
+      "bytes": 9212,
+      "sha256": "eb642f6f5a5694555f31d729539bff369ca5cafcd4bedc908501d284c5b2b5c1",
+      "gitBlob": "d3c416101329b52d9cc2c05bbd8401d64800f298"
+    },
+    {
+      "path": "docs/paired-orchestration-patch-plan.md",
+      "bytes": 4842,
+      "sha256": "bf152c9a6cec82842e4c2054e345fc0821dc7c170bbfaad0a1546852d98b35fd",
+      "gitBlob": "8328d9de371dd36315196b84701c1b8788338d82"
+    },
+    {
+      "path": "docs/validation/app-support-runtime-safety-apply-handoff.md",
+      "bytes": 15873,
+      "sha256": "caa710359b760f2907d0769283313b35c2832c71953e7c412cf9dd03983aa8ed",
+      "gitBlob": "3b9ca9ee08cffbe484b027cd00642d7b27258850"
+    },
+    {
+      "path": "docs/validation/development-process-cleanup-handoff.md",
+      "bytes": 13301,
+      "sha256": "2ae2526bd76cbc1e6170a15f5a9418911156559f360c479e520896d239141e63",
+      "gitBlob": "3f8b83cdd0aee8f26d5c9ee8831b8d0759519e4f"
+    },
+    {
+      "path": "docs/validation/failure-gate-bootstrap-approval.json",
+      "bytes": 7962,
+      "sha256": "31f7c78a9611b709d4ae2fbcea4d873b639183df5fa8e07e429eec916ba7adcf",
+      "gitBlob": "d146345c83f938924d03e4fab69528636dfbc203"
+    },
+    {
+      "path": "docs/validation/failure-gate-bootstrap-handoff.md",
+      "bytes": 9059,
+      "sha256": "bb99450fb770c63ca1c0bc38ae5872601332c2a31525195e7daae7a00b39feb4",
+      "gitBlob": "b0ea7bf4efcbb28d42669d992535e6eef2a0e72e"
+    },
+    {
+      "path": "docs/validation/failure-gate-bootstrap-plan.json",
+      "bytes": 981,
+      "sha256": "2d80af0404f2117fe8ca34111c41d73924cdf503cc6f35279529fd7a4399313c",
+      "gitBlob": "e91f8be94954882a2982aa2682f273cd0c9aca3a"
+    },
+    {
+      "path": "docs/validation/failure-gate-bootstrap-report.md",
+      "bytes": 4956,
+      "sha256": "ebeff2c1f4dedfd3dc77ceb7cb19a791c986aa0721a151943eee95b939d2d143",
+      "gitBlob": "a24d88b81d92dc32c55dc22a9cef1197efe864d3"
+    },
+    {
+      "path": "docs/validation/failure-gate-bootstrap-review.json",
+      "bytes": 7452,
+      "sha256": "a07d5f86a6b3a20fb57f003c6efd5f6b975bd2ffa700c215a578ab9d0953ea18",
+      "gitBlob": "3c75a3e7e96dce43fa01b7e4693790379e70b9ff"
+    },
+    {
+      "path": "docs/validation/failure-gate-capabilities.json",
+      "bytes": 29751,
+      "sha256": "8897219580b372b934592e18f022471d5fa78ede58603d25af4b8144aa7616a7",
+      "gitBlob": "d6e70c051e9e2a19fca99263ee5d5a79daec815e"
+    },
+    {
+      "path": "docs/validation/failure-gate-completion-observation-approval.json",
+      "bytes": 866,
+      "sha256": "b0a59cdd2c8e0927c46d5fa828bfe852af50699fac54805a0d259da03401b656",
+      "gitBlob": "f1fae3da78d145081a9c155eef804244e18feb1d"
+    },
+    {
+      "path": "docs/validation/failure-gate-completion-observation-proposal.md",
+      "bytes": 5286,
+      "sha256": "677d77dbea2c03a5de66f7cb3d35f366cc84dba79170bca79f9db138f3931809",
+      "gitBlob": "5253c6442f4520be50997dcfbd56e1f5c88223bb"
+    },
+    {
+      "path": "docs/validation/failure-gate-control-pipe-approval.json",
+      "bytes": 709,
+      "sha256": "0115df5c8a17ec390483613d29c9c7e84c44ca9503eb61496ebeeac58a9c4a13",
+      "gitBlob": "7b1c2b9b163962fad000521a66c69113878ffb4c"
+    },
+    {
+      "path": "docs/validation/failure-gate-control-pipe-correction-proposal.md",
+      "bytes": 6164,
+      "sha256": "7e54c66d2a21059978e0fe11ca4ba5399f96997b1174a03bb2ae932b81c239cb",
+      "gitBlob": "51a1a53db24c869699a1a62543f06438053d698c"
+    },
+    {
+      "path": "docs/validation/failure-gate-evidence-index.md",
+      "bytes": 20714,
+      "sha256": "33d420190f6fd002f692572de3cc2ca5c5deb71b9aa975fce8aaa62b2b26215e",
+      "gitBlob": "5bcf16003600db36f230aaec4a1a73c76095d1a0"
+    },
+    {
+      "path": "docs/validation/failure-gate-fg-01-discovery.md",
+      "bytes": 13407,
+      "sha256": "d28f80e8f29dbfc4c95f709c1c4bd3b7d9a9e26d94de9346ff22f01b93a13ad6",
+      "gitBlob": "35e2378b6ba5e91a860a48462a1c97c830778528"
+    },
+    {
+      "path": "docs/validation/failure-gate-fg-01-installation-proposal.md",
+      "bytes": 17547,
+      "sha256": "b65eff0981d86a1bde892aa7ccdebcf13a404d62dd5aff9b4e22f1c910f0427a",
+      "gitBlob": "bf69735c85681e96c9d6630ddc31ec314da437f8"
+    },
+    {
+      "path": "docs/validation/failure-gate-fg-01-installer-handoff.md",
+      "bytes": 13090,
+      "sha256": "7ac9729c5670e320fe3121f7b8d329358c73f7cdd988a2de186d679906f19304",
+      "gitBlob": "3aadc3e2a181680a4d728db251d21cba15b80fc5"
+    },
+    {
+      "path": "docs/validation/failure-gate-fg-01-obligation-ledger.md",
+      "bytes": 46650,
+      "sha256": "9f4801eaba872423abb9cd565e3de59c30950d514f1589a8643c037847e0ce77",
+      "gitBlob": "ef9cb402a269e7cfc104f905733edb28e463d710"
+    },
+    {
+      "path": "docs/validation/failure-gate-fg-01-policy-caller-inventory.md",
+      "bytes": 34104,
+      "sha256": "efc8bf921bcfece3ef82ddb47726b9d44203d6948927e6af7b74409fb8710350",
+      "gitBlob": "e3f96bc0757afc7344cd088fbc507d08352d9adc"
+    },
+    {
+      "path": "docs/validation/failure-gate-fg-01-source-manifest.md",
+      "bytes": 25530,
+      "sha256": "40034926aa094bef673a67623146783d52f682b63a54b7ef58312a5d875c885b",
+      "gitBlob": "ba0b504f2b4de05892cc91b5cc3d06222a7cc64a"
+    },
+    {
+      "path": "docs/validation/failure-gate-fg-01-verifier-report.md",
+      "bytes": 76141,
+      "sha256": "6be495b2168d499633bdfb6dbac019762e93e80aa7ceb71c3a0746643589ec30",
+      "gitBlob": "820fdaf2a188703c09514883cc3b907fd12a7996"
+    },
+    {
+      "path": "docs/validation/failure-gate-fg-02-bootstrap-admission-proposal.md",
+      "bytes": 23985,
+      "sha256": "7a518dfe3d1fbee07df004405abc74a5be136564863378b46a5b427461e84117",
+      "gitBlob": "8729a8705299d5d3c8bf42638319eed98b75efb7"
+    },
+    {
+      "path": "docs/validation/failure-gate-fg-02-budget-accounting-intake.md",
+      "bytes": 17411,
+      "sha256": "dd98ea63cdb9d596c45717bf1fc87cc81fa642d54a16075435b0e5c05dcc5de0",
+      "gitBlob": "ad4842acc9c5cdc56f16facfa1d2496233dec056"
+    },
+    {
+      "path": "docs/validation/failure-gate-fg-02-factual-recheck.md",
+      "bytes": 8687,
+      "sha256": "91820486267c7132479ea9470a4789965bfe15c6b487e80c343972b7e2419baa",
+      "gitBlob": "3e9d738b5bdcecb529603687760b248c12588be6"
+    },
+    {
+      "path": "docs/validation/failure-gate-fg-02-owner-closeout.md",
+      "bytes": 3169,
+      "sha256": "9f42ab4be0f58995924b8de8564798c55657bdd59e7f1115344d4c6f47cc4b83",
+      "gitBlob": "9c8dcd281ecced08a2d42eebfa01081c3f568a48"
+    },
+    {
+      "path": "docs/validation/failure-gate-fg-02-source-stage-approval-intake.md",
+      "bytes": 14116,
+      "sha256": "76f0f98d951efbc14fd84488cedb83ca1f04b9e8afa035318d864afc509234dc",
+      "gitBlob": "cb3d7786873eafe20f4c3732b8ef380f670ddb9e"
+    },
+    {
+      "path": "docs/validation/failure-gate-fg-02-stage-handoff.md",
+      "bytes": 12973,
+      "sha256": "3e53c935b9698bf92c8d6d9941610291f9ced6716559beb333640b5c16ff341f",
+      "gitBlob": "78b0e8fd6ac98a9ba63de18a1304bbaa389e9438"
+    },
+    {
+      "path": "docs/validation/failure-gate-fg-02-supervisor-evidence-intake.md",
+      "bytes": 18577,
+      "sha256": "12ced1b5babae8f1e14249d538b15b71ec82bffb42c63f15688e3f88a6c6cdbd",
+      "gitBlob": "ef0217dc00cd59266abba2e92f0ef4814a53d1b4"
+    },
+    {
+      "path": "docs/validation/failure-gate-host-integration-inventory-approval.json",
+      "bytes": 1335,
+      "sha256": "5c9e2090cf2620fd5e02d382e7bef78e4135517841297e667e5ae9ef8c2b6bb7",
+      "gitBlob": "605aab98d756675b77b03219506c6928d466da3e"
+    },
+    {
+      "path": "docs/validation/failure-gate-host-integration-inventory-proposal.md",
+      "bytes": 4098,
+      "sha256": "bb8d71995c460056042c3105398aed1b43be511a100e4bd6da4108692c10028c",
+      "gitBlob": "eb758b142fef2fd2634245c16bff5075ffb143df"
+    },
+    {
+      "path": "docs/validation/failure-gate-host-integration-map.md",
+      "bytes": 55185,
+      "sha256": "9af9f874616cb6d22763c3cff0568c5d0a36b2969477d73c9ae0d49639bb9588",
+      "gitBlob": "53603ac4f0506c8957d70e9a1e345d11f58ef195"
+    },
+    {
+      "path": "docs/validation/failure-gate-implementation-autonomy-amendment.md",
+      "bytes": 23801,
+      "sha256": "3f2e879f8af4212264bdfc7b717cc05184a0b911413e7f5bec0562393015f894",
+      "gitBlob": "76223fe208ec9433ead2cd9ce5b9fcf2fc3a0bfe"
+    },
+    {
+      "path": "docs/validation/failure-gate-implementation-autonomy-bindings-source-renewal.json",
+      "bytes": 25395,
+      "sha256": "d18adc263cba85c345075696d44b31b2d6d05f9cdb34f6c961c193c2da8cc175",
+      "gitBlob": "fb0947258f3adbc8f8655cd9618476c53854bbf8"
+    },
+    {
+      "path": "docs/validation/failure-gate-implementation-autonomy-bindings.json",
+      "bytes": 19146,
+      "sha256": "4129d505b06b815873a891c7eb276bb91f78536acec334873cf5e966e7bb56b6",
+      "gitBlob": "e1eef25984b9b74561f1d7007091148f055bb561"
+    },
+    {
+      "path": "docs/validation/failure-gate-implementation-autonomy-native-readback.json",
+      "bytes": 116250,
+      "sha256": "796ec88d54402a648d6707079e05ba4e68d140f161fac18b3eaafdd9cc035a26",
+      "gitBlob": "10a631d0bab444728b6eba56b42a54ed74df0ce4"
+    },
+    {
+      "path": "docs/validation/failure-gate-implementation-autonomy-verification.md",
+      "bytes": 49651,
+      "sha256": "d2953aee4147cfdc461d2b0479793473250e9068e9dfe6754565de5a44ab9ddc",
+      "gitBlob": "7f6990290ed65139904813fe4898986bfed1cc0f"
+    },
+    {
+      "path": "docs/validation/failure-gate-implementation.md",
+      "bytes": 8514,
+      "sha256": "23ecde91fcfb9feee6df2d81648397abf4d4c336e77200de93fdd72ee5ed49d4",
+      "gitBlob": "aa4e0019bd84ac84b56d69ddcbaa1b2aca5f4808"
+    },
+    {
+      "path": "docs/validation/failure-gate-installation-approval.json",
+      "bytes": 1410,
+      "sha256": "dd915735139f21fffecb035889774bb4f4d233f220ece49b54519aec4637a120",
+      "gitBlob": "653ec45444911c21519303c17edce39a990b40be"
+    },
+    {
+      "path": "docs/validation/failure-gate-installer-acceptance-approval.json",
+      "bytes": 677,
+      "sha256": "4f54e755b2e8c696c554f0ee18730aee33bd3da4b96d958cd03909d68cc49ab2",
+      "gitBlob": "bd7b5dcb9596f1c8ed2ff0b4ff7f85dc840f9a06"
+    },
+    {
+      "path": "docs/validation/failure-gate-installer-acceptance-proposal.md",
+      "bytes": 4739,
+      "sha256": "82a0199aa1f44b770ccbb79d86a3bcab320a35f8b7e3f58d0a4b2e387e3325e0",
+      "gitBlob": "04c349989916b3a175e55ad0f0a75b35aef266f9"
+    },
+    {
+      "path": "docs/validation/failure-gate-ordinary-supervision-proof.md",
+      "bytes": 6835,
+      "sha256": "9d966e7639b7db8d75869fffaa41292843e3f2fa6ae6cb37193af1b4309652d7",
+      "gitBlob": "64ae4e91e90e100967b6f14f70f9c1676fd01e22"
+    },
+    {
+      "path": "docs/validation/failure-gate-policy.json",
+      "bytes": 2035,
+      "sha256": "d945a2970c8721c23b658ea1cee51e6b6a89395280405adbba687614808610ac",
+      "gitBlob": "44ae40ea872b084cbd565a708b49c35170493da7"
+    },
+    {
+      "path": "docs/validation/failure-gate-recovery-approval.json",
+      "bytes": 1034,
+      "sha256": "8b1738ee97a78fc65d0f552b87baccf60b08546a135d120111f9728f7a84eb94",
+      "gitBlob": "e19d3ab8694bb663543a32b1b337240db84a3dc1"
+    },
+    {
+      "path": "docs/validation/failure-gate-recovery-proposal.json",
+      "bytes": 4454,
+      "sha256": "726bc148fb59c3f9593fefdd0dd7959a8dd900d9e7c8cecf8f7b3a52167e1b67",
+      "gitBlob": "c03475a02ad9275f05014ea3e5008a02d2ef4d67"
+    },
+    {
+      "path": "docs/validation/failure-gate-reimplementation-manifest.json",
+      "bytes": 46825,
+      "sha256": "481cb2a5cea350130a8effbf52f2fa618fc8d52ea3eb21ff8e588e902a1bfabe",
+      "gitBlob": "bfcc465ce9edb5862bd0b2d6467904eeaf189822"
+    },
+    {
+      "path": "docs/validation/failure-gate-reimplementation-obligation-ledger.md",
+      "bytes": 133230,
+      "sha256": "2e03001be690144d50ce2d33ae0964df1ca14bbd95c605b80782a9a1a4c40bf9",
+      "gitBlob": "f247e634612760ce5a595862fbd67489c15a9f49"
+    },
+    {
+      "path": "docs/validation/failure-gate-reimplementation-specification.md",
+      "bytes": 59658,
+      "sha256": "7bd8aadd6007ed7c01f118d6cbb83d70ea52d79cecfc6eaafc2234ee869eb026",
+      "gitBlob": "eafbdf5bb46fec305b399b027b5951093539bc1e"
+    },
+    {
+      "path": "docs/validation/failure-gate-reimplementation-supersession.md",
+      "bytes": 3636,
+      "sha256": "9c6d05a1b916ea01f9965e399088ba67b99a4cc52fda0512511e64478113d6eb",
+      "gitBlob": "b299b1474aeb4c3febacb395761cc2b3865d396d"
+    },
+    {
+      "path": "docs/validation/failure-gate-reimplementation/piece-01/canonical-orchestration-reconciliation/delivery-binding.json",
+      "bytes": 7562,
+      "sha256": "24641b78915907e8aefdc7c0dc5f5f30952e496a7149d4d61eedf2c3e980391b",
+      "gitBlob": "24cd4b532c34c9943385bbd193cea2e726361a27"
+    },
+    {
+      "path": "docs/validation/failure-gate-reimplementation/piece-01/canonical-orchestration-reconciliation/delivery-snapshot.sha256",
+      "bytes": 36014,
+      "sha256": "cd45afd0e3d319c1270cf88737ffb4ffa3cd8d36736f1dcb8837ab9551b42cb6",
+      "gitBlob": "dc09d867fba4b6d03bd09fd8794cda0809fee245"
+    },
+    {
+      "path": "docs/validation/failure-gate-reimplementation/piece-01/canonical-orchestration-reconciliation/evidence-impact.json",
+      "bytes": 128472,
+      "sha256": "4e828c47b2b8f0d08105a473cd99290d22e3df812d54819ee5e57399fa23c17f",
+      "gitBlob": "d0d8341a17265dfc55c50b29f45c6980ccbcceb8"
+    },
+    {
+      "path": "docs/validation/failure-gate-reimplementation/piece-01/canonical-orchestration-reconciliation/gaps.md",
+      "bytes": 5926,
+      "sha256": "8c52f315c2f86a1a48a7b869a7ad024ec75dbbbda2e37a4b12c5ba1ef8bb6c0a",
+      "gitBlob": "423871078427b137428af203452038946b557d00"
+    },
+    {
+      "path": "docs/validation/failure-gate-reimplementation/piece-01/canonical-orchestration-reconciliation/historical-archive-repair-evidence.json",
+      "bytes": 105226,
+      "sha256": "261d0695046e88e67ad88faf32dac41a14b65a4a47957df7a7784e20020e9310",
+      "gitBlob": "4f2cac42c9c757948bf3dc461cc5dfcec4085165"
+    },
+    {
+      "path": "docs/validation/failure-gate-reimplementation/piece-01/canonical-orchestration-reconciliation/historical-archive-repair.md",
+      "bytes": 5324,
+      "sha256": "bf59545d81bc8de8e4770189db28f2df909d153832f3d32cd2ff2e0367ac206c",
+      "gitBlob": "d09a8b7e02ce60fc2bcb0477aa2325125d817ee8"
+    },
+    {
+      "path": "docs/validation/failure-gate-reimplementation/piece-01/canonical-orchestration-reconciliation/historical-inputs.json",
+      "bytes": 609437,
+      "sha256": "9fca3eb813fca26884b7f310e3cc6a68ae293d064d06ed3d9a78e8d6975b5dbe",
+      "gitBlob": "94ff6d484d1b05e1361f81e1242d150749ad6790"
+    },
+    {
+      "path": "docs/validation/failure-gate-reimplementation/piece-01/canonical-orchestration-reconciliation/independent-source-acceptance-evidence.json",
+      "bytes": 596991,
+      "sha256": "4cbb37a2e914df8ce3db322040889a3a3f42f52e0fd4c1d829ef53789b07ac7a",
+      "gitBlob": "8a06076b7222114daf13e39ae35461d10597a8c8"
+    },
+    {
+      "path": "docs/validation/failure-gate-reimplementation/piece-01/canonical-orchestration-reconciliation/independent-source-acceptance.md",
+      "bytes": 16013,
+      "sha256": "95e98c5f6ca0a68959f6180d6b627639945c59bd5bd1f3d285455efdeb117498",
+      "gitBlob": "916ebf477b09877c52ae7702f548d45ca313daa7"
+    },
+    {
+      "path": "docs/validation/failure-gate-reimplementation/piece-01/canonical-orchestration-reconciliation/installer-handoff.md",
+      "bytes": 8691,
+      "sha256": "1e7f931adde89c1386527302bb08c528b1fd027e7dbe450907fba391c9c1b732",
+      "gitBlob": "2cbf22676a10723a64dfad8832edd2011d9ff897"
+    },
+    {
+      "path": "docs/validation/failure-gate-reimplementation/piece-01/canonical-orchestration-reconciliation/ledger.json",
+      "bytes": 51848,
+      "sha256": "9027d4b01ad0526fada1c2e9936d5a533a52c194babc7dbebafd0f2a14a0991c",
+      "gitBlob": "925fba27596cb3065652569b5f801ae74eec1332"
+    },
+    {
+      "path": "docs/validation/failure-gate-reimplementation/piece-01/canonical-orchestration-reconciliation/ledger/source-14.json",
+      "bytes": 371491,
+      "sha256": "885522dee08c62f08aa434507d4324c2c11637603c974a37a92089e22da73363",
+      "gitBlob": "44ae86bd44599f16c52f19198bc754f049e1ac16"
+    },
+    {
+      "path": "docs/validation/failure-gate-reimplementation/piece-01/canonical-orchestration-reconciliation/ledger/source-15.json",
+      "bytes": 217266,
+      "sha256": "6a8ba70b7069d636a24cf2298fe73ac4b127d3c74ec4003dd711143dc3ca94bc",
+      "gitBlob": "cd1615ef739fa313c22c513f4a8c62ca365caa00"
+    },
+    {
+      "path": "docs/validation/failure-gate-reimplementation/piece-01/canonical-orchestration-reconciliation/ledger/source-16.json",
+      "bytes": 218874,
+      "sha256": "94069f9d78ccac49a71818c26723f0107d0bc7d7f8b70f815a9b793c3ae938ae",
+      "gitBlob": "96590b67fe8350f21edb01e8a265d0541f2c2b17"
+    },
+    {
+      "path": "docs/validation/failure-gate-reimplementation/piece-01/canonical-orchestration-reconciliation/ledger/source-17.json",
+      "bytes": 186944,
+      "sha256": "48821630ba4f8be947727db6a80b89e29a57de15d2621f460feb35a5e84d4713",
+      "gitBlob": "7567f7aa4643d2e07ffd70cb3f00b2263d558e1f"
+    },
+    {
+      "path": "docs/validation/failure-gate-reimplementation/piece-01/canonical-orchestration-reconciliation/reconciliation.md",
+      "bytes": 13684,
+      "sha256": "f267466889291de06c65505818ffd3909be9e98b7f258774d68ef5cf13c6493c",
+      "gitBlob": "5aec597f511285601f4953c4d30ef2613ed0ab70"
+    },
+    {
+      "path": "docs/validation/failure-gate-reimplementation/piece-01/canonical-orchestration-reconciliation/requirement-map.json",
+      "bytes": 918461,
+      "sha256": "daf23dc5394354f8403d03f37da74cb43773b139a0868b0d6a432908401dccc1",
+      "gitBlob": "e051475a51de82bc2615b3afb6b56ae6cb55615f"
+    },
+    {
+      "path": "docs/validation/failure-gate-reimplementation/piece-01/canonical-orchestration-reconciliation/source-manifest.json",
+      "bytes": 483968,
+      "sha256": "b5a91c65e26d004aa55a2bb26cbff8b05b42cd55f96481380777315b3764b5a9",
+      "gitBlob": "0add624ff589d07148563ba6be9b072f7d66226f"
+    },
+    {
+      "path": "docs/validation/failure-gate-reimplementation/piece-01/capability-manifest.json",
+      "bytes": 28685,
+      "sha256": "3729248077828c39a71b47961213bb25138f75cdff709172c75c465b8389292b",
+      "gitBlob": "66044da6b912e0e6032e3bf83a006cf9e0d0f185"
+    },
+    {
+      "path": "docs/validation/failure-gate-reimplementation/piece-01/delivery-binding.json",
+      "bytes": 1624,
+      "sha256": "d369beabdff8d0f785b8306d4d9826954edb8fefadc85a796f3af5bc90302607",
+      "gitBlob": "c39895153369d7ae20c4b4355aa64a8af42408ad"
+    },
+    {
+      "path": "docs/validation/failure-gate-reimplementation/piece-01/delivery-readback.json",
+      "bytes": 13072,
+      "sha256": "94450c93caad3070e999b9b2fa052e3e4996437f4f71944f362591fc7f4058a7",
+      "gitBlob": "cb73d6e4615163445c6987b1eaf7cecf2a5edd77"
+    },
+    {
+      "path": "docs/validation/failure-gate-reimplementation/piece-01/delivery-snapshot.sha256",
+      "bytes": 6394,
+      "sha256": "ec25919aa2157012f64aacb965d38c471230bb50754ca7d844f55d8be97f5330",
+      "gitBlob": "8c38c59ee0c8bb9f5d4e429f9601b2e30c7ddfb0"
+    },
+    {
+      "path": "docs/validation/failure-gate-reimplementation/piece-01/discovery-report.md",
+      "bytes": 8763,
+      "sha256": "d2e5c90a96e20673cb0d0eb14cdb6079e50f93a5a0cc80f5aac93e7eb3e2d3b7",
+      "gitBlob": "8fdfc2610be57150e224b111b52b8aa8b37e90f0"
+    },
+    {
+      "path": "docs/validation/failure-gate-reimplementation/piece-01/evidence-index.md",
+      "bytes": 6998,
+      "sha256": "6510767e59436a1345b2bd237a1f6bfce531be39cf5c3c15b5318979b197deeb",
+      "gitBlob": "0b739863e25e411a85e8cb0ac75cbcece6dd2c41"
+    },
+    {
+      "path": "docs/validation/failure-gate-reimplementation/piece-01/installation-proposal.md",
+      "bytes": 6772,
+      "sha256": "82b7a6dc6ad08a0028bb244997592a0cb7b54777454ef47c853e464547a9cff9",
+      "gitBlob": "dcde8678f4f79fbb9d2d01e8a25c48722dffd357"
+    },
+    {
+      "path": "docs/validation/failure-gate-reimplementation/piece-01/installer-handoff.md",
+      "bytes": 10868,
+      "sha256": "83ac6d2be2349a412c27d779cd8eb1056b1d7eac33376e45815ffb485ae06822",
+      "gitBlob": "1cd5ef8f6f650e6507fb9787be598c040e6ee8f5"
+    },
+    {
+      "path": "docs/validation/failure-gate-reimplementation/piece-01/ledger/source-01.json",
+      "bytes": 125019,
+      "sha256": "c3456402fe90c18ff775709082a509af41338649e6a8ac246ce7bb280744cfd7",
+      "gitBlob": "34951f43f777cab20819d9f94ce1fbc84b74f0a4"
+    },
+    {
+      "path": "docs/validation/failure-gate-reimplementation/piece-01/ledger/source-02.json",
+      "bytes": 326922,
+      "sha256": "7394b0e832abf9182b4b37dc5f34973a8da28ba5cc779e63c5b38f5d356e5afa",
+      "gitBlob": "c3d9ea30928c413d64f35da52d56b7dfec17a0cf"
+    },
+    {
+      "path": "docs/validation/failure-gate-reimplementation/piece-01/ledger/source-03.json",
+      "bytes": 49003,
+      "sha256": "5fe3a5944937aa5ac9b54af01c28cdcb66a1bd6caee8f695f1563a3cb45514ec",
+      "gitBlob": "5b32c6fd27516730f30dcc32a2112595438794a4"
+    },
+    {
+      "path": "docs/validation/failure-gate-reimplementation/piece-01/ledger/source-04.json",
+      "bytes": 59965,
+      "sha256": "7130621e8ae771106b35ee4d7af2028fc919e8f35435d57e0ac2cb0fa4f467a6",
+      "gitBlob": "cf0a1b4f3b3567bb9fa5c388cfdf98104c0bc17e"
+    },
+    {
+      "path": "docs/validation/failure-gate-reimplementation/piece-01/ledger/source-05.json",
+      "bytes": 78725,
+      "sha256": "a4a35969956b75938fe46051715f674e7a8b8f77bdc2da5c3f3fc5112d1963bc",
+      "gitBlob": "a6ef2ea65b3c13dd0ee8ad7068593e3a431e2c82"
+    },
+    {
+      "path": "docs/validation/failure-gate-reimplementation/piece-01/ledger/source-06.json",
+      "bytes": 22180,
+      "sha256": "9048f2f29fd2b2acd18276e8c6750baa2f11037b461a682c47eb2bd42e3f4ace",
+      "gitBlob": "9828974eb1346f4398cfd10beb62842e1638f70e"
+    },
+    {
+      "path": "docs/validation/failure-gate-reimplementation/piece-01/ledger/source-07.json",
+      "bytes": 19633,
+      "sha256": "9914f2ba4596d5c3788100bc534970062901b51272a9290b84bfa26944852a69",
+      "gitBlob": "43caba6964dce6b83184f45d0f0e278bc84c96a0"
+    },
+    {
+      "path": "docs/validation/failure-gate-reimplementation/piece-01/ledger/source-08.json",
+      "bytes": 222645,
+      "sha256": "a982b5b5c25cd396c9c1778da10f49ce3d1a48457748a612125e1147beebc0e1",
+      "gitBlob": "957905c5e32200245bbf871211f1f6599a9e7078"
+    },
+    {
+      "path": "docs/validation/failure-gate-reimplementation/piece-01/ledger/source-09.json",
+      "bytes": 37895,
+      "sha256": "6dc8789aa88979a73684d84dcb1a56893a05070acf886cf24e72ffc619e8e9ae",
+      "gitBlob": "61921b9c6dfac8b1f45cf8247f662de308f1b1db"
+    },
+    {
+      "path": "docs/validation/failure-gate-reimplementation/piece-01/ledger/source-10.json",
+      "bytes": 114587,
+      "sha256": "a96587e25e3c708a28cd86aa8f0d8d2ac767e500ce061a35adf8544bf9cf2996",
+      "gitBlob": "4a854b7e77efbc8e86401b6b2eafc8c67edace44"
+    },
+    {
+      "path": "docs/validation/failure-gate-reimplementation/piece-01/ledger/source-11.json",
+      "bytes": 51856,
+      "sha256": "2b4eb9f89086c993ac90017a7c285e8a04165666c5b552ffd73cdf8d4132fda6",
+      "gitBlob": "86ed216bfb06f4f5b742935fe0ea67be646d1838"
+    },
+    {
+      "path": "docs/validation/failure-gate-reimplementation/piece-01/ledger/source-12.json",
+      "bytes": 8698,
+      "sha256": "5b9b9701f2b11aa9bc06fa78de7ef31fa43735b00f86e86189b20baace43815b",
+      "gitBlob": "83daff430929aba6542523bba4aa045f939038a4"
+    },
+    {
+      "path": "docs/validation/failure-gate-reimplementation/piece-01/ledger/source-13.json",
+      "bytes": 93924,
+      "sha256": "b7b81b6b5de711bc62b9875e678840f4b1721d359d02522a83614efe65a8417f",
+      "gitBlob": "87c61c0f004fcb86dda504e80dc6112ffcd25a17"
+    },
+    {
+      "path": "docs/validation/failure-gate-reimplementation/piece-01/ledger/source-14.json",
+      "bytes": 154652,
+      "sha256": "9290d57cb76abfb2f69cf0d624224f66b76e8395dd8ac9603777f85a3fff34fc",
+      "gitBlob": "8c738833f8f5c72276e573aef9f29d42e2f9cf38"
+    },
+    {
+      "path": "docs/validation/failure-gate-reimplementation/piece-01/ledger/source-15.json",
+      "bytes": 92578,
+      "sha256": "288834b72bfa58308f2540b4fec14a6fdf35851e04272afa5f00bfd52c8e8ccd",
+      "gitBlob": "fe96d3e1915271a099e2d291d4cb7287475f6df8"
+    },
+    {
+      "path": "docs/validation/failure-gate-reimplementation/piece-01/ledger/source-16.json",
+      "bytes": 89395,
+      "sha256": "dc03e6ba0b25188cdcd54d6c8b8effe0317e837c42efe0a448fad645339400d6",
+      "gitBlob": "7d79617f0f160e6ea7216064fd823ca0ce051e62"
+    },
+    {
+      "path": "docs/validation/failure-gate-reimplementation/piece-01/ledger/source-17.json",
+      "bytes": 82361,
+      "sha256": "e3a635febd793ed2b86534c136591cd2c999a0c71ac1b22699b5db580390adc7",
+      "gitBlob": "ad2911c31e547146ba3af1cc5d5dc877b4d2599e"
+    },
+    {
+      "path": "docs/validation/failure-gate-reimplementation/piece-01/ledger/source-18.json",
+      "bytes": 193102,
+      "sha256": "25eb221e3b09bc9c0e418b349e4de73b6e91ee85db81342770377ca38343b387",
+      "gitBlob": "6088011e49628353f963e6b7914b2adf24c554d9"
+    },
+    {
+      "path": "docs/validation/failure-gate-reimplementation/piece-01/ledger/source-19.json",
+      "bytes": 247140,
+      "sha256": "ee6c48bd301a7d39d9f817d74708e87d646864aaa955531e9718bb9e7346e6c6",
+      "gitBlob": "84f79a0a88318345d58f657dbe9bd1c7db5457cc"
+    },
+    {
+      "path": "docs/validation/failure-gate-reimplementation/piece-01/ledger/source-20.json",
+      "bytes": 139377,
+      "sha256": "c0b9fb1bf1d4c89eedde55754a58d836571f5e124480950b2af5e382336ee19c",
+      "gitBlob": "f1fd643b3f15f44c6c74255be0701c8ac31a6375"
+    },
+    {
+      "path": "docs/validation/failure-gate-reimplementation/piece-01/ledger/source-21.json",
+      "bytes": 117316,
+      "sha256": "fd3b993a79fa33d1bc90d7178b92d22f86eba54a53060b60e1988a340fc7d232",
+      "gitBlob": "160401d169b6f67e487d65451618348c359eb7f2"
+    },
+    {
+      "path": "docs/validation/failure-gate-reimplementation/piece-01/ledger/source-22.json",
+      "bytes": 78142,
+      "sha256": "bdd4c5005208d2197ee0b0e6a0ec49d8f07f674c345b51f7a6386274d6a64e96",
+      "gitBlob": "694c7c527a7dca69a90eeb92fcce70e94f48d818"
+    },
+    {
+      "path": "docs/validation/failure-gate-reimplementation/piece-01/ledger/source-23.json",
+      "bytes": 52896,
+      "sha256": "08a3f8832ee1e9d23a46564a793921aeb26575746068de309f99e3a523dc92fc",
+      "gitBlob": "899f31ff64d8f2ee569ec2ff79de6305d7b24b1b"
+    },
+    {
+      "path": "docs/validation/failure-gate-reimplementation/piece-01/ledger/source-24.json",
+      "bytes": 124197,
+      "sha256": "8b8ca963e314adb90e0e642141899861c8ad1725d6fb551b0ac49b5c3bf5958b",
+      "gitBlob": "458d9b241b16961aed8b57af36184ca75c03329c"
+    },
+    {
+      "path": "docs/validation/failure-gate-reimplementation/piece-01/ledger/source-25.json",
+      "bytes": 97321,
+      "sha256": "e7a780cc90f7f774590ba315b0470a6d77fc8813ad4016442463e6738a63412e",
+      "gitBlob": "7c0d9095e8eb7dbcc744397599ab67526afb02e3"
+    },
+    {
+      "path": "docs/validation/failure-gate-reimplementation/piece-01/ledger/source-26.json",
+      "bytes": 32586,
+      "sha256": "a64f9d00bb20aaf99e30b96585a87c63a382a3283cd369c08dacd3bed11d4ff0",
+      "gitBlob": "399f06d7da7bb04366a0dee82e96485af16a755a"
+    },
+    {
+      "path": "docs/validation/failure-gate-reimplementation/piece-01/ledger/source-27.json",
+      "bytes": 139335,
+      "sha256": "20c6f58725a2054bebaefdca4a3893ae5f0c36fa6a44188135aa8d9744e8c7cf",
+      "gitBlob": "2955f2fdd7e4044e16354b22af5da1b93df259c6"
+    },
+    {
+      "path": "docs/validation/failure-gate-reimplementation/piece-01/ledger/source-28.json",
+      "bytes": 535835,
+      "sha256": "26c9c07a26c44fb0db3b5694165d7d57edcbb1b67c7771ea5502f223c5ae2684",
+      "gitBlob": "e64f63995922b8326381ee66add41fa69a61f2e1"
+    },
+    {
+      "path": "docs/validation/failure-gate-reimplementation/piece-01/native-primary-closeout-readback.json",
+      "bytes": 24982,
+      "sha256": "b37310c5c460bc31471267b50584afeb9c8a22fe14919569bada71701b1728c2",
+      "gitBlob": "531a7f5b998e78f0c0322a1f07ed62360e1e54e6"
+    },
+    {
+      "path": "docs/validation/failure-gate-reimplementation/piece-01/native-primary-plan.md",
+      "bytes": 24232,
+      "sha256": "57aefbee9236ce08533ef3d21d9d8d082387bbb1661463b9b7495de9987deb90",
+      "gitBlob": "058c4437152067e02c4d264b57861bc03933a2f7"
+    },
+    {
+      "path": "docs/validation/failure-gate-reimplementation/piece-01/native-primary-readback.json",
+      "bytes": 26470,
+      "sha256": "f2a29d58736325b6e42da711d906acba9d765dc71edb077f977d389e9a9b6c6f",
+      "gitBlob": "4e52c4a146d6e0cbd19e2d262ea307c282125d0b"
+    },
+    {
+      "path": "docs/validation/failure-gate-reimplementation/piece-01/native-verifier-plan.md",
+      "bytes": 32383,
+      "sha256": "900b951ab6fdb17cf781ee0d735df144187752190eed71083c70efbe17731be1",
+      "gitBlob": "80d4ab6cb8d5794b71bfceeb02edb510dc845141"
+    },
+    {
+      "path": "docs/validation/failure-gate-reimplementation/piece-01/policy-caller-inventory.md",
+      "bytes": 11257,
+      "sha256": "0da10978bc84d4c2b1d9190148fdeb41ebb75ca20d20a93a67b6aefdbd114d76",
+      "gitBlob": "5d69955e62e79a2b759c422ec581ff16952d291a"
+    },
+    {
+      "path": "docs/validation/failure-gate-reimplementation/piece-01/post-repair-independent-acceptance-entry.json",
+      "bytes": 72564,
+      "sha256": "0532d79e1a4d073b25666359bc9b27fae6a1869db880122939b192bd39d1232c",
+      "gitBlob": "963f87b5b659fc974c0b842fe9cb5eb6de2b30d2"
+    },
+    {
+      "path": "docs/validation/failure-gate-reimplementation/piece-01/post-repair-independent-acceptance-evidence.json",
+      "bytes": 56199,
+      "sha256": "02c545c1ed5f24d364d76aea2dd59c3ca354bdec4a0e4cb284a68b03ca6ae7b5",
+      "gitBlob": "5a961098d5ee9d063364803fb734a2406de89ee3"
+    },
+    {
+      "path": "docs/validation/failure-gate-reimplementation/piece-01/post-repair-independent-acceptance-final-native.json",
+      "bytes": 73081,
+      "sha256": "066e5cc2fc70e2d290e6ed98248172a123767d0b54553ea2a82174c298fce950",
+      "gitBlob": "726154bc5a0fd560435a813b82685a8867e22f71"
+    },
+    {
+      "path": "docs/validation/failure-gate-reimplementation/piece-01/post-repair-independent-acceptance-inputs.json",
+      "bytes": 139786,
+      "sha256": "87f83c17172dfe1f6d797b78692a2bb1ed9ffecaeed8a67db9fd729d07c67a6b",
+      "gitBlob": "12f7b093eea492bf08b25cbe683453f5229ddeeb"
+    },
+    {
+      "path": "docs/validation/failure-gate-reimplementation/piece-01/post-repair-independent-acceptance-ledger-readback.json",
+      "bytes": 400531,
+      "sha256": "0580ce37d88d84ed20884cdee6df464ac911de8a719a404a3dcd36e0812c39d4",
+      "gitBlob": "cb071eab68047d429bec9b308dc611988d917f02"
+    },
+    {
+      "path": "docs/validation/failure-gate-reimplementation/piece-01/post-repair-independent-acceptance-publication-sync.json",
+      "bytes": 74722,
+      "sha256": "d446aeeb37ba87d955b781f3fa7e3e69c73d81c91a347981d09bb2534017e73a",
+      "gitBlob": "17583268b3d8566d8221183316c1915a84238957"
+    },
+    {
+      "path": "docs/validation/failure-gate-reimplementation/piece-01/post-repair-independent-acceptance-search.json",
+      "bytes": 19481,
+      "sha256": "57342badcb99b0af3307065cbd6bd5c22d0ff03e18f1cbfe8ec36a54d82df42d",
+      "gitBlob": "cfe68108e9bb8d32acaf0f302de9ecb6de700962"
+    },
+    {
+      "path": "docs/validation/failure-gate-reimplementation/piece-01/post-repair-independent-acceptance-source-readback.json",
+      "bytes": 129502,
+      "sha256": "4447de7c8df9bdc59ac99d6bc2d364a64801d09852ea6b338be91f095d82402f",
+      "gitBlob": "42af2bf0223816ea50b67dd2bbd511d149664322"
+    },
+    {
+      "path": "docs/validation/failure-gate-reimplementation/piece-01/post-repair-independent-acceptance.md",
+      "bytes": 32181,
+      "sha256": "a94e0173103141964c68e114e102c729b7c43c456b57438de563ad5c002e934f",
+      "gitBlob": "ea2ba9ecbc35ebf704b3d0ec36007e3bb8bcc83f"
+    },
+    {
+      "path": "docs/validation/failure-gate-reimplementation/piece-01/requirement-ledger.json",
+      "bytes": 16262,
+      "sha256": "da85a60aebed35361bb84f379a652d2ba060c0f4a57dde0ecfc21248c4b5bdd3",
+      "gitBlob": "453f46ee4b39d0f93dc9f2368a56505fabdcfbb3"
+    },
+    {
+      "path": "docs/validation/failure-gate-reimplementation/piece-01/requirement-ledger.md",
+      "bytes": 9339,
+      "sha256": "9c19d44447dbd26eb4c44f89e4b0add3d64774bcdbded17fa089fe3c177defca",
+      "gitBlob": "00cc666b6ffac5bfdd8d5d2db73e68adcc327532"
+    },
+    {
+      "path": "docs/validation/failure-gate-reimplementation/piece-01/source-manifest.json",
+      "bytes": 73885,
+      "sha256": "8963c913a594e37ef10db6418dfe03d887a639fd1bcd0ae28b153f63f81b04a5",
+      "gitBlob": "d1abfeee024a6cdd5295a3dab4b10c38642ca192"
+    },
+    {
+      "path": "docs/validation/failure-gate-reimplementation/piece-01/verification-allocation-policy.json",
+      "bytes": 12581,
+      "sha256": "e78f42a568a44d159a95c90ca8d76593adb91d7e92b0a65d78176cb580699f65",
+      "gitBlob": "dba46c9df1abe589f68f27d78e7dc2603619d0d8"
+    },
+    {
+      "path": "docs/validation/failure-gate-reimplementation/piece-01/verification-binding.json",
+      "bytes": 2615,
+      "sha256": "a85238656ba44947d6b69fad96c25177bfe25958c6953d5a332fdf882d030931",
+      "gitBlob": "5ef7919e5867bf84936a07dba12f67029fc1ae27"
+    },
+    {
+      "path": "docs/validation/failure-gate-reimplementation/piece-01/verification-delivery-readback.txt",
+      "bytes": 10102,
+      "sha256": "36f5c9545a90e2afe532efdbe598f38c389a2910fff5950dafe09905a5a65b09",
+      "gitBlob": "15b8b359a6ae387a404c586d87802da1395153b7"
+    },
+    {
+      "path": "docs/validation/failure-gate-reimplementation/piece-01/verification-entry-readback.json",
+      "bytes": 58320,
+      "sha256": "26019323c009cbfa7197bf649742828791f2c870c9632f4d99b61d48027f0c4a",
+      "gitBlob": "4a86daa402e1f23046c3e1b39eee0b14a37cb9a1"
+    },
+    {
+      "path": "docs/validation/failure-gate-reimplementation/piece-01/verification-final-native-readback.json",
+      "bytes": 57708,
+      "sha256": "09bdbd53d99d92facc0622a59b0bc3c85974710b9ced17eeda8248b54206c87c",
+      "gitBlob": "587928478424210f38fb8203b0db018450a9be67"
+    },
+    {
+      "path": "docs/validation/failure-gate-reimplementation/piece-01/verification-gaps.md",
+      "bytes": 2990,
+      "sha256": "11b98b96701afc57da474f3ae4eb6389c1dbcfc668f1953afe0b714af2b85e3f",
+      "gitBlob": "98b2273c2d06b54fc3d512a1991d1d0b57216eab"
+    },
+    {
+      "path": "docs/validation/failure-gate-reimplementation/piece-01/verification-gate-readback.json",
+      "bytes": 57691,
+      "sha256": "338c057cbab7a810961a2278dc8885fd9cebc538fed738ed36ca1a4029aa6be3",
+      "gitBlob": "c6ecef011184748cc2397c205e0e5ecb8ebeb025"
+    },
+    {
+      "path": "docs/validation/failure-gate-reimplementation/piece-01/verification-host-inventory.md",
+      "bytes": 12733,
+      "sha256": "f2f0152076fa8511d314c1aa9b20da478eafd6dd0fc9905174edecc7ce45aa6a",
+      "gitBlob": "4b217f40b36f6377b29e21735d8accfdc3ac6122"
+    },
+    {
+      "path": "docs/validation/failure-gate-reimplementation/piece-01/verification-ledger-readback.json",
+      "bytes": 10452,
+      "sha256": "1507388f8433a5942f6e80e04da11c5cc60c8ece2a5a3dcac0c66481055446de",
+      "gitBlob": "753d5331f5fe258e05d439458c55f9ee91028077"
+    },
+    {
+      "path": "docs/validation/failure-gate-reimplementation/piece-01/verification-ledger.json",
+      "bytes": 17206,
+      "sha256": "1ae92a55ed033e205a8418392501955adf10bac43f14eac45fb62922a229f79b",
+      "gitBlob": "e24b703e2519e3a5081585f4904000d8a47d33d5"
+    },
+    {
+      "path": "docs/validation/failure-gate-reimplementation/piece-01/verification-ledger/source-01.json",
+      "bytes": 278170,
+      "sha256": "eb28eef599a8395fb87930edf646072c70481470d0fdbfdc660ff974049ceb1f",
+      "gitBlob": "9fe992789a090b4a5ef7a6aa08877c7ea97c97ea"
+    },
+    {
+      "path": "docs/validation/failure-gate-reimplementation/piece-01/verification-ledger/source-02.json",
+      "bytes": 657977,
+      "sha256": "86d0958f9c697cad0f4736c0fdf634e566979cad9a47533f9303bca420632df3",
+      "gitBlob": "659ec684f6551fbce241108d5b981103cede08de"
+    },
+    {
+      "path": "docs/validation/failure-gate-reimplementation/piece-01/verification-ledger/source-03.json",
+      "bytes": 109486,
+      "sha256": "af239d4290961c3536f3d26e13399c1b1643e41cf384c44ff5949e42d3de3ee3",
+      "gitBlob": "c5d63dc49df5514ea78f269b5a0436486e612e79"
+    },
+    {
+      "path": "docs/validation/failure-gate-reimplementation/piece-01/verification-ledger/source-04.json",
+      "bytes": 129963,
+      "sha256": "bcb51a0293c61a4a62b961b7aecf154679c5a1dae9f32b836f16676834f663c4",
+      "gitBlob": "5c0fc5b5507ab16070d253e342a9cfcfeaa3648f"
+    },
+    {
+      "path": "docs/validation/failure-gate-reimplementation/piece-01/verification-ledger/source-05.json",
+      "bytes": 178886,
+      "sha256": "963e62c4989f9a205e8d169c7f7a53c17e6d5ef6edea20aef1c412926cf40ff1",
+      "gitBlob": "6affb9035c432597db898d8270f61256a6369a39"
+    },
+    {
+      "path": "docs/validation/failure-gate-reimplementation/piece-01/verification-ledger/source-06.json",
+      "bytes": 44074,
+      "sha256": "09ae8c162d2382995df01e1a550194eab748ef4729d052ad71f6614012e47685",
+      "gitBlob": "eb4e8f30627fa8b03390834003818b2685692b5d"
+    },
+    {
+      "path": "docs/validation/failure-gate-reimplementation/piece-01/verification-ledger/source-07.json",
+      "bytes": 38215,
+      "sha256": "b0842225ebd0ce1d53b9a9536a88b030255686ab61eff05275d733a495a153ea",
+      "gitBlob": "be414c6e06c6959850cb54948c929ae529929bab"
+    },
+    {
+      "path": "docs/validation/failure-gate-reimplementation/piece-01/verification-ledger/source-08.json",
+      "bytes": 388994,
+      "sha256": "e76adb90ffd7b241c29ab71a66b89687189029b773f89a5c5bc009294b190a49",
+      "gitBlob": "42389a5ffd3b8c24b0000cb33919026c0c7f477d"
+    },
+    {
+      "path": "docs/validation/failure-gate-reimplementation/piece-01/verification-ledger/source-09.json",
+      "bytes": 63772,
+      "sha256": "748e1b138e3cfb1b5d743e86412e426e12ea4397b597cc92cfbd53da7841ce5f",
+      "gitBlob": "0b789964407354b1408699886877bd16f16c1d28"
+    },
+    {
+      "path": "docs/validation/failure-gate-reimplementation/piece-01/verification-ledger/source-10.json",
+      "bytes": 230036,
+      "sha256": "eba971741abad51463553f5ba40944e773384a8e38f85bc04ac349225c47292b",
+      "gitBlob": "dc4ea35a3128059885b78a8b74e24278f4e7d6a1"
+    },
+    {
+      "path": "docs/validation/failure-gate-reimplementation/piece-01/verification-ledger/source-11.json",
+      "bytes": 92228,
+      "sha256": "97d6dea58efb5a15a03749f24d59cc51a3f20a3748e1ec518a2c2dc13a65d9dd",
+      "gitBlob": "ed8b373e2df7b2e0d918b287a56bef8fcd89a34c"
+    },
+    {
+      "path": "docs/validation/failure-gate-reimplementation/piece-01/verification-ledger/source-12.json",
+      "bytes": 12606,
+      "sha256": "d765c7f413bc61d6cc56feedd18772c6017d729cfbcb4ec24d0379438ead31b2",
+      "gitBlob": "bcc26ee3c4e429185f17332784364ccbc13f9783"
+    },
+    {
+      "path": "docs/validation/failure-gate-reimplementation/piece-01/verification-ledger/source-13.json",
+      "bytes": 192201,
+      "sha256": "88029347d5c6737c5b8f318f8d841415764be2a1b7eabc4d7624669132751a9c",
+      "gitBlob": "e3cbb6a5c58f01b9c8f262d09e6d67eb8ebf33c6"
+    },
+    {
+      "path": "docs/validation/failure-gate-reimplementation/piece-01/verification-ledger/source-14.json",
+      "bytes": 207158,
+      "sha256": "2f99d0ac0ba595367496d47f3efde1ad807339b56486ec61839b63e5099903c7",
+      "gitBlob": "60524966b0d696657ac1cef27337ed50df5a5edc"
+    },
+    {
+      "path": "docs/validation/failure-gate-reimplementation/piece-01/verification-ledger/source-15.json",
+      "bytes": 121013,
+      "sha256": "865c40a5b05a4577a263afa1397370f799c7d7c84f966a301b629e7711002bbc",
+      "gitBlob": "330e76f9e83503db9971e2218feaabe626ee5c54"
+    },
+    {
+      "path": "docs/validation/failure-gate-reimplementation/piece-01/verification-ledger/source-16.json",
+      "bytes": 123163,
+      "sha256": "1836819d7d5db7434e02e7264c3fe3a18747e7a6e94dec76babfbd8d0030805e",
+      "gitBlob": "959d542fa4bd6e0d54e14be7ab5cbb7b6298ce0f"
+    },
+    {
+      "path": "docs/validation/failure-gate-reimplementation/piece-01/verification-ledger/source-17.json",
+      "bytes": 108317,
+      "sha256": "bb78adadef3f951cd0fae36b81ce885c6d3c805479801a2dac78e02809718235",
+      "gitBlob": "8f1c2f69108ab67462c39fd21d76f24a4527fb75"
+    },
+    {
+      "path": "docs/validation/failure-gate-reimplementation/piece-01/verification-ledger/source-18.json",
+      "bytes": 433734,
+      "sha256": "ae6c1d31f2b7036e35c5fc56efb898e237ed077159430ac128278a30e1bed780",
+      "gitBlob": "721acd11fc5cdaa7028d59212f38a57e58467309"
+    },
+    {
+      "path": "docs/validation/failure-gate-reimplementation/piece-01/verification-ledger/source-19.json",
+      "bytes": 487154,
+      "sha256": "329faacff913e754b543bf21083903c7c7fd2a784deecac5efca3e2e475bb7a4",
+      "gitBlob": "cd0f036755f7d3adb904a040278677039d75d09e"
+    },
+    {
+      "path": "docs/validation/failure-gate-reimplementation/piece-01/verification-ledger/source-20.json",
+      "bytes": 205451,
+      "sha256": "bcc50a5ef462d14d019468a3a653831fc57c0513bd384fd5e3045e7355783b90",
+      "gitBlob": "8f39708a093ddb2bb9ce778b5b3f0dd6a4d05a6a"
+    },
+    {
+      "path": "docs/validation/failure-gate-reimplementation/piece-01/verification-ledger/source-21.json",
+      "bytes": 166010,
+      "sha256": "3394fbed229813a5f910492b842976c8002f8e103ab4ae06476777c7dfb7aff6",
+      "gitBlob": "2b317c166758b0ca721034da97019825f50a4e04"
+    },
+    {
+      "path": "docs/validation/failure-gate-reimplementation/piece-01/verification-ledger/source-22.json",
+      "bytes": 109772,
+      "sha256": "d9f0d451364dd4e25cf04449f232ca5e0f6a8eb36b2735dba32a30e3426edf44",
+      "gitBlob": "74de0a08ee04468f854978c8c1eb595576eaab09"
+    },
+    {
+      "path": "docs/validation/failure-gate-reimplementation/piece-01/verification-ledger/source-23.json",
+      "bytes": 77440,
+      "sha256": "132c48b7f737daa4959b30f77a570fb468ec737549ee7cefcc18b50045c7dcf1",
+      "gitBlob": "ffd070bd62e342691497fbc8e8e9e6c47cdc354a"
+    },
+    {
+      "path": "docs/validation/failure-gate-reimplementation/piece-01/verification-ledger/source-24.json",
+      "bytes": 166059,
+      "sha256": "836b00ffefe9355b81d16c31d8d8068efdd3e989bb2e30aa14291331dc80ed68",
+      "gitBlob": "7f6b541bd6a0672d5b0cd76c5bc8716660083117"
+    },
+    {
+      "path": "docs/validation/failure-gate-reimplementation/piece-01/verification-ledger/source-25.json",
+      "bytes": 131293,
+      "sha256": "d74fc627f774aafc662bec3d7dd609764ac9f446aed2928d34c60d131d86a1df",
+      "gitBlob": "dbf299fe0ecc39dadb2d97e0ea1ad92bd98e8cd8"
+    },
+    {
+      "path": "docs/validation/failure-gate-reimplementation/piece-01/verification-ledger/source-26.json",
+      "bytes": 50539,
+      "sha256": "f48f361196b42becb0137d0291fcfd8a10e6232eecc200887deeee543d4df8ab",
+      "gitBlob": "1fa7c6c9590a9a3fe22f6182f65e206c122ed9e7"
+    },
+    {
+      "path": "docs/validation/failure-gate-reimplementation/piece-01/verification-ledger/source-27.json",
+      "bytes": 195367,
+      "sha256": "cfb762fba90d47ba00ac2d234d2e40f9c6f6cb57e8da6946c017bb342be9943b",
+      "gitBlob": "b4f0166331c195cde5b38bb8691ea1dcef45d44b"
+    },
+    {
+      "path": "docs/validation/failure-gate-reimplementation/piece-01/verification-ledger/source-28.json",
+      "bytes": 762456,
+      "sha256": "87eaafc1120d89f145ae8bed7c48d1ebf819226e6add2eaad802a97a9434461b",
+      "gitBlob": "b53a5e23a0d8c65ee805eab478c255a523e1d1f2"
+    },
+    {
+      "path": "docs/validation/failure-gate-reimplementation/piece-01/verification-snapshot.sha256",
+      "bytes": 30497,
+      "sha256": "132057b46b8a9e4a3f9f954afde559d5aebd4e10f1a4c5b4dbefd47a24ca5200",
+      "gitBlob": "5d6c060a2e56b158c08b00b15d6e5d73d7cf4a76"
+    },
+    {
+      "path": "docs/validation/failure-gate-reimplementation/piece-01/verification-source-readback.json",
+      "bytes": 46459,
+      "sha256": "4c833be218e0a15fc683757f27afe886f49ff4186531b88f27c628494caab893",
+      "gitBlob": "bf2510dbd0523c3b56d79160f849cd240248c254"
+    },
+    {
+      "path": "docs/validation/failure-gate-reimplementation/piece-01/verification.md",
+      "bytes": 22119,
+      "sha256": "8afe5034c882f20b0ab1903f7ae6b58fc0240d24afd003b4363045ad8d107670",
+      "gitBlob": "58ee3bdfadc4adeaaa91afb83ac1a2fd43779297"
+    },
+    {
+      "path": "docs/validation/failure-gate-staged-admission-proposal.md",
+      "bytes": 5925,
+      "sha256": "f6fd2909f9cd929f2c184a134c251037f4418e7a27649efe9bfe9dd74b03fea7",
+      "gitBlob": "54483466f516a519b6465fd211c97fb72abfc3cb"
+    },
+    {
+      "path": "docs/validation/failure-gate-task-plan-fg-01-i.md",
+      "bytes": 12327,
+      "sha256": "51fc06aa165a36c0f881068fbcd4f078888b3b35e75c20a755b33545412ccd1f",
+      "gitBlob": "22020b5016b67f671ca13cda49361ca155b9ae54"
+    },
+    {
+      "path": "docs/validation/failure-gate-task-plan-fg-01-v.md",
+      "bytes": 13915,
+      "sha256": "9a2ce68cda1a6bcd448ae86936751b811376d59e4aa98b8fffb0f0df9965d85f",
+      "gitBlob": "7282b86ee4fed6b7a1dffa4779b4c434636c265c"
+    },
+    {
+      "path": "docs/validation/failure-gate-test-format-amendment.md",
+      "bytes": 6199,
+      "sha256": "ebec71f1514b2572338374d1776948c5349423f242a0437dd2d27eb5d89e1a0d",
+      "gitBlob": "ac8e32a23f72804ffd5123d6cacd3a52c39501c7"
+    },
+    {
+      "path": "docs/validation/failure-gate-test-format-approval.json",
+      "bytes": 981,
+      "sha256": "46b0a0728fee17611ae8555c68605116b9bc15bebcde7083cac5828813615498",
+      "gitBlob": "5bc5515e7fe9084aeb1737adc3f967af6cf4b7d5"
+    },
+    {
+      "path": "docs/validation/failure-gate-v4-series-checkpoint.md",
+      "bytes": 14002,
+      "sha256": "64ece0e5de96729dcc1fc4a08c5eca6e29ae0fe1bec9b0a17a1b005ecc1fbc05",
+      "gitBlob": "8b190c314ca1af2478cb0f5719699b7fb45ac216"
+    },
+    {
+      "path": "docs/validation/failure-gate-v4-series-handoff-policy.md",
+      "bytes": 13129,
+      "sha256": "5ba6bbc5cf3a9106ed6d4ed2cbacca80fc20b95a3d2fa43ceec5bbe91c3d4228",
+      "gitBlob": "47e4dfa22a4dc2851cb9bfd600c52f5e1b5cf1d1"
+    },
+    {
+      "path": "docs/validation/failure-gate-v4-task-series.md",
+      "bytes": 17124,
+      "sha256": "0b99207b78e74d2f7a5f6dfd98dcf3d348ae13cdb8eb7ceb14f8e013a9d8a5c6",
+      "gitBlob": "b41cfc1227c6540e4cec89f6169460457bad4c6f"
+    },
+    {
+      "path": "docs/validation/failure-gate-verification.md",
+      "bytes": 26328,
+      "sha256": "30781d2d5e68229e0b7237e8f8a8eb73444de3ed432ab2c6844300479167a9e2",
+      "gitBlob": "4ce133170c13bbfc8701159bec0b8a073800947f"
+    },
+    {
+      "path": "docs/validation/failure-gate-watchdog-evidence-approval.json",
+      "bytes": 939,
+      "sha256": "b50511cda2074b0a645db04c18b823464c601fbb981bfd43f7f7ebe313cd62a7",
+      "gitBlob": "04957102814c89358cf46770e46861b17a645d67"
+    },
+    {
+      "path": "docs/validation/failure-gate-watchdog-evidence-proposal.md",
+      "bytes": 6435,
+      "sha256": "ac05181fc05f9244cf9ee4a344dbcc2a8f958191bd03c8011b6752930467e6ee",
+      "gitBlob": "0db711c5a4fd8f2f3e1f142b1432ab26dc406da2"
+    },
+    {
+      "path": "docs/validation/github-actions-apply-handoff.md",
+      "bytes": 19216,
+      "sha256": "d25d810c0e622bd1059bb5c09747c7f1caa5ce95af72fdf93aeb0cf692231780",
+      "gitBlob": "1c81a7ceef656ce7bef607a5defcb07dc6734918"
+    },
+    {
+      "path": "docs/validation/host-runtime-authorization-verification.md",
+      "bytes": 22909,
+      "sha256": "119a5e1493923e870a86134070bc8f9d1196966eac06d6f4cf6c1d1da3e1ed76",
+      "gitBlob": "b7dc3b4cb755d864d8168a5a513133211af6dd38"
+    },
+    {
+      "path": "docs/validation/paired-confirmation-handoff-readiness-renewal-evidence-source-renewal.json",
+      "bytes": 24333,
+      "sha256": "cf173cf794c331458e6437c91f07e7b65c9e76999ad8de821ca2c7511fdb026a",
+      "gitBlob": "e5c7da52bd13165d2430147b07fcffd2bace44b5"
+    },
+    {
+      "path": "docs/validation/paired-confirmation-handoff-readiness-renewal-evidence.json",
+      "bytes": 23355,
+      "sha256": "9bc1a97fab8f8b9a9c84026fba3c2ce10cfc1998d1fb6460d9ec7d2d0982648e",
+      "gitBlob": "204e168a519720bce1d7735e37d07dfc62d13fce"
+    },
+    {
+      "path": "docs/validation/paired-confirmation-handoff-readiness-renewal.md",
+      "bytes": 23533,
+      "sha256": "513758932b9fe3f3d176c4a99d4d924ad4d38be6c8c99e9f5e3f0327ffebd161",
+      "gitBlob": "1a20b22bdf28456f80373a5c9c5caf803dc25add"
+    },
+    {
+      "path": "docs/validation/paired-current-definition-review-evidence.json",
+      "bytes": 161793,
+      "sha256": "425bfd2daadefd73827a50d1c129ec79c5cf8c920fc22b492c64ce113470a6e1",
+      "gitBlob": "71624d1bef4ec232a2e0852b13d0c1b59410149a"
+    },
+    {
+      "path": "docs/validation/paired-current-definition-review.md",
+      "bytes": 19524,
+      "sha256": "8c3c493b43a99672175f62796176b266276bc432d9cfa4491d06726de76c22b8",
+      "gitBlob": "197f0fcb31069482a365061e261354a64b1ce539"
+    },
+    {
+      "path": "docs/validation/paired-current-handoff-manifest-source-renewal.json",
+      "bytes": 27744,
+      "sha256": "bad993afbcc4ad665dfe75aa4f5acdea35d26ad973be350eb47bcdca82c44b71",
+      "gitBlob": "476a590d9142f4a81039cc066a5522ef05634278"
+    },
+    {
+      "path": "docs/validation/paired-current-handoff-manifest.json",
+      "bytes": 33249,
+      "sha256": "944b3451a5cc283da753ceb0ae957fabba1415b058b294581c096c27d52e078c",
+      "gitBlob": "ab5d4742be79d7a5c14266bc8f87b11f94cb2fbf"
+    },
+    {
+      "path": "docs/validation/paired-current-handoff-renewal.md",
+      "bytes": 15064,
+      "sha256": "da4ca1251f4cf8efce4bfddbd4212f62dd46cb99e95594ae013d42060f7eae42",
+      "gitBlob": "1dd433bde7cb6f90970957f371d6b29e4be66594"
+    },
+    {
+      "path": "docs/validation/paired-current-handoff-status.md",
+      "bytes": 11417,
+      "sha256": "e18635312b11f958bb2da2e2adda78339f7d34e8a1f16a9631625e43d2a313f2",
+      "gitBlob": "544b17a1e5799a1c217c852d59573ea5416a940d"
+    },
+    {
+      "path": "docs/validation/paired-current-resource-acceptance-evidence.json",
+      "bytes": 24349,
+      "sha256": "064d492de84c3b1cd2ec9af8ba133bab96045d15bd10a935cf1bef05675a3b06",
+      "gitBlob": "e7c5d3081e4040cca1b90a9a77cdfa73c759c082"
+    },
+    {
+      "path": "docs/validation/paired-current-resource-acceptance.md",
+      "bytes": 15486,
+      "sha256": "f30c377a12bf4981890cf6d85045a4a26ebf1b74cbc32237032abd041a189bde",
+      "gitBlob": "db4e6b82a959152bf92b21da6e408e4c5214031c"
+    },
+    {
+      "path": "docs/validation/paired-current-resource-verification-2026-10-11-evidence.json",
+      "bytes": 901275,
+      "sha256": "37d96a3ffd5aca68fd00bcab2b91b6bc66a679117be4db5663f244ef665f8113",
+      "gitBlob": "5d2a851f27396f57aa274c70cb3b9569d674a013"
+    },
+    {
+      "path": "docs/validation/paired-current-resource-verification-2026-10-11.md",
+      "bytes": 49330,
+      "sha256": "1362ec71c8100a97d3d229041a75ef34bbe0bb8b5e8b6f681dd7a3baf02b9f49",
+      "gitBlob": "178c305e699427d2660c1c4dabcf2c1b6bb4b010"
+    },
+    {
+      "path": "docs/validation/paired-native-handoff-current-readback-annex.json",
+      "bytes": 481883,
+      "sha256": "ae13b5280c9a80b7390f137d39179a3542e8d74973be084d7a07698edd1d2b70",
+      "gitBlob": "81c8aa6ede960cbbbb6609db89e19ade7f1a6ae0"
+    },
+    {
+      "path": "docs/validation/paired-native-handoff-current-review.md",
+      "bytes": 27286,
+      "sha256": "9d1e16955e818d864d80ac1d6fa3ba6cf1b3652852cac3be3baadac5c27613d3",
+      "gitBlob": "e4714088f9eb7f38f2026c2854a0c4dc5ce1c9a1"
+    },
+    {
+      "path": "docs/validation/paired-orchestration-update/README.md",
+      "bytes": 5535,
+      "sha256": "d83dd1715598e8ec44e34aa6c70c96b713b2d4f9f7fa3ba16cb91d3cf3f4df79",
+      "gitBlob": "b981535199482213a6efd0cf594d21d2134f7d34"
+    },
+    {
+      "path": "docs/validation/paired-orchestration-update/installer-handoff.md",
+      "bytes": 7409,
+      "sha256": "5ba3d734dd76f84c59c9a3dba6d6c56816a1f838a4c4c7e1603e5ef2adedb4ff",
+      "gitBlob": "ce4f7b8d263d5d9d875784b32891bd4e4991e911"
+    },
+    {
+      "path": "docs/validation/paired-orchestration-update/original-verification-matrix.json",
+      "bytes": 150089,
+      "sha256": "921e3afcdce2f720bf4885de31e27e78931657e019593046921858079859b94f",
+      "gitBlob": "1f76df97a290f0578280893865bfd5a26e46e4cc"
+    },
+    {
+      "path": "docs/validation/paired-orchestration-update/source-manifest.json",
+      "bytes": 9002,
+      "sha256": "48fd329e762478832d84581d12a988b3d8cec1d6ee6cc22bdbf4dcbf8aecaca6",
+      "gitBlob": "c4c4d17d3af30180cb6f3899939c002c9efdb20d"
+    },
+    {
+      "path": "docs/validation/paired-planner-staging-amendment.md",
+      "bytes": 12584,
+      "sha256": "f6e7db50606b86033db70e95860fbf6035f9d9bccfa12bf38071196eb4da3160",
+      "gitBlob": "07d1c8f984b21f520431ef1a78f83dc102a4676d"
+    },
+    {
+      "path": "docs/validation/paired-planner-staging-independent-confirmation.md",
+      "bytes": 17585,
+      "sha256": "8cd0024b14c26a813296f6e38aab52aadf258f94e3694f561c9c8d481766d310",
+      "gitBlob": "38e9bab092a2e01ec41d14eac930a89ef25add6e"
+    },
+    {
+      "path": "docs/validation/paired-planner-staging-independent-readback.json",
+      "bytes": 33498,
+      "sha256": "6972e3e3cfce3afaa61242576902f4e9bbd85603c8a6d883375658bc453f3fe6",
+      "gitBlob": "3953753e368f4eb9a7061eba026050bb23cd842b"
+    },
+    {
+      "path": "docs/validation/paired-prerequisites-refresh-evidence.json",
+      "bytes": 478754,
+      "sha256": "742c1bc4fb2871bf3e2021336077ba7b991360abfff7c26eda94e32c596e897e",
+      "gitBlob": "57a7c84cca7a73d6f61cb8733ec884542f4da0b4"
+    },
+    {
+      "path": "docs/validation/paired-prerequisites-refresh-index.json",
+      "bytes": 6239,
+      "sha256": "04f8241f0b7ad40997a0e511b8ad16a63ccfe37f58930f8b6a48432e59323e82",
+      "gitBlob": "e90157a7028ef17edd86694c0d4725e9bc8e286c"
+    },
+    {
+      "path": "docs/validation/paired-prerequisites-refresh-manifest.json",
+      "bytes": 324579,
+      "sha256": "b8ead21e19868c3837e8fe30e12c394475ee94438b0053bf44c401b12f8482aa",
+      "gitBlob": "7cca737cd448d1b98219197a76e9aaa964cb7ee4"
+    },
+    {
+      "path": "docs/validation/paired-prerequisites-refresh.md",
+      "bytes": 27399,
+      "sha256": "9b367396b090c29c8cbbe5840e482ff773b83fd9e19cd69ea384af45988f0cf0",
+      "gitBlob": "291636156f41153c074059049354953cbb53c924"
+    },
+    {
+      "path": "docs/validation/paired-resource-acceptance-post-cleanup-evidence-source-renewal.json",
+      "bytes": 66429,
+      "sha256": "3ea1273868fcb015941ccfa4bcb7c67235f7c11e1b1198c3f9bdfc06f9f71c32",
+      "gitBlob": "efa1d86b3f8bc3a331582d2ef16d47931036a69b"
+    },
+    {
+      "path": "docs/validation/paired-resource-acceptance-post-cleanup-evidence.json",
+      "bytes": 368189,
+      "sha256": "7b62615b251cf6b6b4b3f2c03f0a11e297f766f2ff7f593561b2ade43c682ec4",
+      "gitBlob": "7d4018d31b6df17bfd933d61c1d3096739a57cea"
+    },
+    {
+      "path": "docs/validation/paired-resource-acceptance-post-cleanup.md",
+      "bytes": 31224,
+      "sha256": "1dd16065eacefe662810853ed84f74759a58e65923a7394b91523de1758e5c44",
+      "gitBlob": "374ba2a712dbc564678c159ac8f98addccb5ead8"
+    },
+    {
+      "path": "docs/validation/paired-retrospective-confirmation-preparation.md",
+      "bytes": 17432,
+      "sha256": "07b43760bd4f2a4c0054dfbe420db458a20f59bed05941f7a8c375a96966e89c",
+      "gitBlob": "a28deed48771c4108a7505c7b761b8ddb934eac7"
+    },
+    {
+      "path": "docs/validation/paired-source-binding-renewal.json",
+      "bytes": 35900,
+      "sha256": "4a87ee5fbc31a95f32f9786621c4df0a97dcbd50ebe2d3a879582f9f27ef1509",
+      "gitBlob": "87cedefc9cd3dade33c631d4b468c016da9771c8"
+    },
+    {
+      "path": "docs/validation/paired-source-binding-renewal.md",
+      "bytes": 9973,
+      "sha256": "e085ce339416c2c0a87cbef88c4548cf83a0350ba1d23da4b403b4ee31b15665",
+      "gitBlob": "48cc88116c5a47caab7ca6707d3a2a44ccc04ae3"
+    },
+    {
+      "path": "docs/validation/paired-task-orchestration-definition-confirmation.md",
+      "bytes": 16576,
+      "sha256": "c78f42534f713c9e3b1ef7fcb9fa92ade3055ad0723cd893b67e5bdb1ed2a236",
+      "gitBlob": "df00e6e058b0e20d268cfae65d060056a2342e9b"
+    },
+    {
+      "path": "docs/validation/paired-task-orchestration-handoff-amendment-manifest.json",
+      "bytes": 27509,
+      "sha256": "6b6e8a006d30a1944594e9665c007db844f766f280cae82d605c03395be52b5b",
+      "gitBlob": "f54f9d21a514111ec9f5cdb5e7c732feaf71f4f9"
+    },
+    {
+      "path": "docs/validation/paired-task-orchestration-handoff-repair.md",
+      "bytes": 13778,
+      "sha256": "38b4b910deda9bffd1d9e941cfbd7b23de693eccc30a249630ba57d1bcbdc799",
+      "gitBlob": "f14311bf880f177df969a67f72c07882aa49dbe7"
+    },
+    {
+      "path": "docs/validation/paired-task-orchestration-install-handoff.md",
+      "bytes": 12458,
+      "sha256": "5274cf28815a51297ad351e78e7bc84b589df49d6db042c8c1289ca495d100f2",
+      "gitBlob": "4cdd7fb0c49a20a8068d93fd9728bab370e3cdd3"
+    },
+    {
+      "path": "docs/validation/paired-task-orchestration-manifest.json",
+      "bytes": 14755,
+      "sha256": "490cda28a2285690c18971ac3f697a7bd6fcbe83b44346204fef8751616086f1",
+      "gitBlob": "44f0ae0e2f5c3a1eeeae6c75850c9148bf3d54f1"
+    },
+    {
+      "path": "docs/validation/paired-task-orchestration-native-readback.json",
+      "bytes": 81981,
+      "sha256": "0443cf3d759f455b1e6df56a26cc37f334a1bbd18e6231add38481e06ab3587a",
+      "gitBlob": "df9c19b9244c8be5b7f72324ad6e3d616dd44a42"
+    },
+    {
+      "path": "docs/validation/paired-task-orchestration-readiness-evidence.json",
+      "bytes": 41922,
+      "sha256": "a6c4b70642b230672c89d1d2cd37118f4aadc96626be09fda4f0da31914c56e9",
+      "gitBlob": "eb075fd9efa34e0281cae733aac2098160f07556"
+    },
+    {
+      "path": "docs/validation/paired-task-orchestration-readiness-proposal.json",
+      "bytes": 3313,
+      "sha256": "3fcf2436ff86caccb10b25f506820b043a61149c7829ab620e2cd990cb4bf958",
+      "gitBlob": "d3e4594c55ff893529112214a318661f6661825c"
+    },
+    {
+      "path": "docs/validation/paired-task-orchestration-readiness.md",
+      "bytes": 26518,
+      "sha256": "30e1e18655744d488c7441f1ac00bcb150102ab7e1a0a1426e8c3fb697ee21cb",
+      "gitBlob": "bb7848525753c616ae813ca5bd036b244f4955c8"
+    },
+    {
+      "path": "docs/validation/paired-task-orchestration-review-2026-10-08-evidence.json",
+      "bytes": 572146,
+      "sha256": "8099e83c6a042155f1ecbad009df8adb15d9aaf962ba7cf296494c40b6c7bd8c",
+      "gitBlob": "9318d4a458afc07cd7bc4a9a41bf25ffa90a916b"
+    },
+    {
+      "path": "docs/validation/paired-task-orchestration-review-amendments.md",
+      "bytes": 11927,
+      "sha256": "58ade6e109a36acdef5f30ace1d3853a8ba52b4af3eec28233e6c4a0dbd656b1",
+      "gitBlob": "780b36643e4a0e75e1728511df8cc42a45a6f09f"
+    },
+    {
+      "path": "docs/validation/paired-task-orchestration-verification-plan.md",
+      "bytes": 34383,
+      "sha256": "946e0987e2b7c1a9c7140a624432a92e6b3f1e4ca7f207482899615aaf97adaa",
+      "gitBlob": "fe26259381b2c90638cd9f23d955508dbef3f0a4"
+    },
+    {
+      "path": "docs/validation/paired-task-orchestration-verification.md",
+      "bytes": 50910,
+      "sha256": "a336fcdf5c8d488d54d8b08e5bc6cd4e3070cf2d28f998ae82ffecde4e14c5c9",
+      "gitBlob": "f41294f8765c09172c30f7b0c0baad2253498f9d"
+    },
+    {
+      "path": "docs/validation/port-authority-apply-handoff.md",
+      "bytes": 33253,
+      "sha256": "e8ec6475b01faeb0c21747819d9dc39f3625282b285ca97019dd6339a201f302",
+      "gitBlob": "b958ff162aef33810e7af464cde90bccb5ae0ee1"
+    },
+    {
+      "path": "docs/validation/regression-guard-apply-handoff.md",
+      "bytes": 5271,
+      "sha256": "696f9eec55b4c795cc9f66f9c42eeb159f80ea7328aada9b83765f1bffc49787",
+      "gitBlob": "66cd162c7c5c476b782ed7ba13c381747e03dbe4"
+    },
+    {
+      "path": "docs/validation/retired-review-cleanup-bindings.json",
+      "bytes": 14465,
+      "sha256": "ca9322d301329b119e9726ad3cc36ad43b328400ab7b0b67c65536717f48302a",
+      "gitBlob": "39fe25243d94ffb8c475254275cef1dbf71dda46"
+    },
+    {
+      "path": "docs/validation/retired-review-cleanup-native-readback.json",
+      "bytes": 72003,
+      "sha256": "a1fedb93cbc2de8ba6b9b0229fc504501dfdebea442eef1cb6f5ef4c4db64649",
+      "gitBlob": "7bc0d2e74d00b0149c93679e7f07e0ec9265e53d"
+    },
+    {
+      "path": "docs/validation/skill-install-confirmation-applicability-review.md",
+      "bytes": 27693,
+      "sha256": "dadeaf8dd69708614a1e467264367c59e94dd5dfb14998ea6fcdc90dc7034be0",
+      "gitBlob": "4ec0f046b21cf8c5711248543e6396a3ebf4101b"
+    },
+    {
+      "path": "docs/validation/skill-install-confirmation-current-independent-review-evidence.json",
+      "bytes": 19088,
+      "sha256": "e2a7d1b523c9a88d36f274c980676822dcd8f79a2c3d194ca310a8b9271f867b",
+      "gitBlob": "aded3133e9c9b94e566d26b578a32510bca2194f"
+    },
+    {
+      "path": "docs/validation/skill-install-confirmation-current-independent-review.md",
+      "bytes": 27448,
+      "sha256": "0fa6cf0c21943b99abde717a5d47b07e8bc1e3c3cdd162bcf5be6add2110f7bf",
+      "gitBlob": "37e919750c01d4e629216c887d765210185f3fb9"
+    },
+    {
+      "path": "docs/validation/skill-install-confirmation-scope-readback.json",
+      "bytes": 114028,
+      "sha256": "14d8e4cf6f8e1b1289192790f457f210ed23303b79441ef13b00e9e265470f03",
+      "gitBlob": "7940ea48457cafd37ca9a0990c56f2472f51f8bc"
+    },
+    {
+      "path": "docs/validation/task-plans/establish-current-confirmation-handoff.md",
+      "bytes": 7352,
+      "sha256": "d822b547c0c1ca0e720d537424496ece4ee203f4162a239ccca3e91c29ef9001",
+      "gitBlob": "e18801f96763d9014fc633ec12b86acd75f63db4"
+    },
+    {
+      "path": "docs/validation/task-plans/failure-gate-reimplementation/fg-r01-canonical-orchestration-reconciliation.md",
+      "bytes": 38152,
+      "sha256": "58dabab10ed3873cf1c2a7f391246f78060bbe050c7c6f5bff2359a98f6b072e",
+      "gitBlob": "bb403f6a840f05b9b902649386b10a20b0f6f383"
+    },
+    {
+      "path": "docs/validation/task-plans/failure-gate-reimplementation/fg-r01-i.md",
+      "bytes": 21084,
+      "sha256": "810f4ad93f10bf4d0e9055752cf1808fd74cfc39af174223acf0b6ce4e82da60",
+      "gitBlob": "552048e2f31a72c74fd21872e1aea0b1f8b1a1a4"
+    },
+    {
+      "path": "docs/validation/task-plans/failure-gate-reimplementation/fg-r01-post-repair-acceptance.md",
+      "bytes": 14558,
+      "sha256": "6eda5140cb31c9a1c7e1fa92203f078d92fceea39050464c7e9101ace10ca5e6",
+      "gitBlob": "52f203f0e8dae29fa943aca98fb7ca6bab3dab0b"
+    },
+    {
+      "path": "docs/validation/task-plans/failure-gate-reimplementation/fg-r01-v.md",
+      "bytes": 24720,
+      "sha256": "d2560eaa3702bf6e0c3254f2bfc3bd0b26b3f3e6091da390a97be3bac454d96d",
+      "gitBlob": "c63ec56c741db636c9e8f7f2af4a4860a12e1280"
+    },
+    {
+      "path": "docs/validation/task-plans/failure-gate-reimplementation/fg-r02-i.md",
+      "bytes": 20635,
+      "sha256": "83c397ded1f0ad8cb8882896f434bfe839c181ba761fbdc90eb8d6adc7073c10",
+      "gitBlob": "70f9e234f7f95c21d68f7ace2594cc596e187585"
+    },
+    {
+      "path": "docs/validation/task-plans/failure-gate-reimplementation/fg-r02-v.md",
+      "bytes": 23620,
+      "sha256": "4db8ae8a608c7866fde0bffea3c19dc8df3811eac1ca9d499fe2344bc02cfb68",
+      "gitBlob": "0f1dcb5e83acc7f225c986d23aca4797c550c4fd"
+    },
+    {
+      "path": "docs/validation/task-plans/failure-gate-reimplementation/fg-r03-i.md",
+      "bytes": 20455,
+      "sha256": "856012514ec41aed86144654493c9a28853886e2322ceb99a3dbb0f73e060bc4",
+      "gitBlob": "553ce5ed8a63fedfc5620739e03816c7f0e6c390"
+    },
+    {
+      "path": "docs/validation/task-plans/failure-gate-reimplementation/fg-r03-v.md",
+      "bytes": 23480,
+      "sha256": "bc7dd6514acf72ec9b419226383fe7c7ae25960ae7721e0233aef4f00b5c4313",
+      "gitBlob": "a696429a367a7465995b88df6d3b97cdf72f25f2"
+    },
+    {
+      "path": "docs/validation/task-plans/failure-gate-reimplementation/fg-r04-i.md",
+      "bytes": 20607,
+      "sha256": "dc3729953c0577a2c85e6396d5827316215d24bd9f1430646f90449bb44360a5",
+      "gitBlob": "f93c0e181f8cf7b424c9ad5a7c1dae15c0e036ed"
+    },
+    {
+      "path": "docs/validation/task-plans/failure-gate-reimplementation/fg-r04-v.md",
+      "bytes": 23552,
+      "sha256": "985a8f2627455a71335e99f3ba3e760b37cf29e211244e7fd9ec55da53e24c10",
+      "gitBlob": "8976bf538b75eb290fbaae681929ab7d5309dad0"
+    },
+    {
+      "path": "docs/validation/task-plans/failure-gate-reimplementation/fg-r05-i.md",
+      "bytes": 21987,
+      "sha256": "35c8da9c37318de9d88a15521eb98596f0dd8362d80d59a89aeb8518d1c24a70",
+      "gitBlob": "9f45194b820bea37bb84810a18bff1f93ab717a4"
+    },
+    {
+      "path": "docs/validation/task-plans/failure-gate-reimplementation/fg-r05-v.md",
+      "bytes": 25001,
+      "sha256": "4cb7a50c4e68b79b0c93c0d86f28d69ba009d7994ab37df75d6343aee8aa335d",
+      "gitBlob": "82cc6b8c9c907cbc6264688b6fcd57a410c5b06f"
+    },
+    {
+      "path": "docs/validation/task-plans/failure-gate-reimplementation/fg-r06-i.md",
+      "bytes": 21315,
+      "sha256": "49efb478ea8f8d384c16f12ca8a34799bc2ab25a8e705e67b864b3362421bac5",
+      "gitBlob": "a61113d6d96fa866e0c457335e125249a6b2c284"
+    },
+    {
+      "path": "docs/validation/task-plans/failure-gate-reimplementation/fg-r06-v.md",
+      "bytes": 24250,
+      "sha256": "304c138b0ece2359ce244d1b715fd89b7ac7c53223fedb4a26e3dd61be4fa3c4",
+      "gitBlob": "79c53f5b74b52d1b9baac1a70730ee60ed812294"
+    },
+    {
+      "path": "docs/validation/task-plans/failure-gate-reimplementation/fg-r07-i.md",
+      "bytes": 21376,
+      "sha256": "297fff172dede3be36250982072951d28ae27efa8946d0785e753e8dee8e1982",
+      "gitBlob": "3ec850544c2e004fa8d7f70a3c638a967496e6b3"
+    },
+    {
+      "path": "docs/validation/task-plans/failure-gate-reimplementation/fg-r07-v.md",
+      "bytes": 24342,
+      "sha256": "d7338892ff2dd368ac0b5dde045a9118e3739836a4948f07c8d9c5bfd967c8a2",
+      "gitBlob": "3338fa91a9abad9dce191e9a2a083d369e6b3f4a"
+    },
+    {
+      "path": "docs/validation/task-plans/failure-gate-reimplementation/fg-r08-i.md",
+      "bytes": 21484,
+      "sha256": "7350948be0433a2610ee64701dfddec9504fad32e21916700eb1d18a6dd109df",
+      "gitBlob": "bd8c6ea7c61db4bd076c7d844ecc23dbc1dcba20"
+    },
+    {
+      "path": "docs/validation/task-plans/failure-gate-reimplementation/fg-r08-v.md",
+      "bytes": 24468,
+      "sha256": "9fecc9a9371bbdbf0215c8297822707f7e6e04c25971f4922abf97b4184dc1c5",
+      "gitBlob": "fc673bae06cb1adca085cc31b68fc342295ef12d"
+    },
+    {
+      "path": "docs/validation/task-plans/failure-gate-reimplementation/fg-r09-i.md",
+      "bytes": 21658,
+      "sha256": "fcfdb0c8ec25c9c346644774d825a7ece47e9a618196c0d815d69770a0314f78",
+      "gitBlob": "ef1a362d746755fbae96dbda8c5219e07c6208e9"
+    },
+    {
+      "path": "docs/validation/task-plans/failure-gate-reimplementation/fg-r09-v.md",
+      "bytes": 24653,
+      "sha256": "d590b86bec3a61a24adc9888e9631ed34cf83f28f06d526ed78b0f8786361135",
+      "gitBlob": "d3444fb109d8614036730659b3d6b5667c196d40"
+    },
+    {
+      "path": "docs/validation/task-plans/failure-gate-reimplementation/fg-r10-i.md",
+      "bytes": 21443,
+      "sha256": "d205e4df9985c2cdea119aa600b3804f710f85f9bcf0675bd954508c6e73e098",
+      "gitBlob": "3373a629c485dcb4d3dd273d260ba9744abcddc5"
+    },
+    {
+      "path": "docs/validation/task-plans/failure-gate-reimplementation/fg-r10-v.md",
+      "bytes": 24477,
+      "sha256": "4d953625fa48e787a9c7c185264cb5adfed6c1c271be2b5d4f90b7ed445262e8",
+      "gitBlob": "801747c00665b7b5ceed46f198180981a25e1e7f"
+    },
+    {
+      "path": "docs/validation/task-plans/failure-gate-reimplementation/fg-r11-i.md",
+      "bytes": 21366,
+      "sha256": "68a70ee4d4993ace0bfd31d54332ca8085f2ff3c880f40769dab1e68b1cbefe9",
+      "gitBlob": "1925e2724ff2bd3a0d0bb634a113a05c12e9e3b5"
+    },
+    {
+      "path": "docs/validation/task-plans/failure-gate-reimplementation/fg-r11-v.md",
+      "bytes": 24335,
+      "sha256": "1fe72244d7539437238ecdd5075044350c4710322ca5d8d619ced7a742bb9736",
+      "gitBlob": "420d1e0d81311ec7dd56ae6f354ac64236e11870"
+    },
+    {
+      "path": "docs/validation/task-plans/failure-gate-reimplementation/fg-r12-i.md",
+      "bytes": 21593,
+      "sha256": "bd0e55203c7d3ab93bef2798f742d84dddf93380578c6edcddf2b70c483a9bf4",
+      "gitBlob": "5c7084b622eb82db9a653de6486c665c5680585a"
+    },
+    {
+      "path": "docs/validation/task-plans/failure-gate-reimplementation/fg-r12-v.md",
+      "bytes": 24589,
+      "sha256": "b6bef2c70135c94b695e587257aa1f54ca5b72c1ea3cded7e80967e6583fcd57",
+      "gitBlob": "be8b3f6abc9130e332483220ea522c6c61d14dad"
+    },
+    {
+      "path": "docs/validation/task-plans/failure-gate-reimplementation/fg-r13-i.md",
+      "bytes": 21546,
+      "sha256": "1190daa376d262c11ccafc03109f6199019fbc088a6d20dbf539c1732a6a31c5",
+      "gitBlob": "09592b77433f78a38c29e17c79ac07fb8e557d22"
+    },
+    {
+      "path": "docs/validation/task-plans/failure-gate-reimplementation/fg-r13-v.md",
+      "bytes": 24483,
+      "sha256": "463d9a777a54fdcd4be7336ef870703d186051fff98926bb8560d77b569b0827",
+      "gitBlob": "a929678507ad4688ed55dcb05b4fb5394d4c34a9"
+    },
+    {
+      "path": "docs/validation/task-plans/failure-gate-reimplementation/fg-r14-i.md",
+      "bytes": 21429,
+      "sha256": "bc90a8ab85bc540578b96a6fa1f92ec788f9d54bcf09e10dbf7ec9924f3774b5",
+      "gitBlob": "99be38a5b2830eccec9144dde6bab6d77b86058b"
+    },
+    {
+      "path": "docs/validation/task-plans/failure-gate-reimplementation/fg-r14-v.md",
+      "bytes": 24409,
+      "sha256": "fa225dd9202aed19a7e366a3d2cb3d960bbb1152089ab2920621a225260ef1e3",
+      "gitBlob": "53d21e78675934e8f2730bd5e86074ffa985b707"
+    },
+    {
+      "path": "docs/validation/task-plans/failure-gate-reimplementation/fg-r15-i.md",
+      "bytes": 21696,
+      "sha256": "91d2cf76420cebafbe45cec716d06562ec8f58c85f2c9f0d62f95d2d4a2360d5",
+      "gitBlob": "5d42bfac3fe362c1eda907461f9e8f286d81f225"
+    },
+    {
+      "path": "docs/validation/task-plans/failure-gate-reimplementation/fg-r15-v.md",
+      "bytes": 24724,
+      "sha256": "97bebefd31c253f038210173f2005d2b11568c61a6e04a6f4fa345070a21a108",
+      "gitBlob": "311cff06c11b5878429ba53437c496c8b06be3f4"
+    },
+    {
+      "path": "docs/validation/task-plans/failure-gate-reimplementation/fg-r16-i.md",
+      "bytes": 21685,
+      "sha256": "781de0cf83ed07bf60d3033fedc690c50fa5c650859982f0ea768dadc0b1bf7d",
+      "gitBlob": "be1cbcc7643cbeb3ec781e15570e940b849d9b8b"
+    },
+    {
+      "path": "docs/validation/task-plans/failure-gate-reimplementation/fg-r16-v.md",
+      "bytes": 24696,
+      "sha256": "163cd19eda739977b14b51bf73f0d11acda18f89d3c2a9a9b4f9a465e3f827d6",
+      "gitBlob": "50d3b340c3936082d1594782a9af4324ee16b4cc"
+    },
+    {
+      "path": "docs/validation/task-plans/failure-gate-reimplementation/fg-r17-i.md",
+      "bytes": 22034,
+      "sha256": "77a5b5a3a1e5c1bdb7ccada42d88ab4bc1b8dee2c41e787701713a3e356faf4c",
+      "gitBlob": "5529864780dfefb059783bdd0745bdbb023b80f0"
+    },
+    {
+      "path": "docs/validation/task-plans/failure-gate-reimplementation/fg-r17-v.md",
+      "bytes": 25623,
+      "sha256": "26e0da9eb45e62e4ec1617cb94ce4e9fadff4f056d4ba5ed566b9ecf6e07f42f",
+      "gitBlob": "5f5751707cdfeccbe6c5532f9819783d06408526"
+    },
+    {
+      "path": "docs/validation/task-plans/failure-gate-reimplementation/fg-r18-i.md",
+      "bytes": 22505,
+      "sha256": "d53a9807d75f1e2b84055b64df2e043984379192155e85544b87db43b2239b3a",
+      "gitBlob": "bee512b8fdbf0e0aca16c2209a9911260fe3f411"
+    },
+    {
+      "path": "docs/validation/task-plans/failure-gate-reimplementation/fg-r18-v.md",
+      "bytes": 27180,
+      "sha256": "55bbd627c26149effb58da6c7736a15577b7c97889e06e22c72c13d1dbe3ba89",
+      "gitBlob": "8417d5b304d5057a3750d84dcea704d56db67801"
+    },
+    {
+      "path": "docs/validation/task-plans/fg-02-approval-record-intake.md",
+      "bytes": 5274,
+      "sha256": "463c432bddea996f5e1b955a664ecdbc5e990ee0737e784e5a9d567c05ecc157",
+      "gitBlob": "2af445967c496124db5c116736163e7b6439bd72"
+    },
+    {
+      "path": "docs/validation/task-plans/fg-02-budget-accounting-intake.md",
+      "bytes": 5436,
+      "sha256": "2079e722b333df25e469398f770336e34dc2e6f3401d3a753d6d5e7629fdef3d",
+      "gitBlob": "fb8087fec861a3c45ee0302f394dcdee4ebf1ae7"
+    },
+    {
+      "path": "docs/validation/task-plans/fg-02-g02-i.md",
+      "bytes": 18249,
+      "sha256": "b944ad5399820200d7f8b4b9efb9980ea5ac8ef372b41cbff839471faf1076b1",
+      "gitBlob": "78eb1ac8d0a103e06ffa3d09a8c91c3eaf6db302"
+    },
+    {
+      "path": "docs/validation/task-plans/fg-02-g02-v.md",
+      "bytes": 19672,
+      "sha256": "7199ec947adbefda4a9219e78460527ac95966133a38cddf9ef4f502576d0f4d",
+      "gitBlob": "fc159419b617ad03226dcf7be79c095e2b5a3283"
+    },
+    {
+      "path": "docs/validation/task-plans/fg-02-independent-supervisor-intake.md",
+      "bytes": 5636,
+      "sha256": "d9eedbe0155fa5986a95665b39669a1648548b67fb23cfb5f23ed5faa3bcd69c",
+      "gitBlob": "af75f21784afea6ad8948c8589318687e035e82d"
+    },
+    {
+      "path": "docs/validation/task-plans/fg-v4-refresh-confirmation-prerequisites.md",
+      "bytes": 8086,
+      "sha256": "850b4edfbfb23792d928759c50e831b0f57c8776e42df87a4384adbb336e6117",
+      "gitBlob": "08a8ec747143d8747731d753d44f5611cd71108f"
+    },
+    {
+      "path": "docs/validation/task-plans/fg-v4-verify-current-resources.md",
+      "bytes": 14939,
+      "sha256": "b7f308140480dde6436cb13b416412ee389faf95cfb9979060b2f330115cec59",
+      "gitBlob": "110c8ea49b8e6d363fabf63083c41ed47d57dd59"
+    },
+    {
+      "path": "docs/validation/task-plans/paired-orchestration-package-definition-confirmation.md",
+      "bytes": 31598,
+      "sha256": "c63fcf0b05a8528dd5bfc60a4a0ebcc76dd4df6ab2c82c72adc5c70ccdb223ff",
+      "gitBlob": "d2dc400303455fdab0eef87661a6ba895ee4ceb9"
+    },
+    {
+      "path": "docs/validation/task-plans/paired-orchestration-package-update.md",
+      "bytes": 77513,
+      "sha256": "b8a528bac23f7b7b5e32d001abc7ebbed953683decbdd68372fce8ea2955fc7d",
+      "gitBlob": "ca0df255e6f72253b1ace07e123f3b3ab2aee34d"
+    },
+    {
+      "path": "docs/validation/task-plans/paired-orchestration-package-verification.md",
+      "bytes": 164211,
+      "sha256": "83486b6c73b0d2768032c812467f5255cda51b4776be1a54823f3b08e3b5a9f0",
+      "gitBlob": "0114a7c15ea200a8dcd784da7e2d314b72de393e"
+    },
+    {
+      "path": "docs/validation/task-plans/paired-retrospective-confirmation.md",
+      "bytes": 28551,
+      "sha256": "02d219fe73a930c3a4ca70d34ef883d830207a3c320f6533b9c1c6ad2b461e4f",
+      "gitBlob": "0a53ddec1ddd290bf1886df143ad58ed93e7f119"
+    },
+    {
+      "path": "docs/validation/task-plans/paired-task-orchestration-definition-confirmation.md",
+      "bytes": 12385,
+      "sha256": "60f7ec6e83d96399d1826bbcd4672cae01efb5ce6c242dd1879e5273fd0f0c5c",
+      "gitBlob": "217c95479ec7439908e5bd55d418270b1a636b23"
+    },
+    {
+      "path": "docs/validation/task-plans/reassess-current-resource-acceptance.md",
+      "bytes": 8682,
+      "sha256": "bd84c47d0c006a8eb955b0a9c85f0a67cbe378f973833152eb054ad926a4435b",
+      "gitBlob": "67a6ba1fd5bec6352634e704498acbc7ecb546a1"
+    },
+    {
+      "path": "docs/validation/task-plans/remove-retired-review-requirements.md",
+      "bytes": 10074,
+      "sha256": "075c0d6671e7b18e399f73fe39b297e78b0f7bd49e9adf3452460d3e85929c01",
+      "gitBlob": "57a08db4270c07477632ecb8b4171054badef6d4"
+    },
+    {
+      "path": "docs/validation/task-plans/task-136-independently-review-current-confirmation-rule.md",
+      "bytes": 6289,
+      "sha256": "d14beea5a5d5a3952154032c7377b33f23dc427b07c3a940b0b0e6d10f776025",
+      "gitBlob": "9c5b7a8a6fdb22149f2c8f1d3eeb3a42ecdfdc39"
+    },
+    {
+      "path": "docs/validation/task-plans/task-137-reconcile-confirmation-handoff-evidence.md",
+      "bytes": 6493,
+      "sha256": "7db1994e584edcf9dc767c5e4d639032293aa2c11a311a749f479f1a387e50f3",
+      "gitBlob": "d2ddce70d6dc5b3cb602ee8f992c8c353c1c9a9f"
+    },
+    {
+      "path": "docs/validation/task-plans/task-138-prepare-retrospective-confirmation-draft.md",
+      "bytes": 10362,
+      "sha256": "0b21770735a3a464660e7ba5568283850eb8922c9b386075791dde8115cc4406",
+      "gitBlob": "effe82202984a57673e9067e29ef2baca9203d11"
+    },
+    {
+      "path": "docs/validation/task-plans/task-139-renew-current-resource-handoff-evidence.md",
+      "bytes": 7982,
+      "sha256": "d535edc7950d2a4d3962d68acb03fe016cd7da2d9e144aa9d44f98f9c2820747",
+      "gitBlob": "1950f19b3cb5e4b0d918fe67b8898c338073f55d"
+    },
+    {
+      "path": "docs/validation/task-plans/task-140-independently-accept-renewed-handoff-evidence.md",
+      "bytes": 8147,
+      "sha256": "987fdbb55de078689902b13515b9f9c256189aa8c2f2341e5353049d907811cd",
+      "gitBlob": "b70f0f454e98db6a69439f059cd36a845f5a45b8"
+    },
+    {
+      "path": "docs/validation/tests/failure-gate-implementation-autonomy.test.mjs",
+      "bytes": 7537,
+      "sha256": "47577f767b186b31c0afc2589441456991c388f608aecde9a4309cf8a85447b0",
+      "gitBlob": "575764edc00504da50aab0825af8e556a5cb68f6"
+    },
+    {
+      "path": "lib/api-spec/orval.config.ts",
+      "bytes": 3136,
+      "sha256": "8b108559ad9c8bda8907f3b93d02cb2477041d8d9cd4ad4dd3f3c7263d8f1791",
+      "gitBlob": "05c8937cc7f3f016ff5dfd69604e353370c6c94b"
+    },
+    {
+      "path": "lib/api-spec/package.json",
+      "bytes": 218,
+      "sha256": "33a2031c7ede5cad80222d8b58d9d979443a139f53a69366080479644c41ed38",
+      "gitBlob": "b16a2ea60371a2b97519405ea7da2c3bbb76e82c"
+    },
+    {
+      "path": "lib/api-zod/package.json",
+      "bytes": 291,
+      "sha256": "b38ad6e01a0b2bee1c92ae3ca7fdf4489d43683550e91fbca189e0a57bca54d9",
+      "gitBlob": "262f1facd4d4375f149deba2552fa40848826188"
+    },
+    {
+      "path": "package.json",
+      "bytes": 1092,
+      "sha256": "959946dcd0b7bb8139a72a66f189fd079443097c2e38825208a03b88baeabeed",
+      "gitBlob": "1506f38857129ed1650bc555fd1d25978acf28cc"
+    },
+    {
+      "path": "replit.md",
+      "bytes": 4867,
+      "sha256": "06fa5146701bc8d662ceefb62fbdc667793d3777a491c861be57e992f0ef773a",
+      "gitBlob": "1c5fa52af3a8f87e9b64945719aa93e76782ceda"
+    },
+    {
+      "path": "scripts/check-regression-guard.mjs",
+      "bytes": 14432,
+      "sha256": "9e01ff9eaba4edfeac766dbe7e774ee252e09731818ffcc32db47c2fed0eee96",
+      "gitBlob": "c6ea25eba9b3a14ecbeff6fd487c6145ada39643"
+    },
+    {
+      "path": "scripts/failure-gate-bootstrap.py",
+      "bytes": 11490,
+      "sha256": "821027f96ed66408a716d66676a6b1ea2626b3a42a6813bd228f28e44f64e030",
+      "gitBlob": "a35aed744f8fb72eb3a0564ad24cfc31fc390c20"
+    },
+    {
+      "path": "scripts/failure-gate-completion-recheck.py",
+      "bytes": 8823,
+      "sha256": "248940a42b3f5cfd94428d14dc0537f6b02ccf9e6100a0b86b2b21e39d0b916d",
+      "gitBlob": "84cdb3f887e3e92d78202e290c2a130d5c5e0eec"
+    },
+    {
+      "path": "scripts/failure-gate-continuation.py",
+      "bytes": 12643,
+      "sha256": "b5c36ded6d4cebf330b45db987414a11be47cc5131bf985beede8daf0fb89548",
+      "gitBlob": "42f77d9e38ede0140f9dc2420f600db5cd0d7050"
+    },
+    {
+      "path": "scripts/failure-gate-format-recheck.py",
+      "bytes": 10683,
+      "sha256": "e7a20db8bf6587e6a2b110be7ca8bd398d99223bf0f0c4c460626f2c02a0e253",
+      "gitBlob": "e6e363321303c5e3309584e80c5d00f475c661f9"
+    },
+    {
+      "path": "scripts/failure-gate-install.py",
+      "bytes": 3582,
+      "sha256": "172d923f08fc4eb3b200023bc5819d8a69cfaa2a4ec4c800f8b93d6f76183a6b",
+      "gitBlob": "0049276cbad6c041a789e8a8dec5d3bb640648aa"
+    },
+    {
+      "path": "scripts/failure-gate-installer-acceptance.py",
+      "bytes": 8242,
+      "sha256": "acd39e128a5b590eebe60388b4a34529a8f0833d50dc446053fed879bee090ee",
+      "gitBlob": "984aec9f1af016a22e4beba2106a78d6edf50bbd"
+    },
+    {
+      "path": "scripts/failure-gate-watchdog-diagnostic.py",
+      "bytes": 10899,
+      "sha256": "98c148b80c27a0e9753d723f62b1a81e60349b2360037838e69f721f29402a45",
+      "gitBlob": "84fff914d05c41d29bd60a771036030743464cdb"
+    },
+    {
+      "path": "scripts/failure_gate/acceptance.py",
+      "bytes": 2602,
+      "sha256": "e36f0c5c481d153cc630c459aeb6d2bd0b92a9375c7cf36af45e8eaec1d99d4a",
+      "gitBlob": "3a02c49028317381b2fe4c1a3a02893e3a0bc26a"
+    },
+    {
+      "path": "scripts/failure_gate/bootstrap.py",
+      "bytes": 17819,
+      "sha256": "d925b5d117ab60e4b7af546dd9feb27d3c47170d578682221bec44eb01e8d601",
+      "gitBlob": "0bf5880f0a5f0a7ba41cc66415f6400d05afb3da"
+    },
+    {
+      "path": "scripts/failure_gate/cli.py",
+      "bytes": 3940,
+      "sha256": "e39d601908afa7c09abf7c99a80025305b9339512a3c1253486ac4544d0e3219",
+      "gitBlob": "d6f72ee64812c824747583b831c4f6d231fc0fab"
+    },
+    {
+      "path": "scripts/failure_gate/common.py",
+      "bytes": 5882,
+      "sha256": "3b4c4ede196382f1dc07f935388a9a14a8ddc75fa32fc3e0f2e52d579e89ec9c",
+      "gitBlob": "4f3c548e980cc83cc1908c83df1ecb5ca33e40f0"
+    },
+    {
+      "path": "scripts/failure_gate/gate.py",
+      "bytes": 44694,
+      "sha256": "1cb400f19f35a0df7a9792b549142cf8ce1bba9b4f1bce337fb85dc54746f259",
+      "gitBlob": "29b576fd08a99a457abfb943cd46c47c8d978624"
+    },
+    {
+      "path": "scripts/failure_gate/handoff.py",
+      "bytes": 65256,
+      "sha256": "d45f8119d8cc48cfe70d08bcd6ad597c804322b501120bb216b2fd126ca2406d",
+      "gitBlob": "f6a67609f720b4dfa22f8029280926ab10263767"
+    },
+    {
+      "path": "scripts/failure_gate/register-test-bounds.mjs",
+      "bytes": 552,
+      "sha256": "894094258b8f416dc673f964a04a7d10e13d69e30720d805c076c2fd35b34143",
+      "gitBlob": "9a877e50f6eb8f3e01839d68e1a01f2f886fc6dc"
+    },
+    {
+      "path": "scripts/failure_gate/run_codegen.py",
+      "bytes": 6653,
+      "sha256": "6f08c909a2b7d4d005f07f242ab3c21680e85d0a93fd17325ed5b9b4fdfd5943",
+      "gitBlob": "dccedb65f18b8a3b00fd4f1ec87a1b3cd3418090"
+    },
+    {
+      "path": "scripts/failure_gate/run_pnpm.sh",
+      "bytes": 533,
+      "sha256": "3724b131c4943d2b1ff330a764eeaf56cde9ba7613313f85da6b939801d46a3d",
+      "gitBlob": "5f40b13b5edf0322fe8cbccd68ab9de9acd48181"
+    },
+    {
+      "path": "scripts/failure_gate/run_writer.py",
+      "bytes": 6069,
+      "sha256": "a70acaf3d3754c13ca02e356192f4ea4ed255ba789e6946d13c97660a051dd9c",
+      "gitBlob": "48e240b8e89fcefbdd083febcfa54e77b92eb9d1"
+    },
+    {
+      "path": "scripts/failure_gate/store.py",
+      "bytes": 8885,
+      "sha256": "5439028213dea6d8350efe8f3a5e279c382bb18ab50357c279e5d9ce75dd1d9a",
+      "gitBlob": "425793330297913e8b3bbdddbd7f7d702f1406a6"
+    },
+    {
+      "path": "scripts/failure_gate/supervisor.py",
+      "bytes": 9156,
+      "sha256": "b92f99fbc5a93ae921e5b620412a12f408bbb9480742fb3ae911ff5da665bf28",
+      "gitBlob": "b641ff2558ca410047ca121cd992d1ec4d9035c9"
+    },
+    {
+      "path": "scripts/failure_gate/test-bounds.mjs",
+      "bytes": 2540,
+      "sha256": "010356b7c90eb0eca08a188650507c0e01301b14a8aa117a31ea7048bf5550c2",
+      "gitBlob": "cbb277097571c02159de413cac8e2343b9bed909"
+    },
+    {
+      "path": "scripts/failure_gate/tests.py",
+      "bytes": 108664,
+      "sha256": "e16803cf052383c078735d4891b87e1aa7f31b59dfc4a55fc0d816761a2491f1",
+      "gitBlob": "cf82415d55a25c862a55327c0df3032d51750be6"
+    },
+    {
+      "path": "scripts/failure_gate/watchdog.py",
+      "bytes": 9887,
+      "sha256": "1c4ce0dcf6fe6ad8d07f733582eb18b0eb5007c428164c2ace01f18ce118e974",
+      "gitBlob": "6e7d0ec550ee7a1f1f79a58d3dcde6bfac36d4c8"
+    },
+    {
+      "path": "scripts/package.json",
+      "bytes": 367,
+      "sha256": "4699bc7ea87558f3efbe3726180b41dd85311d3b47f4711e0663f565ee65a174",
+      "gitBlob": "9080009a7d717232a361ef5c8f6971a26d1b7e08"
+    },
+    {
+      "path": "scripts/post-merge.sh",
+      "bytes": 151,
+      "sha256": "fcab762be8addc1cff99ca3745b023103e807dde3d68914056c91d7a94579b25",
+      "gitBlob": "b1666a2a74d55ff1df58433a8b4a6a8d87eedcaf"
+    },
+    {
+      "path": "scripts/test/check-regression-guard.test.mjs",
+      "bytes": 14559,
+      "sha256": "243977d2e9a05de11d4fefb92e3a7e92ecb96820dfcf8baa8821fc3d962a7d27",
+      "gitBlob": "9062ddac499b4ef727313b08a59d9f7297136bd5"
+    },
+    {
+      "path": "scripts/test/failure-gate-reimplementation-source.test.mjs",
+      "bytes": 41840,
+      "sha256": "28571bd45a362ea123a12af8e737b6ce50e95b9b72ce80a52e31ede836129f5c",
+      "gitBlob": "5cfa999a579a078b32da5ef09342bc9e262b1788"
+    },
+    {
+      "path": "scripts/test/paired-current-handoff-source.test.mjs",
+      "bytes": 16748,
+      "sha256": "902cd0f2f1d1b68fc843191d0d21887dfd59792c9bb9e59f16ef3030b63e8d82",
+      "gitBlob": "b2f25e64372cba4084b064dbcaa70e7d0f205489"
+    },
+    {
+      "path": "scripts/test/paired-planner-staging-source.test.mjs",
+      "bytes": 10040,
+      "sha256": "0e15d3302692b5fc7e84a574231e8248c32740c30c497afd69f25e32a3c8cecf",
+      "gitBlob": "27f0b1e0f3523033aecc3d42efc3eec50624779d"
+    },
+    {
+      "path": "scripts/test/paired-task-handoff-policy.test.mjs",
+      "bytes": 6620,
+      "sha256": "2951eaefd3d096e230ef07151e117c127df240187b3b8f3e3777b0857318e8e9",
+      "gitBlob": "88dd12ee68897cb6b2d0e10e8c01b1eb019a8755"
+    }
+  ]
+}

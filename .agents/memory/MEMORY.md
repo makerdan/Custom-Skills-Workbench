@@ -8,3 +8,5 @@
 - [Failure Gate evidence precedence](failure-gate-evidence-precedence.md) — actual source-query observations outrank documentary summaries, within scope/time; they create no authority.
 - [Notebook callable persistence](notebook-callable-persistence.md) — retained data can remain usable when a saved helper function fails across execution calls.
 - [Active task stop is not resumable](task-stop-resume.md) — Replit documents Stop as interrupting a task that cannot later resume, so it is not a safe pause for continuing the same review.
+- [Core migration boundaries](core-migration-boundaries.md) — standalone Core, retained controls, separate definition confirmation and singular authorized cutover.
+- [Large input readback](large-input-readback.md) — verify completeness beyond truncation flags and split serialization-heavy callback IO.
