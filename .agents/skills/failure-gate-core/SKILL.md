@@ -58,6 +58,12 @@ definition; do not apply its runtime contract. For **host implementation**, disc
 - Finite budget authority, independent supervisor, containment and capture transport.
 - Effective accepted-state writers/isolation, completion/closure readers and recovery.
 
+Identify reclaim-dependent aliases and startup hooks among retained callers. Remove
+that dependency only through explicit approved scope preserving required behavior;
+otherwise block their integration and ordinary cutover. A missing provider cannot
+be marked not applicable while a retained caller depends on it. This grants no
+permission to modify adjacent skills or signal unrelated processes.
+
 Keep canonical sources under `.agents` on hosts using it; never use `.local` mirrors
 as authority or deliverables. Pin current applicable sources and separate prior
 obligations, pre-install project observations and actual delivered implementation.
@@ -73,6 +79,36 @@ Use one tracked capability manifest/evidence index and one requirement-to-eviden
 matrix. Record each required capability as present, missing or unavailable, with
 actual interfaces, fixed outcomes, evidence and responsible next action. A filename,
 README, passing mock or native task status cannot prove an installed capability.
+
+The single matrix must retain C01–C20 below, their fixed expected outcomes, actual
+proof references and a verified/failed/blocked/justified-not-applicable assessment
+for each. Capability availability is not an acceptance assessment. Any not-applicable
+claim needs evidence that no retained outcome or caller depends on it; missing
+authority, providers or proof is blocked, not not-applicable. This matrix is not a
+second editable task registry; authoritative task state remains in the task store.
+
+| ID | Retained outcome | Contract sections |
+|---|---|---|
+| C01 | Transactional unique permanent local IDs, namespaces, tombstones and restore non-reuse | 3, 8 |
+| C02 | One authoritative task record and one authorized registered tier; suspended/terminal tasks deny all | 3, 4 |
+| C03 | Exact plan/decision/version/digest/tier/parameter/policy bindings; separate actual run snapshots | 3, 4, 5 |
+| C04 | Authentic supported approval or approved deterministic policy; current decisions and atomic audit | 3, 5 |
+| C05 | Coverage-preserving registered checks and separate bounded pre-activation guards; no arbitrary tiers or all-tier sweeps | 3, 4 |
+| C06 | Independently approved finite whole-entry, attempt/resource bounds and retained consumption/deadlines | 4 |
+| C07 | Independent whole-entry supervisor and pre-dispatch registration covering stalls and owner/supervisor loss | 4, 9 |
+| C08 | Exact transitive owned-child containment and bounded cleanup; uncertainty retains exclusion | 4, 8 |
+| C09 | Valid configuration/bounded reads, actual inputs/environment and complete native raw results; incomplete/late-zero rejects | 4, 5 |
+| C10 | Atomic single-flight, queued revalidation, cross-task resource exclusion and child-aware release | 4 |
+| C11 | Minimal durable indexed decision/intent/confirmed-start/finish/denial/uncertainty evidence and bounded lookup | 5 |
+| C12 | Raw failures and repair obligations retained; no ignores, provenance/flaky acceptance or lucky-retry erasure | 6 |
+| C13 | Current checked post-edit evidence and effective installed final-writer race proof | 6, 9 |
+| C14 | Separate authentic owner-direction closure, unchanged assessments/repairs and mode-aware readers | 7 |
+| C15 | Durable restart and actual isolated host-format restore with post-backup IDs and old-writer fencing | 8, 9 |
+| C16 | Separately authorized exact bounded retained-error recovery and durable acknowledgement; no resets or uncertain replacement | 8 |
+| C17 | Genuine independent callers, coverage/reports/authority preserved; no checked evidence or arbitrary-writer attestation | 1, 4, 6, 9 |
+| C18 | Complete finalized payloads, independently checked dependencies/delivery, unknown-write reconciliation and fresh post-repair acceptance before advancement | 9 |
+| C19 | Singular separately authorized ordinary cutover after full retained-scope proof; no competing authority or platform-completion dependency | 1, 2, 9 |
+| C20 | Explicit adopted profile/version and source reconciliation; historical records/grants preserved, only affected bindings/evidence renewed | 1, 2, 3 |
 
 Stage implementation explicitly:
 1. **Discovery/inert source:** stage approved source/schema/test cases. If permission
@@ -331,6 +367,11 @@ and obtain fresh independent post-repair acceptance. Installer/repair-author ass
 or native Ready/Done are not independent acceptance. Missing review route blocks that
 claim; prepare an exact proposal, not recursive task creation.
 
+Advance an implementation stage only after independent current acceptance for its
+declared scope, accessible snapshot-bound delivered inputs and genuine authority
+for the next stage. Definition/source acceptance cannot discharge runtime proof.
+Resume on explicit invocation if execution ends; install no automatic progression.
+
 If host-task planning is actually authorized, reconcile matching project/primary/
 finalized-plan/scope records and uncertain writes before creating anything. Verify
 committed primary finalization, complete persisted primary/verifier readbacks, actual
@@ -339,6 +380,11 @@ payloads at linkage, execution and report acceptance. Do not guess task IDs, inf
 commit from a timeout/status/title, replace a running verifier, reopen terminal work
 or silently renew protected plans. Definition installation and runtime application
 need their independently applicable scopes; an installation task cannot approve itself.
+
+Bound plan/dependency/delivery readbacks by genuinely approved input/time limits.
+Verify completeness against the actual authoritative payload, not a title, excerpt
+or truncation flag alone. Missing, truncated, mismatched or unavailable readback
+blocks the dependent linkage, execution or acceptance; do not guess omitted content.
 
 Acceptance must cover:
 | Boundary | Required affirmative / negative proof |
