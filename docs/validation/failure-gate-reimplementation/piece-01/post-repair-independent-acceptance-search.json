@@ -1,0 +1,341 @@
+{
+  "search": {
+    "results": [
+      {
+        "artifactKinds": [],
+        "createdAt": "2026-10-08T02:39:58.587Z",
+        "dependsOn": [
+          "#109",
+          "#106",
+          "#102"
+        ],
+        "description": "<!-- owner-edited revision: scoped subcriterion removal; not an original provider response -->\n# Orchestration Resource Plan Review\n\n## What & Why\nIndependently review the three Paired Task Orchestration resources and complete replacement Failure Gate series delivered by #102, preserving the full owner-provided amendment and baseline below. This is the requested replacement for archived #108, separate from all SKILL.md-only review obligations.\n\n## Done looks like\n- This creation produces one ...",
+        "displayState": "MERGED",
+        "matchType": "fts",
+        "score": 0.9999980330467224,
+        "state": "MERGED",
+        "taskRef": "#126",
+        "title": "Verify orchestration resources and the full plan — replacement for #108",
+        "updatedAt": "2026-10-10T18:40:31.244Z"
+      },
+      {
+        "artifactKinds": [],
+        "createdAt": "2026-10-10T19:51:28.235Z",
+        "dependsOn": [
+          "#149"
+        ],
+        "description": "[REGRESSION-GUARD] Classification: not-applicable. Guard: self-satisfying.\n# Verify the bounded implementation-autonomy amendment\n<!-- regression-guard: not-applicable -->\n\n## Owner-authorized revision 2 — govern exceptions, not coding steps\n\nThe owner's current request authorizes editing the revised bundle and amendment to follow: “The skill should control exceptions and changes to the acceptance rules—not narrate or separately approve every routine programming step.” This is a deliberate la...",
+        "displayState": "MERGED",
+        "matchType": "fts",
+        "score": 0.9999665021896362,
+        "state": "MERGED",
+        "taskRef": "#152",
+        "title": "Verify the bounded implementation-autonomy amendment",
+        "updatedAt": "2026-10-10T20:34:19.473Z"
+      },
+      {
+        "artifactKinds": [],
+        "createdAt": "2026-10-07T05:58:35.571Z",
+        "dependsOn": [
+          "#106"
+        ],
+        "description": "# Independently confirm the Paired package and replacement Failure Gate series\n\n<!-- regression-guard: not-applicable -->\n\n## What & Why\n\nIndependently confirm the definition installation, three resources and full replacement plan/checkpoint delivered by Project task #102. This is not another installer, an FG-02 implementation task or hook installation. No recursive verification task may be created.\n\nThis complete tracked payload is a proposed replacement for existing Project task `#108`, not...",
+        "displayState": "CANCELLED",
+        "followUpCategory": "next_steps",
+        "matchType": "fts",
+        "proposedFromRef": "#106",
+        "score": 0.9999526739120485,
+        "state": "CANCELLED",
+        "taskRef": "#108",
+        "title": "Verify orchestration resources and the full plan",
+        "updatedAt": "2026-10-07T21:05:37.744Z"
+      },
+      {
+        "artifactKinds": [],
+        "createdAt": "2026-10-06T04:27:05.571Z",
+        "dependsOn": [
+          "#68"
+        ],
+        "description": "# FG-01-V — Verify Host Discovery\n<!-- regression-guard: not-applicable -->\n\n## What & Why\n\nFreshly and independently verify the dependent FG-01-I Piece 01 planning/discovery deliverable against original host evidence and the canonical source closure. Audit all inventory claims, tracked destinations, obligation allocations, roles, and ACTIVE/INACTIVE/UNKNOWN assessment. Publish the gap list before edits; repair missing/inaccurate discovery documents only; obtain independent post-repair readba...",
+        "displayState": "MERGED",
+        "matchType": "fts",
+        "score": 0.9999518394470216,
+        "state": "MERGED",
+        "taskRef": "#69",
+        "title": "FG-01-V — Verify Host Discovery",
+        "updatedAt": "2026-10-06T17:57:40.358Z"
+      },
+      {
+        "artifactKinds": [],
+        "createdAt": "2026-10-07T21:09:15.943Z",
+        "dependsOn": [
+          "#109",
+          "#106",
+          "#102"
+        ],
+        "description": "# Definition-Only Orchestration Review\n\n## What & Why\nPrepare the separate, source/readback-only definition confirmation previously assigned to archived task #107. The replacement remains distinct from the resource/plan review obligation associated with #108. Preserve the owner-approved cooperative-snapshot limits and the exact review scope, report destination, and SKILL.md-only correction boundary.\n\n## Done looks like\n- The new task is a draft only and is not approved or started by this crea...",
+        "displayState": "MERGED",
+        "matchType": "fts",
+        "score": 0.9998099207878112,
+        "state": "MERGED",
+        "taskRef": "#116",
+        "title": "Confirm the SKILL.md-only orchestration review — replacement for #107",
+        "updatedAt": "2026-10-07T21:17:11.012Z"
+      },
+      {
+        "artifactKinds": [],
+        "createdAt": "2026-10-07T06:23:04.908Z",
+        "dependsOn": [
+          "#106",
+          "#102"
+        ],
+        "description": "[REGRESSION-GUARD] Classification: compatibility-contract. Guard: covered — scripts/test/paired-task-handoff-policy.test.mjs.\n\n# Repair the Failure Gate series handoff and prepare existing review amendments\n\n<!-- regression-guard: required -->\n\n## What & Why\nThe owner chose Snapshot-bound cooperative review for the named Failure Gate paired series. The choice authorized preparation of this repair draft only. It has not applied a policy change, approved execution, attached a reviewer, accepted...",
+        "displayState": "MERGED",
+        "matchType": "fts",
+        "score": 0.996268391609192,
+        "state": "MERGED",
+        "taskRef": "#109",
+        "title": "Repair the Failure Gate series handoff and prepare existing review amendments",
+        "updatedAt": "2026-10-07T20:24:59.664Z"
+      },
+      {
+        "artifactKinds": [],
+        "createdAt": "2026-10-11T05:25:23.339Z",
+        "dependsOn": [
+          "#158"
+        ],
+        "description": "# Verify Failure Gate Host\n\n<!-- regression-guard: required -->\n\n## What & Why\nDeliver independent outcome verification and explicitly scoped repair of fresh Piece 01: Project binding, contract extraction, and installation scope. Required stage: **Planning/discovery**. This complete repository payload replaces future-use planning for this piece; it does not modify an old native task, record an approval or declare acceptance.\n\n## Done looks like\n| Acceptance item | Expected/allowed outcome | R...",
+        "displayState": "MERGED",
+        "matchType": "fts",
+        "score": 0.9959755539894104,
+        "state": "MERGED",
+        "taskRef": "#160",
+        "title": "FG-R01-V — Verify Failure Gate Host",
+        "updatedAt": "2026-10-11T06:09:10.613Z"
+      },
+      {
+        "artifactKinds": [],
+        "createdAt": "2026-10-11T00:26:39.710Z",
+        "dependsOn": [
+          "#156",
+          "#155",
+          "#102"
+        ],
+        "description": "# Verify Current Resource Acceptance\n\n<!-- regression-guard: not-applicable -->\n\n## What & Why\nIndependently verify revised canonical references, the current Failure Gate v4 plan and renewed publication against original complete resource obligations. This is fresh affected-input verification, not a rewrite of #151's historical PARTIAL_BLOCKED report or an assertion that hash renewal supplied acceptance.\n\nPreserve all 22 parent criteria and only exclusions B2-R1/B5-R1. The immutable obligation...",
+        "displayState": "MERGED",
+        "followUpCategory": "next_steps",
+        "matchType": "fts",
+        "score": 0.9952628016471864,
+        "state": "MERGED",
+        "taskRef": "#157",
+        "title": "Verify Current Resource Acceptance",
+        "updatedAt": "2026-10-11T03:13:44.405Z"
+      },
+      {
+        "artifactKinds": [],
+        "createdAt": "2026-10-11T06:18:33.574Z",
+        "dependsOn": [
+          "#160"
+        ],
+        "description": "# Review Piece One Repairs\n\n<!-- regression-guard: not-applicable -->\n\n## What & Why\nProvide the missing independent post-repair source-stage disposition for Task #160 (FG-R01-V — Verify Failure Gate Host), which depends on Task #158 (FG-R01-I — Bind Failure Gate Host). Its delivered report leaves independent acceptance pending after repairing requirement allocations, caller documentation, and inert guard source. This is a separately owner-requested read-only acceptance review, not a replacem...",
+        "displayState": "IN_PROGRESS",
+        "matchType": "fts",
+        "score": 0.9931471943855286,
+        "state": "IN_PROGRESS",
+        "taskRef": "#161",
+        "title": "Independently Accept Piece 01 Repairs",
+        "updatedAt": "2026-10-11T06:22:33.498Z"
+      },
+      {
+        "artifactKinds": [],
+        "createdAt": "2026-10-06T18:08:24.721Z",
+        "dependsOn": [
+          "#74",
+          "#70",
+          "#71",
+          "#69",
+          "#72",
+          "#75"
+        ],
+        "description": "# Reconcile Piece 01 Acceptance\n\n## What & Why\nIndependently reassess the current Piece 01 planning/discovery deliverable after the merged follow-ups to the original implementation and verifier. The verifier report now confirms independent task-record corroboration but still contains stale G0 wording and an overall blocked disposition alongside separate historical-source and runtime-capability gaps. The original Piece 01 specification permits unresolved capabilities when their integration rol...",
+        "displayState": "MERGED",
+        "matchType": "fts",
+        "score": 0.9892693161964417,
+        "state": "MERGED",
+        "taskRef": "#82",
+        "title": "Reconcile Piece 01 Acceptance",
+        "updatedAt": "2026-10-06T20:59:05.880Z"
+      },
+      {
+        "artifactKinds": [],
+        "createdAt": "2026-10-07T05:58:35.571Z",
+        "dependsOn": [
+          "#106"
+        ],
+        "description": "# Confirm the Paired Task Orchestration definition only\n\n## What & Why\n\nThis is the complete proposed definition-only review plan for existing Project task `#107`. Independently confirm the installed `paired-task-orchestration/SKILL.md` against the authorized original and the applicable canonical Paired Task Orchestration acceptance procedure. Keep definition confirmation separate from the three-resource and replacement-series review in `#108`.\n\nThis plan is a proposed amendment, not an attac...",
+        "displayState": "CANCELLED",
+        "followUpCategory": "next_steps",
+        "matchType": "fts",
+        "proposedFromRef": "#106",
+        "score": 0.982334852218628,
+        "state": "CANCELLED",
+        "taskRef": "#107",
+        "title": "Confirm the SKILL.md-only orchestration review",
+        "updatedAt": "2026-10-07T21:03:02.441Z"
+      },
+      {
+        "artifactKinds": [],
+        "createdAt": "2026-10-09T05:13:45.169Z",
+        "dependsOn": [
+          "#126",
+          "#137",
+          "#139",
+          "#136"
+        ],
+        "description": "<!-- owner-edited revision: scoped subcriterion removal; not an original provider response -->\n# Accept Renewed Handoff Evidence\n\n<!-- regression-guard: not-applicable -->\n\n## What & Why\nProvide genuinely independent post-repair resource/plan acceptance and distinguish it from formal definition confirmation and overall handoff acceptance. The resource author cannot certify its own renewed documents, while the future confirmer needs independently accepted evidence for #102's broader criteria. ...",
+        "displayState": "MERGED",
+        "matchType": "fts",
+        "score": 0.95320063829422,
+        "state": "MERGED",
+        "taskRef": "#140",
+        "title": "Independently Accept Renewed Handoff Evidence",
+        "updatedAt": "2026-10-10T18:40:32.286Z"
+      },
+      {
+        "artifactKinds": [],
+        "createdAt": "2026-10-11T00:26:39.710Z",
+        "dependsOn": [
+          "#155",
+          "#120"
+        ],
+        "description": "# Review Current Orchestration Definition\n\n<!-- regression-guard: not-applicable -->\n\n## What & Why\nIndependently reconcile formal definition acceptance for the current canonical Paired Task Orchestration SKILL.md, including the existing #120/#121 amendment obligation and later authorized source revisions. Prior definition findings and renewal hashes do not accept altered inputs.\n\nKeep this definition-only track distinct from resource/full-plan verification and the original #102 retrospective...",
+        "displayState": "MERGED",
+        "followUpCategory": "next_steps",
+        "matchType": "fts",
+        "score": 0.9512583613395692,
+        "state": "MERGED",
+        "taskRef": "#156",
+        "title": "Review Current Orchestration Definition",
+        "updatedAt": "2026-10-11T02:55:34.360Z"
+      },
+      {
+        "artifactKinds": [],
+        "createdAt": "2026-10-09T05:13:45.169Z",
+        "dependsOn": [
+          "#137",
+          "#136"
+        ],
+        "description": "# Prepare Retrospective Confirmation Draft\n\n<!-- regression-guard: not-applicable -->\n\n## What & Why\nAfter independent current-rule review and a genuinely permitted primary handoff barrier, prepare exactly one compliant retrospective confirmation of #102. This is a planning/creation task, not the actual confirmer: older #107/#116/#121 plans lack the required parity and must not be relabeled as compliant.\n\n## Done looks like\n- Publish the complete expected prospective Task B payload at docs/va...",
+        "displayState": "MERGED",
+        "matchType": "fts",
+        "score": 0.9512583613395692,
+        "state": "MERGED",
+        "taskRef": "#138",
+        "title": "Prepare Retrospective Confirmation Draft",
+        "updatedAt": "2026-10-09T22:34:13.093Z"
+      },
+      {
+        "artifactKinds": [],
+        "createdAt": "2026-10-07T04:30:13.436Z",
+        "dependsOn": [],
+        "description": "# Update Orchestration and Replan Series\n\n<!-- regression-guard: not-applicable -->\n\n## What & Why\nInstall the user's latest Paired Task Orchestration package in its canonical `.agents/skills/paired-task-orchestration/` destination and replace the current active 18-piece Failure Gate plan entirely with a project-bound, invocation-driven orchestration plan. Prepare the independent verification handoff and exact continuation that restarts Piece 02 as a fresh implementation/verifier generation a...",
+        "displayState": "MERGED",
+        "matchType": "fts",
+        "score": 0.9183130264282228,
+        "state": "MERGED",
+        "taskRef": "#102",
+        "title": "Update Orchestration and Replan Series",
+        "updatedAt": "2026-10-07T04:41:02.658Z"
+      },
+      {
+        "artifactKinds": [],
+        "createdAt": "2026-10-10T19:44:16.564Z",
+        "dependsOn": [],
+        "description": "# Streamline Failure Gate plans with bounded implementation autonomy\n<!-- regression-guard: required -->\n\n## What & Why\nApply the owner's current request, “ok please make all these changes,” to the preceding implementation-autonomy recommendations. Amend the existing Custom Skills Workbench Failure Gate v4 paired-series plan so normal Replit programming resolves routine implementation details inside approved boundaries without repeated owner design decisions. This is a source/documentary plan...",
+        "displayState": "MERGED",
+        "matchType": "fts",
+        "score": 0.9077794551849364,
+        "state": "MERGED",
+        "taskRef": "#149",
+        "title": "Streamline Failure Gate plans with bounded implementation autonomy",
+        "updatedAt": "2026-10-10T20:20:08.303Z"
+      },
+      {
+        "artifactKinds": [],
+        "createdAt": "2026-10-11T04:22:00.092Z",
+        "dependsOn": [],
+        "description": "# Bind Failure Gate Host\n\n<!-- regression-guard: required -->\n\n## What & Why\nDeliver the implementation of fresh Piece 01: Project binding, contract extraction, and installation scope. Required stage: **Planning/discovery**. This complete repository payload replaces future-use planning for this piece; it does not modify an old native task, record an approval or declare acceptance.\n\n## Done looks like\n| Acceptance item | Expected/allowed outcome | Required evidence | Unmet requirement handling...",
+        "displayState": "MERGED",
+        "matchType": "fts",
+        "score": 0.85277259349823,
+        "state": "MERGED",
+        "taskRef": "#158",
+        "title": "FG-R01-I — Bind Failure Gate Host",
+        "updatedAt": "2026-10-11T04:56:39.866Z"
+      },
+      {
+        "artifactKinds": [],
+        "createdAt": "2026-10-06T21:04:11.462Z",
+        "dependsOn": [
+          "#96"
+        ],
+        "description": "# FG-02 Authority Verification\n\n## What & Why\nIndependently verify the Piece 02 bootstrap admission and finite-budget stage against the original series, canonical Failure Gate requirements, actual host sources, and the primary task's delivered adapter/schema. Correct unsafe or inaccurate mappings only within the paired scope. A fixture or task status cannot supply missing approval, budget authority, or runtime readiness.\n\nThe verifier must use fresh source readback rather than treating the pr...",
+        "displayState": "CANCELLED",
+        "matchType": "fts",
+        "score": 0.7794522047042847,
+        "state": "CANCELLED",
+        "taskRef": "#97",
+        "title": "FG-02-V — Verify authority mappings and repair unsafe admission",
+        "updatedAt": "2026-10-07T04:25:27.252Z"
+      },
+      {
+        "artifactKinds": [],
+        "createdAt": "2026-10-07T21:16:50.963Z",
+        "dependsOn": [
+          "#116"
+        ],
+        "description": "# Confirm the orchestration resources and full plan separately\n\n## What & Why\nThe definition-only confirmation is complete, but the separate resource/plan review associated with archived Task #108 remains unverified. It must stay separate from Task #116 and must not treat Task #108's archived status as successful verification.\n\n## Done looks like\n- An owner-approved replacement uses its actual returned task ref, preserves archived #108 as predecessor, and depends on the actual #102, #106, and...",
+        "displayState": "MERGED",
+        "followUpCategory": "incomplete_scope",
+        "matchType": "fts",
+        "proposedFromRef": "#116",
+        "score": 0.7792248725891113,
+        "state": "MERGED",
+        "taskRef": "#119",
+        "title": "Confirm the orchestration resources and full plan separately",
+        "updatedAt": "2026-10-08T02:32:28.400Z"
+      }
+    ]
+  },
+  "current": {
+    "tasks": [
+      {
+        "artifactKinds": [
+          "web"
+        ],
+        "blockedBy": "WAITING_FOR_INPUT",
+        "createdAt": "2026-10-06T21:08:41.679Z",
+        "dependsOn": [],
+        "displayState": "IN_PROGRESS",
+        "state": "IN_PROGRESS",
+        "taskRef": "#98",
+        "title": "Add Private Text Notes",
+        "updatedAt": "2026-10-07T20:28:32.597Z"
+      },
+      {
+        "artifactKinds": [],
+        "createdAt": "2026-10-11T06:18:33.574Z",
+        "dependsOn": [
+          "#160"
+        ],
+        "displayState": "IN_PROGRESS",
+        "state": "IN_PROGRESS",
+        "taskRef": "#161",
+        "title": "Independently Accept Piece 01 Repairs",
+        "updatedAt": "2026-10-11T06:22:33.498Z"
+      }
+    ],
+    "totalCount": 2,
+    "truncated": false
+  }
+}

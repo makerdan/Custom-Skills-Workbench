@@ -1,0 +1,694 @@
+{
+  "schema": 1,
+  "report": "docs/validation/failure-gate-reimplementation/piece-01/post-repair-independent-acceptance.md",
+  "result": {
+    "sourceStage": "BLOCKED",
+    "piece01Accepted": false,
+    "reportingDeliverable": "complete independent factual assessment",
+    "frozenRepairSubcriteria": "verified source observations, not unqualified current-source acceptance",
+    "advancementAuthorized": false,
+    "implementationFailureDemonstrated": false
+  },
+  "project": {
+    "name": "Skills Workbench",
+    "repository": "https://github.com/makerdan/Custom-Skills-Workbench",
+    "root": "/home/runner/workspace",
+    "nativeNamespace": "current-project scope of the verified project task interface",
+    "globallyUniqueNativeNamespaceExposed": false
+  },
+  "operationKey": {
+    "version": 1,
+    "project": {
+      "repository": "https://github.com/makerdan/Custom-Skills-Workbench",
+      "root": "/home/runner/workspace"
+    },
+    "targetSkill": "failure-gate-v4",
+    "primary": {
+      "namespace": "current-project scope of the verified project task interface",
+      "taskRef": "#160"
+    },
+    "primaryPlanSha256": "900b951ab6fdb17cf781ee0d735df144187752190eed71083c70efbe17731be1",
+    "verificationScope": "Custom-Skills-Workbench/failure-gate-v4/reimplementation-18-piece/FG-R01/post-repair-independent-source-acceptance"
+  },
+  "nativeBindings": {
+    "#161": {
+      "sha256": "6eda5140cb31c9a1c7e1fa92203f078d92fceea39050464c7e9101ace10ca5e6",
+      "equalsPublished": true,
+      "dependsOn": [
+        "#160"
+      ],
+      "lengthBytes": 14558
+    },
+    "#158": {
+      "sha256": "57aefbee9236ce08533ef3d21d9d8d082387bbb1661463b9b7495de9987deb90",
+      "equalsPublished": true,
+      "dependsOn": [],
+      "lengthBytes": 24232
+    },
+    "#160": {
+      "sha256": "900b951ab6fdb17cf781ee0d735df144187752190eed71083c70efbe17731be1",
+      "equalsPublished": true,
+      "dependsOn": [
+        "#158"
+      ],
+      "lengthBytes": 32383
+    }
+  },
+  "fullRecordFiles": [
+    "post-repair-independent-acceptance-entry.json",
+    "post-repair-independent-acceptance-final-native.json"
+  ],
+  "bracket": {
+    "supportedRead": "getProjectTask complete actual returned task records in selected project",
+    "refs": [
+      "#161",
+      "#158",
+      "#160"
+    ],
+    "descriptionsUnchanged": {
+      "#161": true,
+      "#158": true,
+      "#160": true
+    },
+    "dependenciesUnchanged": {
+      "#161": true,
+      "#158": true,
+      "#160": true
+    },
+    "immutableNativeReceiptClaimed": false,
+    "atomicCrossCloneExclusionClaimed": false
+  },
+  "publication": {
+    "plan": "docs/validation/task-plans/failure-gate-reimplementation/fg-r01-post-repair-acceptance.md",
+    "entryRecords": "docs/validation/failure-gate-reimplementation/piece-01/post-repair-independent-acceptance-entry.json",
+    "commit": "09c006254487c33c939cc266b36f56a92f6eba1e",
+    "beforeSubstantiveReview": true,
+    "fullNativePlanReadbackExact": true,
+    "transport": {
+      "path": ".local/tasks/task-161.md",
+      "rawSha256": "b2ba4558fd113396053fb82dc0524dd2a35f8e5fd4222ded4d322cb0e65cfbd9",
+      "prefix": "# Task #161: Independently Accept Piece 01 Repairs\n\n",
+      "suffix": "one additional newline",
+      "exactPayloadMatch": true,
+      "authoritativeSha256": "6eda5140cb31c9a1c7e1fa92203f078d92fceea39050464c7e9101ace10ca5e6",
+      "trackedPublicationCommit": "09c006254487c33c939cc266b36f56a92f6eba1e"
+    },
+    "exception": "Owner selected Allow temporary submission and tracked delivery by task agent; applies solely to this task transport/native/full tracked publication, not canonical amendment or execution"
+  },
+  "reviewer": {
+    "context": "Fresh assigned task-agent review context #161, distinct from repair-author context #160; this context did not author the frozen repairs",
+    "repairTask": "#160",
+    "repairMergeTaskLocator": "794884bf-d7dc-4df8-832d-8829ef04695e",
+    "primaryMergeTaskLocator": "68223635-8421-4940-818d-4c775a33c850",
+    "reviewerSessionIdentityExposed": false,
+    "cryptographicActorAttestationClaimed": false,
+    "provenanceLimits": "Actual independent assignment/source work and no repair-source edits; shared Git author metadata alone is not independence proof",
+    "substantiveBasis": "Actual immutable/current original full plans, complete canonical source closure, complete original/resolved shards and actual caller/guard source, not repair author success labels"
+  },
+  "immutableInputs": {
+    "planning": "a9bb36163439f69f190e8271b013c780254e2d43",
+    "primaryPublication": "ef9ea13b37a4309ba7d90ef557105d32df3ce1cb",
+    "repair": "58c8ded8493a3fce4e2441c226b6ca552cbad674",
+    "sourceManifestBaseline": "d87e8ad7667d7661657c588327c99ba2813b9ee2",
+    "deliveredPiece01Paths": [
+      "docs/validation/failure-gate-reimplementation/piece-01/capability-manifest.json",
+      "docs/validation/failure-gate-reimplementation/piece-01/delivery-binding.json",
+      "docs/validation/failure-gate-reimplementation/piece-01/delivery-readback.json",
+      "docs/validation/failure-gate-reimplementation/piece-01/delivery-snapshot.sha256",
+      "docs/validation/failure-gate-reimplementation/piece-01/discovery-report.md",
+      "docs/validation/failure-gate-reimplementation/piece-01/evidence-index.md",
+      "docs/validation/failure-gate-reimplementation/piece-01/installation-proposal.md",
+      "docs/validation/failure-gate-reimplementation/piece-01/installer-handoff.md",
+      "docs/validation/failure-gate-reimplementation/piece-01/ledger/source-01.json",
+      "docs/validation/failure-gate-reimplementation/piece-01/ledger/source-02.json",
+      "docs/validation/failure-gate-reimplementation/piece-01/ledger/source-03.json",
+      "docs/validation/failure-gate-reimplementation/piece-01/ledger/source-04.json",
+      "docs/validation/failure-gate-reimplementation/piece-01/ledger/source-05.json",
+      "docs/validation/failure-gate-reimplementation/piece-01/ledger/source-06.json",
+      "docs/validation/failure-gate-reimplementation/piece-01/ledger/source-07.json",
+      "docs/validation/failure-gate-reimplementation/piece-01/ledger/source-08.json",
+      "docs/validation/failure-gate-reimplementation/piece-01/ledger/source-09.json",
+      "docs/validation/failure-gate-reimplementation/piece-01/ledger/source-10.json",
+      "docs/validation/failure-gate-reimplementation/piece-01/ledger/source-11.json",
+      "docs/validation/failure-gate-reimplementation/piece-01/ledger/source-12.json",
+      "docs/validation/failure-gate-reimplementation/piece-01/ledger/source-13.json",
+      "docs/validation/failure-gate-reimplementation/piece-01/ledger/source-14.json",
+      "docs/validation/failure-gate-reimplementation/piece-01/ledger/source-15.json",
+      "docs/validation/failure-gate-reimplementation/piece-01/ledger/source-16.json",
+      "docs/validation/failure-gate-reimplementation/piece-01/ledger/source-17.json",
+      "docs/validation/failure-gate-reimplementation/piece-01/ledger/source-18.json",
+      "docs/validation/failure-gate-reimplementation/piece-01/ledger/source-19.json",
+      "docs/validation/failure-gate-reimplementation/piece-01/ledger/source-20.json",
+      "docs/validation/failure-gate-reimplementation/piece-01/ledger/source-21.json",
+      "docs/validation/failure-gate-reimplementation/piece-01/ledger/source-22.json",
+      "docs/validation/failure-gate-reimplementation/piece-01/ledger/source-23.json",
+      "docs/validation/failure-gate-reimplementation/piece-01/ledger/source-24.json",
+      "docs/validation/failure-gate-reimplementation/piece-01/ledger/source-25.json",
+      "docs/validation/failure-gate-reimplementation/piece-01/ledger/source-26.json",
+      "docs/validation/failure-gate-reimplementation/piece-01/ledger/source-27.json",
+      "docs/validation/failure-gate-reimplementation/piece-01/ledger/source-28.json",
+      "docs/validation/failure-gate-reimplementation/piece-01/native-primary-closeout-readback.json",
+      "docs/validation/failure-gate-reimplementation/piece-01/native-primary-plan.md",
+      "docs/validation/failure-gate-reimplementation/piece-01/native-primary-readback.json",
+      "docs/validation/failure-gate-reimplementation/piece-01/native-verifier-plan.md",
+      "docs/validation/failure-gate-reimplementation/piece-01/policy-caller-inventory.md",
+      "docs/validation/failure-gate-reimplementation/piece-01/requirement-ledger.json",
+      "docs/validation/failure-gate-reimplementation/piece-01/requirement-ledger.md",
+      "docs/validation/failure-gate-reimplementation/piece-01/source-manifest.json",
+      "docs/validation/failure-gate-reimplementation/piece-01/verification-allocation-policy.json",
+      "docs/validation/failure-gate-reimplementation/piece-01/verification-binding.json",
+      "docs/validation/failure-gate-reimplementation/piece-01/verification-delivery-readback.txt",
+      "docs/validation/failure-gate-reimplementation/piece-01/verification-entry-readback.json",
+      "docs/validation/failure-gate-reimplementation/piece-01/verification-final-native-readback.json",
+      "docs/validation/failure-gate-reimplementation/piece-01/verification-gaps.md",
+      "docs/validation/failure-gate-reimplementation/piece-01/verification-gate-readback.json",
+      "docs/validation/failure-gate-reimplementation/piece-01/verification-host-inventory.md",
+      "docs/validation/failure-gate-reimplementation/piece-01/verification-ledger-readback.json",
+      "docs/validation/failure-gate-reimplementation/piece-01/verification-ledger.json",
+      "docs/validation/failure-gate-reimplementation/piece-01/verification-ledger/source-01.json",
+      "docs/validation/failure-gate-reimplementation/piece-01/verification-ledger/source-02.json",
+      "docs/validation/failure-gate-reimplementation/piece-01/verification-ledger/source-03.json",
+      "docs/validation/failure-gate-reimplementation/piece-01/verification-ledger/source-04.json",
+      "docs/validation/failure-gate-reimplementation/piece-01/verification-ledger/source-05.json",
+      "docs/validation/failure-gate-reimplementation/piece-01/verification-ledger/source-06.json",
+      "docs/validation/failure-gate-reimplementation/piece-01/verification-ledger/source-07.json",
+      "docs/validation/failure-gate-reimplementation/piece-01/verification-ledger/source-08.json",
+      "docs/validation/failure-gate-reimplementation/piece-01/verification-ledger/source-09.json",
+      "docs/validation/failure-gate-reimplementation/piece-01/verification-ledger/source-10.json",
+      "docs/validation/failure-gate-reimplementation/piece-01/verification-ledger/source-11.json",
+      "docs/validation/failure-gate-reimplementation/piece-01/verification-ledger/source-12.json",
+      "docs/validation/failure-gate-reimplementation/piece-01/verification-ledger/source-13.json",
+      "docs/validation/failure-gate-reimplementation/piece-01/verification-ledger/source-14.json",
+      "docs/validation/failure-gate-reimplementation/piece-01/verification-ledger/source-15.json",
+      "docs/validation/failure-gate-reimplementation/piece-01/verification-ledger/source-16.json",
+      "docs/validation/failure-gate-reimplementation/piece-01/verification-ledger/source-17.json",
+      "docs/validation/failure-gate-reimplementation/piece-01/verification-ledger/source-18.json",
+      "docs/validation/failure-gate-reimplementation/piece-01/verification-ledger/source-19.json",
+      "docs/validation/failure-gate-reimplementation/piece-01/verification-ledger/source-20.json",
+      "docs/validation/failure-gate-reimplementation/piece-01/verification-ledger/source-21.json",
+      "docs/validation/failure-gate-reimplementation/piece-01/verification-ledger/source-22.json",
+      "docs/validation/failure-gate-reimplementation/piece-01/verification-ledger/source-23.json",
+      "docs/validation/failure-gate-reimplementation/piece-01/verification-ledger/source-24.json",
+      "docs/validation/failure-gate-reimplementation/piece-01/verification-ledger/source-25.json",
+      "docs/validation/failure-gate-reimplementation/piece-01/verification-ledger/source-26.json",
+      "docs/validation/failure-gate-reimplementation/piece-01/verification-ledger/source-27.json",
+      "docs/validation/failure-gate-reimplementation/piece-01/verification-ledger/source-28.json",
+      "docs/validation/failure-gate-reimplementation/piece-01/verification-snapshot.sha256",
+      "docs/validation/failure-gate-reimplementation/piece-01/verification-source-readback.json",
+      "docs/validation/failure-gate-reimplementation/piece-01/verification.md"
+    ],
+    "requiredInputMissing": [],
+    "awaitingDelivery": []
+  },
+  "snapshots": {
+    "verification-snapshot.sha256": {
+      "file": "verification-snapshot.sha256",
+      "sha256": "132057b46b8a9e4a3f9f954afde559d5aebd4e10f1a4c5b4dbefd47a24ca5200",
+      "commit": "58c8ded8493a3fce4e2441c226b6ca552cbad674",
+      "entries": 234,
+      "immutableMatched": 234,
+      "currentMatched": 230,
+      "currentDifferences": [
+        {
+          "path": ".agents/skills/paired-task-orchestration/SKILL.md",
+          "expected": "87ae488d875b3efa227114d298e79b4b23a43367a5efff224cfee5b49cb68127",
+          "immutableSha256": "87ae488d875b3efa227114d298e79b4b23a43367a5efff224cfee5b49cb68127",
+          "currentSha256": "4969e8a40b2db21c1e2309e55158b682b81f4269fdae62b6d23e1cb86bb8cd0f",
+          "immutableMatches": true,
+          "currentMatches": false
+        },
+        {
+          "path": ".agents/skills/paired-task-orchestration/references/acceptance-and-confirmation.md",
+          "expected": "863c9dcc9596b1986c6d2389eb0ffb1a0c001f5d75442667b8e61d8c7cfb2c9b",
+          "immutableSha256": "863c9dcc9596b1986c6d2389eb0ffb1a0c001f5d75442667b8e61d8c7cfb2c9b",
+          "currentSha256": "802e160b21502b08eafeffd98bd97c713cf587ca8f058a57cc8e96324bf5c415",
+          "immutableMatches": true,
+          "currentMatches": false
+        },
+        {
+          "path": ".agents/skills/paired-task-orchestration/references/host-hook-contract.md",
+          "expected": "f8ff73d3318c677aa11797da2d66f540844e8a14d355ffb0548af69a6f342c85",
+          "immutableSha256": "f8ff73d3318c677aa11797da2d66f540844e8a14d355ffb0548af69a6f342c85",
+          "currentSha256": "bfd9cce8553cb1a6a67dbee60b265e2ad4e01a3227050ff261b8d4b39ade3185",
+          "immutableMatches": true,
+          "currentMatches": false
+        },
+        {
+          "path": ".agents/skills/paired-task-orchestration/references/series-state-and-handoff.md",
+          "expected": "63e30f6dfd7ca3d410384f618b58848de6e02d69ad53132f8e7bbfadf7fabdf0",
+          "immutableSha256": "63e30f6dfd7ca3d410384f618b58848de6e02d69ad53132f8e7bbfadf7fabdf0",
+          "currentSha256": "90a7e8357bdb3dec3a47015336fdc3ae128422f426563c55f559a927d812e4c6",
+          "immutableMatches": true,
+          "currentMatches": false
+        }
+      ],
+      "observation": "Before this review additive checkpoint publication; original snapshot bytes unchanged",
+      "rawEvidence": "post-repair-independent-acceptance-source-readback.json"
+    },
+    "delivery-snapshot.sha256": {
+      "file": "delivery-snapshot.sha256",
+      "sha256": "ec25919aa2157012f64aacb965d38c471230bb50754ca7d844f55d8be97f5330",
+      "commit": "ef9ea13b37a4309ba7d90ef557105d32df3ce1cb",
+      "entries": 45,
+      "immutableMatched": 45,
+      "currentMatched": 39,
+      "currentDifferences": [
+        {
+          "path": "docs/validation/failure-gate-reimplementation/piece-01/evidence-index.md",
+          "expected": "1584e3b1e2fdb8686b4595e7fd82fdda6c2c06a1e7eed2e7d8718cba1a74dd72",
+          "immutableSha256": "1584e3b1e2fdb8686b4595e7fd82fdda6c2c06a1e7eed2e7d8718cba1a74dd72",
+          "currentSha256": "6510767e59436a1345b2bd237a1f6bfce531be39cf5c3c15b5318979b197deeb",
+          "immutableMatches": true,
+          "currentMatches": false
+        },
+        {
+          "path": "docs/validation/failure-gate-reimplementation/piece-01/installation-proposal.md",
+          "expected": "5735849d790bab7be5e0dc33ef4020bc037a390df1a56236c8a516b07f58e8e8",
+          "immutableSha256": "5735849d790bab7be5e0dc33ef4020bc037a390df1a56236c8a516b07f58e8e8",
+          "currentSha256": "82b7a6dc6ad08a0028bb244997592a0cb7b54777454ef47c853e464547a9cff9",
+          "immutableMatches": true,
+          "currentMatches": false
+        },
+        {
+          "path": "docs/validation/failure-gate-reimplementation/piece-01/installer-handoff.md",
+          "expected": "eb4d8cff0332c1827a6d36df163680f0f0e507d3bd068ef6ee5a44198ccda306",
+          "immutableSha256": "eb4d8cff0332c1827a6d36df163680f0f0e507d3bd068ef6ee5a44198ccda306",
+          "currentSha256": "83ac6d2be2349a412c27d779cd8eb1056b1d7eac33376e45815ffb485ae06822",
+          "immutableMatches": true,
+          "currentMatches": false
+        },
+        {
+          "path": "docs/validation/failure-gate-reimplementation/piece-01/policy-caller-inventory.md",
+          "expected": "6fbb384e9dfacbc054b6a8ea61e9abd153fa84ddcb8821f5b545600522acee28",
+          "immutableSha256": "6fbb384e9dfacbc054b6a8ea61e9abd153fa84ddcb8821f5b545600522acee28",
+          "currentSha256": "0da10978bc84d4c2b1d9190148fdeb41ebb75ca20d20a93a67b6aefdbd114d76",
+          "immutableMatches": true,
+          "currentMatches": false
+        },
+        {
+          "path": "scripts/test/failure-gate-reimplementation-source.test.mjs",
+          "expected": "f1090f0137e24a1ae99c1ab4d353c7a9e34451e84649e1f18abb8343f18ddb90",
+          "immutableSha256": "f1090f0137e24a1ae99c1ab4d353c7a9e34451e84649e1f18abb8343f18ddb90",
+          "currentSha256": "a7de68f30c57928459342917d26dd18405347cab6d6661b6876749718d58bfdc",
+          "immutableMatches": true,
+          "currentMatches": false
+        },
+        {
+          "path": "docs/validation/failure-gate-v4-series-checkpoint.md",
+          "expected": "a22e6f87798100d5d8f178a7dd44cd6f13f2ac8248f7361f02e06d11d8190acb",
+          "immutableSha256": "a22e6f87798100d5d8f178a7dd44cd6f13f2ac8248f7361f02e06d11d8190acb",
+          "currentSha256": "8307b7d6cefe8138e6d48196d8e1851e5728656e8b924bae23ec3e1378cd8989",
+          "immutableMatches": true,
+          "currentMatches": false
+        }
+      ],
+      "observation": "Before this review additive checkpoint publication; original snapshot bytes unchanged",
+      "rawEvidence": "post-repair-independent-acceptance-source-readback.json"
+    }
+  },
+  "closure": {
+    "sources": 115,
+    "immutableSourceMatches": 115,
+    "planningDigestMismatches": [],
+    "referenceEdges": 73,
+    "missingEdges": [],
+    "originalPlanPayloads": 36,
+    "originalPlanPayloadMismatches": [],
+    "rawEvidence": "post-repair-independent-acceptance-inputs.json"
+  },
+  "allocation": {
+    "shards": 28,
+    "units": 1961,
+    "countsAreAcceptance": false,
+    "rawEvidence": "post-repair-independent-acceptance-ledger-readback.json",
+    "retentionMismatchRows": [],
+    "uncoveredSources": [],
+    "semanticReview": "All28 source families assessed against the18 actual original specification roles; criterion matrix and case-specific source meanings in report",
+    "sensitiveExpectedOwners": {
+      "R01-0011": [
+        3
+      ],
+      "R01-0012": [
+        3,
+        6,
+        7,
+        9
+      ],
+      "R01-0014": [
+        3,
+        6,
+        7
+      ],
+      "R01-0020": [
+        3,
+        7,
+        9
+      ],
+      "R02-0017": [
+        8,
+        17
+      ],
+      "R02-0064": [
+        4,
+        9,
+        15
+      ],
+      "R02-0077": [
+        18
+      ],
+      "R02-0081": [
+        6,
+        7,
+        9
+      ],
+      "R02-0091": [
+        3,
+        6,
+        7
+      ],
+      "R02-0096": [
+        8,
+        13
+      ],
+      "R02-0099": [
+        8,
+        13
+      ],
+      "R02-0102": [
+        3,
+        7
+      ],
+      "R02-0105": [
+        8,
+        13
+      ],
+      "R02-0130": [
+        3,
+        7,
+        8,
+        9
+      ],
+      "R02-0146": [
+        3,
+        15
+      ],
+      "R02-0152": [
+        3,
+        16
+      ]
+    },
+    "preservedHistoricalOriginalShards": true,
+    "currentAffectedFamilies": [
+      14,
+      15,
+      16,
+      17
+    ],
+    "runtimeRequirementStatusNotPromoted": true
+  },
+  "criteria": [
+    {
+      "id": "A1",
+      "criterion": "Authentic binding, independence and delivery",
+      "expected": "Complete actual records/dependencies/full tracked plan/readback/access plus fresh separate reviewer",
+      "actual": "Exact full native and tracked equality; dependencies161->160->158; accessible immutable complete required inputs; fresh161 context did not author160 repairs",
+      "disposition": "verified",
+      "evidence": [
+        "post-repair-independent-acceptance-entry.json",
+        "post-repair-independent-acceptance-final-native.json",
+        "post-repair-independent-acceptance-source-readback.json",
+        "09c006254487c33c939cc266b36f56a92f6eba1e"
+      ]
+    },
+    {
+      "id": "A2",
+      "criterion": "Requirement allocation repairs",
+      "expected": "Every original clause/case retained and semantically allocated across all18 actual roles",
+      "actual": "All28 immutable/resolved shard comparisons preserve original clauses and allocations; independently reviewed sensitive integration owners present; frozen paired clauses no longer cover changed current submission semantics",
+      "disposition": "blocked",
+      "frozenRepairDisposition": "verified",
+      "blockedScope": "Affected current canonical source14-17 reconciliation only",
+      "evidence": [
+        "post-repair-independent-acceptance-ledger-readback.json",
+        "post-repair-independent-acceptance.md#allocation-findings-beyond-counts",
+        "post-repair-independent-acceptance-inputs.json"
+      ]
+    },
+    {
+      "id": "A3",
+      "criterion": "Caller inventory repairs",
+      "expected": "Exact configured caller argv accurately documented; no actual caller change/invocation",
+      "actual": "Actual scripts/post-merge.sh retains bash -c 'pnpm install --frozen-lockfile && pnpm --filter db push'; package/wrapper/artifact/replit callers frozen-source equality verified; intended filter execution unknown",
+      "disposition": "verified",
+      "runtime": "NOT_RUN",
+      "evidence": [
+        "scripts/post-merge.sh",
+        "policy-caller-inventory.md",
+        "verification-host-inventory.md",
+        "post-repair-independent-acceptance-inputs.json"
+      ]
+    },
+    {
+      "id": "A4",
+      "criterion": "Inert guard source",
+      "expected": "Concrete assertions for omissions, native/key mismatch, history, premature execution/cards, self-acceptance, false runtime pass and caller change; no execution",
+      "actual": "Actual fixed-owner positives plus omit09-with-intact-counts negative; native/dependency/key positives/negative; inherited and premature/self-PASS negatives; literal db argv mutation; documentation boundary only, not live caller attestation",
+      "disposition": "verified",
+      "sourceScope": "Frozen repaired boundary authoring only; affected current hash assumptions blocked byA6",
+      "guardOutcome": "NOT_RUN",
+      "evidence": [
+        "scripts/test/failure-gate-reimplementation-source.test.mjs",
+        "post-repair-independent-acceptance.md#exact-callers-and-inert-guard-assessment"
+      ]
+    },
+    {
+      "id": "A5",
+      "criterion": "Capability, handoff and report reconciliation",
+      "expected": "Historical discovery separated from actual native delivery and future capability proof; no borrowed authority",
+      "actual": "Full current publication equivalents confirmed; authentic pre-merge null/UNKNOWN values preserved as history; updated inventory/ledger/index/handoff consistent with frozen repair; no provider synthesis",
+      "disposition": "verified",
+      "qualification": "Current affected canonical source closure remains blocked byA6",
+      "evidence": [
+        "verification-binding.json",
+        "verification-host-inventory.md",
+        "installer-handoff.md",
+        "evidence-index.md",
+        "capability-manifest.json",
+        "post-repair-independent-acceptance-final-native.json"
+      ]
+    },
+    {
+      "id": "A6",
+      "criterion": "Snapshot freshness",
+      "expected": "Actual current source agrees or differences reconciled under actual authority",
+      "actual": "Repair234/234 immutable match, current230/234 match; four canonical material submission-order drifts unreconciled; related changed test separately bound outside234; narrow161 timing exception is not governing definition amendment",
+      "disposition": "blocked",
+      "evidence": [
+        "post-repair-independent-acceptance-source-readback.json",
+        "post-repair-independent-acceptance-inputs.json"
+      ]
+    },
+    {
+      "id": "A7",
+      "criterion": "Stage boundary and final disposition",
+      "expected": "Truthful source-only result and exact owners/resume; no runtime claim",
+      "actual": "BLOCKED forcurrent source reconciliation, noadvance; unchanged future05/15/17/18 gates; no repair/execution/native rewrite authorized",
+      "disposition": "verified",
+      "evidence": [
+        "post-repair-independent-acceptance.md",
+        "docs/validation/failure-gate-v4-series-checkpoint.md"
+      ]
+    }
+  ],
+  "drift": [
+    {
+      "path": ".agents/skills/paired-task-orchestration/SKILL.md",
+      "repairSha256": "87ae488d875b3efa227114d298e79b4b23a43367a5efff224cfee5b49cb68127",
+      "currentSha256": "4969e8a40b2db21c1e2309e55158b682b81f4269fdae62b6d23e1cb86bb8cd0f",
+      "diff": "diff --git a/.agents/skills/paired-task-orchestration/SKILL.md b/.agents/skills/paired-task-orchestration/SKILL.md\nindex 3f31acf..7740452 100644\n--- a/.agents/skills/paired-task-orchestration/SKILL.md\n+++ b/.agents/skills/paired-task-orchestration/SKILL.md\n@@ -97,40 +97,40 @@ rules, finite budgets, independent supervision, retained accounting, evidence,\n writer/lifecycle safety, and owner-closure boundaries. No companion skill or\n specific framework, task API, database, timeout value, or OS is assumed.\n \n-## Deliverable locations and temporary plan drafts\n+## Deliverable locations and temporary submission copies\n \n Keep canonical skills, supporting resources, scripts, documentation, reports,\n-configuration, code, exports, and required repository evidence outside .local/ in\n-tracked paths. Complete authoritative task plans must have a verified durable\n-repository or task-record route; when the governing contract requires a tracked\n-repository copy, retain that requirement.\n-\n-For paired-task planning/handoff, temporary plan drafts may start in .local/ when\n-it is the session's only writable location or the actual host requires that path.\n-The draft may temporarily be the only copy; no durable copy is required before\n-drafting. This narrow exception applies only to temporary plan payloads, not to\n-other deliverables or canonical skill sources, and requires all six conditions:\n-\n-1. Establish the local-only write restriction or required path from actual permissions, host instructions, or an observed interface rejection. Use only permitted file and task interfaces; do not bypass access controls.\n-2. Treat the temporary plan as an undelivered draft. Before execution or acceptance relies on it, persist its complete authoritative contents through an approved durable task-record or tracked repository route outside .local/. A required tracked repository copy must still be delivered before its governing gate.\n-3. Treat .local/ contents as disposable drafting or transport artifacts—not as canonical sources, durable evidence, accepted reports, or proof of delivery. Temporary plan drafting does not exempt any other deliverable from its tracked-location requirements.\n-4. Read back the complete authoritative persisted plan and compare it with the intended full payload. For task-bound handoff, also independently verify actual dependencies and the required plan/version bindings. A local file, submission response, title, or digest in metadata alone does not establish successful handoff.\n-5. Preserve the staging-to-authoritative-plan mapping and actual persistence/readback outcome through the durable route. While that route is unavailable, identify the exact draft location and pending transfer action without claiming durable delivery. Missing or truncated contents remain unresolved.\n+configuration, code, exports, complete authoritative task plans, and required\n+repository evidence outside .local/ in tracked paths that survive task-agent\n+merge and enter repository history.\n+\n+Only when the actual host planner or task interface demonstrably requires a\n+.local/ path to submit an already-authored paired-task plan may the Agent create\n+the minimum necessary temporary submission copy there. This exception permits\n+disposable submission copies only, not initial drafting, authoritative plans,\n+final deliverables, canonical skill sources, or runtime artifacts. All six\n+conditions apply:\n+\n+1. Establish the required submission path from the actual interface, host instructions, or an observed rejection. Habit, convenience, or .local/ being the only writable location is not sufficient. Use only permitted interfaces; do not bypass access controls.\n+2. Before creating the temporary submission copy, preserve the complete authoritative plan in an appropriate tracked repository path outside .local/ and read it back fully. The temporary submission copy must never be the only copy of a deliverable.\n+3. Treat .local/ contents solely as disposable submission copies—not as a drafting workspace, canonical sources, durable evidence, accepted reports, runtime artifacts, or proof of delivery. Remove the temporary copy when no longer needed without removing the authoritative tracked copy.\n+4. Read back and compare the complete temporary submission payload with the authoritative tracked copy before submission. After submission, independently read back the complete persisted task plan, actual dependencies, and required plan/version bindings. A temporary file, submission response, title, or digest in metadata alone does not establish successful handoff.\n+5. Record the required submission path, its purpose, the authoritative tracked path, and the observed submission/readback outcome in evidence outside .local/. Missing, changed, or truncated contents remain unresolved, not successfully delivered.\n 6. This exception does not permit using .local/ skill definitions or mirrors as canonical instructions. Canonical skill sources remain under .agents/. It grants no additional task creation, execution, validation, approval, lifecycle, merge, deployment, or runtime authority.\n \n-If durable persistence or complete readback is unavailable, retain the draft and\n-report the smallest specific transfer action. Draft preparation may be complete,\n-but authoritative handoff, dependent execution, and acceptance remain blocked.\n-Do not create a replacement task, approve work, or weaken a tracked-copy obligation\n-to manufacture delivery. Preserve full-plan, dependency, readiness, and\n-uncertain-write safeguards at their existing handoff gates.\n-\n-A temporary path is not an authorization registry or completion evidence. Where\n-Failure Gate governs the series, its genuine plan/ID binding, approval, selected\n-tier, finite budgets, independent supervision, retained accounting, writer/\n-lifecycle, source/bootstrap/runtime, recovery/reclaim, and delivery gates remain\n-unchanged. This exception cannot override a higher-priority prohibition or\n-unavailable host permission. Skill authorship proves no host capability.\n+If the authoritative tracked copy cannot be preserved and read back, do not\n+create the .local/ submission copy; report the specific blocker. If complete\n+persisted-task readback is unavailable or mismatched, stop the affected handoff\n+and dependent claims. Do not create a replacement task, approve work, or weaken\n+a tracked-copy obligation to manufacture delivery. Preserve full-plan,\n+dependency, readiness, and uncertain-write safeguards at their existing gates.\n+\n+A temporary submission path is not an authorization registry or completion\n+evidence. Where Failure Gate governs the series, its genuine plan/ID binding,\n+approval, selected tier, finite budgets, independent supervision, retained\n+accounting, writer/lifecycle, source/bootstrap/runtime, recovery/reclaim, and\n+delivery gates remain unchanged. This exception cannot override a higher-priority\n+prohibition or unavailable host permission. Skill authorship proves no host capability.\n \n ## Recognize the requested mode\n \n",
+      "inRepairSnapshot": true
+    },
+    {
+      "path": ".agents/skills/paired-task-orchestration/references/acceptance-and-confirmation.md",
+      "repairSha256": "863c9dcc9596b1986c6d2389eb0ffb1a0c001f5d75442667b8e61d8c7cfb2c9b",
+      "currentSha256": "802e160b21502b08eafeffd98bd97c713cf587ca8f058a57cc8e96324bf5c415",
+      "diff": "diff --git a/.agents/skills/paired-task-orchestration/references/acceptance-and-confirmation.md b/.agents/skills/paired-task-orchestration/references/acceptance-and-confirmation.md\nindex 3ae8443..93e7373 100644\n--- a/.agents/skills/paired-task-orchestration/references/acceptance-and-confirmation.md\n+++ b/.agents/skills/paired-task-orchestration/references/acceptance-and-confirmation.md\n@@ -66,10 +66,13 @@ Compare the installed package against the authorized original specification:\n   criteria; they are not repair gaps or reasons to substitute zero/PASS.\n - Tracked backlog/checkpoints and required repository deliverables are outside\n   `.local/`, are not authorization registries, and do not claim clone-wide exclusion\n-  without shared host coordination. Temporary plan drafts may initially be the\n-  only copy under the narrow local-only/required-path exception; execution and\n-  acceptance still require full durable authoritative persistence/readback,\n-  actual dependencies/bindings, and any contract-required tracked plan copy.\n+  without shared host coordination. The `.local/` exception permits disposable\n+  submission copies only when the actual host requires the submission path.\n+  Complete authoritative tracked plans must exist outside `.local/` and be fully\n+  read back before a temporary copy is created; it must never be the only copy.\n+  Full copy comparison, independent persisted-plan/dependency/binding readback,\n+  and ordinary approval/readiness gates remain required. Initial drafting,\n+  authoritative deliverables, canonical sources, and runtime artifacts are excluded.\n - Hook installation is optional, separately authorized, and begins with visible\n   invocation-driven implementation/verification rather than a circular dependency.\n - Automatic progression needs verified trigger AND actual wake-up/task-access/\n@@ -96,8 +99,9 @@ Instrumented fixtures can test logic but cannot prove real UI/task integration.\n | Approval boundary | Neither task runs merely because created; verifier does not execute before delivered inputs |\n | Shared instructions | Every materialized plan includes all applicable specification/shared safeguards |\n | Routine programming | Equivalent unspecified methods need no new task, approval, choice ledger, or diary; the approved outcome and its evidence still pass independent review |\n-| Local-only draft | Temporary plan preparation may finish without a prior durable copy; authoritative handoff, execution and acceptance wait for complete durable persistence/readback and all required tracked-copy gates |\n-| Other deliverables | Temporary plan staging does not permit `.local/` canonical skills, code, reports, checkpoints, or durable evidence |\n+| Temporary submission copy | Actual host-required `.local/` submission path; complete authoritative tracked copy outside `.local/` preserved/read back first; complete copy comparison and independent persisted-plan/dependency/binding readback |\n+| Local-only drafting | `.local/` being the only writable location is not sufficient; no initial drafting or sole deliverable copy there; absent authoritative tracked copy blocks temporary-copy creation |\n+| Other deliverables | Submission-only exception does not permit `.local/` canonical skills, code, reports, checkpoints, durable evidence, final deliverables, or runtime artifacts |\n | Material exception | Changed criteria/coverage, scope, authority, execution, limits, or protected safety/ownership/recovery/completion boundaries follow the applicable authorized route |\n | Protected plan | Routine choices do not themselves amend a plan; actual fixed-requirement or protected-payload changes retain amendment, binding/readback, and evidence-renewal controls |\n | Source stage | Only its declared source scope accepts; deferred runtime proof gates the runtime successor |\n",
+      "inRepairSnapshot": true
+    },
+    {
+      "path": ".agents/skills/paired-task-orchestration/references/host-hook-contract.md",
+      "repairSha256": "f8ff73d3318c677aa11797da2d66f540844e8a14d355ffb0548af69a6f342c85",
+      "currentSha256": "bfd9cce8553cb1a6a67dbee60b265e2ad4e01a3227050ff261b8d4b39ade3185",
+      "diff": "diff --git a/.agents/skills/paired-task-orchestration/references/host-hook-contract.md b/.agents/skills/paired-task-orchestration/references/host-hook-contract.md\nindex 92aa4d1..c1259fe 100644\n--- a/.agents/skills/paired-task-orchestration/references/host-hook-contract.md\n+++ b/.agents/skills/paired-task-orchestration/references/host-hook-contract.md\n@@ -17,11 +17,13 @@ protected plans. Retain the applicable amendment route and required approval,\n execution, incident, provenance, and acceptance evidence. Routine autonomy does\n not authorize the hook, polling, task execution, or automatic enablement.\n \n-The entry point's temporary-plan exception may support drafting in a local-only\n-session. It supplies neither a durable controller record nor a deployed hook,\n-and cannot satisfy execution, acceptance, delivery, or enablement gates until the\n-complete authoritative plan has been durably persisted and read back. Hook code,\n-configuration, reports, and runtime evidence are not temporary plan drafts.\n+The entry point's exception permits only a disposable submission copy of an\n+already-authored plan when the actual host requires a `.local/` submission path.\n+The complete authoritative tracked repository copy must exist outside `.local/`\n+and be fully read back first. The temporary copy supplies neither a durable\n+controller record nor a deployed hook, and cannot satisfy execution, acceptance,\n+delivery, or enablement gates. Initial drafting, hook code, configuration,\n+reports, and runtime evidence or artifacts are not temporary submission copies.\n \n ## 1. What can actually be installed first\n \n",
+      "inRepairSnapshot": true
+    },
+    {
+      "path": ".agents/skills/paired-task-orchestration/references/series-state-and-handoff.md",
+      "repairSha256": "63e30f6dfd7ca3d410384f618b58848de6e02d69ad53132f8e7bbfadf7fabdf0",
+      "currentSha256": "90a7e8357bdb3dec3a47015336fdc3ae128422f426563c55f559a927d812e4c6",
+      "diff": "diff --git a/.agents/skills/paired-task-orchestration/references/series-state-and-handoff.md b/.agents/skills/paired-task-orchestration/references/series-state-and-handoff.md\nindex 19e19fd..c3b6ece 100644\n--- a/.agents/skills/paired-task-orchestration/references/series-state-and-handoff.md\n+++ b/.agents/skills/paired-task-orchestration/references/series-state-and-handoff.md\n@@ -74,14 +74,16 @@ The backlog/checkpoint is an orchestration locator, not an authoritative task,\n approval, allocator, validation, or run registry. Native/project-local records and\n original evidence remain authoritative.\n \n-Temporary plan payloads may originate in `.local/` under the entry point's narrow\n-local-only/required-path exception. They may be the only copy while drafting, but\n-are not durable series state or authority. Before execution or acceptance relies\n-on a plan, require complete authoritative persistence and readback through the\n-approved durable task-record or tracked repository route. A contract-required\n-tracked copy, backlog, checkpoint, manifest, report, and other repository\n-deliverables retain their tracked-location and delivery gates. Missing transfer\n-blocks the affected handoff or dependent claim, not honest draft preparation.\n+The entry point permits `.local/` only for a temporary submission copy of an\n+already-authored paired-task plan when the actual host requires that submission\n+path. Preserve and fully read back the complete authoritative tracked repository\n+copy outside `.local/` before creating the temporary copy; it must never be the\n+only copy. Initial drafting, authoritative series state, backlogs, checkpoints,\n+manifests, reports, and other deliverables are not exempt. Compare the complete\n+temporary copy before submission and independently read back the complete\n+persisted plan, dependencies, and bindings afterward. Missing authoritative\n+copies or incomplete/mismatched readback block the affected submission or handoff\n+claims. Preserve ordinary approval, readiness, and uncertain-write gates.\n \n A tracked file checkpoint can support serialized invocation-driven planning,\n with documented writer/atomic publication and interrupted-write handling. It\n",
+      "inRepairSnapshot": true
+    },
+    {
+      "path": "scripts/test/paired-planner-staging-source.test.mjs",
+      "repairSha256": "0ce217d1bac7886c1ccb0e987fc24e2e53f7700a06721846804aaacaf47b5a9c",
+      "currentSha256": "0e15d3302692b5fc7e84a574231e8248c32740c30c497afd69f25e32a3c8cecf",
+      "diff": "diff --git a/scripts/test/paired-planner-staging-source.test.mjs b/scripts/test/paired-planner-staging-source.test.mjs\nindex 4db38b7..27f0b1e 100644\n--- a/scripts/test/paired-planner-staging-source.test.mjs\n+++ b/scripts/test/paired-planner-staging-source.test.mjs\n@@ -20,7 +20,7 @@ const reference = (name) =>\n   );\n \n const heading =\n-  \"## Deliverable locations and temporary plan drafts\";\n+  \"## Deliverable locations and temporary submission copies\";\n \n function exceptionSection() {\n   const start = canonical.indexOf(heading);\n@@ -31,23 +31,24 @@ function exceptionSection() {\n   return canonical.slice(start, end);\n }\n \n-test(\"local-only staging is limited to temporary paired-task plan payloads\", () => {\n+test(\"the exception permits only host-required temporary submission copies\", () => {\n   const section = normalize(exceptionSection());\n \n-  assert.ok(section.includes(\"For paired-task planning/handoff, temporary plan drafts may start in .local/ when it is the session's only writable location or the actual host requires that path.\"));\n-  assert.ok(section.includes(\"The draft may temporarily be the only copy; no durable copy is required before drafting.\"));\n-  assert.ok(section.includes(\"This narrow exception applies only to temporary plan payloads, not to other deliverables or canonical skill sources\"));\n-  assert.ok(section.includes(\"when the governing contract requires a tracked repository copy, retain that requirement.\"));\n+  assert.ok(section.includes(\"Only when the actual host planner or task interface demonstrably requires a .local/ path to submit an already-authored paired-task plan\"));\n+  assert.ok(section.includes(\"This exception permits disposable submission copies only, not initial drafting, authoritative plans, final deliverables, canonical skill sources, or runtime artifacts.\"));\n+  assert.ok(section.includes(\"The temporary submission copy must never be the only copy of a deliverable.\"));\n+  assert.ok(section.includes(\"Habit, convenience, or .local/ being the only writable location is not sufficient.\"));\n+  assert.ok(!section.includes(\"no durable copy is required before drafting\"));\n });\n \n-test(\"all six staging prerequisites require proof and complete durable readback\", () => {\n+test(\"all six submission prerequisites preserve authority before staging\", () => {\n   const section = exceptionSection();\n   const conditions = [\n-    \"1. Establish the local-only write restriction or required path from actual permissions, host instructions, or an observed interface rejection. Use only permitted file and task interfaces; do not bypass access controls.\",\n-    \"2. Treat the temporary plan as an undelivered draft. Before execution or acceptance relies on it, persist its complete authoritative contents through an approved durable task-record or tracked repository route outside .local/. A required tracked repository copy must still be delivered before its governing gate.\",\n-    \"3. Treat .local/ contents as disposable drafting or transport artifacts—not as canonical sources, durable evidence, accepted reports, or proof of delivery. Temporary plan drafting does not exempt any other deliverable from its tracked-location requirements.\",\n-    \"4. Read back the complete authoritative persisted plan and compare it with the intended full payload. For task-bound handoff, also independently verify actual dependencies and the required plan/version bindings. A local file, submission response, title, or digest in metadata alone does not establish successful handoff.\",\n-    \"5. Preserve the staging-to-authoritative-plan mapping and actual persistence/readback outcome through the durable route. While that route is unavailable, identify the exact draft location and pending transfer action without claiming durable delivery. Missing or truncated contents remain unresolved.\",\n+    \"1. Establish the required submission path from the actual interface, host instructions, or an observed rejection. Habit, convenience, or .local/ being the only writable location is not sufficient. Use only permitted interfaces; do not bypass access controls.\",\n+    \"2. Before creating the temporary submission copy, preserve the complete authoritative plan in an appropriate tracked repository path outside .local/ and read it back fully. The temporary submission copy must never be the only copy of a deliverable.\",\n+    \"3. Treat .local/ contents solely as disposable submission copies—not as a drafting workspace, canonical sources, durable evidence, accepted reports, runtime artifacts, or proof of delivery. Remove the temporary copy when no longer needed without removing the authoritative tracked copy.\",\n+    \"4. Read back and compare the complete temporary submission payload with the authoritative tracked copy before submission. After submission, independently read back the complete persisted task plan, actual dependencies, and required plan/version bindings. A temporary file, submission response, title, or digest in metadata alone does not establish successful handoff.\",\n+    \"5. Record the required submission path, its purpose, the authoritative tracked path, and the observed submission/readback outcome in evidence outside .local/. Missing, changed, or truncated contents remain unresolved, not successfully delivered.\",\n     \"6. This exception does not permit using .local/ skill definitions or mirrors as canonical instructions. Canonical skill sources remain under .agents/. It grants no additional task creation, execution, validation, approval, lifecycle, merge, deployment, or runtime authority.\",\n   ];\n \n@@ -63,8 +64,8 @@ test(\"all six staging prerequisites require proof and complete durable readback\"\n test(\"missing durable-copy or persisted-plan proof blocks the affected handoff\", () => {\n   const section = normalize(exceptionSection());\n \n-  assert.ok(section.includes(\"If durable persistence or complete readback is unavailable, retain the draft\"));\n-  assert.ok(section.includes(\"Draft preparation may be complete, but authoritative handoff, dependent execution, and acceptance remain blocked.\"));\n+  assert.ok(section.includes(\"If the authoritative tracked copy cannot be preserved and read back, do not create the .local/ submission copy; report the specific blocker.\"));\n+  assert.ok(section.includes(\"If complete persisted-task readback is unavailable or mismatched, stop the affected handoff and dependent claims.\"));\n   assert.ok(section.includes(\"Do not create a replacement task, approve work, or weaken a tracked-copy obligation to manufacture delivery.\"));\n   assert.ok(section.includes(\"This exception cannot override a higher-priority prohibition or unavailable host permission.\"));\n   assert.ok(section.includes(\"Skill authorship proves no host capability.\"));\n",
+      "inRepairSnapshot": false
+    }
+  ],
+  "blockers": [
+    {
+      "id": "CURRENT_CANONICAL_RECONCILIATION",
+      "status": "BLOCKED",
+      "affectedClaims": [
+        "A2 current paired requirement closure",
+        "A5 current canonical closure",
+        "A6 current freshness",
+        "A4 future guard reuse"
+      ],
+      "paths": [
+        ".agents/skills/paired-task-orchestration/SKILL.md",
+        ".agents/skills/paired-task-orchestration/references/acceptance-and-confirmation.md",
+        ".agents/skills/paired-task-orchestration/references/host-hook-contract.md",
+        ".agents/skills/paired-task-orchestration/references/series-state-and-handoff.md"
+      ],
+      "immutableLocator": "58c8ded8493a3fce4e2441c226b6ca552cbad674:<each exact path>",
+      "custodian": "Canonical source-change/package owner, then Piece01 discovery/allocation custodian",
+      "requiredAction": "Provide authentic authorized controlling-version/change scope and reconcile affected14-17 clauses, manifest, ledger, guard expectations and affected evidence; preserve original snapshots and obligations",
+      "resume": "Owner-authorized invocation followed by independent complete plan/dependency/source/reconciliation readback; not polling, self-acceptance or new recursive tasks",
+      "implementationRepairAuthorizedByThisTask": false
+    }
+  ],
+  "deferredRuntime": [
+    {
+      "gate": 5,
+      "owner": "Bootstrap acceptance/supervisor/persistence integration owners",
+      "proof": "Authentic admitted operational proof of02-04 and authored guard/fixtures"
+    },
+    {
+      "gate": 15,
+      "owner": "Recovery/backup owner",
+      "proof": "Actual restored identities/history and recovery evidence"
+    },
+    {
+      "gate": 17,
+      "owner": "Trusted host attestation/protected-reclaim owners",
+      "proof": "Actual provider-supplied authorization/attestation and bounded protected reclaim"
+    },
+    {
+      "gate": 18,
+      "owner": "Independent caller/CI/cutover owners",
+      "proof": "Real complete callers and separately approved singular ordinary cutover"
+    }
+  ],
+  "stage": {
+    "governance": "UNKNOWN",
+    "control": "STAGED",
+    "fixtures": "NOT_RUN",
+    "guard": "NOT_RUN",
+    "runtime": "NOT_RUN",
+    "localId": null,
+    "tier": null,
+    "decision": null,
+    "grant": null,
+    "effectiveConsumed": "UNESTABLISHED",
+    "effectiveRemaining": "UNESTABLISHED",
+    "executionAuthorized": false,
+    "projectExecutionPerformed": false,
+    "storeAccess": false,
+    "allocatorAccess": false,
+    "workflowOrCITrigger": false,
+    "signals": false,
+    "canonicalEdits": false,
+    "implementationEdits": false,
+    "earlierReportEdits": false,
+    "nativeLifecycleWrites": false,
+    "laterTaskCreation": false,
+    "automaticProgression": false,
+    "inheritedApprovals": [],
+    "inheritedAcceptance": [],
+    "authorizedPreExistingIgnores": []
+  },
+  "limitations": [
+    "Source/hash reads are not guard execution, live governance observation, installed acceptance or runtime safety proof",
+    "Native board/readback does not supply cross-clone atomic exclusion, immutable native receipt or reviewer cryptographic identity",
+    "Unresolved future capabilities remain applicable and deferred, not justified N/A or automatic discovery failure",
+    "Authorized add-only checkpoint publication changes current documentary bytes after the retained pre-observation readback; it does not refresh the repair snapshot"
+  ],
+  "evidenceFiles": {
+    "post-repair-independent-acceptance.md": {
+      "sha256": "a94e0173103141964c68e114e102c729b7c43c456b57438de563ad5c002e934f",
+      "bytes": 32181
+    },
+    "post-repair-independent-acceptance-entry.json": {
+      "sha256": "0532d79e1a4d073b25666359bc9b27fae6a1869db880122939b192bd39d1232c",
+      "bytes": 72564
+    },
+    "post-repair-independent-acceptance-final-native.json": {
+      "sha256": "066e5cc2fc70e2d290e6ed98248172a123767d0b54553ea2a82174c298fce950",
+      "bytes": 73081
+    },
+    "post-repair-independent-acceptance-source-readback.json": {
+      "sha256": "4447de7c8df9bdc59ac99d6bc2d364a64801d09852ea6b338be91f095d82402f",
+      "bytes": 129502
+    },
+    "post-repair-independent-acceptance-ledger-readback.json": {
+      "sha256": "0580ce37d88d84ed20884cdee6df464ac911de8a719a404a3dcd36e0812c39d4",
+      "bytes": 400531
+    },
+    "post-repair-independent-acceptance-inputs.json": {
+      "sha256": "87f83c17172dfe1f6d797b78692a2bb1ed9ffecaeed8a67db9fd729d07c67a6b",
+      "bytes": 139786
+    },
+    "post-repair-independent-acceptance-search.json": {
+      "sha256": "57342badcb99b0af3307065cbd6bd5c22d0ff03e18f1cbfe8ec36a54d82df42d",
+      "bytes": 19481
+    },
+    "post-repair-independent-acceptance-publication-sync.json": {
+      "sha256": "d446aeeb37ba87d955b781f3fa7e3e69c73d81c91a347981d09bb2534017e73a",
+      "bytes": 74722
+    }
+  },
+  "operationKeyEncoding": {
+    "format": "version1 ordered compact UTF-8 JSON object, in operationKey field insertion order",
+    "serialized": "{\"version\":1,\"project\":{\"repository\":\"https://github.com/makerdan/Custom-Skills-Workbench\",\"root\":\"/home/runner/workspace\"},\"targetSkill\":\"failure-gate-v4\",\"primary\":{\"namespace\":\"current-project scope of the verified project task interface\",\"taskRef\":\"#160\"},\"primaryPlanSha256\":\"900b951ab6fdb17cf781ee0d735df144187752190eed71083c70efbe17731be1\",\"verificationScope\":\"Custom-Skills-Workbench/failure-gate-v4/reimplementation-18-piece/FG-R01/post-repair-independent-source-acceptance\"}",
+    "sha256": "791ab5e131754a98fa6ce7ea1fc83ff7967d26b005a626c544d0ba01d40aaa17"
+  },
+  "checkpointPublication": {
+    "path": "docs/validation/failure-gate-v4-series-checkpoint.md",
+    "oldBytes": 11078,
+    "oldSha256": "8307b7d6cefe8138e6d48196d8e1851e5728656e8b924bae23ec3e1378cd8989",
+    "currentBytes": 13448,
+    "currentSha256": "c0866ab61494384a4d5750384aa1ad2483f894151060b4c3d703de3b0a054f2a",
+    "previousContentRetainedExactly": true,
+    "appendOnly": true,
+    "excludedFromImmutableRepairClaim": true
+  },
+  "publicationSynchronization": {
+    "raw": "post-repair-independent-acceptance-publication-sync.json",
+    "incomingMain": "c99d99f056782775782432ab430ef93f32fc2b9e",
+    "publicationMapping": {
+      "originalPlanPublication": "09c006254487c33c939cc266b36f56a92f6eba1e",
+      "rebasedEquivalentPlanPublication": "2843cb86b60470be395d576f17256a4f641fc373",
+      "originalReportPublication": "14c0594",
+      "rebasedEquivalentReportPublication": "922e05dd976690aee849e2a9255396ce67320c20",
+      "oldPlanObjectStillAccessible": true
+    },
+    "currentSourceStageResult": "BLOCKED",
+    "originalReportBeforeSynchronization": {
+      "sha256": "abe8c624c8f3fd8437e8b8472ce37400f8ac197473d07466394f6671400cd489",
+      "bytes": 30004
+    },
+    "checkpointAfterAdditiveSynchronizationObservation": {
+      "sha256": "64ece0e5de96729dcc1fc4a08c5eca6e29ae0fe1bec9b0a17a1b005ecc1fbc05",
+      "bytes": 14002,
+      "previousOriginalContentRetainedExactly": true
+    },
+    "sourceAndRelatedTestByteChanges": false,
+    "nativeDescriptionOrDependencyChanges": false,
+    "unrelatedConflictingDocuments": "Preserved exact incoming bytes; no task-authored change",
+    "newObservedDocumentation": "Incoming documents describe owner-authorized installation and pending confirmation/package verification; their claims are not borrowed approval or acceptance",
+    "stillUnmet": "Changed current source14-17 semantics remain unreconciled into Piece01 literal allocation/guard/source bindings even if package installation is authorized"
+  }
+}

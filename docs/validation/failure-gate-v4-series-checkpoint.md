@@ -130,3 +130,49 @@ this additive checkpoint change. All 28 shards and named guard are delivered.
 This is entry readiness, not clause acceptance. Guard/runtime remain NOT_RUN;
 governance UNKNOWN, local ID/tier/decision/grant NONE. No later task drafting,
 runtime checks, native mutation, store operation, merge or deployment follows.
+
+## Additive independent post-repair observation — 2026-10-11
+
+Fresh separately assigned review **#161**, actual dependency **#160**, independently
+read the complete #158/#160/#161 records at entry and again before final assessment.
+The exact authoritative review plan and full entry records were published and fully
+read back before substantive review in
+`09c006254487c33c939cc266b36f56a92f6eba1e`.
+The one-task owner exception permits temporary submission/native/tracked delivery;
+it does not amend the canonical package or provide execution authority.
+
+Report:
+`docs/validation/failure-gate-reimplementation/piece-01/post-repair-independent-acceptance.md`.
+Criterion-level binding and independently collected raw evidence:
+`docs/validation/failure-gate-reimplementation/piece-01/post-repair-independent-acceptance-evidence.json`
+and its referenced tracked readback files.
+
+**Current source-stage disposition: BLOCKED; Piece 01 is not accepted and the
+series does not advance.** Frozen repair
+`58c8ded8493a3fce4e2441c226b6ca552cbad674` matches all 234 recorded repair
+snapshot entries. The pre-observation current tree matches 230: four canonical
+Paired Task Orchestration files materially change submission-order requirements.
+Their exact old/current hashes, diffs and affected claims are recorded, not
+accepted or overwritten. The separately modified planner-staging test is bound
+outside that 234-entry snapshot. Frozen allocation/caller/guard-authorship repairs
+have verified source observations; current closure/freshness requires the
+canonical source-change owner to establish authentic controlling-version
+authority and the discovery custodian to reconcile affected source/evidence,
+followed by an authorized independent readback. This review does not make those
+repairs or create replacement tasks.
+
+Complete native descriptions/dependencies remained unchanged; UNKNOWN governance,
+STAGED controls, NOT_RUN guard/fixtures/runtime, no local ID/tier/decision/grant and
+UNESTABLISHED execution accounting remain. Existing runtime proof05, restore15,
+reclaim17 and cutover18 responsibilities are deferred, not waived or failed merely
+for being unavailable in discovery. No Piece 02 preparation, hook, polling,
+automatic progression, runtime operation, native rewrite, merge or deployment
+follows. All preceding checkpoint/report/snapshot history remains intact.
+
+Subsequent completion synchronization preserved the main project's unrelated
+package-update documents exactly; incoming publication `c99d99f056782775782432ab430ef93f32fc2b9e`
+contains the same changed canonical bytes already recorded above. The report's
+publication-synchronization observation and separate raw binding record that
+chronology and the rebased publication equivalents. Current source14–17 ledger/
+guard reconciliation remains required; no package approval/acceptance is borrowed
+and no Piece 01 acceptance or series advancement follows.
