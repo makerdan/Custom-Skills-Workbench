@@ -1,0 +1,408 @@
+{
+  "schema": 1,
+  "source": ".agents/skills/failure-gate-v4/reference/implementation-autonomy.md",
+  "sourceSha256": "bec680505840b5dfa9a80cae1fd8c5e22985cb041a981fc5f70b66bdabf162e3",
+  "records": [
+    {
+      "id": "R07-0001",
+      "source": ".agents/skills/failure-gate-v4/reference/implementation-autonomy.md",
+      "sourceSha256": "bec680505840b5dfa9a80cae1fd8c5e22985cb041a981fc5f70b66bdabf162e3",
+      "startLine": 3,
+      "endLine": 5,
+      "section": "Govern exceptions and acceptance, not routine programming",
+      "text": "Normative for planning, implementation, repair and verification. Apply the current\napproved scope and existing authorization, staging, execution, budget and evidence\ncontracts. This reference supplies no new permission, policy or host capability.",
+      "pieces": [
+        1,
+        2,
+        4,
+        5,
+        6,
+        7,
+        11,
+        18
+      ],
+      "owner": "Authority and budget integration owners",
+      "applicability": "applicable contract retained; conditional clauses apply only when their stated condition is established",
+      "outcome": "Retain and satisfy the exact source constraints/outcomes above; no inferred zero/PASS substitute",
+      "methodRefs": [
+        "P01",
+        "P02",
+        "P04",
+        "P05",
+        "P06",
+        "P07",
+        "P11",
+        "P18"
+      ],
+      "allocationStatus": "verified",
+      "verificationStatus": "blocked",
+      "verificationReason": "Fresh independent acceptance pending; runtime/source-stage obligations are not interchangeable",
+      "execution": "NOT_RUN",
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/source-manifest.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/installer-handoff.md"
+      ],
+      "resume": "Responsible role re-reads exact source and full delivered plan at the named owning piece; runtime 02–04 proof only 05; current discovery verified independently by FG-R01-V"
+    },
+    {
+      "id": "R07-0002",
+      "source": ".agents/skills/failure-gate-v4/reference/implementation-autonomy.md",
+      "sourceSha256": "bec680505840b5dfa9a80cae1fd8c5e22985cb041a981fc5f70b66bdabf162e3",
+      "startLine": 9,
+      "endLine": 13,
+      "section": "Default: normal programming inside approved boundaries",
+      "text": "Agent chooses routine implementation methods within approved scope without separate\napproval, decision records, step-by-step narration or method-change ledgers. Specify\nrequired outcomes and acceptance evidence, not an exhaustive account of how to code.\nSelecting among unspecified equivalent methods is not itself a protected-plan amendment.\nAn expressly fixed requirement remains binding; do not relabel its change as routine.",
+      "pieces": [
+        1,
+        6,
+        7,
+        18
+      ],
+      "owner": "Validation registry/planning owner",
+      "applicability": "applicable contract retained; conditional clauses apply only when their stated condition is established",
+      "outcome": "Retain and satisfy the exact source constraints/outcomes above; no inferred zero/PASS substitute",
+      "methodRefs": [
+        "P01",
+        "P06",
+        "P07",
+        "P18"
+      ],
+      "allocationStatus": "verified",
+      "verificationStatus": "blocked",
+      "verificationReason": "Fresh independent acceptance pending; runtime/source-stage obligations are not interchangeable",
+      "execution": "NOT_RUN",
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/source-manifest.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/installer-handoff.md"
+      ],
+      "resume": "Responsible role re-reads exact source and full delivered plan at the named owning piece; runtime 02–04 proof only 05; current discovery verified independently by FG-R01-V"
+    },
+    {
+      "id": "R07-0003",
+      "source": ".agents/skills/failure-gate-v4/reference/implementation-autonomy.md",
+      "sourceSha256": "bec680505840b5dfa9a80cae1fd8c5e22985cb041a981fc5f70b66bdabf162e3",
+      "startLine": 15,
+      "endLine": 20,
+      "section": "Default: normal programming inside approved boundaries",
+      "text": "Plans identify outcomes, scope, required validation and material escalation triggers.\nShared instructions must remain accessible and complete wherever the governing host\nrequires fully materialized task plans. Preserve original acceptance coverage and\nactual independent review requirements, not a mandatory per-work-family checklist.\n[Optional examples](implementation-autonomy-examples.md) illustrate this default;\nthey add no obligations and need not be enumerated in task plans or review reports.",
+      "pieces": [
+        1,
+        6,
+        7,
+        8,
+        18
+      ],
+      "owner": "Validation registry/planning owner",
+      "applicability": "applicable contract retained; conditional clauses apply only when their stated condition is established",
+      "outcome": "Retain and satisfy the exact source constraints/outcomes above; no inferred zero/PASS substitute",
+      "methodRefs": [
+        "P01",
+        "P06",
+        "P07",
+        "P08",
+        "P18"
+      ],
+      "allocationStatus": "verified",
+      "verificationStatus": "blocked",
+      "verificationReason": "Fresh independent acceptance pending; runtime/source-stage obligations are not interchangeable",
+      "execution": "NOT_RUN",
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/source-manifest.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/installer-handoff.md"
+      ],
+      "resume": "Responsible role re-reads exact source and full delivered plan at the named owning piece; runtime 02–04 proof only 05; current discovery verified independently by FG-R01-V"
+    },
+    {
+      "id": "R07-0004",
+      "source": ".agents/skills/failure-gate-v4/reference/implementation-autonomy.md",
+      "sourceSha256": "bec680505840b5dfa9a80cae1fd8c5e22985cb041a981fc5f70b66bdabf162e3",
+      "startLine": 24,
+      "endLine": 24,
+      "section": "Escalate actual exceptions and material boundary changes",
+      "text": "Use the applicable approval/amendment route when a choice would change:",
+      "pieces": [
+        1,
+        6,
+        7,
+        18
+      ],
+      "owner": "Validation registry/planning owner",
+      "applicability": "applicable contract retained; conditional clauses apply only when their stated condition is established",
+      "outcome": "Retain and satisfy the exact source constraints/outcomes above; no inferred zero/PASS substitute",
+      "methodRefs": [
+        "P01",
+        "P06",
+        "P07",
+        "P18"
+      ],
+      "allocationStatus": "verified",
+      "verificationStatus": "blocked",
+      "verificationReason": "Fresh independent acceptance pending; runtime/source-stage obligations are not interchangeable",
+      "execution": "NOT_RUN",
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/source-manifest.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/installer-handoff.md"
+      ],
+      "resume": "Responsible role re-reads exact source and full delivered plan at the named owning piece; runtime 02–04 proof only 05; current discovery verified independently by FG-R01-V"
+    },
+    {
+      "id": "R07-0005",
+      "source": ".agents/skills/failure-gate-v4/reference/implementation-autonomy.md",
+      "sourceSha256": "bec680505840b5dfa9a80cae1fd8c5e22985cb041a981fc5f70b66bdabf162e3",
+      "startLine": 25,
+      "endLine": 25,
+      "section": "Escalate actual exceptions and material boundary changes",
+      "text": "- Acceptance criteria, required behavior/coverage, fixed requirements or failure waivers.",
+      "pieces": [
+        1,
+        6,
+        12,
+        18
+      ],
+      "owner": "Validation registry/planning owner",
+      "applicability": "applicable contract retained; conditional clauses apply only when their stated condition is established",
+      "outcome": "Retain and satisfy the exact source constraints/outcomes above; no inferred zero/PASS substitute",
+      "methodRefs": [
+        "P01",
+        "P06",
+        "P12",
+        "P18"
+      ],
+      "allocationStatus": "verified",
+      "verificationStatus": "blocked",
+      "verificationReason": "Fresh independent acceptance pending; runtime/source-stage obligations are not interchangeable",
+      "execution": "NOT_RUN",
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/source-manifest.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/installer-handoff.md"
+      ],
+      "resume": "Responsible role re-reads exact source and full delivered plan at the named owning piece; runtime 02–04 proof only 05; current discovery verified independently by FG-R01-V"
+    },
+    {
+      "id": "R07-0006",
+      "source": ".agents/skills/failure-gate-v4/reference/implementation-autonomy.md",
+      "sourceSha256": "bec680505840b5dfa9a80cae1fd8c5e22985cb041a981fc5f70b66bdabf162e3",
+      "startLine": 26,
+      "endLine": 26,
+      "section": "Escalate actual exceptions and material boundary changes",
+      "text": "- Approved task/repair/execution scope, tier, policy, governing tooling or resource limits.",
+      "pieces": [
+        1,
+        2,
+        4,
+        5,
+        6,
+        7,
+        9,
+        11,
+        18
+      ],
+      "owner": "Authority and budget integration owners",
+      "applicability": "applicable contract retained; conditional clauses apply only when their stated condition is established",
+      "outcome": "Retain and satisfy the exact source constraints/outcomes above; no inferred zero/PASS substitute",
+      "methodRefs": [
+        "P01",
+        "P02",
+        "P04",
+        "P05",
+        "P06",
+        "P07",
+        "P09",
+        "P11",
+        "P18"
+      ],
+      "allocationStatus": "verified",
+      "verificationStatus": "blocked",
+      "verificationReason": "Fresh independent acceptance pending; runtime/source-stage obligations are not interchangeable",
+      "execution": "NOT_RUN",
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/source-manifest.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/installer-handoff.md"
+      ],
+      "resume": "Responsible role re-reads exact source and full delivered plan at the named owning piece; runtime 02–04 proof only 05; current discovery verified independently by FG-R01-V"
+    },
+    {
+      "id": "R07-0007",
+      "source": ".agents/skills/failure-gate-v4/reference/implementation-autonomy.md",
+      "sourceSha256": "bec680505840b5dfa9a80cae1fd8c5e22985cb041a981fc5f70b66bdabf162e3",
+      "startLine": 27,
+      "endLine": 27,
+      "section": "Escalate actual exceptions and material boundary changes",
+      "text": "- Safety, privacy, compatibility, persistence, ownership, recovery or completion boundaries.",
+      "pieces": [
+        1,
+        6,
+        15,
+        18
+      ],
+      "owner": "Validation registry/planning owner",
+      "applicability": "applicable contract retained; conditional clauses apply only when their stated condition is established",
+      "outcome": "Retain and satisfy the exact source constraints/outcomes above; no inferred zero/PASS substitute",
+      "methodRefs": [
+        "P01",
+        "P06",
+        "P15",
+        "P18"
+      ],
+      "allocationStatus": "verified",
+      "verificationStatus": "blocked",
+      "verificationReason": "Fresh independent acceptance pending; runtime/source-stage obligations are not interchangeable",
+      "execution": "NOT_RUN",
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/source-manifest.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/installer-handoff.md"
+      ],
+      "resume": "Responsible role re-reads exact source and full delivered plan at the named owning piece; runtime 02–04 proof only 05; current discovery verified independently by FG-R01-V"
+    },
+    {
+      "id": "R07-0008",
+      "source": ".agents/skills/failure-gate-v4/reference/implementation-autonomy.md",
+      "sourceSha256": "bec680505840b5dfa9a80cae1fd8c5e22985cb041a981fc5f70b66bdabf162e3",
+      "startLine": 29,
+      "endLine": 33,
+      "section": "Escalate actual exceptions and material boundary changes",
+      "text": "Unavailable authority, capability or required evidence blocks only the dependent\naction. Continue independent permitted work and prepare the specific next proposal.\nChanging an explicitly constrained method or a protected executable plan follows\nits existing amendment rules; retain the actual decision and renew affected bindings.\nDo not require these change records for routine choices that leave those rules intact.",
+      "pieces": [
+        1,
+        6,
+        7,
+        9,
+        18
+      ],
+      "owner": "Validation registry/planning owner",
+      "applicability": "applicable contract retained; conditional clauses apply only when their stated condition is established",
+      "outcome": "Retain and satisfy the exact source constraints/outcomes above; no inferred zero/PASS substitute",
+      "methodRefs": [
+        "P01",
+        "P06",
+        "P07",
+        "P09",
+        "P18"
+      ],
+      "allocationStatus": "verified",
+      "verificationStatus": "blocked",
+      "verificationReason": "Fresh independent acceptance pending; runtime/source-stage obligations are not interchangeable",
+      "execution": "NOT_RUN",
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/source-manifest.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/installer-handoff.md"
+      ],
+      "resume": "Responsible role re-reads exact source and full delivered plan at the named owning piece; runtime 02–04 proof only 05; current discovery verified independently by FG-R01-V"
+    },
+    {
+      "id": "R07-0009",
+      "source": ".agents/skills/failure-gate-v4/reference/implementation-autonomy.md",
+      "sourceSha256": "bec680505840b5dfa9a80cae1fd8c5e22985cb041a981fc5f70b66bdabf162e3",
+      "startLine": 37,
+      "endLine": 40,
+      "section": "Verify outcomes and retain required evidence",
+      "text": "Ordinary app edits inside approved scope do not require renewed unchanged tier\nauthorization, but invalidate affected prior run evidence. Validate changed inputs\nthrough the applicable authorized route. Changed governing runner/checker/wrapper,\ntier or policy versions still require their applicable review and binding before use.",
+      "pieces": [
+        1,
+        6,
+        7,
+        8,
+        9,
+        18
+      ],
+      "owner": "Validation registry/planning owner",
+      "applicability": "applicable contract retained; conditional clauses apply only when their stated condition is established",
+      "outcome": "Retain and satisfy the exact source constraints/outcomes above; no inferred zero/PASS substitute",
+      "methodRefs": [
+        "P01",
+        "P06",
+        "P07",
+        "P08",
+        "P09",
+        "P18"
+      ],
+      "allocationStatus": "verified",
+      "verificationStatus": "blocked",
+      "verificationReason": "Fresh independent acceptance pending; runtime/source-stage obligations are not interchangeable",
+      "execution": "NOT_RUN",
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/source-manifest.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/installer-handoff.md"
+      ],
+      "resume": "Responsible role re-reads exact source and full delivered plan at the named owning piece; runtime 02–04 proof only 05; current discovery verified independently by FG-R01-V"
+    },
+    {
+      "id": "R07-0010",
+      "source": ".agents/skills/failure-gate-v4/reference/implementation-autonomy.md",
+      "sourceSha256": "bec680505840b5dfa9a80cae1fd8c5e22985cb041a981fc5f70b66bdabf162e3",
+      "startLine": 42,
+      "endLine": 47,
+      "section": "Verify outcomes and retain required evidence",
+      "text": "Code/test authorship does not imply execution authority. Preserve explicit inert\nstaging exclusions and task-wide gates; authorized execution still requires its\nactual scope, finite budgets and independent supervision. Required run, approval,\nincident, provenance and acceptance records remain mandatory; no programming diary\nor routine per-method approval/ledger is added. Scoped repairs retain applicable\nindependent post-repair acceptance, not review of every coding step.",
+      "pieces": [
+        1,
+        2,
+        4,
+        5,
+        6,
+        7,
+        9,
+        11,
+        12,
+        18
+      ],
+      "owner": "Authority and budget integration owners",
+      "applicability": "applicable contract retained; conditional clauses apply only when their stated condition is established",
+      "outcome": "Retain and satisfy the exact source constraints/outcomes above; no inferred zero/PASS substitute",
+      "methodRefs": [
+        "P01",
+        "P02",
+        "P04",
+        "P05",
+        "P06",
+        "P07",
+        "P09",
+        "P11",
+        "P12",
+        "P18"
+      ],
+      "allocationStatus": "verified",
+      "verificationStatus": "blocked",
+      "verificationReason": "Fresh independent acceptance pending; runtime/source-stage obligations are not interchangeable",
+      "execution": "NOT_RUN",
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/source-manifest.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/installer-handoff.md"
+      ],
+      "resume": "Responsible role re-reads exact source and full delivered plan at the named owning piece; runtime 02–04 proof only 05; current discovery verified independently by FG-R01-V"
+    },
+    {
+      "id": "R07-0011",
+      "source": ".agents/skills/failure-gate-v4/reference/implementation-autonomy.md",
+      "sourceSha256": "bec680505840b5dfa9a80cae1fd8c5e22985cb041a981fc5f70b66bdabf162e3",
+      "startLine": 49,
+      "endLine": 52,
+      "section": "Verify outcomes and retain required evidence",
+      "text": "Exactly matching tasks may reuse a current verified already-approved deterministic\npolicy after verified integration and authorized cutover, with a fresh bound decision\nfor each. No repeated human policy approval is needed. Unmatched/uncertain tasks or\nchanged policy terms need the applicable decision; this reference activates nothing.",
+      "pieces": [
+        1,
+        6,
+        7,
+        18
+      ],
+      "owner": "Validation registry/planning owner",
+      "applicability": "applicable contract retained; conditional clauses apply only when their stated condition is established",
+      "outcome": "Retain and satisfy the exact source constraints/outcomes above; no inferred zero/PASS substitute",
+      "methodRefs": [
+        "P01",
+        "P06",
+        "P07",
+        "P18"
+      ],
+      "allocationStatus": "verified",
+      "verificationStatus": "blocked",
+      "verificationReason": "Fresh independent acceptance pending; runtime/source-stage obligations are not interchangeable",
+      "execution": "NOT_RUN",
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/source-manifest.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/installer-handoff.md"
+      ],
+      "resume": "Responsible role re-reads exact source and full delivered plan at the named owning piece; runtime 02–04 proof only 05; current discovery verified independently by FG-R01-V"
+    }
+  ]
+}

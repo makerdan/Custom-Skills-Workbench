@@ -1,0 +1,2378 @@
+{
+  "schema": 1,
+  "source": ".agents/skills/failure-gate-v4/reference/runtime-reclaim.md",
+  "sourceSha256": "bceea11fe66e7d4ef0433ee8306f87f3ec5cdc1520215fdf59393afcbbedb51f",
+  "records": [
+    {
+      "id": "R10-0001",
+      "source": ".agents/skills/failure-gate-v4/reference/runtime-reclaim.md",
+      "sourceSha256": "bceea11fe66e7d4ef0433ee8306f87f3ec5cdc1520215fdf59393afcbbedb51f",
+      "startLine": 3,
+      "endLine": 8,
+      "section": "Checked runtime reclaim and host attestation",
+      "text": "Read for runtime cleanup/reclaim, related recovery, or installation of its checked\nroute. This is a normative integration contract, not a working approval service,\nplatform endpoint, registry, attester or signaling adapter. Authoring or importing\nthe definition activates nothing. A draft task is neither active governance nor\nauthorization. Preserve the core, implementation, monitoring, evidence/recovery\nand owner-closure contracts; traversal of pinned references occurs once.",
+      "pieces": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        14,
+        15,
+        17,
+        18
+      ],
+      "owner": "Supervisor/provider owner",
+      "applicability": "applicable contract retained; conditional clauses apply only when their stated condition is established",
+      "outcome": "Retain and satisfy the exact source constraints/outcomes above; no inferred zero/PASS substitute",
+      "methodRefs": [
+        "P04",
+        "P05",
+        "P06",
+        "P07",
+        "P08",
+        "P09",
+        "P10",
+        "P14",
+        "P15",
+        "P17",
+        "P18"
+      ],
+      "allocationStatus": "verified",
+      "verificationStatus": "blocked",
+      "verificationReason": "Fresh independent acceptance pending; runtime/source-stage obligations are not interchangeable",
+      "execution": "NOT_RUN",
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/source-manifest.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/installer-handoff.md"
+      ],
+      "resume": "Responsible role re-reads exact source and full delivered plan at the named owning piece; runtime 02–04 proof only 05; current discovery verified independently by FG-R01-V"
+    },
+    {
+      "id": "R10-0002",
+      "source": ".agents/skills/failure-gate-v4/reference/runtime-reclaim.md",
+      "sourceSha256": "bceea11fe66e7d4ef0433ee8306f87f3ec5cdc1520215fdf59393afcbbedb51f",
+      "startLine": 12,
+      "endLine": 17,
+      "section": "1. Discover the real sources and trust boundary",
+      "text": "Read the current canonical `.agents` Failure Gate source and applicable registry,\napproval, checked-run, recovery and evidence references. Read the current canonical\nPort Authority `reference/runtime-contract.md`, `scripts/host-capabilities.mjs`\nand its actual consumers before wiring. If unavailable, request the current source;\ndo not infer its interface from memory, copied definitions or previous ZIPs.\nKeep sources/deliverables outside `.local/`; private disposable state is separate.",
+      "pieces": [
+        1,
+        6,
+        7,
+        8,
+        12,
+        15,
+        17,
+        18
+      ],
+      "owner": "Validation registry/planning owner",
+      "applicability": "applicable contract retained; conditional clauses apply only when their stated condition is established",
+      "outcome": "Retain and satisfy the exact source constraints/outcomes above; no inferred zero/PASS substitute",
+      "methodRefs": [
+        "P01",
+        "P06",
+        "P07",
+        "P08",
+        "P12",
+        "P15",
+        "P17",
+        "P18"
+      ],
+      "allocationStatus": "verified",
+      "verificationStatus": "blocked",
+      "verificationReason": "Fresh independent acceptance pending; runtime/source-stage obligations are not interchangeable",
+      "execution": "NOT_RUN",
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/source-manifest.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/installer-handoff.md"
+      ],
+      "resume": "Responsible role re-reads exact source and full delivered plan at the named owning piece; runtime 02–04 proof only 05; current discovery verified independently by FG-R01-V"
+    },
+    {
+      "id": "R10-0003",
+      "source": ".agents/skills/failure-gate-v4/reference/runtime-reclaim.md",
+      "sourceSha256": "bceea11fe66e7d4ef0433ee8306f87f3ec5cdc1520215fdf59393afcbbedb51f",
+      "startLine": 19,
+      "endLine": 28,
+      "section": "1. Discover the real sources and trust boundary",
+      "text": "Map each required capability to its actual authoritative source, responsible role,\nprotected access/transport, checked executable interface, active registration,\ndeployed version and successful verification evidence. Record separately whether\nit is documented/proposed, implemented, registered, deployed or successfully\nverified. Discover approval origin, exact task/plan/run mapping, registry ownership,\nclaim atomicity, conflict coverage, evidence durability and platform attestation.\nDo not invent platform APIs or treat narrative audit, metadata echoes or local\nfiles as proof. An adapter under agent write control alone is not a protected\nauthority. Real trusted providers must be outside the caller's authority to\nrewrite approval, attestation, claim or evidence records.",
+      "pieces": [
+        1,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        17,
+        18
+      ],
+      "owner": "Persistence/coordinator owner",
+      "applicability": "applicable contract retained; conditional clauses apply only when their stated condition is established",
+      "outcome": "Retain and satisfy the exact source constraints/outcomes above; no inferred zero/PASS substitute",
+      "methodRefs": [
+        "P01",
+        "P03",
+        "P04",
+        "P05",
+        "P06",
+        "P07",
+        "P08",
+        "P09",
+        "P17",
+        "P18"
+      ],
+      "allocationStatus": "verified",
+      "verificationStatus": "blocked",
+      "verificationReason": "Fresh independent acceptance pending; runtime/source-stage obligations are not interchangeable",
+      "execution": "NOT_RUN",
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/source-manifest.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/installer-handoff.md"
+      ],
+      "resume": "Responsible role re-reads exact source and full delivered plan at the named owning piece; runtime 02–04 proof only 05; current discovery verified independently by FG-R01-V"
+    },
+    {
+      "id": "R10-0004",
+      "source": ".agents/skills/failure-gate-v4/reference/runtime-reclaim.md",
+      "sourceSha256": "bceea11fe66e7d4ef0433ee8306f87f3ec5cdc1520215fdf59393afcbbedb51f",
+      "startLine": 30,
+      "endLine": 44,
+      "section": "1. Discover the real sources and trust boundary",
+      "text": "Missing authoritative sources, protected transport or executable checked routes\nblock live reclaim and dependent development exceptions. Specify the missing\ncapability and responsible integration role; do not manufacture a local approval\nstore. Unrelated permitted read-only inventory/prevention remains available.\nAuthorized inert staging and separately permitted isolated fixtures also remain\navailable unless the actual approved task gates them on authority. Such a gate\nrequires an authorized staged-task revision; this definition is not approval.\nRead [staging-and-lifecycle.md](staging-and-lifecycle.md) for per-caller STAGED,\nNON_RECLAIM_VERIFIED and LIVE_RECLAIM_ENABLED states, separate check outcomes and\nACTIVE/INACTIVE/UNKNOWN general validation routing. Checked reclaim remains\nmandatory in every state; fixtures never establish two real host acceptance runs.\nFailure Gate itself stays project-neutral: Linux `/proc`, Node 20+ and the local\nfilesystem semantics are conditional Port Authority template prerequisites,\nnot requirements for every project. Other implementations need an approved,\ndocumented mapping and equivalent real acceptance evidence.",
+      "pieces": [
+        1,
+        7,
+        8,
+        9,
+        10,
+        12,
+        17,
+        18
+      ],
+      "owner": "Approval/lifecycle owner",
+      "applicability": "applicable contract retained; conditional clauses apply only when their stated condition is established",
+      "outcome": "Retain and satisfy the exact source constraints/outcomes above; no inferred zero/PASS substitute",
+      "methodRefs": [
+        "P01",
+        "P07",
+        "P08",
+        "P09",
+        "P10",
+        "P12",
+        "P17",
+        "P18"
+      ],
+      "allocationStatus": "verified",
+      "verificationStatus": "blocked",
+      "verificationReason": "Fresh independent acceptance pending; runtime/source-stage obligations are not interchangeable",
+      "execution": "NOT_RUN",
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/source-manifest.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/installer-handoff.md"
+      ],
+      "resume": "Responsible role re-reads exact source and full delivered plan at the named owning piece; runtime 02–04 proof only 05; current discovery verified independently by FG-R01-V"
+    },
+    {
+      "id": "R10-0005",
+      "source": ".agents/skills/failure-gate-v4/reference/runtime-reclaim.md",
+      "sourceSha256": "bceea11fe66e7d4ef0433ee8306f87f3ec5cdc1520215fdf59393afcbbedb51f",
+      "startLine": 48,
+      "endLine": 55,
+      "section": "2. Ownership and permission",
+      "text": "Apply [authorized-continuation.md](authorized-continuation.md): complete independently\npermitted discovery/inert source work and prepare exact protected-provider,\nclaim/evidence or recovery integration proposals for missing routes. Keep targets,\nauthentic approval, source/plan/run/operation bindings, attestation, budgets and\nconflict scope explicit. Proposal preparation and generic forward planning authorize\nno signal, repeated claim/write, release of exclusion or live recovery. Reconcile\nunknown effects only through already authorized checked routes; otherwise retain\nthe incident and prepare the specific next approval/capability request.",
+      "pieces": [
+        1,
+        2,
+        4,
+        5,
+        7,
+        11,
+        15,
+        17,
+        18
+      ],
+      "owner": "Authority and budget integration owners",
+      "applicability": "applicable contract retained; conditional clauses apply only when their stated condition is established",
+      "outcome": "Retain and satisfy the exact source constraints/outcomes above; no inferred zero/PASS substitute",
+      "methodRefs": [
+        "P01",
+        "P02",
+        "P04",
+        "P05",
+        "P07",
+        "P11",
+        "P15",
+        "P17",
+        "P18"
+      ],
+      "allocationStatus": "verified",
+      "verificationStatus": "blocked",
+      "verificationReason": "Fresh independent acceptance pending; runtime/source-stage obligations are not interchangeable",
+      "execution": "NOT_RUN",
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/source-manifest.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/installer-handoff.md"
+      ],
+      "resume": "Responsible role re-reads exact source and full delivered plan at the named owning piece; runtime 02–04 proof only 05; current discovery verified independently by FG-R01-V"
+    },
+    {
+      "id": "R10-0006",
+      "source": ".agents/skills/failure-gate-v4/reference/runtime-reclaim.md",
+      "sourceSha256": "bceea11fe66e7d4ef0433ee8306f87f3ec5cdc1520215fdf59393afcbbedb51f",
+      "startLine": 57,
+      "endLine": 57,
+      "section": "2. Ownership and permission",
+      "text": "| Owner | Required responsibility |",
+      "pieces": [
+        17,
+        18
+      ],
+      "owner": "Trusted-host and protected-reclaim owners",
+      "applicability": "source context retained; substantive obligations remain in adjacent individually retained units",
+      "outcome": "Retain and satisfy the exact source constraints/outcomes above; no inferred zero/PASS substitute",
+      "methodRefs": [
+        "P17",
+        "P18"
+      ],
+      "allocationStatus": "verified",
+      "verificationStatus": "not applicable",
+      "verificationReason": "Context/illustration is preserved, not an extra required runtime architecture or automatic-progression permission",
+      "execution": "NOT_RUN",
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/source-manifest.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/installer-handoff.md"
+      ],
+      "resume": "Responsible role re-reads exact source and full delivered plan at the named owning piece; runtime 02–04 proof only 05; current discovery verified independently by FG-R01-V"
+    },
+    {
+      "id": "R10-0007",
+      "source": ".agents/skills/failure-gate-v4/reference/runtime-reclaim.md",
+      "sourceSha256": "bceea11fe66e7d4ef0433ee8306f87f3ec5cdc1520215fdf59393afcbbedb51f",
+      "startLine": 59,
+      "endLine": 59,
+      "section": "2. Ownership and permission",
+      "text": "| Trusted host/platform | Independently establish workspace/runtime identity, development versus deployment, canonical root, kernel boot, launcher PID/start time and live ancestry, domain applicability, attestation ID, issuance/expiry and current revocation. |",
+      "pieces": [
+        1,
+        7,
+        17,
+        18
+      ],
+      "owner": "Approval/lifecycle owner",
+      "applicability": "applicable contract retained; conditional clauses apply only when their stated condition is established",
+      "outcome": "Retain and satisfy the exact source constraints/outcomes above; no inferred zero/PASS substitute",
+      "methodRefs": [
+        "P01",
+        "P07",
+        "P17",
+        "P18"
+      ],
+      "allocationStatus": "verified",
+      "verificationStatus": "blocked",
+      "verificationReason": "Fresh independent acceptance pending; runtime/source-stage obligations are not interchangeable",
+      "execution": "NOT_RUN",
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/source-manifest.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/installer-handoff.md"
+      ],
+      "resume": "Responsible role re-reads exact source and full delivered plan at the named owning piece; runtime 02–04 proof only 05; current discovery verified independently by FG-R01-V"
+    },
+    {
+      "id": "R10-0008",
+      "source": ".agents/skills/failure-gate-v4/reference/runtime-reclaim.md",
+      "sourceSha256": "bceea11fe66e7d4ef0433ee8306f87f3ec5cdc1520215fdf59393afcbbedb51f",
+      "startLine": 60,
+      "endLine": 60,
+      "section": "2. Ownership and permission",
+      "text": "| Failure Gate | Verify/consume host proof and authentic human disruption approval; bind active task, exact approved plan, run and operation; issue/verify and atomically claim capability; prevent replay/conflicts; journal intents/outcomes, reconcile uncertainty and assess evidence/completion. |",
+      "pieces": [
+        3,
+        7,
+        10,
+        12,
+        17,
+        18
+      ],
+      "owner": "Persistence/coordinator owner",
+      "applicability": "applicable contract retained; conditional clauses apply only when their stated condition is established",
+      "outcome": "Retain and satisfy the exact source constraints/outcomes above; no inferred zero/PASS substitute",
+      "methodRefs": [
+        "P03",
+        "P07",
+        "P10",
+        "P12",
+        "P17",
+        "P18"
+      ],
+      "allocationStatus": "verified",
+      "verificationStatus": "blocked",
+      "verificationReason": "Fresh independent acceptance pending; runtime/source-stage obligations are not interchangeable",
+      "execution": "NOT_RUN",
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/source-manifest.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/installer-handoff.md"
+      ],
+      "resume": "Responsible role re-reads exact source and full delivered plan at the named owning piece; runtime 02–04 proof only 05; current discovery verified independently by FG-R01-V"
+    },
+    {
+      "id": "R10-0009",
+      "source": ".agents/skills/failure-gate-v4/reference/runtime-reclaim.md",
+      "sourceSha256": "bceea11fe66e7d4ef0433ee8306f87f3ec5cdc1520215fdf59393afcbbedb51f",
+      "startLine": 61,
+      "endLine": 61,
+      "section": "2. Ownership and permission",
+      "text": "| Port Authority | Inventory socket/process ancestry; apply UID, incarnation, ancestor/descendant and ownership guards; consume the checked handle; signal only exact approved targets, verify termination/port state and submit actual outcomes. |",
+      "pieces": [
+        1,
+        4,
+        5,
+        7,
+        8,
+        9,
+        15,
+        17,
+        18
+      ],
+      "owner": "Supervisor/provider owner",
+      "applicability": "applicable contract retained; conditional clauses apply only when their stated condition is established",
+      "outcome": "Retain and satisfy the exact source constraints/outcomes above; no inferred zero/PASS substitute",
+      "methodRefs": [
+        "P01",
+        "P04",
+        "P05",
+        "P07",
+        "P08",
+        "P09",
+        "P15",
+        "P17",
+        "P18"
+      ],
+      "allocationStatus": "verified",
+      "verificationStatus": "blocked",
+      "verificationReason": "Fresh independent acceptance pending; runtime/source-stage obligations are not interchangeable",
+      "execution": "NOT_RUN",
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/source-manifest.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/installer-handoff.md"
+      ],
+      "resume": "Responsible role re-reads exact source and full delivered plan at the named owning piece; runtime 02–04 proof only 05; current discovery verified independently by FG-R01-V"
+    },
+    {
+      "id": "R10-0010",
+      "source": ".agents/skills/failure-gate-v4/reference/runtime-reclaim.md",
+      "sourceSha256": "bceea11fe66e7d4ef0433ee8306f87f3ec5cdc1520215fdf59393afcbbedb51f",
+      "startLine": 63,
+      "endLine": 65,
+      "section": "2. Ownership and permission",
+      "text": "Failure Gate must not mint independent platform proof from environment variables,\na development domain, remembered guidance or an agent-written audit. Port Authority\nmust not mint approvals; its local resource lease is not Failure Gate single-flight.",
+      "pieces": [
+        7,
+        8,
+        9,
+        12,
+        17,
+        18
+      ],
+      "owner": "Approval/lifecycle owner",
+      "applicability": "applicable contract retained; conditional clauses apply only when their stated condition is established",
+      "outcome": "Retain and satisfy the exact source constraints/outcomes above; no inferred zero/PASS substitute",
+      "methodRefs": [
+        "P07",
+        "P08",
+        "P09",
+        "P12",
+        "P17",
+        "P18"
+      ],
+      "allocationStatus": "verified",
+      "verificationStatus": "blocked",
+      "verificationReason": "Fresh independent acceptance pending; runtime/source-stage obligations are not interchangeable",
+      "execution": "NOT_RUN",
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/source-manifest.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/installer-handoff.md"
+      ],
+      "resume": "Responsible role re-reads exact source and full delivered plan at the named owning piece; runtime 02–04 proof only 05; current discovery verified independently by FG-R01-V"
+    },
+    {
+      "id": "R10-0011",
+      "source": ".agents/skills/failure-gate-v4/reference/runtime-reclaim.md",
+      "sourceSha256": "bceea11fe66e7d4ef0433ee8306f87f3ec5cdc1520215fdf59393afcbbedb51f",
+      "startLine": 67,
+      "endLine": 72,
+      "section": "2. Ownership and permission",
+      "text": "Document/register `runtime.process-reclaim` only through the real authoritative\nhost registry under separately approved integration scope. This name describes\nthe proposed operation, not an existing endpoint. Keep it distinct from tier\nexecution, diagnostic capabilities, baseline ignores, coverage waivers and\nadministrative closure. Generic investigation/validation approval does not\nauthorize disruption. The approved plan must explicitly authorize this cleanup.",
+      "pieces": [
+        6,
+        7,
+        11,
+        12,
+        14,
+        17,
+        18
+      ],
+      "owner": "Validation registry/planning owner",
+      "applicability": "applicable contract retained; conditional clauses apply only when their stated condition is established",
+      "outcome": "Retain and satisfy the exact source constraints/outcomes above; no inferred zero/PASS substitute",
+      "methodRefs": [
+        "P06",
+        "P07",
+        "P11",
+        "P12",
+        "P14",
+        "P17",
+        "P18"
+      ],
+      "allocationStatus": "verified",
+      "verificationStatus": "blocked",
+      "verificationReason": "Fresh independent acceptance pending; runtime/source-stage obligations are not interchangeable",
+      "execution": "NOT_RUN",
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/source-manifest.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/installer-handoff.md"
+      ],
+      "resume": "Responsible role re-reads exact source and full delivered plan at the named owning piece; runtime 02–04 proof only 05; current discovery verified independently by FG-R01-V"
+    },
+    {
+      "id": "R10-0012",
+      "source": ".agents/skills/failure-gate-v4/reference/runtime-reclaim.md",
+      "sourceSha256": "bceea11fe66e7d4ef0433ee8306f87f3ec5cdc1520215fdf59393afcbbedb51f",
+      "startLine": 74,
+      "endLine": 81,
+      "section": "2. Ownership and permission",
+      "text": "Reclaim requires an authentic approver and authoritative active human approval\nrecord resolved through the protected source, not caller-supplied actor fields.\nOrdinary Replit tier activation/change remains actor/roster-optional under its\nverified plan-event route; its preapproved deterministic policy is not reclaim\nauthority. Do not add actor identity requirements to that ordinary route or a\nsecond approval to owner-directed closure. Administrative closure retains\n“Closed by owner direction—not validation passed.” Safe run handling uses its\nexisting authorized supervision/recovery, not a fabricated reclaim waiver.",
+      "pieces": [
+        4,
+        5,
+        7,
+        9,
+        10,
+        14,
+        15,
+        17,
+        18
+      ],
+      "owner": "Supervisor/provider owner",
+      "applicability": "applicable contract retained; conditional clauses apply only when their stated condition is established",
+      "outcome": "Retain and satisfy the exact source constraints/outcomes above; no inferred zero/PASS substitute",
+      "methodRefs": [
+        "P04",
+        "P05",
+        "P07",
+        "P09",
+        "P10",
+        "P14",
+        "P15",
+        "P17",
+        "P18"
+      ],
+      "allocationStatus": "verified",
+      "verificationStatus": "blocked",
+      "verificationReason": "Fresh independent acceptance pending; runtime/source-stage obligations are not interchangeable",
+      "execution": "NOT_RUN",
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/source-manifest.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/installer-handoff.md"
+      ],
+      "resume": "Responsible role re-reads exact source and full delivered plan at the named owning piece; runtime 02–04 proof only 05; current discovery verified independently by FG-R01-V"
+    },
+    {
+      "id": "R10-0013",
+      "source": ".agents/skills/failure-gate-v4/reference/runtime-reclaim.md",
+      "sourceSha256": "bceea11fe66e7d4ef0433ee8306f87f3ec5cdc1520215fdf59393afcbbedb51f",
+      "startLine": 85,
+      "endLine": 85,
+      "section": "3. Exact approved operation",
+      "text": "Independently verify and compare all of:",
+      "pieces": [
+        7,
+        17,
+        18
+      ],
+      "owner": "Approval/lifecycle owner",
+      "applicability": "applicable contract retained; conditional clauses apply only when their stated condition is established",
+      "outcome": "Retain and satisfy the exact source constraints/outcomes above; no inferred zero/PASS substitute",
+      "methodRefs": [
+        "P07",
+        "P17",
+        "P18"
+      ],
+      "allocationStatus": "verified",
+      "verificationStatus": "blocked",
+      "verificationReason": "Fresh independent acceptance pending; runtime/source-stage obligations are not interchangeable",
+      "execution": "NOT_RUN",
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/source-manifest.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/installer-handoff.md"
+      ],
+      "resume": "Responsible role re-reads exact source and full delivered plan at the named owning piece; runtime 02–04 proof only 05; current discovery verified independently by FG-R01-V"
+    },
+    {
+      "id": "R10-0014",
+      "source": ".agents/skills/failure-gate-v4/reference/runtime-reclaim.md",
+      "sourceSha256": "bceea11fe66e7d4ef0433ee8306f87f3ec5cdc1520215fdf59393afcbbedb51f",
+      "startLine": 87,
+      "endLine": 88,
+      "section": "3. Exact approved operation",
+      "text": "- Active task ID, exact approved-plan version/digest binding, run ID and stable\n  operation ID, with namespace and current authorization/policy versions.",
+      "pieces": [
+        3,
+        7,
+        17,
+        18
+      ],
+      "owner": "Persistence/coordinator owner",
+      "applicability": "applicable contract retained; conditional clauses apply only when their stated condition is established",
+      "outcome": "Retain and satisfy the exact source constraints/outcomes above; no inferred zero/PASS substitute",
+      "methodRefs": [
+        "P03",
+        "P07",
+        "P17",
+        "P18"
+      ],
+      "allocationStatus": "verified",
+      "verificationStatus": "blocked",
+      "verificationReason": "Fresh independent acceptance pending; runtime/source-stage obligations are not interchangeable",
+      "execution": "NOT_RUN",
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/source-manifest.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/installer-handoff.md"
+      ],
+      "resume": "Responsible role re-reads exact source and full delivered plan at the named owning piece; runtime 02–04 proof only 05; current discovery verified independently by FG-R01-V"
+    },
+    {
+      "id": "R10-0015",
+      "source": ".agents/skills/failure-gate-v4/reference/runtime-reclaim.md",
+      "sourceSha256": "bceea11fe66e7d4ef0433ee8306f87f3ec5cdc1520215fdf59393afcbbedb51f",
+      "startLine": 89,
+      "endLine": 90,
+      "section": "3. Exact approved operation",
+      "text": "- Host-verified workspace/runtime identity, canonical project root, current boot\n  and attestation identity, applicability, freshness, expiry and revocation.",
+      "pieces": [
+        1,
+        7,
+        17,
+        18
+      ],
+      "owner": "Approval/lifecycle owner",
+      "applicability": "applicable contract retained; conditional clauses apply only when their stated condition is established",
+      "outcome": "Retain and satisfy the exact source constraints/outcomes above; no inferred zero/PASS substitute",
+      "methodRefs": [
+        "P01",
+        "P07",
+        "P17",
+        "P18"
+      ],
+      "allocationStatus": "verified",
+      "verificationStatus": "blocked",
+      "verificationReason": "Fresh independent acceptance pending; runtime/source-stage obligations are not interchangeable",
+      "execution": "NOT_RUN",
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/source-manifest.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/installer-handoff.md"
+      ],
+      "resume": "Responsible role re-reads exact source and full delivered plan at the named owning piece; runtime 02–04 proof only 05; current discovery verified independently by FG-R01-V"
+    },
+    {
+      "id": "R10-0016",
+      "source": ".agents/skills/failure-gate-v4/reference/runtime-reclaim.md",
+      "sourceSha256": "bceea11fe66e7d4ef0433ee8306f87f3ec5cdc1520215fdf59393afcbbedb51f",
+      "startLine": 91,
+      "endLine": 92,
+      "section": "3. Exact approved operation",
+      "text": "- Exact port set and PID/start-time targets, including every approved stale\n  wrapper/descendant. Ports, names or ancestry alone never establish permission.",
+      "pieces": [
+        4,
+        5,
+        7,
+        8,
+        9,
+        17,
+        18
+      ],
+      "owner": "Supervisor/provider owner",
+      "applicability": "applicable contract retained; conditional clauses apply only when their stated condition is established",
+      "outcome": "Retain and satisfy the exact source constraints/outcomes above; no inferred zero/PASS substitute",
+      "methodRefs": [
+        "P04",
+        "P05",
+        "P07",
+        "P08",
+        "P09",
+        "P17",
+        "P18"
+      ],
+      "allocationStatus": "verified",
+      "verificationStatus": "blocked",
+      "verificationReason": "Fresh independent acceptance pending; runtime/source-stage obligations are not interchangeable",
+      "execution": "NOT_RUN",
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/source-manifest.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/installer-handoff.md"
+      ],
+      "resume": "Responsible role re-reads exact source and full delivered plan at the named owning piece; runtime 02–04 proof only 05; current discovery verified independently by FG-R01-V"
+    },
+    {
+      "id": "R10-0017",
+      "source": ".agents/skills/failure-gate-v4/reference/runtime-reclaim.md",
+      "sourceSha256": "bceea11fe66e7d4ef0433ee8306f87f3ec5cdc1520215fdf59393afcbbedb51f",
+      "startLine": 93,
+      "endLine": 94,
+      "section": "3. Exact approved operation",
+      "text": "- Explicit own-tree permission, allowed SIGTERM/SIGKILL escalation, grace and\n  termination-verification budgets, human authorization expiry and revocation.",
+      "pieces": [
+        2,
+        4,
+        5,
+        7,
+        11,
+        17,
+        18
+      ],
+      "owner": "Authority and budget integration owners",
+      "applicability": "applicable contract retained; conditional clauses apply only when their stated condition is established",
+      "outcome": "Retain and satisfy the exact source constraints/outcomes above; no inferred zero/PASS substitute",
+      "methodRefs": [
+        "P02",
+        "P04",
+        "P05",
+        "P07",
+        "P11",
+        "P17",
+        "P18"
+      ],
+      "allocationStatus": "verified",
+      "verificationStatus": "blocked",
+      "verificationReason": "Fresh independent acceptance pending; runtime/source-stage obligations are not interchangeable",
+      "execution": "NOT_RUN",
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/source-manifest.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/installer-handoff.md"
+      ],
+      "resume": "Responsible role re-reads exact source and full delivered plan at the named owning piece; runtime 02–04 proof only 05; current discovery verified independently by FG-R01-V"
+    },
+    {
+      "id": "R10-0018",
+      "source": ".agents/skills/failure-gate-v4/reference/runtime-reclaim.md",
+      "sourceSha256": "bceea11fe66e7d4ef0433ee8306f87f3ec5cdc1520215fdf59393afcbbedb51f",
+      "startLine": 96,
+      "endLine": 101,
+      "section": "3. Exact approved operation",
+      "text": "A manifest or reference locates approval; it never authenticates it. Compare to\nthe authoritative source, not another caller-written copy. Booleans, action\nflags, nonempty references and previous grants cannot authorize signals.\nAn operation ID may be nominated by the caller, but becomes bound only through\nthe checked claim against independently approved exact scope; its randomness\nis not authority. Persist its identity before potentially committing requests.",
+      "pieces": [
+        2,
+        4,
+        5,
+        7,
+        11,
+        17,
+        18
+      ],
+      "owner": "Authority and budget integration owners",
+      "applicability": "applicable contract retained; conditional clauses apply only when their stated condition is established",
+      "outcome": "Retain and satisfy the exact source constraints/outcomes above; no inferred zero/PASS substitute",
+      "methodRefs": [
+        "P02",
+        "P04",
+        "P05",
+        "P07",
+        "P11",
+        "P17",
+        "P18"
+      ],
+      "allocationStatus": "verified",
+      "verificationStatus": "blocked",
+      "verificationReason": "Fresh independent acceptance pending; runtime/source-stage obligations are not interchangeable",
+      "execution": "NOT_RUN",
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/source-manifest.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/installer-handoff.md"
+      ],
+      "resume": "Responsible role re-reads exact source and full delivered plan at the named owning piece; runtime 02–04 proof only 05; current discovery verified independently by FG-R01-V"
+    },
+    {
+      "id": "R10-0019",
+      "source": ".agents/skills/failure-gate-v4/reference/runtime-reclaim.md",
+      "sourceSha256": "bceea11fe66e7d4ef0433ee8306f87f3ec5cdc1520215fdf59393afcbbedb51f",
+      "startLine": 103,
+      "endLine": 110,
+      "section": "3. Exact approved operation",
+      "text": "Atomic verification/claim binds the one grant to one operation, its run and\nconflict scope, with durable audit intent. Reject replay even with a new operation\nID, concurrent conflicting claims and stale/terminal/suspended task bindings.\nIntegrate the existing parent run single-flight without a nested self-deadlock;\na reclaim suboperation is not a second top-level validation. Coordinate all\ncooperating routes against audited task/resource conflicts in a verified lock\norder. Local serialization cannot replace the checked claim. Document uncovered\nexternal routes rather than claiming universal exclusion.",
+      "pieces": [
+        2,
+        3,
+        4,
+        5,
+        7,
+        9,
+        11,
+        13,
+        17,
+        18
+      ],
+      "owner": "Authority and budget integration owners",
+      "applicability": "applicable contract retained; conditional clauses apply only when their stated condition is established",
+      "outcome": "Retain and satisfy the exact source constraints/outcomes above; no inferred zero/PASS substitute",
+      "methodRefs": [
+        "P02",
+        "P03",
+        "P04",
+        "P05",
+        "P07",
+        "P09",
+        "P11",
+        "P13",
+        "P17",
+        "P18"
+      ],
+      "allocationStatus": "verified",
+      "verificationStatus": "blocked",
+      "verificationReason": "Fresh independent acceptance pending; runtime/source-stage obligations are not interchangeable",
+      "execution": "NOT_RUN",
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/source-manifest.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/installer-handoff.md"
+      ],
+      "resume": "Responsible role re-reads exact source and full delivered plan at the named owning piece; runtime 02–04 proof only 05; current discovery verified independently by FG-R01-V"
+    },
+    {
+      "id": "R10-0020",
+      "source": ".agents/skills/failure-gate-v4/reference/runtime-reclaim.md",
+      "sourceSha256": "bceea11fe66e7d4ef0433ee8306f87f3ec5cdc1520215fdf59393afcbbedb51f",
+      "startLine": 112,
+      "endLine": 122,
+      "section": "3. Exact approved operation",
+      "text": "Escalation belongs to the same claim, not a second consumption. Before every\nsignal batch, verify live attestation, current approval/expiry/revocation, exact\nscope/run/plan/operation and signal policy, and durably journal intent before\npermission. Any scope/plan/run/attestation-ID change requires new bound approval;\nrenew only after prior claim uncertainty and workload are safely reconciled.\nNever silently widen, substitute or issue replacement claims.\nVerify the approved signal phase and grace budget, not merely membership in a\nsignal list: SIGTERM precedes permitted survivor escalation after the grace period.\nJournal each permitted batch with stable operation/signal identity; an intent\nreplay or lost permission response cannot grant a second delivery. Use authorized\nreadback/recovery for uncertain effects, not another affirmative callback retry.",
+      "pieces": [
+        2,
+        4,
+        5,
+        7,
+        10,
+        11,
+        15,
+        17,
+        18
+      ],
+      "owner": "Authority and budget integration owners",
+      "applicability": "applicable contract retained; conditional clauses apply only when their stated condition is established",
+      "outcome": "Retain and satisfy the exact source constraints/outcomes above; no inferred zero/PASS substitute",
+      "methodRefs": [
+        "P02",
+        "P04",
+        "P05",
+        "P07",
+        "P10",
+        "P11",
+        "P15",
+        "P17",
+        "P18"
+      ],
+      "allocationStatus": "verified",
+      "verificationStatus": "blocked",
+      "verificationReason": "Fresh independent acceptance pending; runtime/source-stage obligations are not interchangeable",
+      "execution": "NOT_RUN",
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/source-manifest.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/installer-handoff.md"
+      ],
+      "resume": "Responsible role re-reads exact source and full delivered plan at the named owning piece; runtime 02–04 proof only 05; current discovery verified independently by FG-R01-V"
+    },
+    {
+      "id": "R10-0021",
+      "source": ".agents/skills/failure-gate-v4/reference/runtime-reclaim.md",
+      "sourceSha256": "bceea11fe66e7d4ef0433ee8306f87f3ec5cdc1520215fdf59393afcbbedb51f",
+      "startLine": 124,
+      "endLine": 129,
+      "section": "3. Exact approved operation",
+      "text": "Port Authority still enforces same UID/boot/incarnation, protected caller ancestry,\nexplicit own-tree flag AND permission only between serialized steps, and no\nunapproved listener/wrapper/descendant. An approved grant cannot override those\nguards. Numeric PID/start-time checks are cooperative, not atomic pidfd protection\nagainst adversarial reuse; stronger guarantees require verified host job/pidfd\nsupervision and approved adaptation. Signal delivery is not termination proof.",
+      "pieces": [
+        2,
+        3,
+        4,
+        5,
+        7,
+        8,
+        9,
+        11,
+        15,
+        17,
+        18
+      ],
+      "owner": "Authority and budget integration owners",
+      "applicability": "applicable contract retained; conditional clauses apply only when their stated condition is established",
+      "outcome": "Retain and satisfy the exact source constraints/outcomes above; no inferred zero/PASS substitute",
+      "methodRefs": [
+        "P02",
+        "P03",
+        "P04",
+        "P05",
+        "P07",
+        "P08",
+        "P09",
+        "P11",
+        "P15",
+        "P17",
+        "P18"
+      ],
+      "allocationStatus": "verified",
+      "verificationStatus": "blocked",
+      "verificationReason": "Fresh independent acceptance pending; runtime/source-stage obligations are not interchangeable",
+      "execution": "NOT_RUN",
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/source-manifest.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/installer-handoff.md"
+      ],
+      "resume": "Responsible role re-reads exact source and full delivered plan at the named owning piece; runtime 02–04 proof only 05; current discovery verified independently by FG-R01-V"
+    },
+    {
+      "id": "R10-0022",
+      "source": ".agents/skills/failure-gate-v4/reference/runtime-reclaim.md",
+      "sourceSha256": "bceea11fe66e7d4ef0433ee8306f87f3ec5cdc1520215fdf59393afcbbedb51f",
+      "startLine": 133,
+      "endLine": 136,
+      "section": "4. Exact Port Authority protocol, version 1",
+      "text": "The current code-owned `scripts/host-capabilities.mjs` intentionally throws\nunavailable for both exported functions. Integrate only against verified real\nsources. No dynamic verifier path, environment-selected executable, unsigned local\napproval store, or test-fixture fallback may become a working authority.",
+      "pieces": [
+        7,
+        8,
+        16,
+        17,
+        18
+      ],
+      "owner": "Approval/lifecycle owner",
+      "applicability": "applicable contract retained; conditional clauses apply only when their stated condition is established",
+      "outcome": "Retain and satisfy the exact source constraints/outcomes above; no inferred zero/PASS substitute",
+      "methodRefs": [
+        "P07",
+        "P08",
+        "P16",
+        "P17",
+        "P18"
+      ],
+      "allocationStatus": "verified",
+      "verificationStatus": "blocked",
+      "verificationReason": "Fresh independent acceptance pending; runtime/source-stage obligations are not interchangeable",
+      "execution": "NOT_RUN",
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/source-manifest.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/installer-handoff.md"
+      ],
+      "resume": "Responsible role re-reads exact source and full delivered plan at the named owning piece; runtime 02–04 proof only 05; current discovery verified independently by FG-R01-V"
+    },
+    {
+      "id": "R10-0023",
+      "source": ".agents/skills/failure-gate-v4/reference/runtime-reclaim.md",
+      "sourceSha256": "bceea11fe66e7d4ef0433ee8306f87f3ec5cdc1520215fdf59393afcbbedb51f",
+      "startLine": 138,
+      "endLine": 138,
+      "section": "4. Exact Port Authority protocol, version 1",
+      "text": "The trusted host provides:",
+      "pieces": [
+        8,
+        17,
+        18
+      ],
+      "owner": "Input/result adapter owner",
+      "applicability": "applicable contract retained; conditional clauses apply only when their stated condition is established",
+      "outcome": "Retain and satisfy the exact source constraints/outcomes above; no inferred zero/PASS substitute",
+      "methodRefs": [
+        "P08",
+        "P17",
+        "P18"
+      ],
+      "allocationStatus": "verified",
+      "verificationStatus": "blocked",
+      "verificationReason": "Fresh independent acceptance pending; runtime/source-stage obligations are not interchangeable",
+      "execution": "NOT_RUN",
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/source-manifest.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/installer-handoff.md"
+      ],
+      "resume": "Responsible role re-reads exact source and full delivered plan at the named owning piece; runtime 02–04 proof only 05; current discovery verified independently by FG-R01-V"
+    },
+    {
+      "id": "R10-0024",
+      "source": ".agents/skills/failure-gate-v4/reference/runtime-reclaim.md",
+      "sourceSha256": "bceea11fe66e7d4ef0433ee8306f87f3ec5cdc1520215fdf59393afcbbedb51f",
+      "startLine": 140,
+      "endLine": 144,
+      "section": "4. Exact Port Authority protocol, version 1",
+      "text": "```text\nattestRuntime({binding, developmentRecord, deadlineAt, abortSignal})\n  -> {protocolVersion:1, attestationId, environment:\"development\",\n      projectRoot, bootId, expiresAt}\n```",
+      "pieces": [
+        2,
+        4,
+        5,
+        8,
+        11,
+        17,
+        18
+      ],
+      "owner": "Authority and budget integration owners",
+      "applicability": "applicable contract retained; conditional clauses apply only when their stated condition is established",
+      "outcome": "Retain and satisfy the exact source constraints/outcomes above; no inferred zero/PASS substitute",
+      "methodRefs": [
+        "P02",
+        "P04",
+        "P05",
+        "P08",
+        "P11",
+        "P17",
+        "P18"
+      ],
+      "allocationStatus": "verified",
+      "verificationStatus": "blocked",
+      "verificationReason": "Fresh independent acceptance pending; runtime/source-stage obligations are not interchangeable",
+      "execution": "NOT_RUN",
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/source-manifest.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/installer-handoff.md"
+      ],
+      "resume": "Responsible role re-reads exact source and full delivered plan at the named owning piece; runtime 02–04 proof only 05; current discovery verified independently by FG-R01-V"
+    },
+    {
+      "id": "R10-0025",
+      "source": ".agents/skills/failure-gate-v4/reference/runtime-reclaim.md",
+      "sourceSha256": "bceea11fe66e7d4ef0433ee8306f87f3ec5cdc1520215fdf59393afcbbedb51f",
+      "startLine": 146,
+      "endLine": 152,
+      "section": "4. Exact Port Authority protocol, version 1",
+      "text": "`developmentRecord` may be null; it is an untrusted locator/binding envelope.\n`binding` is `{projectRoot, bootId, indicators}`; the current indicator names are\n`nodeEnv`, `deployment`, `environment`, `devDomain`, each observed value or null.\nResolve trusted workspace/launcher/domain identity independently; the minimal\nreturned envelope does not itself prove omitted authoritative identity fields.\nResolve the actual host-issued record, identity, issuance, applicability,\nfreshness and revocation through protected transport on each check.",
+      "pieces": [
+        7,
+        8,
+        17,
+        18
+      ],
+      "owner": "Approval/lifecycle owner",
+      "applicability": "applicable contract retained; conditional clauses apply only when their stated condition is established",
+      "outcome": "Retain and satisfy the exact source constraints/outcomes above; no inferred zero/PASS substitute",
+      "methodRefs": [
+        "P07",
+        "P08",
+        "P17",
+        "P18"
+      ],
+      "allocationStatus": "verified",
+      "verificationStatus": "blocked",
+      "verificationReason": "Fresh independent acceptance pending; runtime/source-stage obligations are not interchangeable",
+      "execution": "NOT_RUN",
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/source-manifest.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/installer-handoff.md"
+      ],
+      "resume": "Responsible role re-reads exact source and full delivered plan at the named owning piece; runtime 02–04 proof only 05; current discovery verified independently by FG-R01-V"
+    },
+    {
+      "id": "R10-0026",
+      "source": ".agents/skills/failure-gate-v4/reference/runtime-reclaim.md",
+      "sourceSha256": "bceea11fe66e7d4ef0433ee8306f87f3ec5cdc1520215fdf59393afcbbedb51f",
+      "startLine": 154,
+      "endLine": 154,
+      "section": "4. Exact Port Authority protocol, version 1",
+      "text": "Failure Gate provides:",
+      "pieces": [
+        8,
+        12,
+        17,
+        18
+      ],
+      "owner": "Input/result adapter owner",
+      "applicability": "applicable contract retained; conditional clauses apply only when their stated condition is established",
+      "outcome": "Retain and satisfy the exact source constraints/outcomes above; no inferred zero/PASS substitute",
+      "methodRefs": [
+        "P08",
+        "P12",
+        "P17",
+        "P18"
+      ],
+      "allocationStatus": "verified",
+      "verificationStatus": "blocked",
+      "verificationReason": "Fresh independent acceptance pending; runtime/source-stage obligations are not interchangeable",
+      "execution": "NOT_RUN",
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/source-manifest.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/installer-handoff.md"
+      ],
+      "resume": "Responsible role re-reads exact source and full delivered plan at the named owning piece; runtime 02–04 proof only 05; current discovery verified independently by FG-R01-V"
+    },
+    {
+      "id": "R10-0027",
+      "source": ".agents/skills/failure-gate-v4/reference/runtime-reclaim.md",
+      "sourceSha256": "bceea11fe66e7d4ef0433ee8306f87f3ec5cdc1520215fdf59393afcbbedb51f",
+      "startLine": 156,
+      "endLine": 161,
+      "section": "4. Exact Port Authority protocol, version 1",
+      "text": "```text\nbeginReclaim({operationId, operation:\"runtime.process-reclaim\", manifest,\n  binding, requestedScope, scopeDigest, attestation, deadlineAt, abortSignal})\n  -> {protocolVersion:1, authorizationId, operationId, scopeDigest,\n      attestationId, expiresAt, runBinding, checkBeforeSignal, recordOutcome}\n```",
+      "pieces": [
+        2,
+        4,
+        5,
+        7,
+        8,
+        11,
+        17,
+        18
+      ],
+      "owner": "Authority and budget integration owners",
+      "applicability": "applicable contract retained; conditional clauses apply only when their stated condition is established",
+      "outcome": "Retain and satisfy the exact source constraints/outcomes above; no inferred zero/PASS substitute",
+      "methodRefs": [
+        "P02",
+        "P04",
+        "P05",
+        "P07",
+        "P08",
+        "P11",
+        "P17",
+        "P18"
+      ],
+      "allocationStatus": "verified",
+      "verificationStatus": "blocked",
+      "verificationReason": "Fresh independent acceptance pending; runtime/source-stage obligations are not interchangeable",
+      "execution": "NOT_RUN",
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/source-manifest.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/installer-handoff.md"
+      ],
+      "resume": "Responsible role re-reads exact source and full delivered plan at the named owning piece; runtime 02–04 proof only 05; current discovery verified independently by FG-R01-V"
+    },
+    {
+      "id": "R10-0028",
+      "source": ".agents/skills/failure-gate-v4/reference/runtime-reclaim.md",
+      "sourceSha256": "bceea11fe66e7d4ef0433ee8306f87f3ec5cdc1520215fdf59393afcbbedb51f",
+      "startLine": 163,
+      "endLine": 175,
+      "section": "4. Exact Port Authority protocol, version 1",
+      "text": "`runBinding` is `{taskId, approvedPlanBinding, runId}`. Manifest v2 carries\n`version`, `bootId`, `expiresAt`, `ports`, `processes`, `authorizationReference`,\n`runBinding` and explicit own-tree permission where requested. None authenticates\nitself. Validate the envelope and each process member BEFORE field access:\nnull, primitive/array members, malformed/duplicate PID/start-time identities and\ninvalid run/scope bindings return structured INVALID/UNKNOWN non-success with no\nintent/delivery. An uncaught TypeError or bare exit 1 is a broken boundary, not a\nnormal cleanup result or accepted evidence. Validate fields against independent\napproval/task/run/host records and the exact requested scope before claim.\nThe valid handle identifies the actual\nclaimed operation, not merely echoes request metadata. Expiry must not exceed\nmanifest or authoritative permission expiry. Future batches also need fresh\nattestation; no grant extends an attestation's lifetime.",
+      "pieces": [
+        2,
+        4,
+        5,
+        7,
+        8,
+        11,
+        17,
+        18
+      ],
+      "owner": "Authority and budget integration owners",
+      "applicability": "applicable contract retained; conditional clauses apply only when their stated condition is established",
+      "outcome": "Retain and satisfy the exact source constraints/outcomes above; no inferred zero/PASS substitute",
+      "methodRefs": [
+        "P02",
+        "P04",
+        "P05",
+        "P07",
+        "P08",
+        "P11",
+        "P17",
+        "P18"
+      ],
+      "allocationStatus": "verified",
+      "verificationStatus": "blocked",
+      "verificationReason": "Fresh independent acceptance pending; runtime/source-stage obligations are not interchangeable",
+      "execution": "NOT_RUN",
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/source-manifest.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/installer-handoff.md"
+      ],
+      "resume": "Responsible role re-reads exact source and full delivered plan at the named owning piece; runtime 02–04 proof only 05; current discovery verified independently by FG-R01-V"
+    },
+    {
+      "id": "R10-0029",
+      "source": ".agents/skills/failure-gate-v4/reference/runtime-reclaim.md",
+      "sourceSha256": "bceea11fe66e7d4ef0433ee8306f87f3ec5cdc1520215fdf59393afcbbedb51f",
+      "startLine": 177,
+      "endLine": 182,
+      "section": "4. Exact Port Authority protocol, version 1",
+      "text": "```text\ncheckBeforeSignal({operationId, binding, requestedScope, scopeDigest,\n  attestation, signal, deadlineAt, abortSignal}) -> exactly true\nrecordOutcome({operationId, rawOutcome, signalOutcomes, scopeDigest,\n  binding, deadlineAt, abortSignal}) -> exactly true\n```",
+      "pieces": [
+        2,
+        4,
+        5,
+        8,
+        11,
+        17,
+        18
+      ],
+      "owner": "Authority and budget integration owners",
+      "applicability": "applicable contract retained; conditional clauses apply only when their stated condition is established",
+      "outcome": "Retain and satisfy the exact source constraints/outcomes above; no inferred zero/PASS substitute",
+      "methodRefs": [
+        "P02",
+        "P04",
+        "P05",
+        "P08",
+        "P11",
+        "P17",
+        "P18"
+      ],
+      "allocationStatus": "verified",
+      "verificationStatus": "blocked",
+      "verificationReason": "Fresh independent acceptance pending; runtime/source-stage obligations are not interchangeable",
+      "execution": "NOT_RUN",
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/source-manifest.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/installer-handoff.md"
+      ],
+      "resume": "Responsible role re-reads exact source and full delivered plan at the named owning piece; runtime 02–04 proof only 05; current discovery verified independently by FG-R01-V"
+    },
+    {
+      "id": "R10-0030",
+      "source": ".agents/skills/failure-gate-v4/reference/runtime-reclaim.md",
+      "sourceSha256": "bceea11fe66e7d4ef0433ee8306f87f3ec5cdc1520215fdf59393afcbbedb51f",
+      "startLine": 184,
+      "endLine": 191,
+      "section": "4. Exact Port Authority protocol, version 1",
+      "text": "Both callbacks act on the same claim through protected Failure Gate routes.\nThe first revalidates current authority and durably journals signal intent before\nexactly `true`; any other value, exception or unknown result blocks signals.\nThe second acknowledges durable storage only, not validation PASS or completion.\nAccept truthful evidence for an already claimed operation after grant expiry or\nrevocation, with exact original bindings; this never authorizes additional action.\nPort Authority re-attests before each batch, rechecks local ownership, then verifies\nincarnation and authority/attestation expiry immediately before each actual signal.",
+      "pieces": [
+        2,
+        4,
+        5,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        15,
+        17,
+        18
+      ],
+      "owner": "Authority and budget integration owners",
+      "applicability": "applicable contract retained; conditional clauses apply only when their stated condition is established",
+      "outcome": "Retain and satisfy the exact source constraints/outcomes above; no inferred zero/PASS substitute",
+      "methodRefs": [
+        "P02",
+        "P04",
+        "P05",
+        "P07",
+        "P08",
+        "P09",
+        "P10",
+        "P11",
+        "P12",
+        "P15",
+        "P17",
+        "P18"
+      ],
+      "allocationStatus": "verified",
+      "verificationStatus": "blocked",
+      "verificationReason": "Fresh independent acceptance pending; runtime/source-stage obligations are not interchangeable",
+      "execution": "NOT_RUN",
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/source-manifest.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/installer-handoff.md"
+      ],
+      "resume": "Responsible role re-reads exact source and full delivered plan at the named owning piece; runtime 02–04 proof only 05; current discovery verified independently by FG-R01-V"
+    },
+    {
+      "id": "R10-0031",
+      "source": ".agents/skills/failure-gate-v4/reference/runtime-reclaim.md",
+      "sourceSha256": "bceea11fe66e7d4ef0433ee8306f87f3ec5cdc1520215fdf59393afcbbedb51f",
+      "startLine": 193,
+      "endLine": 193,
+      "section": "4. Exact Port Authority protocol, version 1",
+      "text": "Serialize `requestedScope` in exactly this object insertion order:",
+      "pieces": [
+        8,
+        17,
+        18
+      ],
+      "owner": "Input/result adapter owner",
+      "applicability": "applicable contract retained; conditional clauses apply only when their stated condition is established",
+      "outcome": "Retain and satisfy the exact source constraints/outcomes above; no inferred zero/PASS substitute",
+      "methodRefs": [
+        "P08",
+        "P17",
+        "P18"
+      ],
+      "allocationStatus": "verified",
+      "verificationStatus": "blocked",
+      "verificationReason": "Fresh independent acceptance pending; runtime/source-stage obligations are not interchangeable",
+      "execution": "NOT_RUN",
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/source-manifest.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/installer-handoff.md"
+      ],
+      "resume": "Responsible role re-reads exact source and full delivered plan at the named owning piece; runtime 02–04 proof only 05; current discovery verified independently by FG-R01-V"
+    },
+    {
+      "id": "R10-0032",
+      "source": ".agents/skills/failure-gate-v4/reference/runtime-reclaim.md",
+      "sourceSha256": "bceea11fe66e7d4ef0433ee8306f87f3ec5cdc1520215fdf59393afcbbedb51f",
+      "startLine": 195,
+      "endLine": 204,
+      "section": "4. Exact Port Authority protocol, version 1",
+      "text": "```json\n{\n  \"ports\": [8080, 8081],\n  \"processes\": [{\"pid\": 12345, \"startTime\": \"123456\"}],\n  \"allowOwnTree\": false,\n  \"signals\": [\"SIGTERM\", \"SIGKILL\"],\n  \"graceMs\": 3000,\n  \"killVerificationMs\": 5000\n}\n```",
+      "pieces": [
+        8,
+        17,
+        18
+      ],
+      "owner": "Input/result adapter owner",
+      "applicability": "applicable contract retained; conditional clauses apply only when their stated condition is established",
+      "outcome": "Retain and satisfy the exact source constraints/outcomes above; no inferred zero/PASS substitute",
+      "methodRefs": [
+        "P08",
+        "P17",
+        "P18"
+      ],
+      "allocationStatus": "verified",
+      "verificationStatus": "blocked",
+      "verificationReason": "Fresh independent acceptance pending; runtime/source-stage obligations are not interchangeable",
+      "execution": "NOT_RUN",
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/source-manifest.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/installer-handoff.md"
+      ],
+      "resume": "Responsible role re-reads exact source and full delivered plan at the named owning piece; runtime 02–04 proof only 05; current discovery verified independently by FG-R01-V"
+    },
+    {
+      "id": "R10-0033",
+      "source": ".agents/skills/failure-gate-v4/reference/runtime-reclaim.md",
+      "sourceSha256": "bceea11fe66e7d4ef0433ee8306f87f3ec5cdc1520215fdf59393afcbbedb51f",
+      "startLine": 206,
+      "endLine": 213,
+      "section": "4. Exact Port Authority protocol, version 1",
+      "text": "These are illustrative, not approved identities/ports. Ports are numeric,\nsorted/deduplicated; processes are PID-sorted `{pid,startTime}` objects with\nunique valid numeric PIDs and digit-string Linux start times. Preserve string\nstart-time identity and the shown key order. `scopeDigest` is SHA-256 of UTF-8\n`JSON.stringify(requestedScope)`, not whitespace JSON or a general sorted-key\nserializer. Signals and 3000/5000 ms budgets match the current consumer.\nReconstruct the approved exact representation independently and compare both\nscope and digest; hashing caller scope alone establishes nothing.",
+      "pieces": [
+        2,
+        4,
+        5,
+        7,
+        8,
+        11,
+        17,
+        18
+      ],
+      "owner": "Authority and budget integration owners",
+      "applicability": "applicable contract retained; conditional clauses apply only when their stated condition is established",
+      "outcome": "Retain and satisfy the exact source constraints/outcomes above; no inferred zero/PASS substitute",
+      "methodRefs": [
+        "P02",
+        "P04",
+        "P05",
+        "P07",
+        "P08",
+        "P11",
+        "P17",
+        "P18"
+      ],
+      "allocationStatus": "verified",
+      "verificationStatus": "blocked",
+      "verificationReason": "Fresh independent acceptance pending; runtime/source-stage obligations are not interchangeable",
+      "execution": "NOT_RUN",
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/source-manifest.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/installer-handoff.md"
+      ],
+      "resume": "Responsible role re-reads exact source and full delivered plan at the named owning piece; runtime 02–04 proof only 05; current discovery verified independently by FG-R01-V"
+    },
+    {
+      "id": "R10-0034",
+      "source": ".agents/skills/failure-gate-v4/reference/runtime-reclaim.md",
+      "sourceSha256": "bceea11fe66e7d4ef0433ee8306f87f3ec5cdc1520215fdf59393afcbbedb51f",
+      "startLine": 215,
+      "endLine": 218,
+      "section": "4. Exact Port Authority protocol, version 1",
+      "text": "No wire-format adaptation is required for this documented version 1 mapping.\nAn actual host using different representations/policies must obtain its applicable\napproval, document the bidirectional mapping and test both sides before wiring;\notherwise block. Do not modify Port Authority as part of skill-only authoring.",
+      "pieces": [
+        7,
+        8,
+        9,
+        17,
+        18
+      ],
+      "owner": "Approval/lifecycle owner",
+      "applicability": "applicable contract retained; conditional clauses apply only when their stated condition is established",
+      "outcome": "Retain and satisfy the exact source constraints/outcomes above; no inferred zero/PASS substitute",
+      "methodRefs": [
+        "P07",
+        "P08",
+        "P09",
+        "P17",
+        "P18"
+      ],
+      "allocationStatus": "verified",
+      "verificationStatus": "blocked",
+      "verificationReason": "Fresh independent acceptance pending; runtime/source-stage obligations are not interchangeable",
+      "execution": "NOT_RUN",
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/source-manifest.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/installer-handoff.md"
+      ],
+      "resume": "Responsible role re-reads exact source and full delivered plan at the named owning piece; runtime 02–04 proof only 05; current discovery verified independently by FG-R01-V"
+    },
+    {
+      "id": "R10-0035",
+      "source": ".agents/skills/failure-gate-v4/reference/runtime-reclaim.md",
+      "sourceSha256": "bceea11fe66e7d4ef0433ee8306f87f3ec5cdc1520215fdf59393afcbbedb51f",
+      "startLine": 222,
+      "endLine": 227,
+      "section": "5. Bounded calls, uncertainty and recovery",
+      "text": "Also apply [validation-budgets.md](validation-budgets.md) to validation and recovery:\nall finite entry points need current approved limits, independent outer oversight,\nshared remaining parent/attempt time and bounded evidence capture. Current Port\nAuthority requires explicit lease queue/hold values and monotonic elapsed timers;\nits local supervision/read-only transient shutdown rechecks are not protected\ncumulative authority. Those rechecks never retry claims, writes or signal batches.",
+      "pieces": [
+        2,
+        4,
+        5,
+        7,
+        8,
+        9,
+        11,
+        15,
+        17,
+        18
+      ],
+      "owner": "Authority and budget integration owners",
+      "applicability": "applicable contract retained; conditional clauses apply only when their stated condition is established",
+      "outcome": "Retain and satisfy the exact source constraints/outcomes above; no inferred zero/PASS substitute",
+      "methodRefs": [
+        "P02",
+        "P04",
+        "P05",
+        "P07",
+        "P08",
+        "P09",
+        "P11",
+        "P15",
+        "P17",
+        "P18"
+      ],
+      "allocationStatus": "verified",
+      "verificationStatus": "blocked",
+      "verificationReason": "Fresh independent acceptance pending; runtime/source-stage obligations are not interchangeable",
+      "execution": "NOT_RUN",
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/source-manifest.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/installer-handoff.md"
+      ],
+      "resume": "Responsible role re-reads exact source and full delivered plan at the named owning piece; runtime 02–04 proof only 05; current discovery verified independently by FG-R01-V"
+    },
+    {
+      "id": "R10-0036",
+      "source": ".agents/skills/failure-gate-v4/reference/runtime-reclaim.md",
+      "sourceSha256": "bceea11fe66e7d4ef0433ee8306f87f3ec5cdc1520215fdf59393afcbbedb51f",
+      "startLine": 229,
+      "endLine": 233,
+      "section": "5. Bounded calls, uncertainty and recovery",
+      "text": "Each adapter call has a two-second caller deadline plus an abort signal. Real\nproviders must be non-blocking, honor cancellation/deadline, and preserve the\nstable operation ID. Timeouts, cancellation or lost claim/write responses may\nfollow a durable commit. A rejected or malformed handle also leaves claim state\nuncertain unless independently reconciled; no signals or blind retry.",
+      "pieces": [
+        2,
+        4,
+        5,
+        9,
+        11,
+        15,
+        17,
+        18
+      ],
+      "owner": "Authority and budget integration owners",
+      "applicability": "applicable contract retained; conditional clauses apply only when their stated condition is established",
+      "outcome": "Retain and satisfy the exact source constraints/outcomes above; no inferred zero/PASS substitute",
+      "methodRefs": [
+        "P02",
+        "P04",
+        "P05",
+        "P09",
+        "P11",
+        "P15",
+        "P17",
+        "P18"
+      ],
+      "allocationStatus": "verified",
+      "verificationStatus": "blocked",
+      "verificationReason": "Fresh independent acceptance pending; runtime/source-stage obligations are not interchangeable",
+      "execution": "NOT_RUN",
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/source-manifest.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/installer-handoff.md"
+      ],
+      "resume": "Responsible role re-reads exact source and full delivered plan at the named owning piece; runtime 02–04 proof only 05; current discovery verified independently by FG-R01-V"
+    },
+    {
+      "id": "R10-0037",
+      "source": ".agents/skills/failure-gate-v4/reference/runtime-reclaim.md",
+      "sourceSha256": "bceea11fe66e7d4ef0433ee8306f87f3ec5cdc1520215fdf59393afcbbedb51f",
+      "startLine": 235,
+      "endLine": 244,
+      "section": "5. Bounded calls, uncertainty and recovery",
+      "text": "Retain authoritative single-flight/conflict exclusion for unknown claims and\nliving/uncertain workloads, preserving request ID and partial original evidence.\nDo not unlink leases, age-delete transition mutexes, infer death from timeout/\nheartbeat/child exit, re-run the CLI with a fresh operation ID, or launch replacement\nwork. Discover the separately authorized, bounded, verified recovery/read route\ninstead of inventing a function. It resolves the original commit and process\nincarnations, records findings and only safely releases/resumes under current\npermission. Recovery cannot silently bypass or grant a claim. Readback is not\npermission to repeat a signal or re-consume a grant. Transactional claim/outcome\nrecords cannot atomically commit OS signaling; retain intent/effect crash windows.",
+      "pieces": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        9,
+        11,
+        15,
+        17,
+        18
+      ],
+      "owner": "Authority and budget integration owners",
+      "applicability": "applicable contract retained; conditional clauses apply only when their stated condition is established",
+      "outcome": "Retain and satisfy the exact source constraints/outcomes above; no inferred zero/PASS substitute",
+      "methodRefs": [
+        "P01",
+        "P02",
+        "P03",
+        "P04",
+        "P05",
+        "P09",
+        "P11",
+        "P15",
+        "P17",
+        "P18"
+      ],
+      "allocationStatus": "verified",
+      "verificationStatus": "blocked",
+      "verificationReason": "Fresh independent acceptance pending; runtime/source-stage obligations are not interchangeable",
+      "execution": "NOT_RUN",
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/source-manifest.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/installer-handoff.md"
+      ],
+      "resume": "Responsible role re-reads exact source and full delivered plan at the named owning piece; runtime 02–04 proof only 05; current discovery verified independently by FG-R01-V"
+    },
+    {
+      "id": "R10-0038",
+      "source": ".agents/skills/failure-gate-v4/reference/runtime-reclaim.md",
+      "sourceSha256": "bceea11fe66e7d4ef0433ee8306f87f3ec5cdc1520215fdf59393afcbbedb51f",
+      "startLine": 246,
+      "endLine": 260,
+      "section": "5. Bounded calls, uncertainty and recovery",
+      "text": "Port Authority's mandatory v2 boolean recoveryRequired is true from reservation\nand through error/crash/uncertain cleanup; only healthy verified completion/release\nwrites false. Ordinary stale recovery needs compatible finalized false and no\nsurviving/unknown workload; true/unfinalized/legacy missing-field records never\nbecome recoverable just because their owner died or no sidecar remains.\nFailed mutating transitions retain sidecars. Never insert false, refresh a\nrevision, unlink/replace or retry from heartbeat age, raw zero or local quiescence.\nAuthoritative exclusion stays retained for error leases, unknown claims and\nunacknowledged outcomes even when known local processes stopped.\nThe separately approved recovery route must bind exact task/plan/run/operation,\nworkspace/root/boot, canonical lease path/token, owned incarnations and preserved\nincident/raw evidence; reconcile contenders and unknown original commits, verify\nquiescence and receive actual checked durable recovery acknowledgement before\nnew work. See [staging-and-lifecycle.md](staging-and-lifecycle.md); missing real\nrecovery is BLOCKED, not implemented by writing this specification.",
+      "pieces": [
+        1,
+        7,
+        8,
+        9,
+        11,
+        15,
+        16,
+        17,
+        18
+      ],
+      "owner": "Approval/lifecycle owner",
+      "applicability": "applicable contract retained; conditional clauses apply only when their stated condition is established",
+      "outcome": "Retain and satisfy the exact source constraints/outcomes above; no inferred zero/PASS substitute",
+      "methodRefs": [
+        "P01",
+        "P07",
+        "P08",
+        "P09",
+        "P11",
+        "P15",
+        "P16",
+        "P17",
+        "P18"
+      ],
+      "allocationStatus": "verified",
+      "verificationStatus": "blocked",
+      "verificationReason": "Fresh independent acceptance pending; runtime/source-stage obligations are not interchangeable",
+      "execution": "NOT_RUN",
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/source-manifest.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/installer-handoff.md"
+      ],
+      "resume": "Responsible role re-reads exact source and full delivered plan at the named owning piece; runtime 02–04 proof only 05; current discovery verified independently by FG-R01-V"
+    },
+    {
+      "id": "R10-0039",
+      "source": ".agents/skills/failure-gate-v4/reference/runtime-reclaim.md",
+      "sourceSha256": "bceea11fe66e7d4ef0433ee8306f87f3ec5cdc1520215fdf59393afcbbedb51f",
+      "startLine": 264,
+      "endLine": 273,
+      "section": "6. Production and admission lifetime",
+      "text": "`NODE_ENV=production` and `REPLIT_DEPLOYMENT=1` are unconditional blockers, even\nwith a valid grant and development evidence. Never unset/spoof production markers.\nOnly `REPLIT_ENVIRONMENT=production` has a narrow host-attested development\nexception: applicable domain PLUS fresh canonical-root/boot/live-ancestor launcher\nbinding. Local structural checks/reference strings alone do not admit it.\nThe current Port Authority development record additionally requires an absolute,\nregular same-UID, single-link file without symlink/group/world-write permission,\nmatching root/boot/domain, actual live same-UID ancestor incarnation, nonfuture\nissuance, future expiry and lifetime at most 15 minutes. These local checks precede\nindependent host verification; they do not issue proof.",
+      "pieces": [
+        1,
+        2,
+        4,
+        5,
+        8,
+        9,
+        11,
+        15,
+        17,
+        18
+      ],
+      "owner": "Authority and budget integration owners",
+      "applicability": "applicable contract retained; conditional clauses apply only when their stated condition is established",
+      "outcome": "Retain and satisfy the exact source constraints/outcomes above; no inferred zero/PASS substitute",
+      "methodRefs": [
+        "P01",
+        "P02",
+        "P04",
+        "P05",
+        "P08",
+        "P09",
+        "P11",
+        "P15",
+        "P17",
+        "P18"
+      ],
+      "allocationStatus": "verified",
+      "verificationStatus": "blocked",
+      "verificationReason": "Fresh independent acceptance pending; runtime/source-stage obligations are not interchangeable",
+      "execution": "NOT_RUN",
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/source-manifest.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/installer-handoff.md"
+      ],
+      "resume": "Responsible role re-reads exact source and full delivered plan at the named owning piece; runtime 02–04 proof only 05; current discovery verified independently by FG-R01-V"
+    },
+    {
+      "id": "R10-0040",
+      "source": ".agents/skills/failure-gate-v4/reference/runtime-reclaim.md",
+      "sourceSha256": "bceea11fe66e7d4ef0433ee8306f87f3ec5cdc1520215fdf59393afcbbedb51f",
+      "startLine": 275,
+      "endLine": 287,
+      "section": "6. Production and admission lifetime",
+      "text": "Every live reclaim needs independent attestation even in an unmarked environment.\nUnknown/unavailable/wrong/revoked/expired attestation or authorization blocks.\nQueued validation rechecks admission before dispatch. Admission expiry after\nauthorized dispatch must not orphan the workload: preserve approved transitive\nsupervision, cancellation, owned-work termination and verified safe release.\nThis is not new launch permission or permission to reclaim unrelated processes.\nNew cleanup signals under expired/revoked grant or attestation remain prohibited.\nOwned-work supervision uses the journaled private gate, independently registered\nbefore dispatch with an own-session watchdog. Missing/failed registration blocks\ndispatch; watchdog loss, owner stall/death and original-group timeout require\nbounded exact owned-tree handling with retained error/exclusion. This cooperative\nLinux /proc boundary cannot prove instantaneous escape, uninterruptible I/O or\nremote containment; use verified host job/cgroup equivalents or block acceptance.",
+      "pieces": [
+        2,
+        4,
+        5,
+        7,
+        9,
+        10,
+        11,
+        15,
+        17,
+        18
+      ],
+      "owner": "Authority and budget integration owners",
+      "applicability": "applicable contract retained; conditional clauses apply only when their stated condition is established",
+      "outcome": "Retain and satisfy the exact source constraints/outcomes above; no inferred zero/PASS substitute",
+      "methodRefs": [
+        "P02",
+        "P04",
+        "P05",
+        "P07",
+        "P09",
+        "P10",
+        "P11",
+        "P15",
+        "P17",
+        "P18"
+      ],
+      "allocationStatus": "verified",
+      "verificationStatus": "blocked",
+      "verificationReason": "Fresh independent acceptance pending; runtime/source-stage obligations are not interchangeable",
+      "execution": "NOT_RUN",
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/source-manifest.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/installer-handoff.md"
+      ],
+      "resume": "Responsible role re-reads exact source and full delivered plan at the named owning piece; runtime 02–04 proof only 05; current discovery verified independently by FG-R01-V"
+    },
+    {
+      "id": "R10-0041",
+      "source": ".agents/skills/failure-gate-v4/reference/runtime-reclaim.md",
+      "sourceSha256": "bceea11fe66e7d4ef0433ee8306f87f3ec5cdc1520215fdf59393afcbbedb51f",
+      "startLine": 291,
+      "endLine": 296,
+      "section": "7. Actual evidence and acceptance",
+      "text": "Journal claim/authorization/operation/task/run/plan/attestation identities,\nindependently approved scope/digest, signal intents, actual delivery results,\npartial failures, confirmed termination/port checks and uncertainties. Preserve\nraw operation and child outcomes separately from assessment. Storage acknowledgement\ndoes not prove process termination, required-tier evidence or validated completion.\nLocal logs/reports do not become authoritative by copying them.",
+      "pieces": [
+        7,
+        8,
+        10,
+        12,
+        13,
+        17,
+        18
+      ],
+      "owner": "Approval/lifecycle owner",
+      "applicability": "applicable contract retained; conditional clauses apply only when their stated condition is established",
+      "outcome": "Retain and satisfy the exact source constraints/outcomes above; no inferred zero/PASS substitute",
+      "methodRefs": [
+        "P07",
+        "P08",
+        "P10",
+        "P12",
+        "P13",
+        "P17",
+        "P18"
+      ],
+      "allocationStatus": "verified",
+      "verificationStatus": "blocked",
+      "verificationReason": "Fresh independent acceptance pending; runtime/source-stage obligations are not interchangeable",
+      "execution": "NOT_RUN",
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/source-manifest.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/installer-handoff.md"
+      ],
+      "resume": "Responsible role re-reads exact source and full delivered plan at the named owning piece; runtime 02–04 proof only 05; current discovery verified independently by FG-R01-V"
+    },
+    {
+      "id": "R10-0042",
+      "source": ".agents/skills/failure-gate-v4/reference/runtime-reclaim.md",
+      "sourceSha256": "bceea11fe66e7d4ef0433ee8306f87f3ec5cdc1520215fdf59393afcbbedb51f",
+      "startLine": 298,
+      "endLine": 304,
+      "section": "7. Actual evidence and acceptance",
+      "text": "Port Authority's raw states remain FREE=0, CLEANUP_FAILED=1, INVALID/PROHIBITED=2,\nPROTECTED_BUSY/SKIPPED=3, UNKNOWN=4. Evidence failure after raw FREE produces UNKNOWN\nwith retained raw outcome and recovery requirement; missing authoritative evidence\nmeans Failure Gate assessment BLOCKED/INCOMPLETE, never accepted validation.\nFREE is a point-in-time observation, not a port reservation. Confirm every exact\napproved wrapper/descendant stopped, not merely listener closure. Uncertain or\nsurviving workloads retain exclusion.",
+      "pieces": [
+        4,
+        5,
+        7,
+        8,
+        9,
+        12,
+        14,
+        15,
+        17,
+        18
+      ],
+      "owner": "Supervisor/provider owner",
+      "applicability": "applicable contract retained; conditional clauses apply only when their stated condition is established",
+      "outcome": "Retain and satisfy the exact source constraints/outcomes above; no inferred zero/PASS substitute",
+      "methodRefs": [
+        "P04",
+        "P05",
+        "P07",
+        "P08",
+        "P09",
+        "P12",
+        "P14",
+        "P15",
+        "P17",
+        "P18"
+      ],
+      "allocationStatus": "verified",
+      "verificationStatus": "blocked",
+      "verificationReason": "Fresh independent acceptance pending; runtime/source-stage obligations are not interchangeable",
+      "execution": "NOT_RUN",
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/source-manifest.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/installer-handoff.md"
+      ],
+      "resume": "Responsible role re-reads exact source and full delivered plan at the named owning piece; runtime 02–04 proof only 05; current discovery verified independently by FG-R01-V"
+    },
+    {
+      "id": "R10-0043",
+      "source": ".agents/skills/failure-gate-v4/reference/runtime-reclaim.md",
+      "sourceSha256": "bceea11fe66e7d4ef0433ee8306f87f3ec5cdc1520215fdf59393afcbbedb51f",
+      "startLine": 306,
+      "endLine": 314,
+      "section": "7. Actual evidence and acceptance",
+      "text": "Cleanup never substitutes for current-snapshot complete assigned-tier evidence.\nPreserve owned baseline repairs; exact active/unexpired ignores with raw failures\nand full coverage; exactly three authorized bounded isolation retries; direct\nmatching earlier task-unaffected provenance plus independent corroboration and\nsource lineage; separate coverage approval for quarantine/skip/filter/non-discovery;\nall required steps/reports and rejection of crashes/unexpected zero-test runs.\nPreserve checked task/plan routes, single-flight, writer coordination, budgets,\nexpiry/revocation, monitoring/automatic lookup and genuine independent callers.\nOwner closure cannot discharge repairs or fabricate validation success.",
+      "pieces": [
+        1,
+        2,
+        4,
+        5,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        16,
+        17,
+        18
+      ],
+      "owner": "Authority and budget integration owners",
+      "applicability": "applicable contract retained; conditional clauses apply only when their stated condition is established",
+      "outcome": "Retain and satisfy the exact source constraints/outcomes above; no inferred zero/PASS substitute",
+      "methodRefs": [
+        "P01",
+        "P02",
+        "P04",
+        "P05",
+        "P07",
+        "P08",
+        "P09",
+        "P10",
+        "P11",
+        "P12",
+        "P13",
+        "P14",
+        "P16",
+        "P17",
+        "P18"
+      ],
+      "allocationStatus": "verified",
+      "verificationStatus": "blocked",
+      "verificationReason": "Fresh independent acceptance pending; runtime/source-stage obligations are not interchangeable",
+      "execution": "NOT_RUN",
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/source-manifest.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/installer-handoff.md"
+      ],
+      "resume": "Responsible role re-reads exact source and full delivered plan at the named owning piece; runtime 02–04 proof only 05; current discovery verified independently by FG-R01-V"
+    },
+    {
+      "id": "R10-0044",
+      "source": ".agents/skills/failure-gate-v4/reference/runtime-reclaim.md",
+      "sourceSha256": "bceea11fe66e7d4ef0433ee8306f87f3ec5cdc1520215fdf59393afcbbedb51f",
+      "startLine": 318,
+      "endLine": 323,
+      "section": "8. Required verification",
+      "text": "Use isolated labelled simulations for authoring/unit checks; never signal live\napplication processes as skill-writing smoke tests. A fixture model, Python lock\nor passing package test is not protected transport or deployed readiness.\nThe separately approved host installation must implement and exercise the matrix\nbelow against the real registry, protected providers and checked route, with exact\nsafe fixture/job scope and recorded activation evidence before readiness.",
+      "pieces": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        17,
+        18
+      ],
+      "owner": "Supervisor/provider owner",
+      "applicability": "applicable contract retained; conditional clauses apply only when their stated condition is established",
+      "outcome": "Retain and satisfy the exact source constraints/outcomes above; no inferred zero/PASS substitute",
+      "methodRefs": [
+        "P04",
+        "P05",
+        "P06",
+        "P07",
+        "P08",
+        "P09",
+        "P17",
+        "P18"
+      ],
+      "allocationStatus": "verified",
+      "verificationStatus": "blocked",
+      "verificationReason": "Fresh independent acceptance pending; runtime/source-stage obligations are not interchangeable",
+      "execution": "NOT_RUN",
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/source-manifest.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/installer-handoff.md"
+      ],
+      "resume": "Responsible role re-reads exact source and full delivered plan at the named owning piece; runtime 02–04 proof only 05; current discovery verified independently by FG-R01-V"
+    },
+    {
+      "id": "R10-0045",
+      "source": ".agents/skills/failure-gate-v4/reference/runtime-reclaim.md",
+      "sourceSha256": "bceea11fe66e7d4ef0433ee8306f87f3ec5cdc1520215fdf59393afcbbedb51f",
+      "startLine": 325,
+      "endLine": 325,
+      "section": "8. Required verification",
+      "text": "| Case | Required assertion |",
+      "pieces": [
+        3,
+        17,
+        18
+      ],
+      "owner": "Persistence/coordinator owner",
+      "applicability": "source context retained; substantive obligations remain in adjacent individually retained units",
+      "outcome": "Retain and satisfy the exact source constraints/outcomes above; no inferred zero/PASS substitute",
+      "methodRefs": [
+        "P03",
+        "P17",
+        "P18"
+      ],
+      "allocationStatus": "verified",
+      "verificationStatus": "not applicable",
+      "verificationReason": "Context/illustration is preserved, not an extra required runtime architecture or automatic-progression permission",
+      "execution": "NOT_RUN",
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/source-manifest.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/installer-handoff.md"
+      ],
+      "resume": "Responsible role re-reads exact source and full delivered plan at the named owning piece; runtime 02–04 proof only 05; current discovery verified independently by FG-R01-V"
+    },
+    {
+      "id": "R10-0046",
+      "source": ".agents/skills/failure-gate-v4/reference/runtime-reclaim.md",
+      "sourceSha256": "bceea11fe66e7d4ef0433ee8306f87f3ec5cdc1520215fdf59393afcbbedb51f",
+      "startLine": 327,
+      "endLine": 327,
+      "section": "8. Required verification",
+      "text": "| Valid exact route | Independent current host proof plus authentic exact human approval claims once, journals before authorized fixture signals, verifies all targets and records actual results. |",
+      "pieces": [
+        7,
+        8,
+        10,
+        17,
+        18
+      ],
+      "owner": "Approval/lifecycle owner",
+      "applicability": "applicable contract retained; conditional clauses apply only when their stated condition is established",
+      "outcome": "Retain and satisfy the exact source constraints/outcomes above; no inferred zero/PASS substitute",
+      "methodRefs": [
+        "P07",
+        "P08",
+        "P10",
+        "P17",
+        "P18"
+      ],
+      "allocationStatus": "verified",
+      "verificationStatus": "blocked",
+      "verificationReason": "Fresh independent acceptance pending; runtime/source-stage obligations are not interchangeable",
+      "execution": "NOT_RUN",
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/source-manifest.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/installer-handoff.md"
+      ],
+      "resume": "Responsible role re-reads exact source and full delivered plan at the named owning piece; runtime 02–04 proof only 05; current discovery verified independently by FG-R01-V"
+    },
+    {
+      "id": "R10-0047",
+      "source": ".agents/skills/failure-gate-v4/reference/runtime-reclaim.md",
+      "sourceSha256": "bceea11fe66e7d4ef0433ee8306f87f3ec5cdc1520215fdf59393afcbbedb51f",
+      "startLine": 328,
+      "endLine": 328,
+      "section": "8. Required verification",
+      "text": "| Missing or forged source | Missing/unavailable provider/registry/transport, agent-written reference/actor/approved boolean or draft task authorizes no signal. |",
+      "pieces": [
+        6,
+        7,
+        8,
+        17,
+        18
+      ],
+      "owner": "Validation registry/planning owner",
+      "applicability": "applicable contract retained; conditional clauses apply only when their stated condition is established",
+      "outcome": "Retain and satisfy the exact source constraints/outcomes above; no inferred zero/PASS substitute",
+      "methodRefs": [
+        "P06",
+        "P07",
+        "P08",
+        "P17",
+        "P18"
+      ],
+      "allocationStatus": "verified",
+      "verificationStatus": "blocked",
+      "verificationReason": "Fresh independent acceptance pending; runtime/source-stage obligations are not interchangeable",
+      "execution": "NOT_RUN",
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/source-manifest.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/installer-handoff.md"
+      ],
+      "resume": "Responsible role re-reads exact source and full delivered plan at the named owning piece; runtime 02–04 proof only 05; current discovery verified independently by FG-R01-V"
+    },
+    {
+      "id": "R10-0048",
+      "source": ".agents/skills/failure-gate-v4/reference/runtime-reclaim.md",
+      "sourceSha256": "bceea11fe66e7d4ef0433ee8306f87f3ec5cdc1520215fdf59393afcbbedb51f",
+      "startLine": 329,
+      "endLine": 329,
+      "section": "8. Required verification",
+      "text": "| Binding substitution | Altered task/plan/run/operation, root/workspace/boot/attestation or exact ports/PID/start-time/own-tree/escalation/budgets fails before action. |",
+      "pieces": [
+        2,
+        4,
+        5,
+        8,
+        11,
+        17,
+        18
+      ],
+      "owner": "Authority and budget integration owners",
+      "applicability": "applicable contract retained; conditional clauses apply only when their stated condition is established",
+      "outcome": "Retain and satisfy the exact source constraints/outcomes above; no inferred zero/PASS substitute",
+      "methodRefs": [
+        "P02",
+        "P04",
+        "P05",
+        "P08",
+        "P11",
+        "P17",
+        "P18"
+      ],
+      "allocationStatus": "verified",
+      "verificationStatus": "blocked",
+      "verificationReason": "Fresh independent acceptance pending; runtime/source-stage obligations are not interchangeable",
+      "execution": "NOT_RUN",
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/source-manifest.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/installer-handoff.md"
+      ],
+      "resume": "Responsible role re-reads exact source and full delivered plan at the named owning piece; runtime 02–04 proof only 05; current discovery verified independently by FG-R01-V"
+    },
+    {
+      "id": "R10-0049",
+      "source": ".agents/skills/failure-gate-v4/reference/runtime-reclaim.md",
+      "sourceSha256": "bceea11fe66e7d4ef0433ee8306f87f3ec5cdc1520215fdf59393afcbbedb51f",
+      "startLine": 330,
+      "endLine": 330,
+      "section": "8. Required verification",
+      "text": "| Production and invalid attestation | Both hard flags defeat valid development proof/grant; domain/local record alone, wrong/revoked/expired host proof and unsafe context block. |",
+      "pieces": [
+        2,
+        4,
+        5,
+        7,
+        9,
+        11,
+        17,
+        18
+      ],
+      "owner": "Authority and budget integration owners",
+      "applicability": "applicable contract retained; conditional clauses apply only when their stated condition is established",
+      "outcome": "Retain and satisfy the exact source constraints/outcomes above; no inferred zero/PASS substitute",
+      "methodRefs": [
+        "P02",
+        "P04",
+        "P05",
+        "P07",
+        "P09",
+        "P11",
+        "P17",
+        "P18"
+      ],
+      "allocationStatus": "verified",
+      "verificationStatus": "blocked",
+      "verificationReason": "Fresh independent acceptance pending; runtime/source-stage obligations are not interchangeable",
+      "execution": "NOT_RUN",
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/source-manifest.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/installer-handoff.md"
+      ],
+      "resume": "Responsible role re-reads exact source and full delivered plan at the named owning piece; runtime 02–04 proof only 05; current discovery verified independently by FG-R01-V"
+    },
+    {
+      "id": "R10-0050",
+      "source": ".agents/skills/failure-gate-v4/reference/runtime-reclaim.md",
+      "sourceSha256": "bceea11fe66e7d4ef0433ee8306f87f3ec5cdc1520215fdf59393afcbbedb51f",
+      "startLine": 331,
+      "endLine": 331,
+      "section": "8. Required verification",
+      "text": "| Replay and concurrency | Same grant cannot replay via same or fresh ID; simultaneous and cross-run resource-conflicting claims yield one owner, no double signal. |",
+      "pieces": [
+        2,
+        4,
+        5,
+        9,
+        11,
+        17,
+        18
+      ],
+      "owner": "Authority and budget integration owners",
+      "applicability": "applicable contract retained; conditional clauses apply only when their stated condition is established",
+      "outcome": "Retain and satisfy the exact source constraints/outcomes above; no inferred zero/PASS substitute",
+      "methodRefs": [
+        "P02",
+        "P04",
+        "P05",
+        "P09",
+        "P11",
+        "P17",
+        "P18"
+      ],
+      "allocationStatus": "verified",
+      "verificationStatus": "blocked",
+      "verificationReason": "Fresh independent acceptance pending; runtime/source-stage obligations are not interchangeable",
+      "execution": "NOT_RUN",
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/source-manifest.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/installer-handoff.md"
+      ],
+      "resume": "Responsible role re-reads exact source and full delivered plan at the named owning piece; runtime 02–04 proof only 05; current discovery verified independently by FG-R01-V"
+    },
+    {
+      "id": "R10-0051",
+      "source": ".agents/skills/failure-gate-v4/reference/runtime-reclaim.md",
+      "sourceSha256": "bceea11fe66e7d4ef0433ee8306f87f3ec5cdc1520215fdf59393afcbbedb51f",
+      "startLine": 332,
+      "endLine": 332,
+      "section": "8. Required verification",
+      "text": "| Authority during escalation | Revoke/expire grant or host proof after SIGTERM; SIGKILL is blocked, partial intent/results remain, late truthful evidence may store without new signals. |",
+      "pieces": [
+        2,
+        4,
+        5,
+        7,
+        8,
+        9,
+        11,
+        17,
+        18
+      ],
+      "owner": "Authority and budget integration owners",
+      "applicability": "applicable contract retained; conditional clauses apply only when their stated condition is established",
+      "outcome": "Retain and satisfy the exact source constraints/outcomes above; no inferred zero/PASS substitute",
+      "methodRefs": [
+        "P02",
+        "P04",
+        "P05",
+        "P07",
+        "P08",
+        "P09",
+        "P11",
+        "P17",
+        "P18"
+      ],
+      "allocationStatus": "verified",
+      "verificationStatus": "blocked",
+      "verificationReason": "Fresh independent acceptance pending; runtime/source-stage obligations are not interchangeable",
+      "execution": "NOT_RUN",
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/source-manifest.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/installer-handoff.md"
+      ],
+      "resume": "Responsible role re-reads exact source and full delivered plan at the named owning piece; runtime 02–04 proof only 05; current discovery verified independently by FG-R01-V"
+    },
+    {
+      "id": "R10-0052",
+      "source": ".agents/skills/failure-gate-v4/reference/runtime-reclaim.md",
+      "sourceSha256": "bceea11fe66e7d4ef0433ee8306f87f3ec5cdc1520215fdf59393afcbbedb51f",
+      "startLine": 333,
+      "endLine": 333,
+      "section": "8. Required verification",
+      "text": "| Strict acknowledgements | Rejected intent or truthy non-true response permits no signal; missing/failed outcome acknowledgement never becomes accepted evidence. |",
+      "pieces": [
+        17,
+        18
+      ],
+      "owner": "Trusted-host and protected-reclaim owners",
+      "applicability": "applicable contract retained; conditional clauses apply only when their stated condition is established",
+      "outcome": "Retain and satisfy the exact source constraints/outcomes above; no inferred zero/PASS substitute",
+      "methodRefs": [
+        "P17",
+        "P18"
+      ],
+      "allocationStatus": "verified",
+      "verificationStatus": "blocked",
+      "verificationReason": "Fresh independent acceptance pending; runtime/source-stage obligations are not interchangeable",
+      "execution": "NOT_RUN",
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/source-manifest.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/installer-handoff.md"
+      ],
+      "resume": "Responsible role re-reads exact source and full delivered plan at the named owning piece; runtime 02–04 proof only 05; current discovery verified independently by FG-R01-V"
+    },
+    {
+      "id": "R10-0053",
+      "source": ".agents/skills/failure-gate-v4/reference/runtime-reclaim.md",
+      "sourceSha256": "bceea11fe66e7d4ef0433ee8306f87f3ec5cdc1520215fdf59393afcbbedb51f",
+      "startLine": 334,
+      "endLine": 334,
+      "section": "8. Required verification",
+      "text": "| Lost responses and deadlines | Timeout/cancellation/lost claim or write response preserves stable ID, commit uncertainty and exclusion; no blind retry, replacement or unlock. |",
+      "pieces": [
+        2,
+        4,
+        5,
+        9,
+        11,
+        17,
+        18
+      ],
+      "owner": "Authority and budget integration owners",
+      "applicability": "applicable contract retained; conditional clauses apply only when their stated condition is established",
+      "outcome": "Retain and satisfy the exact source constraints/outcomes above; no inferred zero/PASS substitute",
+      "methodRefs": [
+        "P02",
+        "P04",
+        "P05",
+        "P09",
+        "P11",
+        "P17",
+        "P18"
+      ],
+      "allocationStatus": "verified",
+      "verificationStatus": "blocked",
+      "verificationReason": "Fresh independent acceptance pending; runtime/source-stage obligations are not interchangeable",
+      "execution": "NOT_RUN",
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/source-manifest.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/installer-handoff.md"
+      ],
+      "resume": "Responsible role re-reads exact source and full delivered plan at the named owning piece; runtime 02–04 proof only 05; current discovery verified independently by FG-R01-V"
+    },
+    {
+      "id": "R10-0054",
+      "source": ".agents/skills/failure-gate-v4/reference/runtime-reclaim.md",
+      "sourceSha256": "bceea11fe66e7d4ef0433ee8306f87f3ec5cdc1520215fdf59393afcbbedb51f",
+      "startLine": 335,
+      "endLine": 335,
+      "section": "8. Required verification",
+      "text": "| Partial effects and survivors | Delivery errors/partial batches/listener-only exit do not prove full termination; surviving/unknown descendants keep claim exclusion and recovery requirement. |",
+      "pieces": [
+        4,
+        5,
+        9,
+        15,
+        17,
+        18
+      ],
+      "owner": "Supervisor/provider owner",
+      "applicability": "applicable contract retained; conditional clauses apply only when their stated condition is established",
+      "outcome": "Retain and satisfy the exact source constraints/outcomes above; no inferred zero/PASS substitute",
+      "methodRefs": [
+        "P04",
+        "P05",
+        "P09",
+        "P15",
+        "P17",
+        "P18"
+      ],
+      "allocationStatus": "verified",
+      "verificationStatus": "blocked",
+      "verificationReason": "Fresh independent acceptance pending; runtime/source-stage obligations are not interchangeable",
+      "execution": "NOT_RUN",
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/source-manifest.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/installer-handoff.md"
+      ],
+      "resume": "Responsible role re-reads exact source and full delivered plan at the named owning piece; runtime 02–04 proof only 05; current discovery verified independently by FG-R01-V"
+    },
+    {
+      "id": "R10-0055",
+      "source": ".agents/skills/failure-gate-v4/reference/runtime-reclaim.md",
+      "sourceSha256": "bceea11fe66e7d4ef0433ee8306f87f3ec5cdc1520215fdf59393afcbbedb51f",
+      "startLine": 336,
+      "endLine": 336,
+      "section": "8. Required verification",
+      "text": "| Recovery and crash windows | Separately authorized bounded readback reconciles original durable claim/write/intent and real incarnation/liveness; it cannot bypass claims or grant escalation. |",
+      "pieces": [
+        2,
+        4,
+        5,
+        11,
+        15,
+        17,
+        18
+      ],
+      "owner": "Authority and budget integration owners",
+      "applicability": "applicable contract retained; conditional clauses apply only when their stated condition is established",
+      "outcome": "Retain and satisfy the exact source constraints/outcomes above; no inferred zero/PASS substitute",
+      "methodRefs": [
+        "P02",
+        "P04",
+        "P05",
+        "P11",
+        "P15",
+        "P17",
+        "P18"
+      ],
+      "allocationStatus": "verified",
+      "verificationStatus": "blocked",
+      "verificationReason": "Fresh independent acceptance pending; runtime/source-stage obligations are not interchangeable",
+      "execution": "NOT_RUN",
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/source-manifest.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/installer-handoff.md"
+      ],
+      "resume": "Responsible role re-reads exact source and full delivered plan at the named owning piece; runtime 02–04 proof only 05; current discovery verified independently by FG-R01-V"
+    },
+    {
+      "id": "R10-0056",
+      "source": ".agents/skills/failure-gate-v4/reference/runtime-reclaim.md",
+      "sourceSha256": "bceea11fe66e7d4ef0433ee8306f87f3ec5cdc1520215fdf59393afcbbedb51f",
+      "startLine": 337,
+      "endLine": 337,
+      "section": "8. Required verification",
+      "text": "| Retained-error recovery | True/unfinalized/incompatible leases, including legacy missing disposition, block ordinary callers after known local quiescence without sidecars; only exact authorized reconciled/acknowledged recovery resolves exclusion. |",
+      "pieces": [
+        9,
+        15,
+        17,
+        18
+      ],
+      "owner": "Runner/resource owner",
+      "applicability": "applicable contract retained; conditional clauses apply only when their stated condition is established",
+      "outcome": "Retain and satisfy the exact source constraints/outcomes above; no inferred zero/PASS substitute",
+      "methodRefs": [
+        "P09",
+        "P15",
+        "P17",
+        "P18"
+      ],
+      "allocationStatus": "verified",
+      "verificationStatus": "blocked",
+      "verificationReason": "Fresh independent acceptance pending; runtime/source-stage obligations are not interchangeable",
+      "execution": "NOT_RUN",
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/source-manifest.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/installer-handoff.md"
+      ],
+      "resume": "Responsible role re-reads exact source and full delivered plan at the named owning piece; runtime 02–04 proof only 05; current discovery verified independently by FG-R01-V"
+    },
+    {
+      "id": "R10-0057",
+      "source": ".agents/skills/failure-gate-v4/reference/runtime-reclaim.md",
+      "sourceSha256": "bceea11fe66e7d4ef0433ee8306f87f3ec5cdc1520215fdf59393afcbbedb51f",
+      "startLine": 338,
+      "endLine": 338,
+      "section": "8. Required verification",
+      "text": "| Gate/watchdog | Independent registration precedes dispatch; owner stall/death and original-group timeout leave no known owned survivors; registration failure and watchdog loss retain error/exclusion. |",
+      "pieces": [
+        4,
+        5,
+        9,
+        12,
+        17,
+        18
+      ],
+      "owner": "Supervisor/provider owner",
+      "applicability": "applicable contract retained; conditional clauses apply only when their stated condition is established",
+      "outcome": "Retain and satisfy the exact source constraints/outcomes above; no inferred zero/PASS substitute",
+      "methodRefs": [
+        "P04",
+        "P05",
+        "P09",
+        "P12",
+        "P17",
+        "P18"
+      ],
+      "allocationStatus": "verified",
+      "verificationStatus": "blocked",
+      "verificationReason": "Fresh independent acceptance pending; runtime/source-stage obligations are not interchangeable",
+      "execution": "NOT_RUN",
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/source-manifest.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/installer-handoff.md"
+      ],
+      "resume": "Responsible role re-reads exact source and full delivered plan at the named owning piece; runtime 02–04 proof only 05; current discovery verified independently by FG-R01-V"
+    },
+    {
+      "id": "R10-0058",
+      "source": ".agents/skills/failure-gate-v4/reference/runtime-reclaim.md",
+      "sourceSha256": "bceea11fe66e7d4ef0433ee8306f87f3ec5cdc1520215fdf59393afcbbedb51f",
+      "startLine": 339,
+      "endLine": 339,
+      "section": "8. Required verification",
+      "text": "| Malformed shapes | Null/primitive/array/malformed process members and invalid envelopes/bindings produce structured INVALID/UNKNOWN, preserve listeners and generate no signal intent/delivery. |",
+      "pieces": [
+        17,
+        18
+      ],
+      "owner": "Trusted-host and protected-reclaim owners",
+      "applicability": "applicable contract retained; conditional clauses apply only when their stated condition is established",
+      "outcome": "Retain and satisfy the exact source constraints/outcomes above; no inferred zero/PASS substitute",
+      "methodRefs": [
+        "P17",
+        "P18"
+      ],
+      "allocationStatus": "verified",
+      "verificationStatus": "blocked",
+      "verificationReason": "Fresh independent acceptance pending; runtime/source-stage obligations are not interchangeable",
+      "execution": "NOT_RUN",
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/source-manifest.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/installer-handoff.md"
+      ],
+      "resume": "Responsible role re-reads exact source and full delivered plan at the named owning piece; runtime 02–04 proof only 05; current discovery verified independently by FG-R01-V"
+    },
+    {
+      "id": "R10-0059",
+      "source": ".agents/skills/failure-gate-v4/reference/runtime-reclaim.md",
+      "sourceSha256": "bceea11fe66e7d4ef0433ee8306f87f3ec5cdc1520215fdf59393afcbbedb51f",
+      "startLine": 340,
+      "endLine": 340,
+      "section": "8. Required verification",
+      "text": "| Evidence and coverage | Raw-success/incomplete-storage and copied reports cannot pass; ordinary tier/event, ignores/provenance/repairs, independent callers and owner closure remain unchanged. |",
+      "pieces": [
+        8,
+        10,
+        12,
+        14,
+        17,
+        18
+      ],
+      "owner": "Input/result adapter owner",
+      "applicability": "applicable contract retained; conditional clauses apply only when their stated condition is established",
+      "outcome": "Retain and satisfy the exact source constraints/outcomes above; no inferred zero/PASS substitute",
+      "methodRefs": [
+        "P08",
+        "P10",
+        "P12",
+        "P14",
+        "P17",
+        "P18"
+      ],
+      "allocationStatus": "verified",
+      "verificationStatus": "blocked",
+      "verificationReason": "Fresh independent acceptance pending; runtime/source-stage obligations are not interchangeable",
+      "execution": "NOT_RUN",
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/source-manifest.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/installer-handoff.md"
+      ],
+      "resume": "Responsible role re-reads exact source and full delivered plan at the named owning piece; runtime 02–04 proof only 05; current discovery verified independently by FG-R01-V"
+    },
+    {
+      "id": "R10-0060",
+      "source": ".agents/skills/failure-gate-v4/reference/runtime-reclaim.md",
+      "sourceSha256": "bceea11fe66e7d4ef0433ee8306f87f3ec5cdc1520215fdf59393afcbbedb51f",
+      "startLine": 341,
+      "endLine": 341,
+      "section": "8. Required verification",
+      "text": "| Admission and supervision | Queue expiry prevents launch; expiry after authorized dispatch retains owned supervision, while expired/revoked cleanup authority prevents new reclaim signals. |",
+      "pieces": [
+        4,
+        5,
+        7,
+        9,
+        10,
+        17,
+        18
+      ],
+      "owner": "Supervisor/provider owner",
+      "applicability": "applicable contract retained; conditional clauses apply only when their stated condition is established",
+      "outcome": "Retain and satisfy the exact source constraints/outcomes above; no inferred zero/PASS substitute",
+      "methodRefs": [
+        "P04",
+        "P05",
+        "P07",
+        "P09",
+        "P10",
+        "P17",
+        "P18"
+      ],
+      "allocationStatus": "verified",
+      "verificationStatus": "blocked",
+      "verificationReason": "Fresh independent acceptance pending; runtime/source-stage obligations are not interchangeable",
+      "execution": "NOT_RUN",
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/source-manifest.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/installer-handoff.md"
+      ],
+      "resume": "Responsible role re-reads exact source and full delivered plan at the named owning piece; runtime 02–04 proof only 05; current discovery verified independently by FG-R01-V"
+    },
+    {
+      "id": "R10-0061",
+      "source": ".agents/skills/failure-gate-v4/reference/runtime-reclaim.md",
+      "sourceSha256": "bceea11fe66e7d4ef0433ee8306f87f3ec5cdc1520215fdf59393afcbbedb51f",
+      "startLine": 343,
+      "endLine": 348,
+      "section": "8. Required verification",
+      "text": "Record exact checks run, raw results, simulation versus actual host coverage,\nunperformed activation proof and concrete blockers. Perform paired canonical\nfile/reference readback against the original specification and current Port\nAuthority contract; list contradictions/gaps before scoped patches. Confirmation\ndoes not implement application features, publish skills, change production or\nactivate a draft/registry/approval.",
+      "pieces": [
+        1,
+        6,
+        7,
+        8,
+        9,
+        17,
+        18
+      ],
+      "owner": "Validation registry/planning owner",
+      "applicability": "applicable contract retained; conditional clauses apply only when their stated condition is established",
+      "outcome": "Retain and satisfy the exact source constraints/outcomes above; no inferred zero/PASS substitute",
+      "methodRefs": [
+        "P01",
+        "P06",
+        "P07",
+        "P08",
+        "P09",
+        "P17",
+        "P18"
+      ],
+      "allocationStatus": "verified",
+      "verificationStatus": "blocked",
+      "verificationReason": "Fresh independent acceptance pending; runtime/source-stage obligations are not interchangeable",
+      "execution": "NOT_RUN",
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/source-manifest.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/installer-handoff.md"
+      ],
+      "resume": "Responsible role re-reads exact source and full delivered plan at the named owning piece; runtime 02–04 proof only 05; current discovery verified independently by FG-R01-V"
+    }
+  ]
+}

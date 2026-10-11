@@ -1,0 +1,182 @@
+{
+  "schema": 1,
+  "source": ".agents/skills/failure-gate-v4/reference/task-plan-template.md",
+  "sourceSha256": "655df610db8ae2763bbab46449473168a8df1fe8dad41ee00308230036226842",
+  "records": [
+    {
+      "id": "R12-0001",
+      "source": ".agents/skills/failure-gate-v4/reference/task-plan-template.md",
+      "sourceSha256": "655df610db8ae2763bbab46449473168a8df1fe8dad41ee00308230036226842",
+      "startLine": 3,
+      "endLine": 4,
+      "section": "Task plan semantic scaffold",
+      "text": "Read before planning or activation. The fields are normative semantic requirements,\nnot a mandatory Markdown format, installed host scaffold or source of authority.",
+      "pieces": [
+        4,
+        5,
+        6,
+        7,
+        9,
+        12,
+        18
+      ],
+      "owner": "Supervisor/provider owner",
+      "applicability": "applicable contract retained; conditional clauses apply only when their stated condition is established",
+      "outcome": "Retain and satisfy the exact source constraints/outcomes above; no inferred zero/PASS substitute",
+      "methodRefs": [
+        "P04",
+        "P05",
+        "P06",
+        "P07",
+        "P09",
+        "P12",
+        "P18"
+      ],
+      "allocationStatus": "verified",
+      "verificationStatus": "blocked",
+      "verificationReason": "Fresh independent acceptance pending; runtime/source-stage obligations are not interchangeable",
+      "execution": "NOT_RUN",
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/source-manifest.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/installer-handoff.md"
+      ],
+      "resume": "Responsible role re-reads exact source and full delivered plan at the named owning piece; runtime 02–04 proof only 05; current discovery verified independently by FG-R01-V"
+    },
+    {
+      "id": "R12-0002",
+      "source": ".agents/skills/failure-gate-v4/reference/task-plan-template.md",
+      "sourceSha256": "655df610db8ae2763bbab46449473168a8df1fe8dad41ee00308230036226842",
+      "startLine": 6,
+      "endLine": 8,
+      "section": "Task plan semantic scaffold",
+      "text": "Use the host scaffold once verified. The following Markdown illustrates required\nsemantic fields; other project-local task formats may map equivalent fields\nwithout adopting these exact headings:",
+      "pieces": [
+        6,
+        7,
+        12,
+        18
+      ],
+      "owner": "Validation registry/planning owner",
+      "applicability": "applicable contract retained; conditional clauses apply only when their stated condition is established",
+      "outcome": "Retain and satisfy the exact source constraints/outcomes above; no inferred zero/PASS substitute",
+      "methodRefs": [
+        "P06",
+        "P07",
+        "P12",
+        "P18"
+      ],
+      "allocationStatus": "verified",
+      "verificationStatus": "blocked",
+      "verificationReason": "Fresh independent acceptance pending; runtime/source-stage obligations are not interchangeable",
+      "execution": "NOT_RUN",
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/source-manifest.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/installer-handoff.md"
+      ],
+      "resume": "Responsible role re-reads exact source and full delivered plan at the named owning piece; runtime 02–04 proof only 05; current discovery verified independently by FG-R01-V"
+    },
+    {
+      "id": "R12-0003",
+      "source": ".agents/skills/failure-gate-v4/reference/task-plan-template.md",
+      "sourceSha256": "655df610db8ae2763bbab46449473168a8df1fe8dad41ee00308230036226842",
+      "startLine": 10,
+      "endLine": 25,
+      "section": "Task plan semantic scaffold",
+      "text": "```markdown\n## Task identity\n**Task ID:** `TASK-001042`\n\n## Pre-existing failures to ignore\nNone known at plan time. Treat new failures as potential regressions.\n**Flaky-test rule:** A passing retry proves intermittency, not provenance.\n\n## Task-local environment observations\nNone observed.\n\n## Validation\n**Command:** `<registered-tier>`\n**Why:** Covers the changed behavior and its relevant integration boundary.\n**Do not escalate:** Run only the authorized tier; request approval for changes.\n```",
+      "pieces": [
+        6,
+        7,
+        11,
+        12,
+        18
+      ],
+      "owner": "Validation registry/planning owner",
+      "applicability": "applicable contract retained; conditional clauses apply only when their stated condition is established",
+      "outcome": "Retain and satisfy the exact source constraints/outcomes above; no inferred zero/PASS substitute",
+      "methodRefs": [
+        "P06",
+        "P07",
+        "P11",
+        "P12",
+        "P18"
+      ],
+      "allocationStatus": "verified",
+      "verificationStatus": "blocked",
+      "verificationReason": "Fresh independent acceptance pending; runtime/source-stage obligations are not interchangeable",
+      "execution": "NOT_RUN",
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/source-manifest.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/installer-handoff.md"
+      ],
+      "resume": "Responsible role re-reads exact source and full delivered plan at the named owning piece; runtime 02–04 proof only 05; current discovery verified independently by FG-R01-V"
+    },
+    {
+      "id": "R12-0004",
+      "source": ".agents/skills/failure-gate-v4/reference/task-plan-template.md",
+      "sourceSha256": "655df610db8ae2763bbab46449473168a8df1fe8dad41ee00308230036226842",
+      "startLine": 27,
+      "endLine": 30,
+      "section": "Task plan semantic scaffold",
+      "text": "Replace examples with real registered values. Record an exact matching baseline\nas either `**Ignored baseline:** <ID>` or `**Owned baseline repair:** <ID>`,\nnever both. Include suite, test, applicable variant/environment, and signature.\nKeep task-local observations separate from reusable catalog authority.",
+      "pieces": [
+        6,
+        7,
+        10,
+        12,
+        18
+      ],
+      "owner": "Validation registry/planning owner",
+      "applicability": "applicable contract retained; conditional clauses apply only when their stated condition is established",
+      "outcome": "Retain and satisfy the exact source constraints/outcomes above; no inferred zero/PASS substitute",
+      "methodRefs": [
+        "P06",
+        "P07",
+        "P10",
+        "P12",
+        "P18"
+      ],
+      "allocationStatus": "verified",
+      "verificationStatus": "blocked",
+      "verificationReason": "Fresh independent acceptance pending; runtime/source-stage obligations are not interchangeable",
+      "execution": "NOT_RUN",
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/source-manifest.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/installer-handoff.md"
+      ],
+      "resume": "Responsible role re-reads exact source and full delivered plan at the named owning piece; runtime 02–04 proof only 05; current discovery verified independently by FG-R01-V"
+    },
+    {
+      "id": "R12-0005",
+      "source": ".agents/skills/failure-gate-v4/reference/task-plan-template.md",
+      "sourceSha256": "655df610db8ae2763bbab46449473168a8df1fe8dad41ee00308230036226842",
+      "startLine": 32,
+      "endLine": 33,
+      "section": "Task plan semantic scaffold",
+      "text": "Preserve other host-required sections and regression protections.\nUse the main skill and applicable references for approval, execution and completion.",
+      "pieces": [
+        6,
+        7,
+        12,
+        18
+      ],
+      "owner": "Validation registry/planning owner",
+      "applicability": "applicable contract retained; conditional clauses apply only when their stated condition is established",
+      "outcome": "Retain and satisfy the exact source constraints/outcomes above; no inferred zero/PASS substitute",
+      "methodRefs": [
+        "P06",
+        "P07",
+        "P12",
+        "P18"
+      ],
+      "allocationStatus": "verified",
+      "verificationStatus": "blocked",
+      "verificationReason": "Fresh independent acceptance pending; runtime/source-stage obligations are not interchangeable",
+      "execution": "NOT_RUN",
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/source-manifest.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/installer-handoff.md"
+      ],
+      "resume": "Responsible role re-reads exact source and full delivered plan at the named owning piece; runtime 02–04 proof only 05; current discovery verified independently by FG-R01-V"
+    }
+  ]
+}

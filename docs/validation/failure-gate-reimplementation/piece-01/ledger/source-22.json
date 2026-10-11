@@ -1,0 +1,1699 @@
+{
+  "schema": 1,
+  "source": ".agents/skills/skill-application-router/references/delivery-reconciliation.md",
+  "sourceSha256": "fd908bd54a3d2db4d25cc6a3f2e6fbdfece0e9276a28e02db48d5dcfdfa3f3ca",
+  "records": [
+    {
+      "id": "R22-0001",
+      "source": ".agents/skills/skill-application-router/references/delivery-reconciliation.md",
+      "sourceSha256": "fd908bd54a3d2db4d25cc6a3f2e6fbdfece0e9276a28e02db48d5dcfdfa3f3ca",
+      "startLine": 3,
+      "endLine": 5,
+      "section": "Delivery reconciliation and two-phase verification",
+      "text": "Mandatory for Router Install/Apply handoffs. Read with the verification planner\nand binding/recovery protocol; it does not replace their safety, identity,\ndependency, lifecycle, or evidence protections.",
+      "pieces": [
+        1,
+        4,
+        5,
+        9,
+        15,
+        18
+      ],
+      "owner": "Supervisor/provider owner",
+      "applicability": "exact conditional source obligations retained; conditions must be established, not presumed",
+      "outcome": "Satisfy exact source outcome/constraints verbatim; no inferred zero/PASS substitute",
+      "methodRefs": [
+        "P01",
+        "P04",
+        "P05",
+        "P09",
+        "P15",
+        "P18"
+      ],
+      "allocationStatus": "verified",
+      "verificationStatus": "blocked",
+      "verificationReason": "Fresh independent source assessment pending; runtime must use named later gate",
+      "execution": "NOT_RUN",
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/source-manifest.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/installer-handoff.md"
+      ],
+      "resume": "Named owning-piece role rebinds delivered source and actual full plans at invocation; 02–04 runtime proof only 05"
+    },
+    {
+      "id": "R22-0002",
+      "source": ".agents/skills/skill-application-router/references/delivery-reconciliation.md",
+      "sourceSha256": "fd908bd54a3d2db4d25cc6a3f2e6fbdfece0e9276a28e02db48d5dcfdfa3f3ca",
+      "startLine": 9,
+      "endLine": 17,
+      "section": "Central policy",
+      "text": "Pin the authorized obligations before implementation, but defer unresolved\nimplementation-specific verification details until delivery. At execution,\nindependently discover the delivered implementation and reconcile it against\nthose obligations. Expected changes to Project files, architecture, commands,\nor configuration do not by themselves invalidate the verification plan.\nResolve verification methods without weakening requirements, broadening scope,\nor bypassing approvals. Material obligation changes require authorized renewal.\nInstaller handoff records are discovery inputs, never proof of compliance or\nauthority to change acceptance criteria.",
+      "pieces": [
+        1,
+        4,
+        5,
+        7,
+        8,
+        9,
+        18
+      ],
+      "owner": "Supervisor/provider owner",
+      "applicability": "exact conditional source obligations retained; conditions must be established, not presumed",
+      "outcome": "Satisfy exact source outcome/constraints verbatim; no inferred zero/PASS substitute",
+      "methodRefs": [
+        "P01",
+        "P04",
+        "P05",
+        "P07",
+        "P08",
+        "P09",
+        "P18"
+      ],
+      "allocationStatus": "verified",
+      "verificationStatus": "blocked",
+      "verificationReason": "Fresh independent source assessment pending; runtime must use named later gate",
+      "execution": "NOT_RUN",
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/source-manifest.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/installer-handoff.md"
+      ],
+      "resume": "Named owning-piece role rebinds delivered source and actual full plans at invocation; 02–04 runtime proof only 05"
+    },
+    {
+      "id": "R22-0003",
+      "source": ".agents/skills/skill-application-router/references/delivery-reconciliation.md",
+      "sourceSha256": "fd908bd54a3d2db4d25cc6a3f2e6fbdfece0e9276a28e02db48d5dcfdfa3f3ca",
+      "startLine": 19,
+      "endLine": 21,
+      "section": "Central policy",
+      "text": "This is a two-phase verifier, not acceptance criteria generated solely from\nthe installed output. A fixed requirement such as denying unauthorized access\nremains fixed even when its route, middleware, or test location changes.",
+      "pieces": [
+        1,
+        4,
+        5,
+        7,
+        9,
+        18
+      ],
+      "owner": "Supervisor/provider owner",
+      "applicability": "exact conditional source obligations retained; conditions must be established, not presumed",
+      "outcome": "Satisfy exact source outcome/constraints verbatim; no inferred zero/PASS substitute",
+      "methodRefs": [
+        "P01",
+        "P04",
+        "P05",
+        "P07",
+        "P09",
+        "P18"
+      ],
+      "allocationStatus": "verified",
+      "verificationStatus": "blocked",
+      "verificationReason": "Fresh independent source assessment pending; runtime must use named later gate",
+      "execution": "NOT_RUN",
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/source-manifest.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/installer-handoff.md"
+      ],
+      "resume": "Named owning-piece role rebinds delivered source and actual full plans at invocation; 02–04 runtime proof only 05"
+    },
+    {
+      "id": "R22-0004",
+      "source": ".agents/skills/skill-application-router/references/delivery-reconciliation.md",
+      "sourceSha256": "fd908bd54a3d2db4d25cc6a3f2e6fbdfece0e9276a28e02db48d5dcfdfa3f3ca",
+      "startLine": 25,
+      "endLine": 25,
+      "section": "1. Separate three baselines",
+      "text": "Record these independently, with immutable identities where available:",
+      "pieces": [
+        1,
+        12,
+        18
+      ],
+      "owner": "Failure-policy/catalog owner",
+      "applicability": "exact conditional source obligations retained; conditions must be established, not presumed",
+      "outcome": "Satisfy exact source outcome/constraints verbatim; no inferred zero/PASS substitute",
+      "methodRefs": [
+        "P01",
+        "P12",
+        "P18"
+      ],
+      "allocationStatus": "verified",
+      "verificationStatus": "blocked",
+      "verificationReason": "Fresh independent source assessment pending; runtime must use named later gate",
+      "execution": "NOT_RUN",
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/source-manifest.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/installer-handoff.md"
+      ],
+      "resume": "Named owning-piece role rebinds delivered source and actual full plans at invocation; 02–04 runtime proof only 05"
+    },
+    {
+      "id": "R22-0005",
+      "source": ".agents/skills/skill-application-router/references/delivery-reconciliation.md",
+      "sourceSha256": "fd908bd54a3d2db4d25cc6a3f2e6fbdfece0e9276a28e02db48d5dcfdfa3f3ca",
+      "startLine": 27,
+      "endLine": 27,
+      "section": "1. Separate three baselines",
+      "text": "| Baseline | Contents and use |",
+      "pieces": [
+        1,
+        12,
+        18
+      ],
+      "owner": "Failure-policy/catalog owner",
+      "applicability": "exact conditional source obligations retained; conditions must be established, not presumed",
+      "outcome": "Satisfy exact source outcome/constraints verbatim; no inferred zero/PASS substitute",
+      "methodRefs": [
+        "P01",
+        "P12",
+        "P18"
+      ],
+      "allocationStatus": "verified",
+      "verificationStatus": "blocked",
+      "verificationReason": "Fresh independent source assessment pending; runtime must use named later gate",
+      "execution": "NOT_RUN",
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/source-manifest.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/installer-handoff.md"
+      ],
+      "resume": "Named owning-piece role rebinds delivered source and actual full plans at invocation; 02–04 runtime proof only 05"
+    },
+    {
+      "id": "R22-0006",
+      "source": ".agents/skills/skill-application-router/references/delivery-reconciliation.md",
+      "sourceSha256": "fd908bd54a3d2db4d25cc6a3f2e6fbdfece0e9276a28e02db48d5dcfdfa3f3ca",
+      "startLine": 29,
+      "endLine": 29,
+      "section": "1. Separate three baselines",
+      "text": "| Obligation | Authorized target contract, required transitive references/specification, primary plan, scope, safety boundaries, applicable acceptance requirements, and approved adaptations. Determines what must pass. |",
+      "pieces": [
+        1,
+        7,
+        9,
+        12,
+        18
+      ],
+      "owner": "Approval/lifecycle owner",
+      "applicability": "exact conditional source obligations retained; conditions must be established, not presumed",
+      "outcome": "Satisfy exact source outcome/constraints verbatim; no inferred zero/PASS substitute",
+      "methodRefs": [
+        "P01",
+        "P07",
+        "P09",
+        "P12",
+        "P18"
+      ],
+      "allocationStatus": "verified",
+      "verificationStatus": "blocked",
+      "verificationReason": "Fresh independent source assessment pending; runtime must use named later gate",
+      "execution": "NOT_RUN",
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/source-manifest.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/installer-handoff.md"
+      ],
+      "resume": "Named owning-piece role rebinds delivered source and actual full plans at invocation; 02–04 runtime proof only 05"
+    },
+    {
+      "id": "R22-0007",
+      "source": ".agents/skills/skill-application-router/references/delivery-reconciliation.md",
+      "sourceSha256": "fd908bd54a3d2db4d25cc6a3f2e6fbdfece0e9276a28e02db48d5dcfdfa3f3ca",
+      "startLine": 30,
+      "endLine": 30,
+      "section": "1. Separate three baselines",
+      "text": "| Pre-install Project | Starting revision and relevant configuration, required pre-edit checks, and evidenced pre-existing failures. Supports regression and failure ownership; it is not the expected final file layout or implementation digest. |",
+      "pieces": [
+        1,
+        4,
+        5,
+        8,
+        9,
+        12,
+        18
+      ],
+      "owner": "Supervisor/provider owner",
+      "applicability": "exact conditional source obligations retained; conditions must be established, not presumed",
+      "outcome": "Satisfy exact source outcome/constraints verbatim; no inferred zero/PASS substitute",
+      "methodRefs": [
+        "P01",
+        "P04",
+        "P05",
+        "P08",
+        "P09",
+        "P12",
+        "P18"
+      ],
+      "allocationStatus": "verified",
+      "verificationStatus": "blocked",
+      "verificationReason": "Fresh independent source assessment pending; runtime must use named later gate",
+      "execution": "NOT_RUN",
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/source-manifest.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/installer-handoff.md"
+      ],
+      "resume": "Named owning-piece role rebinds delivered source and actual full plans at invocation; 02–04 runtime proof only 05"
+    },
+    {
+      "id": "R22-0008",
+      "source": ".agents/skills/skill-application-router/references/delivery-reconciliation.md",
+      "sourceSha256": "fd908bd54a3d2db4d25cc6a3f2e6fbdfece0e9276a28e02db48d5dcfdfa3f3ca",
+      "startLine": 31,
+      "endLine": 31,
+      "section": "1. Separate three baselines",
+      "text": "| Delivered implementation | Actual delivered revision/snapshot, files and wired entry points, and relevant configuration/environment inputs. Determines what was inspected and tested. |",
+      "pieces": [
+        1,
+        8,
+        12,
+        18
+      ],
+      "owner": "Input/result adapter owner",
+      "applicability": "exact conditional source obligations retained; conditions must be established, not presumed",
+      "outcome": "Satisfy exact source outcome/constraints verbatim; no inferred zero/PASS substitute",
+      "methodRefs": [
+        "P01",
+        "P08",
+        "P12",
+        "P18"
+      ],
+      "allocationStatus": "verified",
+      "verificationStatus": "blocked",
+      "verificationReason": "Fresh independent source assessment pending; runtime must use named later gate",
+      "execution": "NOT_RUN",
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/source-manifest.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/installer-handoff.md"
+      ],
+      "resume": "Named owning-piece role rebinds delivered source and actual full plans at invocation; 02–04 runtime proof only 05"
+    },
+    {
+      "id": "R22-0009",
+      "source": ".agents/skills/skill-application-router/references/delivery-reconciliation.md",
+      "sourceSha256": "fd908bd54a3d2db4d25cc6a3f2e6fbdfece0e9276a28e02db48d5dcfdfa3f3ca",
+      "startLine": 33,
+      "endLine": 37,
+      "section": "1. Separate three baselines",
+      "text": "Keep obligation/source digests distinct from implementation snapshot digests.\nAn implementation change is not automatically a changed obligation. Snapshot\nchanges after evidence collection still invalidate affected evidence under the\nbinding protocol. Capture only relevant inputs and required baseline checks;\ndo not add unrelated scans or exceed the target's validation ceiling.",
+      "pieces": [
+        1,
+        4,
+        5,
+        8,
+        9,
+        12,
+        18
+      ],
+      "owner": "Supervisor/provider owner",
+      "applicability": "exact conditional source obligations retained; conditions must be established, not presumed",
+      "outcome": "Satisfy exact source outcome/constraints verbatim; no inferred zero/PASS substitute",
+      "methodRefs": [
+        "P01",
+        "P04",
+        "P05",
+        "P08",
+        "P09",
+        "P12",
+        "P18"
+      ],
+      "allocationStatus": "verified",
+      "verificationStatus": "blocked",
+      "verificationReason": "Fresh independent source assessment pending; runtime must use named later gate",
+      "execution": "NOT_RUN",
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/source-manifest.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/installer-handoff.md"
+      ],
+      "resume": "Named owning-piece role rebinds delivered source and actual full plans at invocation; 02–04 runtime proof only 05"
+    },
+    {
+      "id": "R22-0010",
+      "source": ".agents/skills/skill-application-router/references/delivery-reconciliation.md",
+      "sourceSha256": "fd908bd54a3d2db4d25cc6a3f2e6fbdfece0e9276a28e02db48d5dcfdfa3f3ca",
+      "startLine": 39,
+      "endLine": 43,
+      "section": "1. Separate three baselines",
+      "text": "For planned definition Install, the authorized original specification/package\nis the initial obligation baseline; the future canonical destination is pending.\nAt delivery, check the installed package against that baseline and any explicitly\nauthorized transformations. Definition/source/runtime parity claims remain\nseparate from implementation behavior.",
+      "pieces": [
+        1,
+        4,
+        5,
+        9,
+        12,
+        18
+      ],
+      "owner": "Supervisor/provider owner",
+      "applicability": "exact conditional source obligations retained; conditions must be established, not presumed",
+      "outcome": "Satisfy exact source outcome/constraints verbatim; no inferred zero/PASS substitute",
+      "methodRefs": [
+        "P01",
+        "P04",
+        "P05",
+        "P09",
+        "P12",
+        "P18"
+      ],
+      "allocationStatus": "verified",
+      "verificationStatus": "blocked",
+      "verificationReason": "Fresh independent source assessment pending; runtime must use named later gate",
+      "execution": "NOT_RUN",
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/source-manifest.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/installer-handoff.md"
+      ],
+      "resume": "Named owning-piece role rebinds delivered source and actual full plans at invocation; 02–04 runtime proof only 05"
+    },
+    {
+      "id": "R22-0011",
+      "source": ".agents/skills/skill-application-router/references/delivery-reconciliation.md",
+      "sourceSha256": "fd908bd54a3d2db4d25cc6a3f2e6fbdfece0e9276a28e02db48d5dcfdfa3f3ca",
+      "startLine": 45,
+      "endLine": 50,
+      "section": "1. Separate three baselines",
+      "text": "Apply does not authorize editing the target definition. No adaptation record,\nsemantic-equivalence claim, or installer statement overrides that boundary.\nWhere exact content parity is required, retain it; a hash mismatch is a\ndifference to investigate, not permission to waive parity. Approved adaptations\nmust identify the original requirement, transformation, authority, and retained\nacceptance criterion before they can alter the expected definition.",
+      "pieces": [
+        1,
+        4,
+        5,
+        7,
+        9,
+        12,
+        15,
+        18
+      ],
+      "owner": "Supervisor/provider owner",
+      "applicability": "exact conditional source obligations retained; conditions must be established, not presumed",
+      "outcome": "Satisfy exact source outcome/constraints verbatim; no inferred zero/PASS substitute",
+      "methodRefs": [
+        "P01",
+        "P04",
+        "P05",
+        "P07",
+        "P09",
+        "P12",
+        "P15",
+        "P18"
+      ],
+      "allocationStatus": "verified",
+      "verificationStatus": "blocked",
+      "verificationReason": "Fresh independent source assessment pending; runtime must use named later gate",
+      "execution": "NOT_RUN",
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/source-manifest.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/installer-handoff.md"
+      ],
+      "resume": "Named owning-piece role rebinds delivered source and actual full plans at invocation; 02–04 runtime proof only 05"
+    },
+    {
+      "id": "R22-0012",
+      "source": ".agents/skills/skill-application-router/references/delivery-reconciliation.md",
+      "sourceSha256": "fd908bd54a3d2db4d25cc6a3f2e6fbdfece0e9276a28e02db48d5dcfdfa3f3ca",
+      "startLine": 54,
+      "endLine": 56,
+      "section": "2. Phase A: create a fixed-obligation, deferred-method task",
+      "text": "Create the real dependent verifier through the existing verified route after\nthe primary-record barrier. Pin requirement coverage, scope, safety rules,\nreport destination, primary binding, and the reconciliation procedure now.",
+      "pieces": [
+        1,
+        8,
+        18
+      ],
+      "owner": "Input/result adapter owner",
+      "applicability": "exact conditional source obligations retained; conditions must be established, not presumed",
+      "outcome": "Satisfy exact source outcome/constraints verbatim; no inferred zero/PASS substitute",
+      "methodRefs": [
+        "P01",
+        "P08",
+        "P18"
+      ],
+      "allocationStatus": "verified",
+      "verificationStatus": "blocked",
+      "verificationReason": "Fresh independent source assessment pending; runtime must use named later gate",
+      "execution": "NOT_RUN",
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/source-manifest.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/installer-handoff.md"
+      ],
+      "resume": "Named owning-piece role rebinds delivered source and actual full plans at invocation; 02–04 runtime proof only 05"
+    },
+    {
+      "id": "R22-0013",
+      "source": ".agents/skills/skill-application-router/references/delivery-reconciliation.md",
+      "sourceSha256": "fd908bd54a3d2db4d25cc6a3f2e6fbdfece0e9276a28e02db48d5dcfdfa3f3ca",
+      "startLine": 58,
+      "endLine": 58,
+      "section": "2. Phase A: create a fixed-obligation, deferred-method task",
+      "text": "For each requirement, record:",
+      "pieces": [
+        1,
+        18
+      ],
+      "owner": "Discovery custodian",
+      "applicability": "exact conditional source obligations retained; conditions must be established, not presumed",
+      "outcome": "Satisfy exact source outcome/constraints verbatim; no inferred zero/PASS substitute",
+      "methodRefs": [
+        "P01",
+        "P18"
+      ],
+      "allocationStatus": "verified",
+      "verificationStatus": "blocked",
+      "verificationReason": "Fresh independent source assessment pending; runtime must use named later gate",
+      "execution": "NOT_RUN",
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/source-manifest.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/installer-handoff.md"
+      ],
+      "resume": "Named owning-piece role rebinds delivered source and actual full plans at invocation; 02–04 runtime proof only 05"
+    },
+    {
+      "id": "R22-0014",
+      "source": ".agents/skills/skill-application-router/references/delivery-reconciliation.md",
+      "sourceSha256": "fd908bd54a3d2db4d25cc6a3f2e6fbdfece0e9276a28e02db48d5dcfdfa3f3ca",
+      "startLine": 60,
+      "endLine": 61,
+      "section": "2. Phase A: create a fixed-obligation, deferred-method task",
+      "text": "- Stable requirement ID, authoritative source and meaning, applicability,\n  expected outcome, and pass/fail rule.",
+      "pieces": [
+        1,
+        18
+      ],
+      "owner": "Discovery custodian",
+      "applicability": "exact conditional source obligations retained; conditions must be established, not presumed",
+      "outcome": "Satisfy exact source outcome/constraints verbatim; no inferred zero/PASS substitute",
+      "methodRefs": [
+        "P01",
+        "P18"
+      ],
+      "allocationStatus": "verified",
+      "verificationStatus": "blocked",
+      "verificationReason": "Fresh independent source assessment pending; runtime must use named later gate",
+      "execution": "NOT_RUN",
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/source-manifest.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/installer-handoff.md"
+      ],
+      "resume": "Named owning-piece role rebinds delivered source and actual full plans at invocation; 02–04 runtime proof only 05"
+    },
+    {
+      "id": "R22-0015",
+      "source": ".agents/skills/skill-application-router/references/delivery-reconciliation.md",
+      "sourceSha256": "fd908bd54a3d2db4d25cc6a3f2e6fbdfece0e9276a28e02db48d5dcfdfa3f3ca",
+      "startLine": 62,
+      "endLine": 62,
+      "section": "2. Phase A: create a fixed-obligation, deferred-method task",
+      "text": "- Known verification method and evidence locations, with their provenance.",
+      "pieces": [
+        1,
+        12,
+        18
+      ],
+      "owner": "Failure-policy/catalog owner",
+      "applicability": "exact conditional source obligations retained; conditions must be established, not presumed",
+      "outcome": "Satisfy exact source outcome/constraints verbatim; no inferred zero/PASS substitute",
+      "methodRefs": [
+        "P01",
+        "P12",
+        "P18"
+      ],
+      "allocationStatus": "verified",
+      "verificationStatus": "blocked",
+      "verificationReason": "Fresh independent source assessment pending; runtime must use named later gate",
+      "execution": "NOT_RUN",
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/source-manifest.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/installer-handoff.md"
+      ],
+      "resume": "Named owning-piece role rebinds delivered source and actual full plans at invocation; 02–04 runtime proof only 05"
+    },
+    {
+      "id": "R22-0016",
+      "source": ".agents/skills/skill-application-router/references/delivery-reconciliation.md",
+      "sourceSha256": "fd908bd54a3d2db4d25cc6a3f2e6fbdfece0e9276a28e02db48d5dcfdfa3f3ca",
+      "startLine": 63,
+      "endLine": 64,
+      "section": "2. Phase A: create a fixed-obligation, deferred-method task",
+      "text": "- Unresolved method details marked `pending delivery discovery`, never guessed\n  as mandatory paths, commands, framework choices, or architecture.",
+      "pieces": [
+        1,
+        18
+      ],
+      "owner": "Discovery custodian",
+      "applicability": "exact conditional source obligations retained; conditions must be established, not presumed",
+      "outcome": "Satisfy exact source outcome/constraints verbatim; no inferred zero/PASS substitute",
+      "methodRefs": [
+        "P01",
+        "P18"
+      ],
+      "allocationStatus": "verified",
+      "verificationStatus": "blocked",
+      "verificationReason": "Fresh independent source assessment pending; runtime must use named later gate",
+      "execution": "NOT_RUN",
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/source-manifest.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/installer-handoff.md"
+      ],
+      "resume": "Named owning-piece role rebinds delivered source and actual full plans at invocation; 02–04 runtime proof only 05"
+    },
+    {
+      "id": "R22-0017",
+      "source": ".agents/skills/skill-application-router/references/delivery-reconciliation.md",
+      "sourceSha256": "fd908bd54a3d2db4d25cc6a3f2e6fbdfece0e9276a28e02db48d5dcfdfa3f3ca",
+      "startLine": 65,
+      "endLine": 66,
+      "section": "2. Phase A: create a fixed-obligation, deferred-method task",
+      "text": "- Permitted discovery/resolution bounds, required authorization, relevant\n  dependencies, and blocked-state owner/next action.",
+      "pieces": [
+        1,
+        7,
+        9,
+        18
+      ],
+      "owner": "Approval/lifecycle owner",
+      "applicability": "exact conditional source obligations retained; conditions must be established, not presumed",
+      "outcome": "Satisfy exact source outcome/constraints verbatim; no inferred zero/PASS substitute",
+      "methodRefs": [
+        "P01",
+        "P07",
+        "P09",
+        "P18"
+      ],
+      "allocationStatus": "verified",
+      "verificationStatus": "blocked",
+      "verificationReason": "Fresh independent source assessment pending; runtime must use named later gate",
+      "execution": "NOT_RUN",
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/source-manifest.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/installer-handoff.md"
+      ],
+      "resume": "Named owning-piece role rebinds delivered source and actual full plans at invocation; 02–04 runtime proof only 05"
+    },
+    {
+      "id": "R22-0018",
+      "source": ".agents/skills/skill-application-router/references/delivery-reconciliation.md",
+      "sourceSha256": "fd908bd54a3d2db4d25cc6a3f2e6fbdfece0e9276a28e02db48d5dcfdfa3f3ca",
+      "startLine": 68,
+      "endLine": 71,
+      "section": "2. Phase A: create a fixed-obligation, deferred-method task",
+      "text": "Every method must ultimately prove the original obligation. Pending discovery\nis planning metadata, not an additional successful execution status. A planned\nfuture check is neither verified nor automatically blocked at task creation.\nAt execution, unresolved required methods/evidence are reported blocked.",
+      "pieces": [
+        1,
+        6,
+        8,
+        9,
+        18
+      ],
+      "owner": "Validation registry owner",
+      "applicability": "exact conditional source obligations retained; conditions must be established, not presumed",
+      "outcome": "Satisfy exact source outcome/constraints verbatim; no inferred zero/PASS substitute",
+      "methodRefs": [
+        "P01",
+        "P06",
+        "P08",
+        "P09",
+        "P18"
+      ],
+      "allocationStatus": "verified",
+      "verificationStatus": "blocked",
+      "verificationReason": "Fresh independent source assessment pending; runtime must use named later gate",
+      "execution": "NOT_RUN",
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/source-manifest.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/installer-handoff.md"
+      ],
+      "resume": "Named owning-piece role rebinds delivered source and actual full plans at invocation; 02–04 runtime proof only 05"
+    },
+    {
+      "id": "R22-0019",
+      "source": ".agents/skills/skill-application-router/references/delivery-reconciliation.md",
+      "sourceSha256": "fd908bd54a3d2db4d25cc6a3f2e6fbdfece0e9276a28e02db48d5dcfdfa3f3ca",
+      "startLine": 73,
+      "endLine": 75,
+      "section": "2. Phase A: create a fixed-obligation, deferred-method task",
+      "text": "The initial executable payload must explicitly include Phase B and the bounded\nmethod-resolution procedure. Method resolution is not a free-form right to\nrewrite the persisted task.",
+      "pieces": [
+        1,
+        18
+      ],
+      "owner": "Discovery custodian",
+      "applicability": "exact conditional source obligations retained; conditions must be established, not presumed",
+      "outcome": "Satisfy exact source outcome/constraints verbatim; no inferred zero/PASS substitute",
+      "methodRefs": [
+        "P01",
+        "P18"
+      ],
+      "allocationStatus": "verified",
+      "verificationStatus": "blocked",
+      "verificationReason": "Fresh independent source assessment pending; runtime must use named later gate",
+      "execution": "NOT_RUN",
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/source-manifest.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/installer-handoff.md"
+      ],
+      "resume": "Named owning-piece role rebinds delivered source and actual full plans at invocation; 02–04 runtime proof only 05"
+    },
+    {
+      "id": "R22-0020",
+      "source": ".agents/skills/skill-application-router/references/delivery-reconciliation.md",
+      "sourceSha256": "fd908bd54a3d2db4d25cc6a3f2e6fbdfece0e9276a28e02db48d5dcfdfa3f3ca",
+      "startLine": 79,
+      "endLine": 83,
+      "section": "3. Primary delivery handoff",
+      "text": "For a newly planned primary, include publication of a concise installer handoff\nin its authorized scope. Use the Project's established tracked evidence\nlocation, or a descriptive tracked path recorded in the plan, never `.local/`.\nFor an existing primary lacking this obligation, use an authorized amendment\nroute rather than silently changing its plan.",
+      "pieces": [
+        1,
+        4,
+        5,
+        7,
+        9,
+        18
+      ],
+      "owner": "Supervisor/provider owner",
+      "applicability": "exact conditional source obligations retained; conditions must be established, not presumed",
+      "outcome": "Satisfy exact source outcome/constraints verbatim; no inferred zero/PASS substitute",
+      "methodRefs": [
+        "P01",
+        "P04",
+        "P05",
+        "P07",
+        "P09",
+        "P18"
+      ],
+      "allocationStatus": "verified",
+      "verificationStatus": "blocked",
+      "verificationReason": "Fresh independent source assessment pending; runtime must use named later gate",
+      "execution": "NOT_RUN",
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/source-manifest.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/installer-handoff.md"
+      ],
+      "resume": "Named owning-piece role rebinds delivered source and actual full plans at invocation; 02–04 runtime proof only 05"
+    },
+    {
+      "id": "R22-0021",
+      "source": ".agents/skills/skill-application-router/references/delivery-reconciliation.md",
+      "sourceSha256": "fd908bd54a3d2db4d25cc6a3f2e6fbdfece0e9276a28e02db48d5dcfdfa3f3ca",
+      "startLine": 85,
+      "endLine": 85,
+      "section": "3. Primary delivery handoff",
+      "text": "Retain:",
+      "pieces": [
+        1,
+        18
+      ],
+      "owner": "Discovery custodian",
+      "applicability": "exact conditional source obligations retained; conditions must be established, not presumed",
+      "outcome": "Satisfy exact source outcome/constraints verbatim; no inferred zero/PASS substitute",
+      "methodRefs": [
+        "P01",
+        "P18"
+      ],
+      "allocationStatus": "verified",
+      "verificationStatus": "blocked",
+      "verificationReason": "Fresh independent source assessment pending; runtime must use named later gate",
+      "execution": "NOT_RUN",
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/source-manifest.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/installer-handoff.md"
+      ],
+      "resume": "Named owning-piece role rebinds delivered source and actual full plans at invocation; 02–04 runtime proof only 05"
+    },
+    {
+      "id": "R22-0022",
+      "source": ".agents/skills/skill-application-router/references/delivery-reconciliation.md",
+      "sourceSha256": "fd908bd54a3d2db4d25cc6a3f2e6fbdfece0e9276a28e02db48d5dcfdfa3f3ca",
+      "startLine": 87,
+      "endLine": 87,
+      "section": "3. Primary delivery handoff",
+      "text": "- Project/target identities, primary ID and authorized plan revision.",
+      "pieces": [
+        1,
+        18
+      ],
+      "owner": "Discovery custodian",
+      "applicability": "exact conditional source obligations retained; conditions must be established, not presumed",
+      "outcome": "Satisfy exact source outcome/constraints verbatim; no inferred zero/PASS substitute",
+      "methodRefs": [
+        "P01",
+        "P18"
+      ],
+      "allocationStatus": "verified",
+      "verificationStatus": "blocked",
+      "verificationReason": "Fresh independent source assessment pending; runtime must use named later gate",
+      "execution": "NOT_RUN",
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/source-manifest.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/installer-handoff.md"
+      ],
+      "resume": "Named owning-piece role rebinds delivered source and actual full plans at invocation; 02–04 runtime proof only 05"
+    },
+    {
+      "id": "R22-0023",
+      "source": ".agents/skills/skill-application-router/references/delivery-reconciliation.md",
+      "sourceSha256": "fd908bd54a3d2db4d25cc6a3f2e6fbdfece0e9276a28e02db48d5dcfdfa3f3ca",
+      "startLine": 88,
+      "endLine": 88,
+      "section": "3. Primary delivery handoff",
+      "text": "- Obligation manifest and approved adaptations, with authorization references.",
+      "pieces": [
+        1,
+        7,
+        18
+      ],
+      "owner": "Approval/lifecycle owner",
+      "applicability": "exact conditional source obligations retained; conditions must be established, not presumed",
+      "outcome": "Satisfy exact source outcome/constraints verbatim; no inferred zero/PASS substitute",
+      "methodRefs": [
+        "P01",
+        "P07",
+        "P18"
+      ],
+      "allocationStatus": "verified",
+      "verificationStatus": "blocked",
+      "verificationReason": "Fresh independent source assessment pending; runtime must use named later gate",
+      "execution": "NOT_RUN",
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/source-manifest.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/installer-handoff.md"
+      ],
+      "resume": "Named owning-piece role rebinds delivered source and actual full plans at invocation; 02–04 runtime proof only 05"
+    },
+    {
+      "id": "R22-0024",
+      "source": ".agents/skills/skill-application-router/references/delivery-reconciliation.md",
+      "sourceSha256": "fd908bd54a3d2db4d25cc6a3f2e6fbdfece0e9276a28e02db48d5dcfdfa3f3ca",
+      "startLine": 89,
+      "endLine": 90,
+      "section": "3. Primary delivery handoff",
+      "text": "- Delivered snapshot identity, changed files, and relevant configuration or\n  environment identities; redact secrets and never copy credentials.",
+      "pieces": [
+        1,
+        8,
+        18
+      ],
+      "owner": "Input/result adapter owner",
+      "applicability": "exact conditional source obligations retained; conditions must be established, not presumed",
+      "outcome": "Satisfy exact source outcome/constraints verbatim; no inferred zero/PASS substitute",
+      "methodRefs": [
+        "P01",
+        "P08",
+        "P18"
+      ],
+      "allocationStatus": "verified",
+      "verificationStatus": "blocked",
+      "verificationReason": "Fresh independent source assessment pending; runtime must use named later gate",
+      "execution": "NOT_RUN",
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/source-manifest.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/installer-handoff.md"
+      ],
+      "resume": "Named owning-piece role rebinds delivered source and actual full plans at invocation; 02–04 runtime proof only 05"
+    },
+    {
+      "id": "R22-0025",
+      "source": ".agents/skills/skill-application-router/references/delivery-reconciliation.md",
+      "sourceSha256": "fd908bd54a3d2db4d25cc6a3f2e6fbdfece0e9276a28e02db48d5dcfdfa3f3ca",
+      "startLine": 91,
+      "endLine": 92,
+      "section": "3. Primary delivery handoff",
+      "text": "- Requirement-to-implementation mapping, wired entry points, actual validation\n  commands, and validation evidence references.",
+      "pieces": [
+        1,
+        18
+      ],
+      "owner": "Discovery custodian",
+      "applicability": "exact conditional source obligations retained; conditions must be established, not presumed",
+      "outcome": "Satisfy exact source outcome/constraints verbatim; no inferred zero/PASS substitute",
+      "methodRefs": [
+        "P01",
+        "P18"
+      ],
+      "allocationStatus": "verified",
+      "verificationStatus": "blocked",
+      "verificationReason": "Fresh independent source assessment pending; runtime must use named later gate",
+      "execution": "NOT_RUN",
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/source-manifest.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/installer-handoff.md"
+      ],
+      "resume": "Named owning-piece role rebinds delivered source and actual full plans at invocation; 02–04 runtime proof only 05"
+    },
+    {
+      "id": "R22-0026",
+      "source": ".agents/skills/skill-application-router/references/delivery-reconciliation.md",
+      "sourceSha256": "fd908bd54a3d2db4d25cc6a3f2e6fbdfece0e9276a28e02db48d5dcfdfa3f3ca",
+      "startLine": 93,
+      "endLine": 93,
+      "section": "3. Primary delivery handoff",
+      "text": "- Adaptations, deviations, unresolved items, and known verification limitations.",
+      "pieces": [
+        1,
+        2,
+        4,
+        5,
+        11,
+        18
+      ],
+      "owner": "Authority/budget integration owner",
+      "applicability": "exact conditional source obligations retained; conditions must be established, not presumed",
+      "outcome": "Satisfy exact source outcome/constraints verbatim; no inferred zero/PASS substitute",
+      "methodRefs": [
+        "P01",
+        "P02",
+        "P04",
+        "P05",
+        "P11",
+        "P18"
+      ],
+      "allocationStatus": "verified",
+      "verificationStatus": "blocked",
+      "verificationReason": "Fresh independent source assessment pending; runtime must use named later gate",
+      "execution": "NOT_RUN",
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/source-manifest.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/installer-handoff.md"
+      ],
+      "resume": "Named owning-piece role rebinds delivered source and actual full plans at invocation; 02–04 runtime proof only 05"
+    },
+    {
+      "id": "R22-0027",
+      "source": ".agents/skills/skill-application-router/references/delivery-reconciliation.md",
+      "sourceSha256": "fd908bd54a3d2db4d25cc6a3f2e6fbdfece0e9276a28e02db48d5dcfdfa3f3ca",
+      "startLine": 95,
+      "endLine": 96,
+      "section": "3. Primary delivery handoff",
+      "text": "Publish after the intended outputs are delivered and accessible, with the\nprimary's normal delivery controls. A handoff is not platform completion proof.",
+      "pieces": [
+        1,
+        14,
+        18
+      ],
+      "owner": "Administrative closure owner",
+      "applicability": "exact conditional source obligations retained; conditions must be established, not presumed",
+      "outcome": "Satisfy exact source outcome/constraints verbatim; no inferred zero/PASS substitute",
+      "methodRefs": [
+        "P01",
+        "P14",
+        "P18"
+      ],
+      "allocationStatus": "verified",
+      "verificationStatus": "blocked",
+      "verificationReason": "Fresh independent source assessment pending; runtime must use named later gate",
+      "execution": "NOT_RUN",
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/source-manifest.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/installer-handoff.md"
+      ],
+      "resume": "Named owning-piece role rebinds delivered source and actual full plans at invocation; 02–04 runtime proof only 05"
+    },
+    {
+      "id": "R22-0028",
+      "source": ".agents/skills/skill-application-router/references/delivery-reconciliation.md",
+      "sourceSha256": "fd908bd54a3d2db4d25cc6a3f2e6fbdfece0e9276a28e02db48d5dcfdfa3f3ca",
+      "startLine": 98,
+      "endLine": 103,
+      "section": "3. Primary delivery handoff",
+      "text": "The verifier independently checks every relied-on claim. Installer tests may\nsupport evidence but do not replace independent required checks. For older\nprimaries without a handoff, reconstruct discovery from authoritative evidence\nand report the omission. Absence alone is not an implementation failure unless\nhandoff publication was an authorized requirement; missing required delivery,\nauthorization, or evidence still blocks its affected checks.",
+      "pieces": [
+        1,
+        4,
+        5,
+        7,
+        8,
+        9,
+        12,
+        16,
+        18
+      ],
+      "owner": "Supervisor/provider owner",
+      "applicability": "exact conditional source obligations retained; conditions must be established, not presumed",
+      "outcome": "Satisfy exact source outcome/constraints verbatim; no inferred zero/PASS substitute",
+      "methodRefs": [
+        "P01",
+        "P04",
+        "P05",
+        "P07",
+        "P08",
+        "P09",
+        "P12",
+        "P16",
+        "P18"
+      ],
+      "allocationStatus": "verified",
+      "verificationStatus": "blocked",
+      "verificationReason": "Fresh independent source assessment pending; runtime must use named later gate",
+      "execution": "NOT_RUN",
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/source-manifest.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/installer-handoff.md"
+      ],
+      "resume": "Named owning-piece role rebinds delivered source and actual full plans at invocation; 02–04 runtime proof only 05"
+    },
+    {
+      "id": "R22-0029",
+      "source": ".agents/skills/skill-application-router/references/delivery-reconciliation.md",
+      "sourceSha256": "fd908bd54a3d2db4d25cc6a3f2e6fbdfece0e9276a28e02db48d5dcfdfa3f3ca",
+      "startLine": 107,
+      "endLine": 108,
+      "section": "4. Phase B: readiness, discovery, reconciliation, then verification",
+      "text": "1. Recheck Project/task identity, actual primary and verifier revisions/full\n   payloads, lifecycle, dependency semantics, and delivered-input readiness.",
+      "pieces": [
+        1,
+        8,
+        18
+      ],
+      "owner": "Input/result adapter owner",
+      "applicability": "exact conditional source obligations retained; conditions must be established, not presumed",
+      "outcome": "Satisfy exact source outcome/constraints verbatim; no inferred zero/PASS substitute",
+      "methodRefs": [
+        "P01",
+        "P08",
+        "P18"
+      ],
+      "allocationStatus": "verified",
+      "verificationStatus": "blocked",
+      "verificationReason": "Fresh independent source assessment pending; runtime must use named later gate",
+      "execution": "NOT_RUN",
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/source-manifest.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/installer-handoff.md"
+      ],
+      "resume": "Named owning-piece role rebinds delivered source and actual full plans at invocation; 02–04 runtime proof only 05"
+    },
+    {
+      "id": "R22-0030",
+      "source": ".agents/skills/skill-application-router/references/delivery-reconciliation.md",
+      "sourceSha256": "fd908bd54a3d2db4d25cc6a3f2e6fbdfece0e9276a28e02db48d5dcfdfa3f3ca",
+      "startLine": 109,
+      "endLine": 110,
+      "section": "4. Phase B: readiness, discovery, reconciliation, then verification",
+      "text": "2. Independently inspect the obligation baseline, delivered canonical package\n   where applicable, actual host wiring, configuration, and handoff evidence.",
+      "pieces": [
+        1,
+        8,
+        12,
+        18
+      ],
+      "owner": "Input/result adapter owner",
+      "applicability": "exact conditional source obligations retained; conditions must be established, not presumed",
+      "outcome": "Satisfy exact source outcome/constraints verbatim; no inferred zero/PASS substitute",
+      "methodRefs": [
+        "P01",
+        "P08",
+        "P12",
+        "P18"
+      ],
+      "allocationStatus": "verified",
+      "verificationStatus": "blocked",
+      "verificationReason": "Fresh independent source assessment pending; runtime must use named later gate",
+      "execution": "NOT_RUN",
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/source-manifest.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/installer-handoff.md"
+      ],
+      "resume": "Named owning-piece role rebinds delivered source and actual full plans at invocation; 02–04 runtime proof only 05"
+    },
+    {
+      "id": "R22-0031",
+      "source": ".agents/skills/skill-application-router/references/delivery-reconciliation.md",
+      "sourceSha256": "fd908bd54a3d2db4d25cc6a3f2e6fbdfece0e9276a28e02db48d5dcfdfa3f3ca",
+      "startLine": 111,
+      "endLine": 112,
+      "section": "4. Phase B: readiness, discovery, reconciliation, then verification",
+      "text": "3. Compare the delivered implementation with the obligations and the relevant\n   pre-install baseline. Classify differences using the table below.",
+      "pieces": [
+        1,
+        4,
+        5,
+        9,
+        12,
+        18
+      ],
+      "owner": "Supervisor/provider owner",
+      "applicability": "exact conditional source obligations retained; conditions must be established, not presumed",
+      "outcome": "Satisfy exact source outcome/constraints verbatim; no inferred zero/PASS substitute",
+      "methodRefs": [
+        "P01",
+        "P04",
+        "P05",
+        "P09",
+        "P12",
+        "P18"
+      ],
+      "allocationStatus": "verified",
+      "verificationStatus": "blocked",
+      "verificationReason": "Fresh independent source assessment pending; runtime must use named later gate",
+      "execution": "NOT_RUN",
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/source-manifest.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/installer-handoff.md"
+      ],
+      "resume": "Named owning-piece role rebinds delivered source and actual full plans at invocation; 02–04 runtime proof only 05"
+    },
+    {
+      "id": "R22-0032",
+      "source": ".agents/skills/skill-application-router/references/delivery-reconciliation.md",
+      "sourceSha256": "fd908bd54a3d2db4d25cc6a3f2e6fbdfece0e9276a28e02db48d5dcfdfa3f3ca",
+      "startLine": 113,
+      "endLine": 115,
+      "section": "4. Phase B: readiness, discovery, reconciliation, then verification",
+      "text": "4. Resolve deferred methods against verified host capabilities. Produce a\n   coverage-preserving resolved method/evidence matrix through the permitted\n   route before substantive checks.",
+      "pieces": [
+        1,
+        18
+      ],
+      "owner": "Discovery custodian",
+      "applicability": "exact conditional source obligations retained; conditions must be established, not presumed",
+      "outcome": "Satisfy exact source outcome/constraints verbatim; no inferred zero/PASS substitute",
+      "methodRefs": [
+        "P01",
+        "P18"
+      ],
+      "allocationStatus": "verified",
+      "verificationStatus": "blocked",
+      "verificationReason": "Fresh independent source assessment pending; runtime must use named later gate",
+      "execution": "NOT_RUN",
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/source-manifest.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/installer-handoff.md"
+      ],
+      "resume": "Named owning-piece role rebinds delivered source and actual full plans at invocation; 02–04 runtime proof only 05"
+    },
+    {
+      "id": "R22-0033",
+      "source": ".agents/skills/skill-application-router/references/delivery-reconciliation.md",
+      "sourceSha256": "fd908bd54a3d2db4d25cc6a3f2e6fbdfece0e9276a28e02db48d5dcfdfa3f3ca",
+      "startLine": 116,
+      "endLine": 117,
+      "section": "4. Phase B: readiness, discovery, reconciliation, then verification",
+      "text": "5. Run required safe, authorized checks; report outcomes and reconcile evidence\n   against the tested snapshot again at acceptance.",
+      "pieces": [
+        1,
+        8,
+        18
+      ],
+      "owner": "Input/result adapter owner",
+      "applicability": "exact conditional source obligations retained; conditions must be established, not presumed",
+      "outcome": "Satisfy exact source outcome/constraints verbatim; no inferred zero/PASS substitute",
+      "methodRefs": [
+        "P01",
+        "P08",
+        "P18"
+      ],
+      "allocationStatus": "verified",
+      "verificationStatus": "blocked",
+      "verificationReason": "Fresh independent source assessment pending; runtime must use named later gate",
+      "execution": "NOT_RUN",
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/source-manifest.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/installer-handoff.md"
+      ],
+      "resume": "Named owning-piece role rebinds delivered source and actual full plans at invocation; 02–04 runtime proof only 05"
+    },
+    {
+      "id": "R22-0034",
+      "source": ".agents/skills/skill-application-router/references/delivery-reconciliation.md",
+      "sourceSha256": "fd908bd54a3d2db4d25cc6a3f2e6fbdfece0e9276a28e02db48d5dcfdfa3f3ca",
+      "startLine": 119,
+      "endLine": 122,
+      "section": "4. Phase B: readiness, discovery, reconciliation, then verification",
+      "text": "Retain the original matrix alongside the resolved matrix and a change log.\nNeither installed output nor the installer handoff can become the sole source\nof acceptance criteria. Do not drop original obligations because the installed\ndefinition, implementation, or handoff omits them.",
+      "pieces": [
+        1,
+        4,
+        5,
+        9,
+        10,
+        18
+      ],
+      "owner": "Supervisor/provider owner",
+      "applicability": "exact conditional source obligations retained; conditions must be established, not presumed",
+      "outcome": "Satisfy exact source outcome/constraints verbatim; no inferred zero/PASS substitute",
+      "methodRefs": [
+        "P01",
+        "P04",
+        "P05",
+        "P09",
+        "P10",
+        "P18"
+      ],
+      "allocationStatus": "verified",
+      "verificationStatus": "blocked",
+      "verificationReason": "Fresh independent source assessment pending; runtime must use named later gate",
+      "execution": "NOT_RUN",
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/source-manifest.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/installer-handoff.md"
+      ],
+      "resume": "Named owning-piece role rebinds delivered source and actual full plans at invocation; 02–04 runtime proof only 05"
+    },
+    {
+      "id": "R22-0035",
+      "source": ".agents/skills/skill-application-router/references/delivery-reconciliation.md",
+      "sourceSha256": "fd908bd54a3d2db4d25cc6a3f2e6fbdfece0e9276a28e02db48d5dcfdfa3f3ca",
+      "startLine": 126,
+      "endLine": 126,
+      "section": "5. Classify differences",
+      "text": "| Class | Required treatment |",
+      "pieces": [
+        1,
+        12,
+        18
+      ],
+      "owner": "Failure-policy/catalog owner",
+      "applicability": "exact conditional source obligations retained; conditions must be established, not presumed",
+      "outcome": "Satisfy exact source outcome/constraints verbatim; no inferred zero/PASS substitute",
+      "methodRefs": [
+        "P01",
+        "P12",
+        "P18"
+      ],
+      "allocationStatus": "verified",
+      "verificationStatus": "blocked",
+      "verificationReason": "Fresh independent source assessment pending; runtime must use named later gate",
+      "execution": "NOT_RUN",
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/source-manifest.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/installer-handoff.md"
+      ],
+      "resume": "Named owning-piece role rebinds delivered source and actual full plans at invocation; 02–04 runtime proof only 05"
+    },
+    {
+      "id": "R22-0036",
+      "source": ".agents/skills/skill-application-router/references/delivery-reconciliation.md",
+      "sourceSha256": "fd908bd54a3d2db4d25cc6a3f2e6fbdfece0e9276a28e02db48d5dcfdfa3f3ca",
+      "startLine": 128,
+      "endLine": 128,
+      "section": "5. Classify differences",
+      "text": "| Expected implementation change | Files, wiring, architecture, commands, or configuration changed within authorized scope while obligations are preserved. Resolve the method, record evidence of equivalence, and proceed under the applicable authorization. |",
+      "pieces": [
+        1,
+        7,
+        8,
+        12,
+        18
+      ],
+      "owner": "Approval/lifecycle owner",
+      "applicability": "exact conditional source obligations retained; conditions must be established, not presumed",
+      "outcome": "Satisfy exact source outcome/constraints verbatim; no inferred zero/PASS substitute",
+      "methodRefs": [
+        "P01",
+        "P07",
+        "P08",
+        "P12",
+        "P18"
+      ],
+      "allocationStatus": "verified",
+      "verificationStatus": "blocked",
+      "verificationReason": "Fresh independent source assessment pending; runtime must use named later gate",
+      "execution": "NOT_RUN",
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/source-manifest.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/installer-handoff.md"
+      ],
+      "resume": "Named owning-piece role rebinds delivered source and actual full plans at invocation; 02–04 runtime proof only 05"
+    },
+    {
+      "id": "R22-0037",
+      "source": ".agents/skills/skill-application-router/references/delivery-reconciliation.md",
+      "sourceSha256": "fd908bd54a3d2db4d25cc6a3f2e6fbdfece0e9276a28e02db48d5dcfdfa3f3ca",
+      "startLine": 129,
+      "endLine": 129,
+      "section": "5. Classify differences",
+      "text": "| Incorrect verification assumption | A pre-install path, command, capability, or method assumption is wrong. Correct the method through the documented route, retain all obligations/safety conditions, and record why the original assumption was wrong. |",
+      "pieces": [
+        1,
+        4,
+        5,
+        9,
+        12,
+        18
+      ],
+      "owner": "Supervisor/provider owner",
+      "applicability": "exact conditional source obligations retained; conditions must be established, not presumed",
+      "outcome": "Satisfy exact source outcome/constraints verbatim; no inferred zero/PASS substitute",
+      "methodRefs": [
+        "P01",
+        "P04",
+        "P05",
+        "P09",
+        "P12",
+        "P18"
+      ],
+      "allocationStatus": "verified",
+      "verificationStatus": "blocked",
+      "verificationReason": "Fresh independent source assessment pending; runtime must use named later gate",
+      "execution": "NOT_RUN",
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/source-manifest.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/installer-handoff.md"
+      ],
+      "resume": "Named owning-piece role rebinds delivered source and actual full plans at invocation; 02–04 runtime proof only 05"
+    },
+    {
+      "id": "R22-0038",
+      "source": ".agents/skills/skill-application-router/references/delivery-reconciliation.md",
+      "sourceSha256": "fd908bd54a3d2db4d25cc6a3f2e6fbdfece0e9276a28e02db48d5dcfdfa3f3ca",
+      "startLine": 130,
+      "endLine": 130,
+      "section": "5. Classify differences",
+      "text": "| Material obligation change | Scope, applicability, acceptance outcomes, contract meaning, authorization boundaries, or required protections change. Block affected checks pending explicit authorized renewal; do not inherit an old pass. |",
+      "pieces": [
+        1,
+        7,
+        9,
+        12,
+        18
+      ],
+      "owner": "Approval/lifecycle owner",
+      "applicability": "exact conditional source obligations retained; conditions must be established, not presumed",
+      "outcome": "Satisfy exact source outcome/constraints verbatim; no inferred zero/PASS substitute",
+      "methodRefs": [
+        "P01",
+        "P07",
+        "P09",
+        "P12",
+        "P18"
+      ],
+      "allocationStatus": "verified",
+      "verificationStatus": "blocked",
+      "verificationReason": "Fresh independent source assessment pending; runtime must use named later gate",
+      "execution": "NOT_RUN",
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/source-manifest.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/installer-handoff.md"
+      ],
+      "resume": "Named owning-piece role rebinds delivered source and actual full plans at invocation; 02–04 runtime proof only 05"
+    },
+    {
+      "id": "R22-0039",
+      "source": ".agents/skills/skill-application-router/references/delivery-reconciliation.md",
+      "sourceSha256": "fd908bd54a3d2db4d25cc6a3f2e6fbdfece0e9276a28e02db48d5dcfdfa3f3ca",
+      "startLine": 131,
+      "endLine": 131,
+      "section": "5. Classify differences",
+      "text": "| Implementation defect | Delivered behavior or required package contents violate an unchanged obligation. Report failed with evidence and remediation ownership; do not revise criteria to excuse the defect. |",
+      "pieces": [
+        1,
+        8,
+        12,
+        18
+      ],
+      "owner": "Input/result adapter owner",
+      "applicability": "exact conditional source obligations retained; conditions must be established, not presumed",
+      "outcome": "Satisfy exact source outcome/constraints verbatim; no inferred zero/PASS substitute",
+      "methodRefs": [
+        "P01",
+        "P08",
+        "P12",
+        "P18"
+      ],
+      "allocationStatus": "verified",
+      "verificationStatus": "blocked",
+      "verificationReason": "Fresh independent source assessment pending; runtime must use named later gate",
+      "execution": "NOT_RUN",
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/source-manifest.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/installer-handoff.md"
+      ],
+      "resume": "Named owning-piece role rebinds delivered source and actual full plans at invocation; 02–04 runtime proof only 05"
+    },
+    {
+      "id": "R22-0040",
+      "source": ".agents/skills/skill-application-router/references/delivery-reconciliation.md",
+      "sourceSha256": "fd908bd54a3d2db4d25cc6a3f2e6fbdfece0e9276a28e02db48d5dcfdfa3f3ca",
+      "startLine": 132,
+      "endLine": 132,
+      "section": "5. Classify differences",
+      "text": "| Unresolved difference | Evidence cannot establish classification or equivalence. Report the affected check blocked, with a concrete owner and next action. |",
+      "pieces": [
+        1,
+        8,
+        9,
+        12,
+        18
+      ],
+      "owner": "Input/result adapter owner",
+      "applicability": "exact conditional source obligations retained; conditions must be established, not presumed",
+      "outcome": "Satisfy exact source outcome/constraints verbatim; no inferred zero/PASS substitute",
+      "methodRefs": [
+        "P01",
+        "P08",
+        "P09",
+        "P12",
+        "P18"
+      ],
+      "allocationStatus": "verified",
+      "verificationStatus": "blocked",
+      "verificationReason": "Fresh independent source assessment pending; runtime must use named later gate",
+      "execution": "NOT_RUN",
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/source-manifest.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/installer-handoff.md"
+      ],
+      "resume": "Named owning-piece role rebinds delivered source and actual full plans at invocation; 02–04 runtime proof only 05"
+    },
+    {
+      "id": "R22-0041",
+      "source": ".agents/skills/skill-application-router/references/delivery-reconciliation.md",
+      "sourceSha256": "fd908bd54a3d2db4d25cc6a3f2e6fbdfece0e9276a28e02db48d5dcfdfa3f3ca",
+      "startLine": 134,
+      "endLine": 139,
+      "section": "5. Classify differences",
+      "text": "Equivalent implementation is established by requirement-level evidence, not\nan asserted digest, an agent-written approval flag, or a blanket declaration.\nDo not label a required but unavailable capability `not applicable` merely\nbecause installation did not provide it. Target applicability gates remain\nauthoritative. Record expected mutations where known; they are not exemptions\nfrom regression checks for behavior that must remain intact.",
+      "pieces": [
+        1,
+        4,
+        5,
+        7,
+        9,
+        12,
+        18
+      ],
+      "owner": "Supervisor/provider owner",
+      "applicability": "exact conditional source obligations retained; conditions must be established, not presumed",
+      "outcome": "Satisfy exact source outcome/constraints verbatim; no inferred zero/PASS substitute",
+      "methodRefs": [
+        "P01",
+        "P04",
+        "P05",
+        "P07",
+        "P09",
+        "P12",
+        "P18"
+      ],
+      "allocationStatus": "verified",
+      "verificationStatus": "blocked",
+      "verificationReason": "Fresh independent source assessment pending; runtime must use named later gate",
+      "execution": "NOT_RUN",
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/source-manifest.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/installer-handoff.md"
+      ],
+      "resume": "Named owning-piece role rebinds delivered source and actual full plans at invocation; 02–04 runtime proof only 05"
+    },
+    {
+      "id": "R22-0042",
+      "source": ".agents/skills/skill-application-router/references/delivery-reconciliation.md",
+      "sourceSha256": "fd908bd54a3d2db4d25cc6a3f2e6fbdfece0e9276a28e02db48d5dcfdfa3f3ca",
+      "startLine": 143,
+      "endLine": 143,
+      "section": "6. Authorized resolution and amendments",
+      "text": "Distinguish three operations:",
+      "pieces": [
+        1,
+        7,
+        18
+      ],
+      "owner": "Approval/lifecycle owner",
+      "applicability": "exact conditional source obligations retained; conditions must be established, not presumed",
+      "outcome": "Satisfy exact source outcome/constraints verbatim; no inferred zero/PASS substitute",
+      "methodRefs": [
+        "P01",
+        "P07",
+        "P18"
+      ],
+      "allocationStatus": "verified",
+      "verificationStatus": "blocked",
+      "verificationReason": "Fresh independent source assessment pending; runtime must use named later gate",
+      "execution": "NOT_RUN",
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/source-manifest.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/installer-handoff.md"
+      ],
+      "resume": "Named owning-piece role rebinds delivered source and actual full plans at invocation; 02–04 runtime proof only 05"
+    },
+    {
+      "id": "R22-0043",
+      "source": ".agents/skills/skill-application-router/references/delivery-reconciliation.md",
+      "sourceSha256": "fd908bd54a3d2db4d25cc6a3f2e6fbdfece0e9276a28e02db48d5dcfdfa3f3ca",
+      "startLine": 145,
+      "endLine": 148,
+      "section": "6. Authorized resolution and amendments",
+      "text": "- **Deferred-method resolution:** Fill explicitly pending method fields within\n  the original payload's bounds. Preserve obligations, coverage, safety,\n  primary binding, scope, and report destination. Record the resolved matrix\n  revision/digest and supporting discovery evidence.",
+      "pieces": [
+        1,
+        7,
+        8,
+        18
+      ],
+      "owner": "Approval/lifecycle owner",
+      "applicability": "exact conditional source obligations retained; conditions must be established, not presumed",
+      "outcome": "Satisfy exact source outcome/constraints verbatim; no inferred zero/PASS substitute",
+      "methodRefs": [
+        "P01",
+        "P07",
+        "P08",
+        "P18"
+      ],
+      "allocationStatus": "verified",
+      "verificationStatus": "blocked",
+      "verificationReason": "Fresh independent source assessment pending; runtime must use named later gate",
+      "execution": "NOT_RUN",
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/source-manifest.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/installer-handoff.md"
+      ],
+      "resume": "Named owning-piece role rebinds delivered source and actual full plans at invocation; 02–04 runtime proof only 05"
+    },
+    {
+      "id": "R22-0044",
+      "source": ".agents/skills/skill-application-router/references/delivery-reconciliation.md",
+      "sourceSha256": "fd908bd54a3d2db4d25cc6a3f2e6fbdfece0e9276a28e02db48d5dcfdfa3f3ca",
+      "startLine": 149,
+      "endLine": 151,
+      "section": "6. Authorized resolution and amendments",
+      "text": "- **Method-only correction:** Correct a previously specified method without\n  altering those invariants. Retain old/new instructions, reason, requirement\n  mapping, authority, and evidence-impact assessment.",
+      "pieces": [
+        1,
+        7,
+        18
+      ],
+      "owner": "Approval/lifecycle owner",
+      "applicability": "exact conditional source obligations retained; conditions must be established, not presumed",
+      "outcome": "Satisfy exact source outcome/constraints verbatim; no inferred zero/PASS substitute",
+      "methodRefs": [
+        "P01",
+        "P07",
+        "P18"
+      ],
+      "allocationStatus": "verified",
+      "verificationStatus": "blocked",
+      "verificationReason": "Fresh independent source assessment pending; runtime must use named later gate",
+      "execution": "NOT_RUN",
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/source-manifest.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/installer-handoff.md"
+      ],
+      "resume": "Named owning-piece role rebinds delivered source and actual full plans at invocation; 02–04 runtime proof only 05"
+    },
+    {
+      "id": "R22-0045",
+      "source": ".agents/skills/skill-application-router/references/delivery-reconciliation.md",
+      "sourceSha256": "fd908bd54a3d2db4d25cc6a3f2e6fbdfece0e9276a28e02db48d5dcfdfa3f3ca",
+      "startLine": 152,
+      "endLine": 154,
+      "section": "6. Authorized resolution and amendments",
+      "text": "- **Material renewal:** Change an obligation, primary-plan revision, scope,\n  safety boundary, or other protected binding. Obtain required authorization\n  and follow the binding protocol's renewed-plan/generation route.",
+      "pieces": [
+        1,
+        7,
+        18
+      ],
+      "owner": "Approval/lifecycle owner",
+      "applicability": "exact conditional source obligations retained; conditions must be established, not presumed",
+      "outcome": "Satisfy exact source outcome/constraints verbatim; no inferred zero/PASS substitute",
+      "methodRefs": [
+        "P01",
+        "P07",
+        "P18"
+      ],
+      "allocationStatus": "verified",
+      "verificationStatus": "blocked",
+      "verificationReason": "Fresh independent source assessment pending; runtime must use named later gate",
+      "execution": "NOT_RUN",
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/source-manifest.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/installer-handoff.md"
+      ],
+      "resume": "Named owning-piece role rebinds delivered source and actual full plans at invocation; 02–04 runtime proof only 05"
+    },
+    {
+      "id": "R22-0046",
+      "source": ".agents/skills/skill-application-router/references/delivery-reconciliation.md",
+      "sourceSha256": "fd908bd54a3d2db4d25cc6a3f2e6fbdfece0e9276a28e02db48d5dcfdfa3f3ca",
+      "startLine": 156,
+      "endLine": 161,
+      "section": "6. Authorized resolution and amendments",
+      "text": "Use the host's verified, authorized amendment/resolution mechanism. The\ninitial plan may authorize bounded read-only discovery and tracked\nplan/report resolution, but it cannot grant unavailable task-write permissions\nor bypass a required host approval. If no permitted route exists, retain the\noriginal task, publish the proposed reconciliation in the authorized report,\nand block affected execution with owner/next action.",
+      "pieces": [
+        1,
+        2,
+        4,
+        5,
+        7,
+        8,
+        9,
+        11,
+        18
+      ],
+      "owner": "Authority/budget integration owner",
+      "applicability": "exact conditional source obligations retained; conditions must be established, not presumed",
+      "outcome": "Satisfy exact source outcome/constraints verbatim; no inferred zero/PASS substitute",
+      "methodRefs": [
+        "P01",
+        "P02",
+        "P04",
+        "P05",
+        "P07",
+        "P08",
+        "P09",
+        "P11",
+        "P18"
+      ],
+      "allocationStatus": "verified",
+      "verificationStatus": "blocked",
+      "verificationReason": "Fresh independent source assessment pending; runtime must use named later gate",
+      "execution": "NOT_RUN",
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/source-manifest.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/installer-handoff.md"
+      ],
+      "resume": "Named owning-piece role rebinds delivered source and actual full plans at invocation; 02–04 runtime proof only 05"
+    },
+    {
+      "id": "R22-0047",
+      "source": ".agents/skills/skill-application-router/references/delivery-reconciliation.md",
+      "sourceSha256": "fd908bd54a3d2db4d25cc6a3f2e6fbdfece0e9276a28e02db48d5dcfdfa3f3ca",
+      "startLine": 163,
+      "endLine": 167,
+      "section": "6. Authorized resolution and amendments",
+      "text": "Prefer an authorized amendment to the existing dependent task where supported.\nPin and read back any revised executable payload before execution and at\nacceptance. If the host requires a successor, explicitly link predecessor and\nsuccessor, record generations and the renewed binding, and preserve history.\nNever silently delete, replace, reopen, activate, or duplicate a task.",
+      "pieces": [
+        1,
+        7,
+        8,
+        18
+      ],
+      "owner": "Approval/lifecycle owner",
+      "applicability": "exact conditional source obligations retained; conditions must be established, not presumed",
+      "outcome": "Satisfy exact source outcome/constraints verbatim; no inferred zero/PASS substitute",
+      "methodRefs": [
+        "P01",
+        "P07",
+        "P08",
+        "P18"
+      ],
+      "allocationStatus": "verified",
+      "verificationStatus": "blocked",
+      "verificationReason": "Fresh independent source assessment pending; runtime must use named later gate",
+      "execution": "NOT_RUN",
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/source-manifest.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/installer-handoff.md"
+      ],
+      "resume": "Named owning-piece role rebinds delivered source and actual full plans at invocation; 02–04 runtime proof only 05"
+    },
+    {
+      "id": "R22-0048",
+      "source": ".agents/skills/skill-application-router/references/delivery-reconciliation.md",
+      "sourceSha256": "fd908bd54a3d2db4d25cc6a3f2e6fbdfece0e9276a28e02db48d5dcfdfa3f3ca",
+      "startLine": 169,
+      "endLine": 173,
+      "section": "6. Authorized resolution and amendments",
+      "text": "Method resolution/correction with unchanged primary plan and semantic scope\npreserves the duplicate key; its matrix or executable payload revision is\nseparate evidence. A changed primary-plan digest or semantic verification scope\nrequires explicit renewed binding and reconciliation with prior records.\nDo not overwrite the old key or treat the new binding as an unrelated verifier.",
+      "pieces": [
+        1,
+        7,
+        18
+      ],
+      "owner": "Approval/lifecycle owner",
+      "applicability": "exact conditional source obligations retained; conditions must be established, not presumed",
+      "outcome": "Satisfy exact source outcome/constraints verbatim; no inferred zero/PASS substitute",
+      "methodRefs": [
+        "P01",
+        "P07",
+        "P18"
+      ],
+      "allocationStatus": "verified",
+      "verificationStatus": "blocked",
+      "verificationReason": "Fresh independent source assessment pending; runtime must use named later gate",
+      "execution": "NOT_RUN",
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/source-manifest.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/installer-handoff.md"
+      ],
+      "resume": "Named owning-piece role rebinds delivered source and actual full plans at invocation; 02–04 runtime proof only 05"
+    },
+    {
+      "id": "R22-0049",
+      "source": ".agents/skills/skill-application-router/references/delivery-reconciliation.md",
+      "sourceSha256": "fd908bd54a3d2db4d25cc6a3f2e6fbdfece0e9276a28e02db48d5dcfdfa3f3ca",
+      "startLine": 175,
+      "endLine": 178,
+      "section": "6. Authorized resolution and amendments",
+      "text": "Invalidate evidence affected by changed methods, requirements, payloads, or\ntested inputs. Retain unaffected evidence only when its dependency/provenance\nbinding is established; uncertain impact blocks reuse. Any correction to a\nfailed check preserves the original result and justification for rerunning.",
+      "pieces": [
+        1,
+        7,
+        8,
+        9,
+        12,
+        18
+      ],
+      "owner": "Approval/lifecycle owner",
+      "applicability": "exact conditional source obligations retained; conditions must be established, not presumed",
+      "outcome": "Satisfy exact source outcome/constraints verbatim; no inferred zero/PASS substitute",
+      "methodRefs": [
+        "P01",
+        "P07",
+        "P08",
+        "P09",
+        "P12",
+        "P18"
+      ],
+      "allocationStatus": "verified",
+      "verificationStatus": "blocked",
+      "verificationReason": "Fresh independent source assessment pending; runtime must use named later gate",
+      "execution": "NOT_RUN",
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/source-manifest.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/installer-handoff.md"
+      ],
+      "resume": "Named owning-piece role rebinds delivered source and actual full plans at invocation; 02–04 runtime proof only 05"
+    },
+    {
+      "id": "R22-0050",
+      "source": ".agents/skills/skill-application-router/references/delivery-reconciliation.md",
+      "sourceSha256": "fd908bd54a3d2db4d25cc6a3f2e6fbdfece0e9276a28e02db48d5dcfdfa3f3ca",
+      "startLine": 182,
+      "endLine": 187,
+      "section": "7. Report",
+      "text": "Include all three baselines, original and resolved requirement/method matrices,\ndelivery/handoff references, classified differences, adaptations and authority,\namendment/generation history, tested snapshot, evidence-impact decisions, and\nremaining owners/actions. Use the planner's `verified`, `failed`, `blocked`,\nand justified `not applicable` outcomes. Readiness or reconciliation alone is\nnot a pass. Publish the report even when verification cannot finish.",
+      "pieces": [
+        1,
+        7,
+        8,
+        9,
+        12,
+        18
+      ],
+      "owner": "Approval/lifecycle owner",
+      "applicability": "exact conditional source obligations retained; conditions must be established, not presumed",
+      "outcome": "Satisfy exact source outcome/constraints verbatim; no inferred zero/PASS substitute",
+      "methodRefs": [
+        "P01",
+        "P07",
+        "P08",
+        "P09",
+        "P12",
+        "P18"
+      ],
+      "allocationStatus": "verified",
+      "verificationStatus": "blocked",
+      "verificationReason": "Fresh independent source assessment pending; runtime must use named later gate",
+      "execution": "NOT_RUN",
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/source-manifest.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/installer-handoff.md"
+      ],
+      "resume": "Named owning-piece role rebinds delivered source and actual full plans at invocation; 02–04 runtime proof only 05"
+    }
+  ]
+}

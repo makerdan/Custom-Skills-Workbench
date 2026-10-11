@@ -14,3 +14,14 @@ The tool-calling sandbox also need not expose a complete Node `process` API, eve
 **Why:** `process.cwd()` was unavailable while standard-library file reads and shell callbacks still worked. This is a sandbox boundary, not a project runtime failure.
 
 **How to apply:** Obtain workspace context through a supported shell operation rather than assuming ordinary Node process metadata exists in the notebook.
+
+A failed notebook block can leave completed file-write callbacks on disk even
+when its newly declared variables are unavailable in the next block.
+
+**Why:** Exceeding the combined callback byte budget preserved earlier writes
+but did not preserve the failed block's new lexical bindings.
+
+**How to apply:** Use bounded authoring batches. After a block failure, inspect
+actual persisted outputs and rebuild only missing state/output; do not assume
+either whole-block rollback or whole-block success, and do not blindly repeat
+already completed external writes.

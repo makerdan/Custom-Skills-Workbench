@@ -38,3 +38,51 @@ Manifest outputs must match complete files before task handoff relies on them. M
 
 ## Checks and hook status
 Document contents/source hashes read back only. Project tests, guards, imports, builds, CLI/live coordinator and runtime checks: NOT_RUN. No implementation or independent acceptance result. Automatic progression unavailable/unverified; no hook/polling configured or enabled by this work. Invocation-driven continuation remains the intended workflow.
+
+## Additive Piece 01 delivery observation — 2026-10-11
+
+The preceding publication-time observation remains history; its UNASSIGNED fields
+are not rewritten into native handoff proof.
+
+- Actual full native primary readback: **#158**, `FG-R01-I — Bind Failure Gate Host`,
+  in this repository's currently selected Skills Workbench task board.
+  Immutable project UUID/namespace is not exposed. Full record and payload:
+  `docs/validation/failure-gate-reimplementation/piece-01/native-primary-readback.json`
+  and `native-primary-plan.md`.
+- Full native payload SHA-256:
+  `57aefbee9236ce08533ef3d21d9d8d082387bbb1661463b9b7495de9987deb90`.
+  Original full primary remains
+  `docs/validation/task-plans/failure-gate-reimplementation/fg-r01-i.md`,
+  SHA-256 `810f4ad93f10bf4d0e9055752cf1808fd74cfc39af174223acf0b6ce4e82da60`.
+  Original full verifier remains `fg-r01-v.md`,
+  SHA-256 `d2560eaa3702bf6e0c3254f2bfc3bd0b26b3f3e6091da390a97be3bac454d96d`.
+- Submission mapping: shorter heading, native submission binding/exception,
+  numbered steps and verified Relevant files retain substantive original
+  obligations. Owner explicitly answered **“Allow temporary submission copies”**
+  for first-step `.local/tasks/` transport only. This is no skill edit, execution,
+  test, budget, approval or acceptance grant. Delivery uses no disposable path.
+- Source-stage implementation delivered to
+  `docs/validation/failure-gate-reimplementation/piece-01/installer-handoff.md`,
+  with exact clause/case ledger, immutable source manifest, actual caller/capability
+  inventory, single evidence locator and scoped installation proposal.
+  Named guard `scripts/test/failure-gate-reimplementation-source.test.mjs` is
+  authored **NOT_RUN**.
+- Pre-delivery source snapshot:
+  `d87e8ad7667d7661657c588327c99ba2813b9ee2`; delivered byte bindings:
+  `docs/validation/failure-gate-reimplementation/piece-01/delivery-snapshot.sha256`.
+  Old planning/acceptance/approval/grant/incident/consumption records remain intact.
+- Native committed primary-finalization/immutable revision is **UNESTABLISHED**;
+  IN_PROGRESS/updatedAt/full readback is not its receipt. Actual verifier
+  ref/dependency/key is **UNASSIGNED**, original full verifier draft retained.
+  Native integration owner must supply genuine finalization/full readback and
+  eligible attachment before any verifier creation; no implicit advancement.
+- Current runtime governance **UNKNOWN**, local Gate ID/tier/decision/grant **NONE**,
+  effective consumed/remaining limits **UNESTABLISHED**. No store opened,
+  runtime checks/CLI/workflows/listeners/signals/recovery/reclaim/cutover performed.
+- Independent Piece 01 acceptance **PENDING**. Fresh verifier must read actual
+  delivered inputs in its own workspace; missing paths retain AWAITING_DELIVERY.
+  Actual authorized proof of 02–04/guard execution stays at Piece 05; restore15,
+  reclaim17 and ordinary singular cutover18 remain separate gates.
+- Later pairs remain complete tracked backlog only. No native tasks/approvals/
+  dependencies/statuses, hook, polling, automatic progression, merge or deployment
+  were authored or invoked by this delivery.

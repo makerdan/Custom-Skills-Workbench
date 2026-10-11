@@ -1,0 +1,349 @@
+{
+  "schema": 1,
+  "method": "Full raw file callback reads and JSON document readback only. No guard, syntax checker, project import or runtime test executed.",
+  "ledgerShards": [
+    {
+      "path": "docs/validation/failure-gate-reimplementation/piece-01/ledger/source-01.json",
+      "bytes": 125019,
+      "source": ".agents/skills/failure-gate-v4/SKILL.md",
+      "sourceSha256": "01cb480f8a68437d4006b52bb5a8d93c50e645993cc7a830e3ba7343f9e41d7e",
+      "recordCount": 64,
+      "firstId": "R01-0001",
+      "lastId": "R01-0064",
+      "executionOutcomes": [
+        "NOT_RUN"
+      ]
+    },
+    {
+      "path": "docs/validation/failure-gate-reimplementation/piece-01/ledger/source-02.json",
+      "bytes": 326922,
+      "source": ".agents/skills/failure-gate-v4/reference/acceptance.md",
+      "sourceSha256": "a1a225cc650d711b9b359151cd608016a5aa334d1daac80a359a7611b532b91b",
+      "recordCount": 198,
+      "firstId": "R02-0001",
+      "lastId": "R02-0198",
+      "executionOutcomes": [
+        "NOT_RUN"
+      ]
+    },
+    {
+      "path": "docs/validation/failure-gate-reimplementation/piece-01/ledger/source-03.json",
+      "bytes": 49003,
+      "source": ".agents/skills/failure-gate-v4/reference/authorized-continuation.md",
+      "sourceSha256": "a937781de51c00071ce94fdd92c804476c0841c05ecdb5657d588fe2398a0e4b",
+      "recordCount": 27,
+      "firstId": "R03-0001",
+      "lastId": "R03-0027",
+      "executionOutcomes": [
+        "NOT_RUN"
+      ]
+    },
+    {
+      "path": "docs/validation/failure-gate-reimplementation/piece-01/ledger/source-04.json",
+      "bytes": 59965,
+      "source": ".agents/skills/failure-gate-v4/reference/evidence-and-recovery.md",
+      "sourceSha256": "91a06ce5ed37eb161c45c440f26cdf42256ddf2265e64f17c47e7ccc03c49075",
+      "recordCount": 30,
+      "firstId": "R04-0001",
+      "lastId": "R04-0030",
+      "executionOutcomes": [
+        "NOT_RUN"
+      ]
+    },
+    {
+      "path": "docs/validation/failure-gate-reimplementation/piece-01/ledger/source-05.json",
+      "bytes": 78725,
+      "source": ".agents/skills/failure-gate-v4/reference/execution-monitoring.md",
+      "sourceSha256": "9759842ae03a7f5cb5206a0e3f583c99a6cb7dcd4ff5e44570c6188c47d2f563",
+      "recordCount": 41,
+      "firstId": "R05-0001",
+      "lastId": "R05-0041",
+      "executionOutcomes": [
+        "NOT_RUN"
+      ]
+    },
+    {
+      "path": "docs/validation/failure-gate-reimplementation/piece-01/ledger/source-06.json",
+      "bytes": 22180,
+      "source": ".agents/skills/failure-gate-v4/reference/implementation-autonomy-examples.md",
+      "sourceSha256": "0988107994ac055910a5707f878bd4ddabe5761d75501209bef4ec5c28755865",
+      "recordCount": 13,
+      "firstId": "R06-0001",
+      "lastId": "R06-0013",
+      "executionOutcomes": [
+        "NOT_RUN"
+      ]
+    },
+    {
+      "path": "docs/validation/failure-gate-reimplementation/piece-01/ledger/source-07.json",
+      "bytes": 19633,
+      "source": ".agents/skills/failure-gate-v4/reference/implementation-autonomy.md",
+      "sourceSha256": "bec680505840b5dfa9a80cae1fd8c5e22985cb041a981fc5f70b66bdabf162e3",
+      "recordCount": 11,
+      "firstId": "R07-0001",
+      "lastId": "R07-0011",
+      "executionOutcomes": [
+        "NOT_RUN"
+      ]
+    },
+    {
+      "path": "docs/validation/failure-gate-reimplementation/piece-01/ledger/source-08.json",
+      "bytes": 222645,
+      "source": ".agents/skills/failure-gate-v4/reference/implementation.md",
+      "sourceSha256": "b9d139c767d2dd474f4abae311cde111e29087fec8090007d5d8cb6f5a06b43d",
+      "recordCount": 113,
+      "firstId": "R08-0001",
+      "lastId": "R08-0113",
+      "executionOutcomes": [
+        "NOT_RUN"
+      ]
+    },
+    {
+      "path": "docs/validation/failure-gate-reimplementation/piece-01/ledger/source-09.json",
+      "bytes": 37895,
+      "source": ".agents/skills/failure-gate-v4/reference/owner-directed-closure.md",
+      "sourceSha256": "9dff9d6e28e10b70224755d63a0f1aeb44be9f789c47a5700bab86dc46d3b4e4",
+      "recordCount": 20,
+      "firstId": "R09-0001",
+      "lastId": "R09-0020",
+      "executionOutcomes": [
+        "NOT_RUN"
+      ]
+    },
+    {
+      "path": "docs/validation/failure-gate-reimplementation/piece-01/ledger/source-10.json",
+      "bytes": 114587,
+      "source": ".agents/skills/failure-gate-v4/reference/runtime-reclaim.md",
+      "sourceSha256": "bceea11fe66e7d4ef0433ee8306f87f3ec5cdc1520215fdf59393afcbbedb51f",
+      "recordCount": 61,
+      "firstId": "R10-0001",
+      "lastId": "R10-0061",
+      "executionOutcomes": [
+        "NOT_RUN"
+      ]
+    },
+    {
+      "path": "docs/validation/failure-gate-reimplementation/piece-01/ledger/source-11.json",
+      "bytes": 51856,
+      "source": ".agents/skills/failure-gate-v4/reference/staging-and-lifecycle.md",
+      "sourceSha256": "a9ab52d787e44c7aa4e199c8662882521d8ccf0ef8a6de0706c7853b5fa69800",
+      "recordCount": 25,
+      "firstId": "R11-0001",
+      "lastId": "R11-0025",
+      "executionOutcomes": [
+        "NOT_RUN"
+      ]
+    },
+    {
+      "path": "docs/validation/failure-gate-reimplementation/piece-01/ledger/source-12.json",
+      "bytes": 8698,
+      "source": ".agents/skills/failure-gate-v4/reference/task-plan-template.md",
+      "sourceSha256": "655df610db8ae2763bbab46449473168a8df1fe8dad41ee00308230036226842",
+      "recordCount": 5,
+      "firstId": "R12-0001",
+      "lastId": "R12-0005",
+      "executionOutcomes": [
+        "NOT_RUN"
+      ]
+    },
+    {
+      "path": "docs/validation/failure-gate-reimplementation/piece-01/ledger/source-13.json",
+      "bytes": 93924,
+      "source": ".agents/skills/failure-gate-v4/reference/validation-budgets.md",
+      "sourceSha256": "62c19d7ef9cbedf9505ba45b3d45460fa909126db30a83fbeb43fa2ae7a09866",
+      "recordCount": 47,
+      "firstId": "R13-0001",
+      "lastId": "R13-0047",
+      "executionOutcomes": [
+        "NOT_RUN"
+      ]
+    },
+    {
+      "path": "docs/validation/failure-gate-reimplementation/piece-01/ledger/source-14.json",
+      "bytes": 154652,
+      "source": ".agents/skills/paired-task-orchestration/SKILL.md",
+      "sourceSha256": "87ae488d875b3efa227114d298e79b4b23a43367a5efff224cfee5b49cb68127",
+      "recordCount": 95,
+      "firstId": "R14-0001",
+      "lastId": "R14-0095",
+      "executionOutcomes": [
+        "NOT_RUN"
+      ]
+    },
+    {
+      "path": "docs/validation/failure-gate-reimplementation/piece-01/ledger/source-15.json",
+      "bytes": 92578,
+      "source": ".agents/skills/paired-task-orchestration/references/acceptance-and-confirmation.md",
+      "sourceSha256": "863c9dcc9596b1986c6d2389eb0ffb1a0c001f5d75442667b8e61d8c7cfb2c9b",
+      "recordCount": 58,
+      "firstId": "R15-0001",
+      "lastId": "R15-0058",
+      "executionOutcomes": [
+        "NOT_RUN"
+      ]
+    },
+    {
+      "path": "docs/validation/failure-gate-reimplementation/piece-01/ledger/source-16.json",
+      "bytes": 89395,
+      "source": ".agents/skills/paired-task-orchestration/references/host-hook-contract.md",
+      "sourceSha256": "f8ff73d3318c677aa11797da2d66f540844e8a14d355ffb0548af69a6f342c85",
+      "recordCount": 54,
+      "firstId": "R16-0001",
+      "lastId": "R16-0054",
+      "executionOutcomes": [
+        "NOT_RUN"
+      ]
+    },
+    {
+      "path": "docs/validation/failure-gate-reimplementation/piece-01/ledger/source-17.json",
+      "bytes": 82361,
+      "source": ".agents/skills/paired-task-orchestration/references/series-state-and-handoff.md",
+      "sourceSha256": "63e30f6dfd7ca3d410384f618b58848de6e02d69ad53132f8e7bbfadf7fabdf0",
+      "recordCount": 49,
+      "firstId": "R17-0001",
+      "lastId": "R17-0049",
+      "executionOutcomes": [
+        "NOT_RUN"
+      ]
+    },
+    {
+      "path": "docs/validation/failure-gate-reimplementation/piece-01/ledger/source-18.json",
+      "bytes": 193102,
+      "source": ".agents/skills/port-authority/SKILL.md",
+      "sourceSha256": "33d6cd82ee6a66486d6b8e87507c1aebe2877ae84a1da27fed8cba39aec78e0e",
+      "recordCount": 122,
+      "firstId": "R18-0001",
+      "lastId": "R18-0122",
+      "executionOutcomes": [
+        "NOT_RUN"
+      ]
+    },
+    {
+      "path": "docs/validation/failure-gate-reimplementation/piece-01/ledger/source-19.json",
+      "bytes": 247140,
+      "source": ".agents/skills/port-authority/reference/runtime-contract.md",
+      "sourceSha256": "8508f871bc90fa456850aa10df6b6ab9698ba83b1f43b6613b51b6be6909f85d",
+      "recordCount": 146,
+      "firstId": "R19-0001",
+      "lastId": "R19-0146",
+      "executionOutcomes": [
+        "NOT_RUN"
+      ]
+    },
+    {
+      "path": "docs/validation/failure-gate-reimplementation/piece-01/ledger/source-20.json",
+      "bytes": 139377,
+      "source": ".agents/skills/regression-guard/SKILL.md",
+      "sourceSha256": "99b8edc59eeac835656b1098402d18b53525163fd763e18f832c6ebda2f91285",
+      "recordCount": 93,
+      "firstId": "R20-0001",
+      "lastId": "R20-0093",
+      "executionOutcomes": [
+        "NOT_RUN"
+      ]
+    },
+    {
+      "path": "docs/validation/failure-gate-reimplementation/piece-01/ledger/source-21.json",
+      "bytes": 117316,
+      "source": ".agents/skills/skill-application-router/SKILL.md",
+      "sourceSha256": "49e3db86b0f5b8c7efba871d7404c40336cb3caf544427a429065b1088f6586f",
+      "recordCount": 72,
+      "firstId": "R21-0001",
+      "lastId": "R21-0072",
+      "executionOutcomes": [
+        "NOT_RUN"
+      ]
+    },
+    {
+      "path": "docs/validation/failure-gate-reimplementation/piece-01/ledger/source-22.json",
+      "bytes": 78142,
+      "source": ".agents/skills/skill-application-router/references/delivery-reconciliation.md",
+      "sourceSha256": "fd908bd54a3d2db4d25cc6a3f2e6fbdfece0e9276a28e02db48d5dcfdfa3f3ca",
+      "recordCount": 50,
+      "firstId": "R22-0001",
+      "lastId": "R22-0050",
+      "executionOutcomes": [
+        "NOT_RUN"
+      ]
+    },
+    {
+      "path": "docs/validation/failure-gate-reimplementation/piece-01/ledger/source-23.json",
+      "bytes": 52896,
+      "source": ".agents/skills/skill-application-router/references/handoff-binding-and-recovery.md",
+      "sourceSha256": "7e95d74645e0c1184b2ae24488ffd5936237fb6fc1d9596734a3e57bb1fe0ff5",
+      "recordCount": 28,
+      "firstId": "R23-0001",
+      "lastId": "R23-0028",
+      "executionOutcomes": [
+        "NOT_RUN"
+      ]
+    },
+    {
+      "path": "docs/validation/failure-gate-reimplementation/piece-01/ledger/source-24.json",
+      "bytes": 124197,
+      "source": ".agents/skills/skill-application-router/references/installation-verification-plan.md",
+      "sourceSha256": "99bc98079967ed47f8f524c187b9823fc99dddca55d4b61a9220dcbb5b3f8cb9",
+      "recordCount": 69,
+      "firstId": "R24-0001",
+      "lastId": "R24-0069",
+      "executionOutcomes": [
+        "NOT_RUN"
+      ]
+    },
+    {
+      "path": "docs/validation/failure-gate-reimplementation/piece-01/ledger/source-25.json",
+      "bytes": 97321,
+      "source": ".agents/skills/skill-application-router/references/router-task-handoff-acceptance.md",
+      "sourceSha256": "811bc5201d5067a4dc09d74c73880c4798f3407d7955182a923c95b3b897c849",
+      "recordCount": 55,
+      "firstId": "R25-0001",
+      "lastId": "R25-0055",
+      "executionOutcomes": [
+        "NOT_RUN"
+      ]
+    },
+    {
+      "path": "docs/validation/failure-gate-reimplementation/piece-01/ledger/source-26.json",
+      "bytes": 32586,
+      "source": ".agents/skills/failure-gate-v4/reference/adapters/posix-writer-lock/README.md",
+      "sourceSha256": "3d635b1ae2307beb79e2369a616ac7b2a9d28bedec6daf80655fd1d4aa9a39d2",
+      "recordCount": 16,
+      "firstId": "R26-0001",
+      "lastId": "R26-0016",
+      "executionOutcomes": [
+        "NOT_RUN"
+      ]
+    },
+    {
+      "path": "docs/validation/failure-gate-reimplementation/piece-01/ledger/source-27.json",
+      "bytes": 139335,
+      "source": "docs/validation/failure-gate-reimplementation/piece-01/native-primary-plan.md",
+      "sourceSha256": "57aefbee9236ce08533ef3d21d9d8d082387bbb1661463b9b7495de9987deb90",
+      "recordCount": 78,
+      "firstId": "R27-0001",
+      "lastId": "R27-0078",
+      "executionOutcomes": [
+        "NOT_RUN"
+      ]
+    },
+    {
+      "path": "docs/validation/failure-gate-reimplementation/piece-01/ledger/source-28.json",
+      "bytes": 535835,
+      "source": "docs/validation/failure-gate-reimplementation-specification.md",
+      "sourceSha256": "7bd8aadd6007ed7c01f118d6cbb83d70ea52d79cecfc6eaafc2234ee869eb026",
+      "recordCount": 321,
+      "firstId": "R28-0001",
+      "lastId": "R28-0321",
+      "executionOutcomes": [
+        "NOT_RUN"
+      ]
+    }
+  ],
+  "sourceUnitCount": 1961,
+  "fixtureOutcome": "NOT_RUN",
+  "runtimeGovernance": "UNKNOWN",
+  "independentDisposition": "PENDING",
+  "nativeCloseout": "native-primary-closeout-readback.json contains actual fresh full description; unchanged from initial readback",
+  "limits": "No execution grant; consumed/remaining UNESTABLISHED",
+  "remainingRoles": "Fresh independent verifier assesses semantic allocation; native integration owner establishes authentic primary finalization/attachment; 05/15/17/18 own future actual proof"
+}

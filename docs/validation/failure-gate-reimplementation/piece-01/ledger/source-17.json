@@ -1,0 +1,1652 @@
+{
+  "schema": 1,
+  "source": ".agents/skills/paired-task-orchestration/references/series-state-and-handoff.md",
+  "sourceSha256": "63e30f6dfd7ca3d410384f618b58848de6e02d69ad53132f8e7bbfadf7fabdf0",
+  "records": [
+    {
+      "id": "R17-0001",
+      "source": ".agents/skills/paired-task-orchestration/references/series-state-and-handoff.md",
+      "sourceSha256": "63e30f6dfd7ca3d410384f618b58848de6e02d69ad53132f8e7bbfadf7fabdf0",
+      "startLine": 3,
+      "endLine": 4,
+      "section": "Series state, task binding, and handoff",
+      "text": "Read completely for initialization, creation, resume, reconciliation, and\nadvancement. These are semantic requirements, not supplied runtime services.",
+      "pieces": [
+        1,
+        18
+      ],
+      "owner": "Discovery custodian",
+      "applicability": "applicable contract retained; conditional clauses apply only when their stated condition is established",
+      "outcome": "Retain and satisfy the exact source constraints/outcomes above; no inferred zero/PASS substitute",
+      "methodRefs": [
+        "P01",
+        "P18"
+      ],
+      "allocationStatus": "verified",
+      "verificationStatus": "blocked",
+      "verificationReason": "Fresh independent acceptance pending; runtime/source-stage obligations are not interchangeable",
+      "execution": "NOT_RUN",
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/source-manifest.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/installer-handoff.md"
+      ],
+      "resume": "Responsible role re-reads exact source and full delivered plan at the named owning piece; runtime 02–04 proof only 05; current discovery verified independently by FG-R01-V"
+    },
+    {
+      "id": "R17-0002",
+      "source": ".agents/skills/paired-task-orchestration/references/series-state-and-handoff.md",
+      "sourceSha256": "63e30f6dfd7ca3d410384f618b58848de6e02d69ad53132f8e7bbfadf7fabdf0",
+      "startLine": 8,
+      "endLine": 11,
+      "section": "1. Authority and baseline",
+      "text": "Bind the project identity, exact series specification/version/digest, canonical\ncontract closure, user instruction authorizing planning or conditional drafting,\nand task scope. Keep immutable baseline contents or verified immutable references;\na mutable path is not a pinned specification.",
+      "pieces": [
+        1,
+        6,
+        12,
+        14,
+        18
+      ],
+      "owner": "Validation registry/planning owner",
+      "applicability": "applicable contract retained; conditional clauses apply only when their stated condition is established",
+      "outcome": "Retain and satisfy the exact source constraints/outcomes above; no inferred zero/PASS substitute",
+      "methodRefs": [
+        "P01",
+        "P06",
+        "P12",
+        "P14",
+        "P18"
+      ],
+      "allocationStatus": "verified",
+      "verificationStatus": "blocked",
+      "verificationReason": "Fresh independent acceptance pending; runtime/source-stage obligations are not interchangeable",
+      "execution": "NOT_RUN",
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/source-manifest.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/installer-handoff.md"
+      ],
+      "resume": "Responsible role re-reads exact source and full delivered plan at the named owning piece; runtime 02–04 proof only 05; current discovery verified independently by FG-R01-V"
+    },
+    {
+      "id": "R17-0003",
+      "source": ".agents/skills/paired-task-orchestration/references/series-state-and-handoff.md",
+      "sourceSha256": "63e30f6dfd7ca3d410384f618b58848de6e02d69ad53132f8e7bbfadf7fabdf0",
+      "startLine": 13,
+      "endLine": 15,
+      "section": "1. Authority and baseline",
+      "text": "User instructions authorizing future draft creation are scoped permission, not\npermission for task approval, tests, repair without the stated scope, infrastructure\ninstallation, recurring scheduling, or altered policy. Record exact conditions.",
+      "pieces": [
+        1,
+        4,
+        5,
+        6,
+        7,
+        9,
+        12,
+        18
+      ],
+      "owner": "Supervisor/provider owner",
+      "applicability": "applicable contract retained; conditional clauses apply only when their stated condition is established",
+      "outcome": "Retain and satisfy the exact source constraints/outcomes above; no inferred zero/PASS substitute",
+      "methodRefs": [
+        "P01",
+        "P04",
+        "P05",
+        "P06",
+        "P07",
+        "P09",
+        "P12",
+        "P18"
+      ],
+      "allocationStatus": "verified",
+      "verificationStatus": "blocked",
+      "verificationReason": "Fresh independent acceptance pending; runtime/source-stage obligations are not interchangeable",
+      "execution": "NOT_RUN",
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/source-manifest.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/installer-handoff.md"
+      ],
+      "resume": "Responsible role re-reads exact source and full delivered plan at the named owning piece; runtime 02–04 proof only 05; current discovery verified independently by FG-R01-V"
+    },
+    {
+      "id": "R17-0004",
+      "source": ".agents/skills/paired-task-orchestration/references/series-state-and-handoff.md",
+      "sourceSha256": "63e30f6dfd7ca3d410384f618b58848de6e02d69ad53132f8e7bbfadf7fabdf0",
+      "startLine": 17,
+      "endLine": 19,
+      "section": "1. Authority and baseline",
+      "text": "Treat changes to pieces, contracts, validation/repair obligations, approval modes,\nor specification as changes needing reconciliation and applicable renewed scope.\nDo not silently rebase current tasks on a new attachment or self-modified backlog.",
+      "pieces": [
+        1,
+        7,
+        10,
+        12,
+        18
+      ],
+      "owner": "Approval/lifecycle owner",
+      "applicability": "applicable contract retained; conditional clauses apply only when their stated condition is established",
+      "outcome": "Retain and satisfy the exact source constraints/outcomes above; no inferred zero/PASS substitute",
+      "methodRefs": [
+        "P01",
+        "P07",
+        "P10",
+        "P12",
+        "P18"
+      ],
+      "allocationStatus": "verified",
+      "verificationStatus": "blocked",
+      "verificationReason": "Fresh independent acceptance pending; runtime/source-stage obligations are not interchangeable",
+      "execution": "NOT_RUN",
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/source-manifest.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/installer-handoff.md"
+      ],
+      "resume": "Responsible role re-reads exact source and full delivered plan at the named owning piece; runtime 02–04 proof only 05; current discovery verified independently by FG-R01-V"
+    },
+    {
+      "id": "R17-0005",
+      "source": ".agents/skills/paired-task-orchestration/references/series-state-and-handoff.md",
+      "sourceSha256": "63e30f6dfd7ca3d410384f618b58848de6e02d69ad53132f8e7bbfadf7fabdf0",
+      "startLine": 21,
+      "endLine": 30,
+      "section": "1. Authority and baseline",
+      "text": "These controls protect requirements and governing plans, not routine programming.\nNormal programming within approved boundaries is the default. Selecting among\nunspecified equivalent methods is not itself a protected-plan amendment; it needs\nno separate approval, per-choice record, or routine method-change ledger.\nChanges to fixed requirements, acceptance/coverage, scope, authority, execution\npermissions, limits, or material safety/privacy/compatibility/data-integrity/\nownership/recovery/completion boundaries use the applicable escalation route.\nActual protected-payload changes still require authorized amendment and readback.\nPreserve required approval, execution, incident, provenance, and acceptance\nevidence; changed relevant inputs still invalidate affected prior evidence.",
+      "pieces": [
+        1,
+        2,
+        4,
+        5,
+        7,
+        8,
+        11,
+        12,
+        13,
+        15,
+        18
+      ],
+      "owner": "Authority and budget integration owners",
+      "applicability": "applicable contract retained; conditional clauses apply only when their stated condition is established",
+      "outcome": "Retain and satisfy the exact source constraints/outcomes above; no inferred zero/PASS substitute",
+      "methodRefs": [
+        "P01",
+        "P02",
+        "P04",
+        "P05",
+        "P07",
+        "P08",
+        "P11",
+        "P12",
+        "P13",
+        "P15",
+        "P18"
+      ],
+      "allocationStatus": "verified",
+      "verificationStatus": "blocked",
+      "verificationReason": "Fresh independent acceptance pending; runtime/source-stage obligations are not interchangeable",
+      "execution": "NOT_RUN",
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/source-manifest.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/installer-handoff.md"
+      ],
+      "resume": "Responsible role re-reads exact source and full delivered plan at the named owning piece; runtime 02–04 proof only 05; current discovery verified independently by FG-R01-V"
+    },
+    {
+      "id": "R17-0006",
+      "source": ".agents/skills/paired-task-orchestration/references/series-state-and-handoff.md",
+      "sourceSha256": "63e30f6dfd7ca3d410384f618b58848de6e02d69ad53132f8e7bbfadf7fabdf0",
+      "startLine": 32,
+      "endLine": 34,
+      "section": "1. Authority and baseline",
+      "text": "Optional source preparation with missing future installed definitions uses the\nauthorized specification/package exception only. Source-dependent checks stay\npending until the actual canonical destination/resource closure is available.",
+      "pieces": [
+        1,
+        4,
+        5,
+        9,
+        12,
+        14,
+        18
+      ],
+      "owner": "Supervisor/provider owner",
+      "applicability": "applicable contract retained; conditional clauses apply only when their stated condition is established",
+      "outcome": "Retain and satisfy the exact source constraints/outcomes above; no inferred zero/PASS substitute",
+      "methodRefs": [
+        "P01",
+        "P04",
+        "P05",
+        "P09",
+        "P12",
+        "P14",
+        "P18"
+      ],
+      "allocationStatus": "verified",
+      "verificationStatus": "blocked",
+      "verificationReason": "Fresh independent acceptance pending; runtime/source-stage obligations are not interchangeable",
+      "execution": "NOT_RUN",
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/source-manifest.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/installer-handoff.md"
+      ],
+      "resume": "Responsible role re-reads exact source and full delivered plan at the named owning piece; runtime 02–04 proof only 05; current discovery verified independently by FG-R01-V"
+    },
+    {
+      "id": "R17-0007",
+      "source": ".agents/skills/paired-task-orchestration/references/series-state-and-handoff.md",
+      "sourceSha256": "63e30f6dfd7ca3d410384f618b58848de6e02d69ad53132f8e7bbfadf7fabdf0",
+      "startLine": 38,
+      "endLine": 41,
+      "section": "2. Durable records",
+      "text": "Reuse host equivalents. The following layout is optional guidance, not a mandated\nschema, architecture, work-family checklist, or additional acceptance gate.\nRequired identity, authority, delivery, and acceptance bindings remain mandatory;\nequivalent records may establish them without these literal field names:",
+      "pieces": [
+        1,
+        18
+      ],
+      "owner": "Discovery custodian",
+      "applicability": "applicable contract retained; conditional clauses apply only when their stated condition is established",
+      "outcome": "Retain and satisfy the exact source constraints/outcomes above; no inferred zero/PASS substitute",
+      "methodRefs": [
+        "P01",
+        "P18"
+      ],
+      "allocationStatus": "verified",
+      "verificationStatus": "blocked",
+      "verificationReason": "Fresh independent acceptance pending; runtime/source-stage obligations are not interchangeable",
+      "execution": "NOT_RUN",
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/source-manifest.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/installer-handoff.md"
+      ],
+      "resume": "Responsible role re-reads exact source and full delivered plan at the named owning piece; runtime 02–04 proof only 05; current discovery verified independently by FG-R01-V"
+    },
+    {
+      "id": "R17-0008",
+      "source": ".agents/skills/paired-task-orchestration/references/series-state-and-handoff.md",
+      "sourceSha256": "63e30f6dfd7ca3d410384f618b58848de6e02d69ad53132f8e7bbfadf7fabdf0",
+      "startLine": 43,
+      "endLine": 71,
+      "section": "2. Durable records",
+      "text": "```text\nseries:\n  schemaVersion\n  verifiedProjectIdentity\n  seriesIdentity\n  specificationReference + version + digest\n  canonicalSourceManifestReference\n  preparationAuthorizationReference + scope\n  orchestrationRevision + lifecycle\n  currentPieceKey\n  lastAcceptedPieceKey + acceptanceReference\n  backlogReference + orderedPieceKeys\n  checkpointLocation + writer/coordination mapping\n  hookCapabilityReference + enabledState\n  unresolvedWrites/conflicts\n\npiece:\n  pieceKey + generation\n  declaredDeliveryStage + prerequisiteEvidence\n  expectedOutcomeContract + requiredEvidence + taskAcceptanceMapping\n  primaryReference + finalizedPlanRevision/digest\n  verifierReference + finalizedPayloadRevision/digest\n  primaryCreationBinding + verifierDuplicateBinding\n  actualDependency + verifiedDeliveryReadiness\n  testedImplementation/contract/environment bindings\n  acceptanceReportReference + assessment\n  pendingRepair + retainedIncidents\n  nextAction + responsibleRole\n```",
+      "pieces": [
+        1,
+        7,
+        8,
+        10,
+        15,
+        18
+      ],
+      "owner": "Approval/lifecycle owner",
+      "applicability": "applicable contract retained; conditional clauses apply only when their stated condition is established",
+      "outcome": "Retain and satisfy the exact source constraints/outcomes above; no inferred zero/PASS substitute",
+      "methodRefs": [
+        "P01",
+        "P07",
+        "P08",
+        "P10",
+        "P15",
+        "P18"
+      ],
+      "allocationStatus": "verified",
+      "verificationStatus": "blocked",
+      "verificationReason": "Fresh independent acceptance pending; runtime/source-stage obligations are not interchangeable",
+      "execution": "NOT_RUN",
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/source-manifest.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/installer-handoff.md"
+      ],
+      "resume": "Responsible role re-reads exact source and full delivered plan at the named owning piece; runtime 02–04 proof only 05; current discovery verified independently by FG-R01-V"
+    },
+    {
+      "id": "R17-0009",
+      "source": ".agents/skills/paired-task-orchestration/references/series-state-and-handoff.md",
+      "sourceSha256": "63e30f6dfd7ca3d410384f618b58848de6e02d69ad53132f8e7bbfadf7fabdf0",
+      "startLine": 73,
+      "endLine": 75,
+      "section": "2. Durable records",
+      "text": "The backlog/checkpoint is an orchestration locator, not an authoritative task,\napproval, allocator, validation, or run registry. Native/project-local records and\noriginal evidence remain authoritative.",
+      "pieces": [
+        1,
+        3,
+        6,
+        7,
+        10,
+        15,
+        18
+      ],
+      "owner": "Persistence/coordinator owner",
+      "applicability": "applicable contract retained; conditional clauses apply only when their stated condition is established",
+      "outcome": "Retain and satisfy the exact source constraints/outcomes above; no inferred zero/PASS substitute",
+      "methodRefs": [
+        "P01",
+        "P03",
+        "P06",
+        "P07",
+        "P10",
+        "P15",
+        "P18"
+      ],
+      "allocationStatus": "verified",
+      "verificationStatus": "blocked",
+      "verificationReason": "Fresh independent acceptance pending; runtime/source-stage obligations are not interchangeable",
+      "execution": "NOT_RUN",
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/source-manifest.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/installer-handoff.md"
+      ],
+      "resume": "Responsible role re-reads exact source and full delivered plan at the named owning piece; runtime 02–04 proof only 05; current discovery verified independently by FG-R01-V"
+    },
+    {
+      "id": "R17-0010",
+      "source": ".agents/skills/paired-task-orchestration/references/series-state-and-handoff.md",
+      "sourceSha256": "63e30f6dfd7ca3d410384f618b58848de6e02d69ad53132f8e7bbfadf7fabdf0",
+      "startLine": 77,
+      "endLine": 84,
+      "section": "2. Durable records",
+      "text": "Temporary plan payloads may originate in `.local/` under the entry point's narrow\nlocal-only/required-path exception. They may be the only copy while drafting, but\nare not durable series state or authority. Before execution or acceptance relies\non a plan, require complete authoritative persistence and readback through the\napproved durable task-record or tracked repository route. A contract-required\ntracked copy, backlog, checkpoint, manifest, report, and other repository\ndeliverables retain their tracked-location and delivery gates. Missing transfer\nblocks the affected handoff or dependent claim, not honest draft preparation.",
+      "pieces": [
+        1,
+        6,
+        7,
+        8,
+        9,
+        10,
+        15,
+        18
+      ],
+      "owner": "Validation registry/planning owner",
+      "applicability": "applicable contract retained; conditional clauses apply only when their stated condition is established",
+      "outcome": "Retain and satisfy the exact source constraints/outcomes above; no inferred zero/PASS substitute",
+      "methodRefs": [
+        "P01",
+        "P06",
+        "P07",
+        "P08",
+        "P09",
+        "P10",
+        "P15",
+        "P18"
+      ],
+      "allocationStatus": "verified",
+      "verificationStatus": "blocked",
+      "verificationReason": "Fresh independent acceptance pending; runtime/source-stage obligations are not interchangeable",
+      "execution": "NOT_RUN",
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/source-manifest.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/installer-handoff.md"
+      ],
+      "resume": "Responsible role re-reads exact source and full delivered plan at the named owning piece; runtime 02–04 proof only 05; current discovery verified independently by FG-R01-V"
+    },
+    {
+      "id": "R17-0011",
+      "source": ".agents/skills/paired-task-orchestration/references/series-state-and-handoff.md",
+      "sourceSha256": "63e30f6dfd7ca3d410384f618b58848de6e02d69ad53132f8e7bbfadf7fabdf0",
+      "startLine": 86,
+      "endLine": 91,
+      "section": "2. Durable records",
+      "text": "A tracked file checkpoint can support serialized invocation-driven planning,\nwith documented writer/atomic publication and interrupted-write handling. It\ndoes not coordinate independent clones, isolated task branches, or callbacks.\nConcurrent automatic advancement requires a real shared coordinator with verified\nCAS/idempotency/exclusion appropriate to the host; no JSON read-modify-write loop\nor branch-local lock is called global coordination.",
+      "pieces": [
+        1,
+        3,
+        8,
+        9,
+        15,
+        18
+      ],
+      "owner": "Persistence/coordinator owner",
+      "applicability": "applicable contract retained; conditional clauses apply only when their stated condition is established",
+      "outcome": "Retain and satisfy the exact source constraints/outcomes above; no inferred zero/PASS substitute",
+      "methodRefs": [
+        "P01",
+        "P03",
+        "P08",
+        "P09",
+        "P15",
+        "P18"
+      ],
+      "allocationStatus": "verified",
+      "verificationStatus": "blocked",
+      "verificationReason": "Fresh independent acceptance pending; runtime/source-stage obligations are not interchangeable",
+      "execution": "NOT_RUN",
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/source-manifest.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/installer-handoff.md"
+      ],
+      "resume": "Responsible role re-reads exact source and full delivered plan at the named owning piece; runtime 02–04 proof only 05; current discovery verified independently by FG-R01-V"
+    },
+    {
+      "id": "R17-0012",
+      "source": ".agents/skills/paired-task-orchestration/references/series-state-and-handoff.md",
+      "sourceSha256": "63e30f6dfd7ca3d410384f618b58848de6e02d69ad53132f8e7bbfadf7fabdf0",
+      "startLine": 93,
+      "endLine": 95,
+      "section": "2. Durable records",
+      "text": "Do not store live database binaries in task branches or merge them as authoritative\nstate. Record safe durable store/access mappings outside `.local/`, with actual\npersistence boundaries and responsible roles. Exclude secrets/private context.",
+      "pieces": [
+        1,
+        8,
+        18
+      ],
+      "owner": "Input/result adapter owner",
+      "applicability": "applicable contract retained; conditional clauses apply only when their stated condition is established",
+      "outcome": "Retain and satisfy the exact source constraints/outcomes above; no inferred zero/PASS substitute",
+      "methodRefs": [
+        "P01",
+        "P08",
+        "P18"
+      ],
+      "allocationStatus": "verified",
+      "verificationStatus": "blocked",
+      "verificationReason": "Fresh independent acceptance pending; runtime/source-stage obligations are not interchangeable",
+      "execution": "NOT_RUN",
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/source-manifest.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/installer-handoff.md"
+      ],
+      "resume": "Responsible role re-reads exact source and full delivered plan at the named owning piece; runtime 02–04 proof only 05; current discovery verified independently by FG-R01-V"
+    },
+    {
+      "id": "R17-0013",
+      "source": ".agents/skills/paired-task-orchestration/references/series-state-and-handoff.md",
+      "sourceSha256": "63e30f6dfd7ca3d410384f618b58848de6e02d69ad53132f8e7bbfadf7fabdf0",
+      "startLine": 99,
+      "endLine": 99,
+      "section": "3. States and transitions",
+      "text": "Use equivalent host states with these semantics:",
+      "pieces": [
+        1,
+        18
+      ],
+      "owner": "Discovery custodian",
+      "applicability": "applicable contract retained; conditional clauses apply only when their stated condition is established",
+      "outcome": "Retain and satisfy the exact source constraints/outcomes above; no inferred zero/PASS substitute",
+      "methodRefs": [
+        "P01",
+        "P18"
+      ],
+      "allocationStatus": "verified",
+      "verificationStatus": "blocked",
+      "verificationReason": "Fresh independent acceptance pending; runtime/source-stage obligations are not interchangeable",
+      "execution": "NOT_RUN",
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/source-manifest.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/installer-handoff.md"
+      ],
+      "resume": "Responsible role re-reads exact source and full delivered plan at the named owning piece; runtime 02–04 proof only 05; current discovery verified independently by FG-R01-V"
+    },
+    {
+      "id": "R17-0014",
+      "source": ".agents/skills/paired-task-orchestration/references/series-state-and-handoff.md",
+      "sourceSha256": "63e30f6dfd7ca3d410384f618b58848de6e02d69ad53132f8e7bbfadf7fabdf0",
+      "startLine": 101,
+      "endLine": 101,
+      "section": "3. States and transitions",
+      "text": "| State | Meaning / permitted action |",
+      "pieces": [
+        1,
+        18
+      ],
+      "owner": "Discovery custodian",
+      "applicability": "source context retained; substantive obligations remain in adjacent individually retained units",
+      "outcome": "Retain and satisfy the exact source constraints/outcomes above; no inferred zero/PASS substitute",
+      "methodRefs": [
+        "P01",
+        "P18"
+      ],
+      "allocationStatus": "verified",
+      "verificationStatus": "not applicable",
+      "verificationReason": "Context/illustration is preserved, not an extra required runtime architecture or automatic-progression permission",
+      "execution": "NOT_RUN",
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/source-manifest.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/installer-handoff.md"
+      ],
+      "resume": "Responsible role re-reads exact source and full delivered plan at the named owning piece; runtime 02–04 proof only 05; current discovery verified independently by FG-R01-V"
+    },
+    {
+      "id": "R17-0015",
+      "source": ".agents/skills/paired-task-orchestration/references/series-state-and-handoff.md",
+      "sourceSha256": "63e30f6dfd7ca3d410384f618b58848de6e02d69ad53132f8e7bbfadf7fabdf0",
+      "startLine": 103,
+      "endLine": 103,
+      "section": "3. States and transitions",
+      "text": "| UNBOUND | Resolve target and specification; no task creation |",
+      "pieces": [
+        1,
+        18
+      ],
+      "owner": "Discovery custodian",
+      "applicability": "applicable contract retained; conditional clauses apply only when their stated condition is established",
+      "outcome": "Retain and satisfy the exact source constraints/outcomes above; no inferred zero/PASS substitute",
+      "methodRefs": [
+        "P01",
+        "P18"
+      ],
+      "allocationStatus": "verified",
+      "verificationStatus": "blocked",
+      "verificationReason": "Fresh independent acceptance pending; runtime/source-stage obligations are not interchangeable",
+      "execution": "NOT_RUN",
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/source-manifest.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/installer-handoff.md"
+      ],
+      "resume": "Responsible role re-reads exact source and full delivered plan at the named owning piece; runtime 02–04 proof only 05; current discovery verified independently by FG-R01-V"
+    },
+    {
+      "id": "R17-0016",
+      "source": ".agents/skills/paired-task-orchestration/references/series-state-and-handoff.md",
+      "sourceSha256": "63e30f6dfd7ca3d410384f618b58848de6e02d69ad53132f8e7bbfadf7fabdf0",
+      "startLine": 104,
+      "endLine": 104,
+      "section": "3. States and transitions",
+      "text": "| BACKLOG_READY | Complete scoped plans known; earliest pair may be prepared |",
+      "pieces": [
+        1,
+        10,
+        18
+      ],
+      "owner": "Telemetry owner",
+      "applicability": "applicable contract retained; conditional clauses apply only when their stated condition is established",
+      "outcome": "Retain and satisfy the exact source constraints/outcomes above; no inferred zero/PASS substitute",
+      "methodRefs": [
+        "P01",
+        "P10",
+        "P18"
+      ],
+      "allocationStatus": "verified",
+      "verificationStatus": "blocked",
+      "verificationReason": "Fresh independent acceptance pending; runtime/source-stage obligations are not interchangeable",
+      "execution": "NOT_RUN",
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/source-manifest.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/installer-handoff.md"
+      ],
+      "resume": "Responsible role re-reads exact source and full delivered plan at the named owning piece; runtime 02–04 proof only 05; current discovery verified independently by FG-R01-V"
+    },
+    {
+      "id": "R17-0017",
+      "source": ".agents/skills/paired-task-orchestration/references/series-state-and-handoff.md",
+      "sourceSha256": "63e30f6dfd7ca3d410384f618b58848de6e02d69ad53132f8e7bbfadf7fabdf0",
+      "startLine": 105,
+      "endLine": 105,
+      "section": "3. States and transitions",
+      "text": "| PAIR_PREPARING | A creation intent is in progress; exclude competing preparation |",
+      "pieces": [
+        1,
+        18
+      ],
+      "owner": "Discovery custodian",
+      "applicability": "applicable contract retained; conditional clauses apply only when their stated condition is established",
+      "outcome": "Retain and satisfy the exact source constraints/outcomes above; no inferred zero/PASS substitute",
+      "methodRefs": [
+        "P01",
+        "P18"
+      ],
+      "allocationStatus": "verified",
+      "verificationStatus": "blocked",
+      "verificationReason": "Fresh independent acceptance pending; runtime/source-stage obligations are not interchangeable",
+      "execution": "NOT_RUN",
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/source-manifest.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/installer-handoff.md"
+      ],
+      "resume": "Responsible role re-reads exact source and full delivered plan at the named owning piece; runtime 02–04 proof only 05; current discovery verified independently by FG-R01-V"
+    },
+    {
+      "id": "R17-0018",
+      "source": ".agents/skills/paired-task-orchestration/references/series-state-and-handoff.md",
+      "sourceSha256": "63e30f6dfd7ca3d410384f618b58848de6e02d69ad53132f8e7bbfadf7fabdf0",
+      "startLine": 106,
+      "endLine": 106,
+      "section": "3. States and transitions",
+      "text": "| PAIR_INCOMPLETE | One write/dependency/readback missing; reconcile same pair |",
+      "pieces": [
+        1,
+        18
+      ],
+      "owner": "Discovery custodian",
+      "applicability": "applicable contract retained; conditional clauses apply only when their stated condition is established",
+      "outcome": "Retain and satisfy the exact source constraints/outcomes above; no inferred zero/PASS substitute",
+      "methodRefs": [
+        "P01",
+        "P18"
+      ],
+      "allocationStatus": "verified",
+      "verificationStatus": "blocked",
+      "verificationReason": "Fresh independent acceptance pending; runtime/source-stage obligations are not interchangeable",
+      "execution": "NOT_RUN",
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/source-manifest.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/installer-handoff.md"
+      ],
+      "resume": "Responsible role re-reads exact source and full delivered plan at the named owning piece; runtime 02–04 proof only 05; current discovery verified independently by FG-R01-V"
+    },
+    {
+      "id": "R17-0019",
+      "source": ".agents/skills/paired-task-orchestration/references/series-state-and-handoff.md",
+      "sourceSha256": "63e30f6dfd7ca3d410384f618b58848de6e02d69ad53132f8e7bbfadf7fabdf0",
+      "startLine": 107,
+      "endLine": 107,
+      "section": "3. States and transitions",
+      "text": "| AWAITING_USER | Pair correctly persisted as drafts; user decides approval |",
+      "pieces": [
+        1,
+        6,
+        7,
+        18
+      ],
+      "owner": "Validation registry/planning owner",
+      "applicability": "applicable contract retained; conditional clauses apply only when their stated condition is established",
+      "outcome": "Retain and satisfy the exact source constraints/outcomes above; no inferred zero/PASS substitute",
+      "methodRefs": [
+        "P01",
+        "P06",
+        "P07",
+        "P18"
+      ],
+      "allocationStatus": "verified",
+      "verificationStatus": "blocked",
+      "verificationReason": "Fresh independent acceptance pending; runtime/source-stage obligations are not interchangeable",
+      "execution": "NOT_RUN",
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/source-manifest.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/installer-handoff.md"
+      ],
+      "resume": "Responsible role re-reads exact source and full delivered plan at the named owning piece; runtime 02–04 proof only 05; current discovery verified independently by FG-R01-V"
+    },
+    {
+      "id": "R17-0020",
+      "source": ".agents/skills/paired-task-orchestration/references/series-state-and-handoff.md",
+      "sourceSha256": "63e30f6dfd7ca3d410384f618b58848de6e02d69ad53132f8e7bbfadf7fabdf0",
+      "startLine": 108,
+      "endLine": 108,
+      "section": "3. States and transitions",
+      "text": "| IN_PROGRESS | Actual authorized work is running; do not duplicate or advance |",
+      "pieces": [
+        1,
+        18
+      ],
+      "owner": "Discovery custodian",
+      "applicability": "applicable contract retained; conditional clauses apply only when their stated condition is established",
+      "outcome": "Retain and satisfy the exact source constraints/outcomes above; no inferred zero/PASS substitute",
+      "methodRefs": [
+        "P01",
+        "P18"
+      ],
+      "allocationStatus": "verified",
+      "verificationStatus": "blocked",
+      "verificationReason": "Fresh independent acceptance pending; runtime/source-stage obligations are not interchangeable",
+      "execution": "NOT_RUN",
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/source-manifest.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/installer-handoff.md"
+      ],
+      "resume": "Responsible role re-reads exact source and full delivered plan at the named owning piece; runtime 02–04 proof only 05; current discovery verified independently by FG-R01-V"
+    },
+    {
+      "id": "R17-0021",
+      "source": ".agents/skills/paired-task-orchestration/references/series-state-and-handoff.md",
+      "sourceSha256": "63e30f6dfd7ca3d410384f618b58848de6e02d69ad53132f8e7bbfadf7fabdf0",
+      "startLine": 109,
+      "endLine": 109,
+      "section": "3. States and transitions",
+      "text": "| AWAITING_DELIVERY | Work exists but required accessible inputs are not proved |",
+      "pieces": [
+        1,
+        8,
+        18
+      ],
+      "owner": "Input/result adapter owner",
+      "applicability": "applicable contract retained; conditional clauses apply only when their stated condition is established",
+      "outcome": "Retain and satisfy the exact source constraints/outcomes above; no inferred zero/PASS substitute",
+      "methodRefs": [
+        "P01",
+        "P08",
+        "P18"
+      ],
+      "allocationStatus": "verified",
+      "verificationStatus": "blocked",
+      "verificationReason": "Fresh independent acceptance pending; runtime/source-stage obligations are not interchangeable",
+      "execution": "NOT_RUN",
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/source-manifest.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/installer-handoff.md"
+      ],
+      "resume": "Responsible role re-reads exact source and full delivered plan at the named owning piece; runtime 02–04 proof only 05; current discovery verified independently by FG-R01-V"
+    },
+    {
+      "id": "R17-0022",
+      "source": ".agents/skills/paired-task-orchestration/references/series-state-and-handoff.md",
+      "sourceSha256": "63e30f6dfd7ca3d410384f618b58848de6e02d69ad53132f8e7bbfadf7fabdf0",
+      "startLine": 110,
+      "endLine": 110,
+      "section": "3. States and transitions",
+      "text": "| VERIFYING | Actual verifier running; do not create replacement |",
+      "pieces": [
+        1,
+        18
+      ],
+      "owner": "Discovery custodian",
+      "applicability": "applicable contract retained; conditional clauses apply only when their stated condition is established",
+      "outcome": "Retain and satisfy the exact source constraints/outcomes above; no inferred zero/PASS substitute",
+      "methodRefs": [
+        "P01",
+        "P18"
+      ],
+      "allocationStatus": "verified",
+      "verificationStatus": "blocked",
+      "verificationReason": "Fresh independent acceptance pending; runtime/source-stage obligations are not interchangeable",
+      "execution": "NOT_RUN",
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/source-manifest.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/installer-handoff.md"
+      ],
+      "resume": "Responsible role re-reads exact source and full delivered plan at the named owning piece; runtime 02–04 proof only 05; current discovery verified independently by FG-R01-V"
+    },
+    {
+      "id": "R17-0023",
+      "source": ".agents/skills/paired-task-orchestration/references/series-state-and-handoff.md",
+      "sourceSha256": "63e30f6dfd7ca3d410384f618b58848de6e02d69ad53132f8e7bbfadf7fabdf0",
+      "startLine": 111,
+      "endLine": 111,
+      "section": "3. States and transitions",
+      "text": "| BLOCKED | Required authority/capability/evidence is missing; preserve obligation |",
+      "pieces": [
+        1,
+        9,
+        18
+      ],
+      "owner": "Runner/resource owner",
+      "applicability": "applicable contract retained; conditional clauses apply only when their stated condition is established",
+      "outcome": "Retain and satisfy the exact source constraints/outcomes above; no inferred zero/PASS substitute",
+      "methodRefs": [
+        "P01",
+        "P09",
+        "P18"
+      ],
+      "allocationStatus": "verified",
+      "verificationStatus": "blocked",
+      "verificationReason": "Fresh independent acceptance pending; runtime/source-stage obligations are not interchangeable",
+      "execution": "NOT_RUN",
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/source-manifest.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/installer-handoff.md"
+      ],
+      "resume": "Responsible role re-reads exact source and full delivered plan at the named owning piece; runtime 02–04 proof only 05; current discovery verified independently by FG-R01-V"
+    },
+    {
+      "id": "R17-0024",
+      "source": ".agents/skills/paired-task-orchestration/references/series-state-and-handoff.md",
+      "sourceSha256": "63e30f6dfd7ca3d410384f618b58848de6e02d69ad53132f8e7bbfadf7fabdf0",
+      "startLine": 112,
+      "endLine": 112,
+      "section": "3. States and transitions",
+      "text": "| RECONCILIATION_REQUIRED | Drift/duplicate/unknown write/uncertain lineage needs resolution |",
+      "pieces": [
+        1,
+        16,
+        18
+      ],
+      "owner": "Evidence/retention owner",
+      "applicability": "applicable contract retained; conditional clauses apply only when their stated condition is established",
+      "outcome": "Retain and satisfy the exact source constraints/outcomes above; no inferred zero/PASS substitute",
+      "methodRefs": [
+        "P01",
+        "P16",
+        "P18"
+      ],
+      "allocationStatus": "verified",
+      "verificationStatus": "blocked",
+      "verificationReason": "Fresh independent acceptance pending; runtime/source-stage obligations are not interchangeable",
+      "execution": "NOT_RUN",
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/source-manifest.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/installer-handoff.md"
+      ],
+      "resume": "Responsible role re-reads exact source and full delivered plan at the named owning piece; runtime 02–04 proof only 05; current discovery verified independently by FG-R01-V"
+    },
+    {
+      "id": "R17-0025",
+      "source": ".agents/skills/paired-task-orchestration/references/series-state-and-handoff.md",
+      "sourceSha256": "63e30f6dfd7ca3d410384f618b58848de6e02d69ad53132f8e7bbfadf7fabdf0",
+      "startLine": 113,
+      "endLine": 113,
+      "section": "3. States and transitions",
+      "text": "| ACCEPTED | Current required stage independently accepted with current evidence |",
+      "pieces": [
+        1,
+        18
+      ],
+      "owner": "Discovery custodian",
+      "applicability": "applicable contract retained; conditional clauses apply only when their stated condition is established",
+      "outcome": "Retain and satisfy the exact source constraints/outcomes above; no inferred zero/PASS substitute",
+      "methodRefs": [
+        "P01",
+        "P18"
+      ],
+      "allocationStatus": "verified",
+      "verificationStatus": "blocked",
+      "verificationReason": "Fresh independent acceptance pending; runtime/source-stage obligations are not interchangeable",
+      "execution": "NOT_RUN",
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/source-manifest.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/installer-handoff.md"
+      ],
+      "resume": "Responsible role re-reads exact source and full delivered plan at the named owning piece; runtime 02–04 proof only 05; current discovery verified independently by FG-R01-V"
+    },
+    {
+      "id": "R17-0026",
+      "source": ".agents/skills/paired-task-orchestration/references/series-state-and-handoff.md",
+      "sourceSha256": "63e30f6dfd7ca3d410384f618b58848de6e02d69ad53132f8e7bbfadf7fabdf0",
+      "startLine": 114,
+      "endLine": 114,
+      "section": "3. States and transitions",
+      "text": "| PAUSED | No successor drafting while paused |",
+      "pieces": [
+        1,
+        6,
+        18
+      ],
+      "owner": "Validation registry/planning owner",
+      "applicability": "applicable contract retained; conditional clauses apply only when their stated condition is established",
+      "outcome": "Retain and satisfy the exact source constraints/outcomes above; no inferred zero/PASS substitute",
+      "methodRefs": [
+        "P01",
+        "P06",
+        "P18"
+      ],
+      "allocationStatus": "verified",
+      "verificationStatus": "blocked",
+      "verificationReason": "Fresh independent acceptance pending; runtime/source-stage obligations are not interchangeable",
+      "execution": "NOT_RUN",
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/source-manifest.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/installer-handoff.md"
+      ],
+      "resume": "Responsible role re-reads exact source and full delivered plan at the named owning piece; runtime 02–04 proof only 05; current discovery verified independently by FG-R01-V"
+    },
+    {
+      "id": "R17-0027",
+      "source": ".agents/skills/paired-task-orchestration/references/series-state-and-handoff.md",
+      "sourceSha256": "63e30f6dfd7ca3d410384f618b58848de6e02d69ad53132f8e7bbfadf7fabdf0",
+      "startLine": 115,
+      "endLine": 115,
+      "section": "3. States and transitions",
+      "text": "| FINISHED | Every applicable piece accepted; no automatic additional work |",
+      "pieces": [
+        1,
+        18
+      ],
+      "owner": "Discovery custodian",
+      "applicability": "applicable contract retained; conditional clauses apply only when their stated condition is established",
+      "outcome": "Retain and satisfy the exact source constraints/outcomes above; no inferred zero/PASS substitute",
+      "methodRefs": [
+        "P01",
+        "P18"
+      ],
+      "allocationStatus": "verified",
+      "verificationStatus": "blocked",
+      "verificationReason": "Fresh independent acceptance pending; runtime/source-stage obligations are not interchangeable",
+      "execution": "NOT_RUN",
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/source-manifest.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/installer-handoff.md"
+      ],
+      "resume": "Responsible role re-reads exact source and full delivered plan at the named owning piece; runtime 02–04 proof only 05; current discovery verified independently by FG-R01-V"
+    },
+    {
+      "id": "R17-0028",
+      "source": ".agents/skills/paired-task-orchestration/references/series-state-and-handoff.md",
+      "sourceSha256": "63e30f6dfd7ca3d410384f618b58848de6e02d69ad53132f8e7bbfadf7fabdf0",
+      "startLine": 117,
+      "endLine": 118,
+      "section": "3. States and transitions",
+      "text": "These are series semantics, not APIs or names to write into platform task state.\nNever modify native task status to simulate these transitions.",
+      "pieces": [
+        1,
+        18
+      ],
+      "owner": "Discovery custodian",
+      "applicability": "applicable contract retained; conditional clauses apply only when their stated condition is established",
+      "outcome": "Retain and satisfy the exact source constraints/outcomes above; no inferred zero/PASS substitute",
+      "methodRefs": [
+        "P01",
+        "P18"
+      ],
+      "allocationStatus": "verified",
+      "verificationStatus": "blocked",
+      "verificationReason": "Fresh independent acceptance pending; runtime/source-stage obligations are not interchangeable",
+      "execution": "NOT_RUN",
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/source-manifest.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/installer-handoff.md"
+      ],
+      "resume": "Responsible role re-reads exact source and full delivered plan at the named owning piece; runtime 02–04 proof only 05; current discovery verified independently by FG-R01-V"
+    },
+    {
+      "id": "R17-0029",
+      "source": ".agents/skills/paired-task-orchestration/references/series-state-and-handoff.md",
+      "sourceSha256": "63e30f6dfd7ca3d410384f618b58848de6e02d69ad53132f8e7bbfadf7fabdf0",
+      "startLine": 120,
+      "endLine": 128,
+      "section": "3. States and transitions",
+      "text": "These states describe orchestration progress, not the value of a task's findings\nor output. An expected `BLOCKED`, `BLOCKING`, negative, or non-zero result can\nfulfill a task when its declared acceptance criteria expect or permit that result\nand the evidence and remaining criteria pass. This can apply to diagnostic,\nclassification, test, or other tasks. Do not infer the orchestration `BLOCKED`\nstate from a task's result or native status label alone; that state means an\nactual required authority, capability, or evidence is missing. For implementation\nwork, reporting a blocker does not meet a requirement to remove it unless the\nspecification explicitly accepts that outcome and its follow-up route.",
+      "pieces": [
+        1,
+        8,
+        9,
+        11,
+        12,
+        18
+      ],
+      "owner": "Input/result adapter owner",
+      "applicability": "applicable contract retained; conditional clauses apply only when their stated condition is established",
+      "outcome": "Retain and satisfy the exact source constraints/outcomes above; no inferred zero/PASS substitute",
+      "methodRefs": [
+        "P01",
+        "P08",
+        "P09",
+        "P11",
+        "P12",
+        "P18"
+      ],
+      "allocationStatus": "verified",
+      "verificationStatus": "blocked",
+      "verificationReason": "Fresh independent acceptance pending; runtime/source-stage obligations are not interchangeable",
+      "execution": "NOT_RUN",
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/source-manifest.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/installer-handoff.md"
+      ],
+      "resume": "Responsible role re-reads exact source and full delivered plan at the named owning piece; runtime 02–04 proof only 05; current discovery verified independently by FG-R01-V"
+    },
+    {
+      "id": "R17-0030",
+      "source": ".agents/skills/paired-task-orchestration/references/series-state-and-handoff.md",
+      "sourceSha256": "63e30f6dfd7ca3d410384f618b58848de6e02d69ad53132f8e7bbfadf7fabdf0",
+      "startLine": 130,
+      "endLine": 132,
+      "section": "3. States and transitions",
+      "text": "An unsuccessful verification remains an unresolved obligation. Use only the real\nauthorized retry/replan route; never blindly reopen/cancel terminal tasks. Record\nexplicit generations/renewals where required, preserving old identities/history.",
+      "pieces": [
+        1,
+        11,
+        13,
+        18
+      ],
+      "owner": "Diagnostic/accounting owner",
+      "applicability": "applicable contract retained; conditional clauses apply only when their stated condition is established",
+      "outcome": "Retain and satisfy the exact source constraints/outcomes above; no inferred zero/PASS substitute",
+      "methodRefs": [
+        "P01",
+        "P11",
+        "P13",
+        "P18"
+      ],
+      "allocationStatus": "verified",
+      "verificationStatus": "blocked",
+      "verificationReason": "Fresh independent acceptance pending; runtime/source-stage obligations are not interchangeable",
+      "execution": "NOT_RUN",
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/source-manifest.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/installer-handoff.md"
+      ],
+      "resume": "Responsible role re-reads exact source and full delivered plan at the named owning piece; runtime 02–04 proof only 05; current discovery verified independently by FG-R01-V"
+    },
+    {
+      "id": "R17-0031",
+      "source": ".agents/skills/paired-task-orchestration/references/series-state-and-handoff.md",
+      "sourceSha256": "63e30f6dfd7ca3d410384f618b58848de6e02d69ad53132f8e7bbfadf7fabdf0",
+      "startLine": 134,
+      "endLine": 136,
+      "section": "3. States and transitions",
+      "text": "Unaccepted cancellation, waiver, owner closure, or scope reduction does not satisfy\nthe old series. Record separate administrative outcome and obtain applicable\nexplicit changed-scope instructions before any successor preparation.",
+      "pieces": [
+        1,
+        14,
+        18
+      ],
+      "owner": "Administrative closure owner",
+      "applicability": "applicable contract retained; conditional clauses apply only when their stated condition is established",
+      "outcome": "Retain and satisfy the exact source constraints/outcomes above; no inferred zero/PASS substitute",
+      "methodRefs": [
+        "P01",
+        "P14",
+        "P18"
+      ],
+      "allocationStatus": "verified",
+      "verificationStatus": "blocked",
+      "verificationReason": "Fresh independent acceptance pending; runtime/source-stage obligations are not interchangeable",
+      "execution": "NOT_RUN",
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/source-manifest.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/installer-handoff.md"
+      ],
+      "resume": "Responsible role re-reads exact source and full delivered plan at the named owning piece; runtime 02–04 proof only 05; current discovery verified independently by FG-R01-V"
+    },
+    {
+      "id": "R17-0032",
+      "source": ".agents/skills/paired-task-orchestration/references/series-state-and-handoff.md",
+      "sourceSha256": "63e30f6dfd7ca3d410384f618b58848de6e02d69ad53132f8e7bbfadf7fabdf0",
+      "startLine": 140,
+      "endLine": 142,
+      "section": "4. Primary and verifier creation",
+      "text": "Use the canonical Router handoff protocol for actual Install/Apply tasks. Preserve\nits full immutable baseline, normalized key, complete payload, finalization,\ndependency/delivery, lifecycle, readback, and uncertainty rules.",
+      "pieces": [
+        1,
+        4,
+        5,
+        9,
+        12,
+        18
+      ],
+      "owner": "Supervisor/provider owner",
+      "applicability": "applicable contract retained; conditional clauses apply only when their stated condition is established",
+      "outcome": "Retain and satisfy the exact source constraints/outcomes above; no inferred zero/PASS substitute",
+      "methodRefs": [
+        "P01",
+        "P04",
+        "P05",
+        "P09",
+        "P12",
+        "P18"
+      ],
+      "allocationStatus": "verified",
+      "verificationStatus": "blocked",
+      "verificationReason": "Fresh independent acceptance pending; runtime/source-stage obligations are not interchangeable",
+      "execution": "NOT_RUN",
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/source-manifest.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/installer-handoff.md"
+      ],
+      "resume": "Responsible role re-reads exact source and full delivered plan at the named owning piece; runtime 02–04 proof only 05; current discovery verified independently by FG-R01-V"
+    },
+    {
+      "id": "R17-0033",
+      "source": ".agents/skills/paired-task-orchestration/references/series-state-and-handoff.md",
+      "sourceSha256": "63e30f6dfd7ca3d410384f618b58848de6e02d69ad53132f8e7bbfadf7fabdf0",
+      "startLine": 144,
+      "endLine": 147,
+      "section": "4. Primary and verifier creation",
+      "text": "For primary creation, record a versioned unambiguous binding of project, series\nspecification, piece, primary scope/draft-plan digest, and generation. Look up\nexisting actual tasks before creation. Do not treat a title search alone as\nduplicate proof; ambiguous results block another write.",
+      "pieces": [
+        1,
+        6,
+        8,
+        9,
+        18
+      ],
+      "owner": "Validation registry/planning owner",
+      "applicability": "applicable contract retained; conditional clauses apply only when their stated condition is established",
+      "outcome": "Retain and satisfy the exact source constraints/outcomes above; no inferred zero/PASS substitute",
+      "methodRefs": [
+        "P01",
+        "P06",
+        "P08",
+        "P09",
+        "P18"
+      ],
+      "allocationStatus": "verified",
+      "verificationStatus": "blocked",
+      "verificationReason": "Fresh independent acceptance pending; runtime/source-stage obligations are not interchangeable",
+      "execution": "NOT_RUN",
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/source-manifest.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/installer-handoff.md"
+      ],
+      "resume": "Responsible role re-reads exact source and full delivered plan at the named owning piece; runtime 02–04 proof only 05; current discovery verified independently by FG-R01-V"
+    },
+    {
+      "id": "R17-0034",
+      "source": ".agents/skills/paired-task-orchestration/references/series-state-and-handoff.md",
+      "sourceSha256": "63e30f6dfd7ca3d410384f618b58848de6e02d69ad53132f8e7bbfadf7fabdf0",
+      "startLine": 149,
+      "endLine": 149,
+      "section": "4. Primary and verifier creation",
+      "text": "For the verifier, use Router's authoritative binding:",
+      "pieces": [
+        1,
+        18
+      ],
+      "owner": "Discovery custodian",
+      "applicability": "applicable contract retained; conditional clauses apply only when their stated condition is established",
+      "outcome": "Retain and satisfy the exact source constraints/outcomes above; no inferred zero/PASS substitute",
+      "methodRefs": [
+        "P01",
+        "P18"
+      ],
+      "allocationStatus": "verified",
+      "verificationStatus": "blocked",
+      "verificationReason": "Fresh independent acceptance pending; runtime/source-stage obligations are not interchangeable",
+      "execution": "NOT_RUN",
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/source-manifest.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/installer-handoff.md"
+      ],
+      "resume": "Responsible role re-reads exact source and full delivered plan at the named owning piece; runtime 02–04 proof only 05; current discovery verified independently by FG-R01-V"
+    },
+    {
+      "id": "R17-0035",
+      "source": ".agents/skills/paired-task-orchestration/references/series-state-and-handoff.md",
+      "sourceSha256": "63e30f6dfd7ca3d410384f618b58848de6e02d69ad53132f8e7bbfadf7fabdf0",
+      "startLine": 151,
+      "endLine": 152,
+      "section": "4. Primary and verifier creation",
+      "text": "`[Project identity, exact target skill ID, primary namespace/ID,\n  finalized primary-plan digest, canonical verification scope]`.",
+      "pieces": [
+        1,
+        3,
+        18
+      ],
+      "owner": "Persistence/coordinator owner",
+      "applicability": "applicable contract retained; conditional clauses apply only when their stated condition is established",
+      "outcome": "Retain and satisfy the exact source constraints/outcomes above; no inferred zero/PASS substitute",
+      "methodRefs": [
+        "P01",
+        "P03",
+        "P18"
+      ],
+      "allocationStatus": "verified",
+      "verificationStatus": "blocked",
+      "verificationReason": "Fresh independent acceptance pending; runtime/source-stage obligations are not interchangeable",
+      "execution": "NOT_RUN",
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/source-manifest.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/installer-handoff.md"
+      ],
+      "resume": "Responsible role re-reads exact source and full delivered plan at the named owning piece; runtime 02–04 proof only 05; current discovery verified independently by FG-R01-V"
+    },
+    {
+      "id": "R17-0036",
+      "source": ".agents/skills/paired-task-orchestration/references/series-state-and-handoff.md",
+      "sourceSha256": "63e30f6dfd7ca3d410384f618b58848de6e02d69ad53132f8e7bbfadf7fabdf0",
+      "startLine": 154,
+      "endLine": 157,
+      "section": "4. Primary and verifier creation",
+      "text": "Series/piece/generation can be supplemental locators, not replacements for this\nkey. Later source availability or implementation drift does not silently change\nthe stable duplicate key. A genuinely changed finalized primary scope requires\nexplicit authorized reconciliation, not an unbound duplicate.",
+      "pieces": [
+        1,
+        16,
+        18
+      ],
+      "owner": "Evidence/retention owner",
+      "applicability": "applicable contract retained; conditional clauses apply only when their stated condition is established",
+      "outcome": "Retain and satisfy the exact source constraints/outcomes above; no inferred zero/PASS substitute",
+      "methodRefs": [
+        "P01",
+        "P16",
+        "P18"
+      ],
+      "allocationStatus": "verified",
+      "verificationStatus": "blocked",
+      "verificationReason": "Fresh independent acceptance pending; runtime/source-stage obligations are not interchangeable",
+      "execution": "NOT_RUN",
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/source-manifest.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/installer-handoff.md"
+      ],
+      "resume": "Responsible role re-reads exact source and full delivered plan at the named owning piece; runtime 02–04 proof only 05; current discovery verified independently by FG-R01-V"
+    },
+    {
+      "id": "R17-0037",
+      "source": ".agents/skills/paired-task-orchestration/references/series-state-and-handoff.md",
+      "sourceSha256": "63e30f6dfd7ca3d410384f618b58848de6e02d69ad53132f8e7bbfadf7fabdf0",
+      "startLine": 159,
+      "endLine": 162,
+      "section": "4. Primary and verifier creation",
+      "text": "Task creation interfaces must support real full plans and actual dependency\nreferences. Prefer atomic idempotency. When it is unavailable, serialize through\nthe actual supported coordinator, search/re-read authoritatively, and report\nremaining race limitations. Do not promise global exactly-once creation.",
+      "pieces": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        8,
+        11,
+        18
+      ],
+      "owner": "Authority and budget integration owners",
+      "applicability": "applicable contract retained; conditional clauses apply only when their stated condition is established",
+      "outcome": "Retain and satisfy the exact source constraints/outcomes above; no inferred zero/PASS substitute",
+      "methodRefs": [
+        "P01",
+        "P02",
+        "P03",
+        "P04",
+        "P05",
+        "P08",
+        "P11",
+        "P18"
+      ],
+      "allocationStatus": "verified",
+      "verificationStatus": "blocked",
+      "verificationReason": "Fresh independent acceptance pending; runtime/source-stage obligations are not interchangeable",
+      "execution": "NOT_RUN",
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/source-manifest.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/installer-handoff.md"
+      ],
+      "resume": "Responsible role re-reads exact source and full delivered plan at the named owning piece; runtime 02–04 proof only 05; current discovery verified independently by FG-R01-V"
+    },
+    {
+      "id": "R17-0038",
+      "source": ".agents/skills/paired-task-orchestration/references/series-state-and-handoff.md",
+      "sourceSha256": "63e30f6dfd7ca3d410384f618b58848de6e02d69ad53132f8e7bbfadf7fabdf0",
+      "startLine": 164,
+      "endLine": 168,
+      "section": "4. Primary and verifier creation",
+      "text": "Respect companion confirmation requirements. If one piece entails a definition\ninstall, SKILL.md-only confirmation, and separate independent resource/application\nverification, identify the extra obligation before creating cards. Recommend a\nvisible prerequisite/batching exception; user approval of a two-card limit does\nnot authorize weakening another contract.",
+      "pieces": [
+        1,
+        2,
+        4,
+        5,
+        7,
+        9,
+        11,
+        18
+      ],
+      "owner": "Authority and budget integration owners",
+      "applicability": "applicable contract retained; conditional clauses apply only when their stated condition is established",
+      "outcome": "Retain and satisfy the exact source constraints/outcomes above; no inferred zero/PASS substitute",
+      "methodRefs": [
+        "P01",
+        "P02",
+        "P04",
+        "P05",
+        "P07",
+        "P09",
+        "P11",
+        "P18"
+      ],
+      "allocationStatus": "verified",
+      "verificationStatus": "blocked",
+      "verificationReason": "Fresh independent acceptance pending; runtime/source-stage obligations are not interchangeable",
+      "execution": "NOT_RUN",
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/source-manifest.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/installer-handoff.md"
+      ],
+      "resume": "Responsible role re-reads exact source and full delivered plan at the named owning piece; runtime 02–04 proof only 05; current discovery verified independently by FG-R01-V"
+    },
+    {
+      "id": "R17-0039",
+      "source": ".agents/skills/paired-task-orchestration/references/series-state-and-handoff.md",
+      "sourceSha256": "63e30f6dfd7ca3d410384f618b58848de6e02d69ad53132f8e7bbfadf7fabdf0",
+      "startLine": 172,
+      "endLine": 175,
+      "section": "5. Delivery and acceptance",
+      "text": "At creation, reuse, execution, report acceptance, and successor preparation,\nrecheck the actual full primary/verifier plan revisions and complete executable\npayload. Hashes in metadata, stable titles, dependencies, and terminal labels\nare insufficient.",
+      "pieces": [
+        1,
+        8,
+        13,
+        18
+      ],
+      "owner": "Input/result adapter owner",
+      "applicability": "applicable contract retained; conditional clauses apply only when their stated condition is established",
+      "outcome": "Retain and satisfy the exact source constraints/outcomes above; no inferred zero/PASS substitute",
+      "methodRefs": [
+        "P01",
+        "P08",
+        "P13",
+        "P18"
+      ],
+      "allocationStatus": "verified",
+      "verificationStatus": "blocked",
+      "verificationReason": "Fresh independent acceptance pending; runtime/source-stage obligations are not interchangeable",
+      "execution": "NOT_RUN",
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/source-manifest.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/installer-handoff.md"
+      ],
+      "resume": "Responsible role re-reads exact source and full delivered plan at the named owning piece; runtime 02–04 proof only 05; current discovery verified independently by FG-R01-V"
+    },
+    {
+      "id": "R17-0040",
+      "source": ".agents/skills/paired-task-orchestration/references/series-state-and-handoff.md",
+      "sourceSha256": "63e30f6dfd7ca3d410384f618b58848de6e02d69ad53132f8e7bbfadf7fabdf0",
+      "startLine": 177,
+      "endLine": 180,
+      "section": "5. Delivery and acceptance",
+      "text": "Determine what the actual dependency releases on. Task work may run in an isolated\ncopy; a Ready label may mean not yet merged/delivered. Require applicable delivered\nsnapshot/reference access and verified readiness gates in the verifier/successor\nenvironment. Do not auto-merge to manufacture readiness.",
+      "pieces": [
+        1,
+        8,
+        18
+      ],
+      "owner": "Input/result adapter owner",
+      "applicability": "applicable contract retained; conditional clauses apply only when their stated condition is established",
+      "outcome": "Retain and satisfy the exact source constraints/outcomes above; no inferred zero/PASS substitute",
+      "methodRefs": [
+        "P01",
+        "P08",
+        "P18"
+      ],
+      "allocationStatus": "verified",
+      "verificationStatus": "blocked",
+      "verificationReason": "Fresh independent acceptance pending; runtime/source-stage obligations are not interchangeable",
+      "execution": "NOT_RUN",
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/source-manifest.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/installer-handoff.md"
+      ],
+      "resume": "Responsible role re-reads exact source and full delivered plan at the named owning piece; runtime 02–04 proof only 05; current discovery verified independently by FG-R01-V"
+    },
+    {
+      "id": "R17-0041",
+      "source": ".agents/skills/paired-task-orchestration/references/series-state-and-handoff.md",
+      "sourceSha256": "63e30f6dfd7ca3d410384f618b58848de6e02d69ad53132f8e7bbfadf7fabdf0",
+      "startLine": 182,
+      "endLine": 188,
+      "section": "5. Delivery and acceptance",
+      "text": "Acceptance requires every applicable item for the declared stage, original source\nand tested implementation/config/environment binding, current evidence, raw\noutcomes, and independent final verification after repairs. Subject to the target\ncontract, missing evidence blocks dependent claims rather than all independent work.\nEvaluate raw outcomes against the declared task purpose: an expected negative or\nnon-zero result is evidence, not automatic task failure or acceptance. A native\ntask status label alone likewise cannot determine acceptance.",
+      "pieces": [
+        1,
+        8,
+        9,
+        12,
+        18
+      ],
+      "owner": "Input/result adapter owner",
+      "applicability": "applicable contract retained; conditional clauses apply only when their stated condition is established",
+      "outcome": "Retain and satisfy the exact source constraints/outcomes above; no inferred zero/PASS substitute",
+      "methodRefs": [
+        "P01",
+        "P08",
+        "P09",
+        "P12",
+        "P18"
+      ],
+      "allocationStatus": "verified",
+      "verificationStatus": "blocked",
+      "verificationReason": "Fresh independent acceptance pending; runtime/source-stage obligations are not interchangeable",
+      "execution": "NOT_RUN",
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/source-manifest.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/installer-handoff.md"
+      ],
+      "resume": "Responsible role re-reads exact source and full delivered plan at the named owning piece; runtime 02–04 proof only 05; current discovery verified independently by FG-R01-V"
+    },
+    {
+      "id": "R17-0042",
+      "source": ".agents/skills/paired-task-orchestration/references/series-state-and-handoff.md",
+      "sourceSha256": "63e30f6dfd7ca3d410384f618b58848de6e02d69ad53132f8e7bbfadf7fabdf0",
+      "startLine": 190,
+      "endLine": 196,
+      "section": "5. Delivery and acceptance",
+      "text": "For each acceptance item, record the declared expected/allowed outcome, actual\noutcome, supporting evidence, and whether the requirement is satisfied. Preserve\nraw non-zero codes and negative findings even when the task is accepted. Do not\nredefine expectations after an unexpected failure or repair valid rejection\nbehavior merely to produce zero/PASS. A completed finding task can still expose\na genuine blocker for a later task; carry that blocker forward without falsely\nblocking completion of the finding task.",
+      "pieces": [
+        1,
+        8,
+        9,
+        12,
+        18
+      ],
+      "owner": "Input/result adapter owner",
+      "applicability": "applicable contract retained; conditional clauses apply only when their stated condition is established",
+      "outcome": "Retain and satisfy the exact source constraints/outcomes above; no inferred zero/PASS substitute",
+      "methodRefs": [
+        "P01",
+        "P08",
+        "P09",
+        "P12",
+        "P18"
+      ],
+      "allocationStatus": "verified",
+      "verificationStatus": "blocked",
+      "verificationReason": "Fresh independent acceptance pending; runtime/source-stage obligations are not interchangeable",
+      "execution": "NOT_RUN",
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/source-manifest.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/installer-handoff.md"
+      ],
+      "resume": "Responsible role re-reads exact source and full delivered plan at the named owning piece; runtime 02–04 proof only 05; current discovery verified independently by FG-R01-V"
+    },
+    {
+      "id": "R17-0043",
+      "source": ".agents/skills/paired-task-orchestration/references/series-state-and-handoff.md",
+      "sourceSha256": "63e30f6dfd7ca3d410384f618b58848de6e02d69ad53132f8e7bbfadf7fabdf0",
+      "startLine": 198,
+      "endLine": 201,
+      "section": "5. Delivery and acceptance",
+      "text": "This is a requirement-level acceptance record, not a ledger of implementation\nchoices. Shared evidence may cover multiple criteria when their mappings remain\nclear and complete. The verifier assesses the approved outcomes independently;\nit does not approve or reconstruct every coding decision.",
+      "pieces": [
+        1,
+        7,
+        18
+      ],
+      "owner": "Approval/lifecycle owner",
+      "applicability": "applicable contract retained; conditional clauses apply only when their stated condition is established",
+      "outcome": "Retain and satisfy the exact source constraints/outcomes above; no inferred zero/PASS substitute",
+      "methodRefs": [
+        "P01",
+        "P07",
+        "P18"
+      ],
+      "allocationStatus": "verified",
+      "verificationStatus": "blocked",
+      "verificationReason": "Fresh independent acceptance pending; runtime/source-stage obligations are not interchangeable",
+      "execution": "NOT_RUN",
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/source-manifest.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/installer-handoff.md"
+      ],
+      "resume": "Responsible role re-reads exact source and full delivered plan at the named owning piece; runtime 02–04 proof only 05; current discovery verified independently by FG-R01-V"
+    },
+    {
+      "id": "R17-0044",
+      "source": ".agents/skills/paired-task-orchestration/references/series-state-and-handoff.md",
+      "sourceSha256": "63e30f6dfd7ca3d410384f618b58848de6e02d69ad53132f8e7bbfadf7fabdf0",
+      "startLine": 203,
+      "endLine": 205,
+      "section": "5. Delivery and acceptance",
+      "text": "Do not require future runtime proof for an expressly inert source stage, and do\nnot let that source-stage acceptance satisfy a runtime prerequisite. Deferred\nobligations must have an explicit later owner/task/gate.",
+      "pieces": [
+        1,
+        18
+      ],
+      "owner": "Discovery custodian",
+      "applicability": "applicable contract retained; conditional clauses apply only when their stated condition is established",
+      "outcome": "Retain and satisfy the exact source constraints/outcomes above; no inferred zero/PASS substitute",
+      "methodRefs": [
+        "P01",
+        "P18"
+      ],
+      "allocationStatus": "verified",
+      "verificationStatus": "blocked",
+      "verificationReason": "Fresh independent acceptance pending; runtime/source-stage obligations are not interchangeable",
+      "execution": "NOT_RUN",
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/source-manifest.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/installer-handoff.md"
+      ],
+      "resume": "Responsible role re-reads exact source and full delivered plan at the named owning piece; runtime 02–04 proof only 05; current discovery verified independently by FG-R01-V"
+    },
+    {
+      "id": "R17-0045",
+      "source": ".agents/skills/paired-task-orchestration/references/series-state-and-handoff.md",
+      "sourceSha256": "63e30f6dfd7ca3d410384f618b58848de6e02d69ad53132f8e7bbfadf7fabdf0",
+      "startLine": 207,
+      "endLine": 209,
+      "section": "5. Delivery and acceptance",
+      "text": "Independent review can use a genuinely available fresh verifier/subagent or host\nreview route within exact authorized scope. If independence is unavailable, mark\nthat acceptance blocked rather than relabeling self-review as independent.",
+      "pieces": [
+        1,
+        9,
+        18
+      ],
+      "owner": "Runner/resource owner",
+      "applicability": "applicable contract retained; conditional clauses apply only when their stated condition is established",
+      "outcome": "Retain and satisfy the exact source constraints/outcomes above; no inferred zero/PASS substitute",
+      "methodRefs": [
+        "P01",
+        "P09",
+        "P18"
+      ],
+      "allocationStatus": "verified",
+      "verificationStatus": "blocked",
+      "verificationReason": "Fresh independent acceptance pending; runtime/source-stage obligations are not interchangeable",
+      "execution": "NOT_RUN",
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/source-manifest.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/installer-handoff.md"
+      ],
+      "resume": "Responsible role re-reads exact source and full delivered plan at the named owning piece; runtime 02–04 proof only 05; current discovery verified independently by FG-R01-V"
+    },
+    {
+      "id": "R17-0046",
+      "source": ".agents/skills/paired-task-orchestration/references/series-state-and-handoff.md",
+      "sourceSha256": "63e30f6dfd7ca3d410384f618b58848de6e02d69ad53132f8e7bbfadf7fabdf0",
+      "startLine": 213,
+      "endLine": 216,
+      "section": "6. Recovery and bounded reconciliation",
+      "text": "Classify write outcomes as definitely not committed, confirmed committed, or\nunknown. A timeout is not rollback. Resolve unknown primary/verifier/checkpoint\nwrites through trusted request IDs/idempotency or uniquely verified authoritative\nbindings before retrying.",
+      "pieces": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        11,
+        12,
+        15,
+        18
+      ],
+      "owner": "Authority and budget integration owners",
+      "applicability": "applicable contract retained; conditional clauses apply only when their stated condition is established",
+      "outcome": "Retain and satisfy the exact source constraints/outcomes above; no inferred zero/PASS substitute",
+      "methodRefs": [
+        "P01",
+        "P02",
+        "P03",
+        "P04",
+        "P05",
+        "P11",
+        "P12",
+        "P15",
+        "P18"
+      ],
+      "allocationStatus": "verified",
+      "verificationStatus": "blocked",
+      "verificationReason": "Fresh independent acceptance pending; runtime/source-stage obligations are not interchangeable",
+      "execution": "NOT_RUN",
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/source-manifest.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/installer-handoff.md"
+      ],
+      "resume": "Responsible role re-reads exact source and full delivered plan at the named owning piece; runtime 02–04 proof only 05; current discovery verified independently by FG-R01-V"
+    },
+    {
+      "id": "R17-0047",
+      "source": ".agents/skills/paired-task-orchestration/references/series-state-and-handoff.md",
+      "sourceSha256": "63e30f6dfd7ca3d410384f618b58848de6e02d69ad53132f8e7bbfadf7fabdf0",
+      "startLine": 218,
+      "endLine": 221,
+      "section": "6. Recovery and bounded reconciliation",
+      "text": "Crash after primary creation: recover its actual ref and finish the missing\nverifier attachment under authority. Crash after verifier creation but before\ncheckpoint: reconcile actual full tasks and dependencies; do not create a new pair.\nMultiple matches or inaccessible authoritative lookup remain blocked.",
+      "pieces": [
+        1,
+        9,
+        15,
+        18
+      ],
+      "owner": "Runner/resource owner",
+      "applicability": "applicable contract retained; conditional clauses apply only when their stated condition is established",
+      "outcome": "Retain and satisfy the exact source constraints/outcomes above; no inferred zero/PASS substitute",
+      "methodRefs": [
+        "P01",
+        "P09",
+        "P15",
+        "P18"
+      ],
+      "allocationStatus": "verified",
+      "verificationStatus": "blocked",
+      "verificationReason": "Fresh independent acceptance pending; runtime/source-stage obligations are not interchangeable",
+      "execution": "NOT_RUN",
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/source-manifest.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/installer-handoff.md"
+      ],
+      "resume": "Responsible role re-reads exact source and full delivered plan at the named owning piece; runtime 02–04 proof only 05; current discovery verified independently by FG-R01-V"
+    },
+    {
+      "id": "R17-0048",
+      "source": ".agents/skills/paired-task-orchestration/references/series-state-and-handoff.md",
+      "sourceSha256": "63e30f6dfd7ca3d410384f618b58848de6e02d69ad53132f8e7bbfadf7fabdf0",
+      "startLine": 223,
+      "endLine": 225,
+      "section": "6. Recovery and bounded reconciliation",
+      "text": "A cooperative retained lock, age, heartbeat, or missing callback does not prove\nwork stopped or resources are available. Apply the target's exact bounded recovery\nrequirements; do not unlink exclusion or renew budgets.",
+      "pieces": [
+        1,
+        2,
+        4,
+        5,
+        9,
+        11,
+        15,
+        18
+      ],
+      "owner": "Authority and budget integration owners",
+      "applicability": "applicable contract retained; conditional clauses apply only when their stated condition is established",
+      "outcome": "Retain and satisfy the exact source constraints/outcomes above; no inferred zero/PASS substitute",
+      "methodRefs": [
+        "P01",
+        "P02",
+        "P04",
+        "P05",
+        "P09",
+        "P11",
+        "P15",
+        "P18"
+      ],
+      "allocationStatus": "verified",
+      "verificationStatus": "blocked",
+      "verificationReason": "Fresh independent acceptance pending; runtime/source-stage obligations are not interchangeable",
+      "execution": "NOT_RUN",
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/source-manifest.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/installer-handoff.md"
+      ],
+      "resume": "Responsible role re-reads exact source and full delivered plan at the named owning piece; runtime 02–04 proof only 05; current discovery verified independently by FG-R01-V"
+    },
+    {
+      "id": "R17-0049",
+      "source": ".agents/skills/paired-task-orchestration/references/series-state-and-handoff.md",
+      "sourceSha256": "63e30f6dfd7ca3d410384f618b58848de6e02d69ad53132f8e7bbfadf7fabdf0",
+      "startLine": 227,
+      "endLine": 229,
+      "section": "6. Recovery and bounded reconciliation",
+      "text": "Use finite bounded reads/reconciliation and a concrete next action, not unlimited\npolling. Callback attempts, periodic invocations, and new sessions cannot refill\nvalidation or diagnostic budgets.",
+      "pieces": [
+        1,
+        2,
+        4,
+        5,
+        11,
+        15,
+        18
+      ],
+      "owner": "Authority and budget integration owners",
+      "applicability": "applicable contract retained; conditional clauses apply only when their stated condition is established",
+      "outcome": "Retain and satisfy the exact source constraints/outcomes above; no inferred zero/PASS substitute",
+      "methodRefs": [
+        "P01",
+        "P02",
+        "P04",
+        "P05",
+        "P11",
+        "P15",
+        "P18"
+      ],
+      "allocationStatus": "verified",
+      "verificationStatus": "blocked",
+      "verificationReason": "Fresh independent acceptance pending; runtime/source-stage obligations are not interchangeable",
+      "execution": "NOT_RUN",
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/source-manifest.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/installer-handoff.md"
+      ],
+      "resume": "Responsible role re-reads exact source and full delivered plan at the named owning piece; runtime 02–04 proof only 05; current discovery verified independently by FG-R01-V"
+    }
+  ]
+}

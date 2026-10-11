@@ -1,0 +1,482 @@
+{
+  "schema": 1,
+  "source": ".agents/skills/failure-gate-v4/reference/implementation-autonomy-examples.md",
+  "sourceSha256": "0988107994ac055910a5707f878bd4ddabe5761d75501209bef4ec5c28755865",
+  "records": [
+    {
+      "id": "R06-0001",
+      "source": ".agents/skills/failure-gate-v4/reference/implementation-autonomy-examples.md",
+      "sourceSha256": "0988107994ac055910a5707f878bd4ddabe5761d75501209bef4ec5c28755865",
+      "startLine": 3,
+      "endLine": 6,
+      "section": "Optional implementation examples",
+      "text": "Illustrations only. Read this file when examples help explain the boundary; it\nis not a checklist, mandatory architecture, approval form or acceptance matrix.\nDo not document or independently approve each example used. The normative\nrule is in [implementation-autonomy.md](implementation-autonomy.md).",
+      "pieces": [
+        1,
+        6,
+        7,
+        18
+      ],
+      "owner": "Validation registry/planning owner",
+      "applicability": "optional guidance or separately authorized hook: not an additional Piece 01 acceptance gate",
+      "outcome": "Retain and satisfy the exact source constraints/outcomes above; no inferred zero/PASS substitute",
+      "methodRefs": [
+        "P01",
+        "P06",
+        "P07",
+        "P18"
+      ],
+      "allocationStatus": "verified",
+      "verificationStatus": "not applicable",
+      "verificationReason": "Context/illustration is preserved, not an extra required runtime architecture or automatic-progression permission",
+      "execution": "NOT_RUN",
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/source-manifest.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/installer-handoff.md"
+      ],
+      "resume": "Responsible role re-reads exact source and full delivered plan at the named owning piece; runtime 02–04 proof only 05; current discovery verified independently by FG-R01-V"
+    },
+    {
+      "id": "R06-0002",
+      "source": ".agents/skills/failure-gate-v4/reference/implementation-autonomy-examples.md",
+      "sourceSha256": "0988107994ac055910a5707f878bd4ddabe5761d75501209bef4ec5c28755865",
+      "startLine": 8,
+      "endLine": 8,
+      "section": "Optional implementation examples",
+      "text": "| Work family | Agent-selected implementation details | Preserve or escalate |",
+      "pieces": [
+        1,
+        6,
+        18
+      ],
+      "owner": "Validation registry/planning owner",
+      "applicability": "optional guidance or separately authorized hook: not an additional Piece 01 acceptance gate",
+      "outcome": "Retain and satisfy the exact source constraints/outcomes above; no inferred zero/PASS substitute",
+      "methodRefs": [
+        "P01",
+        "P06",
+        "P18"
+      ],
+      "allocationStatus": "verified",
+      "verificationStatus": "not applicable",
+      "verificationReason": "Context/illustration is preserved, not an extra required runtime architecture or automatic-progression permission",
+      "execution": "NOT_RUN",
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/source-manifest.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/installer-handoff.md"
+      ],
+      "resume": "Responsible role re-reads exact source and full delivered plan at the named owning piece; runtime 02–04 proof only 05; current discovery verified independently by FG-R01-V"
+    },
+    {
+      "id": "R06-0003",
+      "source": ".agents/skills/failure-gate-v4/reference/implementation-autonomy-examples.md",
+      "sourceSha256": "0988107994ac055910a5707f878bd4ddabe5761d75501209bef4ec5c28755865",
+      "startLine": 10,
+      "endLine": 10,
+      "section": "Optional implementation examples",
+      "text": "| Discovery and obligation records | Inventory/ledger organization, traceability format, documentation layout | Actual capability evidence, immutable obligations, original history |",
+      "pieces": [
+        1,
+        6,
+        18
+      ],
+      "owner": "Validation registry/planning owner",
+      "applicability": "optional guidance or separately authorized hook: not an additional Piece 01 acceptance gate",
+      "outcome": "Retain and satisfy the exact source constraints/outcomes above; no inferred zero/PASS substitute",
+      "methodRefs": [
+        "P01",
+        "P06",
+        "P18"
+      ],
+      "allocationStatus": "verified",
+      "verificationStatus": "not applicable",
+      "verificationReason": "Context/illustration is preserved, not an extra required runtime architecture or automatic-progression permission",
+      "execution": "NOT_RUN",
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/source-manifest.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/installer-handoff.md"
+      ],
+      "resume": "Responsible role re-reads exact source and full delivered plan at the named owning piece; runtime 02–04 proof only 05; current discovery verified independently by FG-R01-V"
+    },
+    {
+      "id": "R06-0004",
+      "source": ".agents/skills/failure-gate-v4/reference/implementation-autonomy-examples.md",
+      "sourceSha256": "0988107994ac055910a5707f878bd4ddabe5761d75501209bef4ec5c28755865",
+      "startLine": 11,
+      "endLine": 11,
+      "section": "Optional implementation examples",
+      "text": "| Admission adapters and schemas | Module structure, validation helpers, errors, equivalent encoding, authored rejection cases | Authentic approval source, exact subjects/bindings, operation and budget authority |",
+      "pieces": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        11,
+        18
+      ],
+      "owner": "Authority and budget integration owners",
+      "applicability": "optional guidance or separately authorized hook: not an additional Piece 01 acceptance gate",
+      "outcome": "Retain and satisfy the exact source constraints/outcomes above; no inferred zero/PASS substitute",
+      "methodRefs": [
+        "P01",
+        "P02",
+        "P03",
+        "P04",
+        "P05",
+        "P06",
+        "P07",
+        "P11",
+        "P18"
+      ],
+      "allocationStatus": "verified",
+      "verificationStatus": "not applicable",
+      "verificationReason": "Context/illustration is preserved, not an extra required runtime architecture or automatic-progression permission",
+      "execution": "NOT_RUN",
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/source-manifest.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/installer-handoff.md"
+      ],
+      "resume": "Responsible role re-reads exact source and full delivered plan at the named owning piece; runtime 02–04 proof only 05; current discovery verified independently by FG-R01-V"
+    },
+    {
+      "id": "R06-0005",
+      "source": ".agents/skills/failure-gate-v4/reference/implementation-autonomy-examples.md",
+      "sourceSha256": "0988107994ac055910a5707f878bd4ddabe5761d75501209bef4ec5c28755865",
+      "startLine": 12,
+      "endLine": 12,
+      "section": "Optional implementation examples",
+      "text": "| Coordinator and storage implementation | Internal schema/IDs, indexes, transactions, idempotency helpers | Approved persistence/concurrency/public contract; no live initialization or migration without scope |",
+      "pieces": [
+        1,
+        3,
+        6,
+        7,
+        9,
+        18
+      ],
+      "owner": "Persistence/coordinator owner",
+      "applicability": "optional guidance or separately authorized hook: not an additional Piece 01 acceptance gate",
+      "outcome": "Retain and satisfy the exact source constraints/outcomes above; no inferred zero/PASS substitute",
+      "methodRefs": [
+        "P01",
+        "P03",
+        "P06",
+        "P07",
+        "P09",
+        "P18"
+      ],
+      "allocationStatus": "verified",
+      "verificationStatus": "not applicable",
+      "verificationReason": "Context/illustration is preserved, not an extra required runtime architecture or automatic-progression permission",
+      "execution": "NOT_RUN",
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/source-manifest.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/installer-handoff.md"
+      ],
+      "resume": "Responsible role re-reads exact source and full delivered plan at the named owning piece; runtime 02–04 proof only 05; current discovery verified independently by FG-R01-V"
+    },
+    {
+      "id": "R06-0006",
+      "source": ".agents/skills/failure-gate-v4/reference/implementation-autonomy-examples.md",
+      "sourceSha256": "0988107994ac055910a5707f878bd4ddabe5761d75501209bef4ec5c28755865",
+      "startLine": 13,
+      "endLine": 13,
+      "section": "Optional implementation examples",
+      "text": "| Supervision and checked execution | Adapter decomposition, event plumbing, parsing, bounded stream capture | Independent supervision, transitive scope, finite limits, ownership and verified termination |",
+      "pieces": [
+        1,
+        2,
+        4,
+        5,
+        6,
+        9,
+        10,
+        11,
+        18
+      ],
+      "owner": "Authority and budget integration owners",
+      "applicability": "optional guidance or separately authorized hook: not an additional Piece 01 acceptance gate",
+      "outcome": "Retain and satisfy the exact source constraints/outcomes above; no inferred zero/PASS substitute",
+      "methodRefs": [
+        "P01",
+        "P02",
+        "P04",
+        "P05",
+        "P06",
+        "P09",
+        "P10",
+        "P11",
+        "P18"
+      ],
+      "allocationStatus": "verified",
+      "verificationStatus": "not applicable",
+      "verificationReason": "Context/illustration is preserved, not an extra required runtime architecture or automatic-progression permission",
+      "execution": "NOT_RUN",
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/source-manifest.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/installer-handoff.md"
+      ],
+      "resume": "Responsible role re-reads exact source and full delivered plan at the named owning piece; runtime 02–04 proof only 05; current discovery verified independently by FG-R01-V"
+    },
+    {
+      "id": "R06-0007",
+      "source": ".agents/skills/failure-gate-v4/reference/implementation-autonomy-examples.md",
+      "sourceSha256": "0988107994ac055910a5707f878bd4ddabe5761d75501209bef4ec5c28755865",
+      "startLine": 14,
+      "endLine": 14,
+      "section": "Optional implementation examples",
+      "text": "| Configuration and snapshots | Existing loader reuse, redaction helpers, deterministic encoding/comparison | Relevant inputs, secret protection, real config/port provenance and approved destinations |",
+      "pieces": [
+        1,
+        6,
+        7,
+        8,
+        11,
+        12,
+        18
+      ],
+      "owner": "Validation registry/planning owner",
+      "applicability": "optional guidance or separately authorized hook: not an additional Piece 01 acceptance gate",
+      "outcome": "Retain and satisfy the exact source constraints/outcomes above; no inferred zero/PASS substitute",
+      "methodRefs": [
+        "P01",
+        "P06",
+        "P07",
+        "P08",
+        "P11",
+        "P12",
+        "P18"
+      ],
+      "allocationStatus": "verified",
+      "verificationStatus": "not applicable",
+      "verificationReason": "Context/illustration is preserved, not an extra required runtime architecture or automatic-progression permission",
+      "execution": "NOT_RUN",
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/source-manifest.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/installer-handoff.md"
+      ],
+      "resume": "Responsible role re-reads exact source and full delivered plan at the named owning piece; runtime 02–04 proof only 05; current discovery verified independently by FG-R01-V"
+    },
+    {
+      "id": "R06-0008",
+      "source": ".agents/skills/failure-gate-v4/reference/implementation-autonomy-examples.md",
+      "sourceSha256": "0988107994ac055910a5707f878bd4ddabe5761d75501209bef4ec5c28755865",
+      "startLine": 15,
+      "endLine": 15,
+      "section": "Optional implementation examples",
+      "text": "| Telemetry and inspection/export | Bounded queries, pagination, parsers and presentation | Authoritative records, required events, privacy, retention/deletion and export authority |",
+      "pieces": [
+        1,
+        6,
+        8,
+        10,
+        16,
+        18
+      ],
+      "owner": "Validation registry/planning owner",
+      "applicability": "optional guidance or separately authorized hook: not an additional Piece 01 acceptance gate",
+      "outcome": "Retain and satisfy the exact source constraints/outcomes above; no inferred zero/PASS substitute",
+      "methodRefs": [
+        "P01",
+        "P06",
+        "P08",
+        "P10",
+        "P16",
+        "P18"
+      ],
+      "allocationStatus": "verified",
+      "verificationStatus": "not applicable",
+      "verificationReason": "Context/illustration is preserved, not an extra required runtime architecture or automatic-progression permission",
+      "execution": "NOT_RUN",
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/source-manifest.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/installer-handoff.md"
+      ],
+      "resume": "Responsible role re-reads exact source and full delivered plan at the named owning piece; runtime 02–04 proof only 05; current discovery verified independently by FG-R01-V"
+    },
+    {
+      "id": "R06-0009",
+      "source": ".agents/skills/failure-gate-v4/reference/implementation-autonomy-examples.md",
+      "sourceSha256": "0988107994ac055910a5707f878bd4ddabe5761d75501209bef4ec5c28755865",
+      "startLine": 16,
+      "endLine": 16,
+      "section": "Optional implementation examples",
+      "text": "| Diagnostics and classification | Fixture/test authoring, signature comparison, classification implementation | Launch/retry budgets, provenance, ownership, exact ignore authority and raw failures |",
+      "pieces": [
+        1,
+        2,
+        4,
+        5,
+        6,
+        11,
+        12,
+        18
+      ],
+      "owner": "Authority and budget integration owners",
+      "applicability": "optional guidance or separately authorized hook: not an additional Piece 01 acceptance gate",
+      "outcome": "Retain and satisfy the exact source constraints/outcomes above; no inferred zero/PASS substitute",
+      "methodRefs": [
+        "P01",
+        "P02",
+        "P04",
+        "P05",
+        "P06",
+        "P11",
+        "P12",
+        "P18"
+      ],
+      "allocationStatus": "verified",
+      "verificationStatus": "not applicable",
+      "verificationReason": "Context/illustration is preserved, not an extra required runtime architecture or automatic-progression permission",
+      "execution": "NOT_RUN",
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/source-manifest.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/installer-handoff.md"
+      ],
+      "resume": "Responsible role re-reads exact source and full delivered plan at the named owning piece; runtime 02–04 proof only 05; current discovery verified independently by FG-R01-V"
+    },
+    {
+      "id": "R06-0010",
+      "source": ".agents/skills/failure-gate-v4/reference/implementation-autonomy-examples.md",
+      "sourceSha256": "0988107994ac055910a5707f878bd4ddabe5761d75501209bef4ec5c28755865",
+      "startLine": 17,
+      "endLine": 17,
+      "section": "Optional implementation examples",
+      "text": "| Completion and closure | State/readers, transaction structure, accurate messages | Original completion criteria, writer exclusion and distinct owner-directed closure |",
+      "pieces": [
+        1,
+        3,
+        6,
+        14,
+        18
+      ],
+      "owner": "Persistence/coordinator owner",
+      "applicability": "optional guidance or separately authorized hook: not an additional Piece 01 acceptance gate",
+      "outcome": "Retain and satisfy the exact source constraints/outcomes above; no inferred zero/PASS substitute",
+      "methodRefs": [
+        "P01",
+        "P03",
+        "P06",
+        "P14",
+        "P18"
+      ],
+      "allocationStatus": "verified",
+      "verificationStatus": "not applicable",
+      "verificationReason": "Context/illustration is preserved, not an extra required runtime architecture or automatic-progression permission",
+      "execution": "NOT_RUN",
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/source-manifest.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/installer-handoff.md"
+      ],
+      "resume": "Responsible role re-reads exact source and full delivered plan at the named owning piece; runtime 02–04 proof only 05; current discovery verified independently by FG-R01-V"
+    },
+    {
+      "id": "R06-0011",
+      "source": ".agents/skills/failure-gate-v4/reference/implementation-autonomy-examples.md",
+      "sourceSha256": "0988107994ac055910a5707f878bd4ddabe5761d75501209bef4ec5c28755865",
+      "startLine": 18,
+      "endLine": 18,
+      "section": "Optional implementation examples",
+      "text": "| Backup and restore | Approved-format checkpoint helpers, isolated test-case authoring | Actual restore/migration/access/retention permission; no release of retained exclusion |",
+      "pieces": [
+        1,
+        3,
+        6,
+        7,
+        15,
+        16,
+        18
+      ],
+      "owner": "Persistence/coordinator owner",
+      "applicability": "optional guidance or separately authorized hook: not an additional Piece 01 acceptance gate",
+      "outcome": "Retain and satisfy the exact source constraints/outcomes above; no inferred zero/PASS substitute",
+      "methodRefs": [
+        "P01",
+        "P03",
+        "P06",
+        "P07",
+        "P15",
+        "P16",
+        "P18"
+      ],
+      "allocationStatus": "verified",
+      "verificationStatus": "not applicable",
+      "verificationReason": "Context/illustration is preserved, not an extra required runtime architecture or automatic-progression permission",
+      "execution": "NOT_RUN",
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/source-manifest.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/installer-handoff.md"
+      ],
+      "resume": "Responsible role re-reads exact source and full delivered plan at the named owning piece; runtime 02–04 proof only 05; current discovery verified independently by FG-R01-V"
+    },
+    {
+      "id": "R06-0012",
+      "source": ".agents/skills/failure-gate-v4/reference/implementation-autonomy-examples.md",
+      "sourceSha256": "0988107994ac055910a5707f878bd4ddabe5761d75501209bef4ec5c28755865",
+      "startLine": 19,
+      "endLine": 19,
+      "section": "Optional implementation examples",
+      "text": "| Independent verification/repair | Equivalent verification methods and already-authorized scoped defect fixes | Fixed requirements, permitted method-resolution route, actual evidence and independent post-repair acceptance |",
+      "pieces": [
+        1,
+        6,
+        18
+      ],
+      "owner": "Validation registry/planning owner",
+      "applicability": "optional guidance or separately authorized hook: not an additional Piece 01 acceptance gate",
+      "outcome": "Retain and satisfy the exact source constraints/outcomes above; no inferred zero/PASS substitute",
+      "methodRefs": [
+        "P01",
+        "P06",
+        "P18"
+      ],
+      "allocationStatus": "verified",
+      "verificationStatus": "not applicable",
+      "verificationReason": "Context/illustration is preserved, not an extra required runtime architecture or automatic-progression permission",
+      "execution": "NOT_RUN",
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/source-manifest.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/installer-handoff.md"
+      ],
+      "resume": "Responsible role re-reads exact source and full delivered plan at the named owning piece; runtime 02–04 proof only 05; current discovery verified independently by FG-R01-V"
+    },
+    {
+      "id": "R06-0013",
+      "source": ".agents/skills/failure-gate-v4/reference/implementation-autonomy-examples.md",
+      "sourceSha256": "0988107994ac055910a5707f878bd4ddabe5761d75501209bef4ec5c28755865",
+      "startLine": 21,
+      "endLine": 24,
+      "section": "Optional implementation examples",
+      "text": "Internal schema or serialization choices are routine only when the scope permits\nthem and external/persisted compatibility and invariants are preserved. A new\npackage, service, store, secret source or external system is not implicitly\napproved merely because it would simplify implementation.",
+      "pieces": [
+        1,
+        6,
+        7,
+        8,
+        18
+      ],
+      "owner": "Validation registry/planning owner",
+      "applicability": "optional guidance or separately authorized hook: not an additional Piece 01 acceptance gate",
+      "outcome": "Retain and satisfy the exact source constraints/outcomes above; no inferred zero/PASS substitute",
+      "methodRefs": [
+        "P01",
+        "P06",
+        "P07",
+        "P08",
+        "P18"
+      ],
+      "allocationStatus": "verified",
+      "verificationStatus": "not applicable",
+      "verificationReason": "Context/illustration is preserved, not an extra required runtime architecture or automatic-progression permission",
+      "execution": "NOT_RUN",
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/source-manifest.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/installer-handoff.md"
+      ],
+      "resume": "Responsible role re-reads exact source and full delivered plan at the named owning piece; runtime 02–04 proof only 05; current discovery verified independently by FG-R01-V"
+    }
+  ]
+}

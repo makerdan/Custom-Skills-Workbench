@@ -1,0 +1,2364 @@
+{
+  "schema": 1,
+  "source": ".agents/skills/skill-application-router/references/installation-verification-plan.md",
+  "sourceSha256": "99bc98079967ed47f8f524c187b9823fc99dddca55d4b61a9220dcbb5b3f8cb9",
+  "records": [
+    {
+      "id": "R24-0001",
+      "source": ".agents/skills/skill-application-router/references/installation-verification-plan.md",
+      "sourceSha256": "99bc98079967ed47f8f524c187b9823fc99dddca55d4b61a9220dcbb5b3f8cb9",
+      "startLine": 3,
+      "endLine": 6,
+      "section": "Skill Installation Verification Plan",
+      "text": "This is the bundled planning module of `skill-application-router`, not a\nseparate skill or installation prerequisite. Load it during the Router's\nnormal Install/Apply flow or when explicitly asked to plan or carry out\nindependent verification of a skill's installation or implementation.",
+      "pieces": [
+        1,
+        4,
+        5,
+        6,
+        9,
+        18
+      ],
+      "owner": "Supervisor/provider owner",
+      "applicability": "Exact original/source conditions retained. Original specification project-neutral assumptions are resolved by current canonical/native project binding, not new authority.",
+      "outcome": "Satisfy exact source outcomes/constraints verbatim; source negative outcomes remain distinct from runtime proof",
+      "methodRefs": [
+        "P01",
+        "P04",
+        "P05",
+        "P06",
+        "P09",
+        "P18"
+      ],
+      "allocationStatus": "verified",
+      "verificationStatus": "blocked",
+      "verificationReason": "Independent acceptance pending; runtime explicitly NOT_RUN at Piece 01",
+      "execution": "NOT_RUN",
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/source-manifest.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/installer-handoff.md"
+      ],
+      "resume": "Re-read complete source/full plan at named owning gate; no predecessor grant, local ID, native finalization or later-pair authority inferred"
+    },
+    {
+      "id": "R24-0002",
+      "source": ".agents/skills/skill-application-router/references/installation-verification-plan.md",
+      "sourceSha256": "99bc98079967ed47f8f524c187b9823fc99dddca55d4b61a9220dcbb5b3f8cb9",
+      "startLine": 10,
+      "endLine": 13,
+      "section": "Purpose",
+      "text": "Turn a request to verify another skill's installation or implementation into a\nproject-specific, evidence-linked task plan. The plan must distinguish what is\navailable to the agent from what is actually installed in the Project and from\nwhat Replit's platform reports as complete.",
+      "pieces": [
+        1,
+        4,
+        5,
+        8,
+        9,
+        18
+      ],
+      "owner": "Supervisor/provider owner",
+      "applicability": "Exact original/source conditions retained. Original specification project-neutral assumptions are resolved by current canonical/native project binding, not new authority.",
+      "outcome": "Satisfy exact source outcomes/constraints verbatim; source negative outcomes remain distinct from runtime proof",
+      "methodRefs": [
+        "P01",
+        "P04",
+        "P05",
+        "P08",
+        "P09",
+        "P18"
+      ],
+      "allocationStatus": "verified",
+      "verificationStatus": "blocked",
+      "verificationReason": "Independent acceptance pending; runtime explicitly NOT_RUN at Piece 01",
+      "execution": "NOT_RUN",
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/source-manifest.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/installer-handoff.md"
+      ],
+      "resume": "Re-read complete source/full plan at named owning gate; no predecessor grant, local ID, native finalization or later-pair authority inferred"
+    },
+    {
+      "id": "R24-0003",
+      "source": ".agents/skills/skill-application-router/references/installation-verification-plan.md",
+      "sourceSha256": "99bc98079967ed47f8f524c187b9823fc99dddca55d4b61a9220dcbb5b3f8cb9",
+      "startLine": 15,
+      "endLine": 20,
+      "section": "Purpose",
+      "text": "This planner is portable across Projects and technology stacks. It has no fixed\nrepository, framework, task manager, test command, or implementation path.\nDiscover those anew for each target. It creates a plan; it does not itself prove\nimplementation. If the user also requests execution and a report, carry out the\napproved plan only after the target Project and its files are available. Never\npresent a proposed check as a completed check.",
+      "pieces": [
+        1,
+        7,
+        8,
+        10,
+        18
+      ],
+      "owner": "Approval/lifecycle owner",
+      "applicability": "Exact original/source conditions retained. Original specification project-neutral assumptions are resolved by current canonical/native project binding, not new authority.",
+      "outcome": "Satisfy exact source outcomes/constraints verbatim; source negative outcomes remain distinct from runtime proof",
+      "methodRefs": [
+        "P01",
+        "P07",
+        "P08",
+        "P10",
+        "P18"
+      ],
+      "allocationStatus": "verified",
+      "verificationStatus": "blocked",
+      "verificationReason": "Independent acceptance pending; runtime explicitly NOT_RUN at Piece 01",
+      "execution": "NOT_RUN",
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/source-manifest.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/installer-handoff.md"
+      ],
+      "resume": "Re-read complete source/full plan at named owning gate; no predecessor grant, local ID, native finalization or later-pair authority inferred"
+    },
+    {
+      "id": "R24-0004",
+      "source": ".agents/skills/skill-application-router/references/installation-verification-plan.md",
+      "sourceSha256": "99bc98079967ed47f8f524c187b9823fc99dddca55d4b61a9220dcbb5b3f8cb9",
+      "startLine": 22,
+      "endLine": 26,
+      "section": "Purpose",
+      "text": "Read the complete [delivery reconciliation policy](delivery-reconciliation.md).\nCreate a two-phase plan: freeze the authorized obligations before implementation,\nthen discover delivered details and resolve verification methods without\nchanging those obligations. Never derive the acceptance standard solely from\nthe installed output or fail solely on a disproven provisional method assumption.",
+      "pieces": [
+        1,
+        4,
+        5,
+        7,
+        9,
+        18
+      ],
+      "owner": "Supervisor/provider owner",
+      "applicability": "Exact original/source conditions retained. Original specification project-neutral assumptions are resolved by current canonical/native project binding, not new authority.",
+      "outcome": "Satisfy exact source outcomes/constraints verbatim; source negative outcomes remain distinct from runtime proof",
+      "methodRefs": [
+        "P01",
+        "P04",
+        "P05",
+        "P07",
+        "P09",
+        "P18"
+      ],
+      "allocationStatus": "verified",
+      "verificationStatus": "blocked",
+      "verificationReason": "Independent acceptance pending; runtime explicitly NOT_RUN at Piece 01",
+      "execution": "NOT_RUN",
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/source-manifest.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/installer-handoff.md"
+      ],
+      "resume": "Re-read complete source/full plan at named owning gate; no predecessor grant, local ID, native finalization or later-pair authority inferred"
+    },
+    {
+      "id": "R24-0005",
+      "source": ".agents/skills/skill-application-router/references/installation-verification-plan.md",
+      "sourceSha256": "99bc98079967ed47f8f524c187b9823fc99dddca55d4b61a9220dcbb5b3f8cb9",
+      "startLine": 30,
+      "endLine": 34,
+      "section": "Source and scope rules",
+      "text": "1. Identify the target Project from the active Project context or project\n   resources. Do not assume the most recently opened Project is the intended\n   one. If multiple Projects are plausible, inspect available evidence and ask\n   one focused question only when the target remains ambiguous. Do not move work\n   to an unrelated or newly created Project without authorization.",
+      "pieces": [
+        1,
+        7,
+        9,
+        18
+      ],
+      "owner": "Approval/lifecycle owner",
+      "applicability": "Exact original/source conditions retained. Original specification project-neutral assumptions are resolved by current canonical/native project binding, not new authority.",
+      "outcome": "Satisfy exact source outcomes/constraints verbatim; source negative outcomes remain distinct from runtime proof",
+      "methodRefs": [
+        "P01",
+        "P07",
+        "P09",
+        "P18"
+      ],
+      "allocationStatus": "verified",
+      "verificationStatus": "blocked",
+      "verificationReason": "Independent acceptance pending; runtime explicitly NOT_RUN at Piece 01",
+      "execution": "NOT_RUN",
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/source-manifest.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/installer-handoff.md"
+      ],
+      "resume": "Re-read complete source/full plan at named owning gate; no predecessor grant, local ID, native finalization or later-pair authority inferred"
+    },
+    {
+      "id": "R24-0006",
+      "source": ".agents/skills/skill-application-router/references/installation-verification-plan.md",
+      "sourceSha256": "99bc98079967ed47f8f524c187b9823fc99dddca55d4b61a9220dcbb5b3f8cb9",
+      "startLine": 35,
+      "endLine": 43,
+      "section": "Source and scope rules",
+      "text": "2. Read the canonical skill definition and its implementation and acceptance\n   references from `.agents` in the target Project. Do not treat `.local`\n   runtime mirrors, copied skill packages, chat history, or generated summaries\n   as canonical skill sources. A runtime-visible definition may be recorded as\n   a separate runtime snapshot for parity comparison, never as proof of source\n   or Project installation. For a *planned new installation* whose destination\n   file is not yet written, use the authorized original specification and\n   expected `.agents` destination to plan discovery; leave source-dependent\n   checks pending until the installed canonical files can be read.",
+      "pieces": [
+        1,
+        4,
+        5,
+        8,
+        9,
+        11,
+        18
+      ],
+      "owner": "Supervisor/provider owner",
+      "applicability": "Exact original/source conditions retained. Original specification project-neutral assumptions are resolved by current canonical/native project binding, not new authority.",
+      "outcome": "Satisfy exact source outcomes/constraints verbatim; source negative outcomes remain distinct from runtime proof",
+      "methodRefs": [
+        "P01",
+        "P04",
+        "P05",
+        "P08",
+        "P09",
+        "P11",
+        "P18"
+      ],
+      "allocationStatus": "verified",
+      "verificationStatus": "blocked",
+      "verificationReason": "Independent acceptance pending; runtime explicitly NOT_RUN at Piece 01",
+      "execution": "NOT_RUN",
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/source-manifest.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/installer-handoff.md"
+      ],
+      "resume": "Re-read complete source/full plan at named owning gate; no predecessor grant, local ID, native finalization or later-pair authority inferred"
+    },
+    {
+      "id": "R24-0007",
+      "source": ".agents/skills/skill-application-router/references/installation-verification-plan.md",
+      "sourceSha256": "99bc98079967ed47f8f524c187b9823fc99dddca55d4b61a9220dcbb5b3f8cb9",
+      "startLine": 44,
+      "endLine": 48,
+      "section": "Source and scope rules",
+      "text": "3. If the canonical source or a referenced contract is unavailable, make that\n   a blocked plan item with the exact source and responsible next action. Do not\n   fill gaps from a mirror or silently invent acceptance criteria. A pending\n   verification task may be proposed for a durably written installation task;\n   it may not claim source parity or pass any source-dependent check yet.",
+      "pieces": [
+        1,
+        4,
+        5,
+        9,
+        18
+      ],
+      "owner": "Supervisor/provider owner",
+      "applicability": "Exact original/source conditions retained. Original specification project-neutral assumptions are resolved by current canonical/native project binding, not new authority.",
+      "outcome": "Satisfy exact source outcomes/constraints verbatim; source negative outcomes remain distinct from runtime proof",
+      "methodRefs": [
+        "P01",
+        "P04",
+        "P05",
+        "P09",
+        "P18"
+      ],
+      "allocationStatus": "verified",
+      "verificationStatus": "blocked",
+      "verificationReason": "Independent acceptance pending; runtime explicitly NOT_RUN at Piece 01",
+      "execution": "NOT_RUN",
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/source-manifest.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/installer-handoff.md"
+      ],
+      "resume": "Re-read complete source/full plan at named owning gate; no predecessor grant, local ID, native finalization or later-pair authority inferred"
+    },
+    {
+      "id": "R24-0008",
+      "source": ".agents/skills/skill-application-router/references/installation-verification-plan.md",
+      "sourceSha256": "99bc98079967ed47f8f524c187b9823fc99dddca55d4b61a9220dcbb5b3f8cb9",
+      "startLine": 49,
+      "endLine": 54,
+      "section": "Source and scope rules",
+      "text": "4. Discover the target Project's actual repository root, instructions,\n   plan/task format, validation commands, record stores, authorization sources,\n   approval routes, completion writer, and recovery controls before naming\n   commands or interfaces. Reuse verified host capabilities; mark missing or\n   unavailable capabilities explicitly. Never carry paths, IDs, commands,\n   owners, approvals, or assumptions over from another Project.",
+      "pieces": [
+        1,
+        7,
+        15,
+        18
+      ],
+      "owner": "Approval/lifecycle owner",
+      "applicability": "Exact original/source conditions retained. Original specification project-neutral assumptions are resolved by current canonical/native project binding, not new authority.",
+      "outcome": "Satisfy exact source outcomes/constraints verbatim; source negative outcomes remain distinct from runtime proof",
+      "methodRefs": [
+        "P01",
+        "P07",
+        "P15",
+        "P18"
+      ],
+      "allocationStatus": "verified",
+      "verificationStatus": "blocked",
+      "verificationReason": "Independent acceptance pending; runtime explicitly NOT_RUN at Piece 01",
+      "execution": "NOT_RUN",
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/source-manifest.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/installer-handoff.md"
+      ],
+      "resume": "Re-read complete source/full plan at named owning gate; no predecessor grant, local ID, native finalization or later-pair authority inferred"
+    },
+    {
+      "id": "R24-0009",
+      "source": ".agents/skills/skill-application-router/references/installation-verification-plan.md",
+      "sourceSha256": "99bc98079967ed47f8f524c187b9823fc99dddca55d4b61a9220dcbb5b3f8cb9",
+      "startLine": 55,
+      "endLine": 57,
+      "section": "Source and scope rules",
+      "text": "5. Keep the verification read-only except for the requested plan/report and\n   explicitly authorized, safe validation activity. Do not alter the installed\n   skill or enforcement implementation while auditing it.",
+      "pieces": [
+        1,
+        4,
+        5,
+        8,
+        9,
+        18
+      ],
+      "owner": "Supervisor/provider owner",
+      "applicability": "Exact original/source conditions retained. Original specification project-neutral assumptions are resolved by current canonical/native project binding, not new authority.",
+      "outcome": "Satisfy exact source outcomes/constraints verbatim; source negative outcomes remain distinct from runtime proof",
+      "methodRefs": [
+        "P01",
+        "P04",
+        "P05",
+        "P08",
+        "P09",
+        "P18"
+      ],
+      "allocationStatus": "verified",
+      "verificationStatus": "blocked",
+      "verificationReason": "Independent acceptance pending; runtime explicitly NOT_RUN at Piece 01",
+      "execution": "NOT_RUN",
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/source-manifest.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/installer-handoff.md"
+      ],
+      "resume": "Re-read complete source/full plan at named owning gate; no predecessor grant, local ID, native finalization or later-pair authority inferred"
+    },
+    {
+      "id": "R24-0010",
+      "source": ".agents/skills/skill-application-router/references/installation-verification-plan.md",
+      "sourceSha256": "99bc98079967ed47f8f524c187b9823fc99dddca55d4b61a9220dcbb5b3f8cb9",
+      "startLine": 58,
+      "endLine": 59,
+      "section": "Source and scope rules",
+      "text": "6. Do not run destructive, production-affecting, hardware, or costly external\n   checks without the required authorization and safe environment.",
+      "pieces": [
+        1,
+        7,
+        17,
+        18
+      ],
+      "owner": "Approval/lifecycle owner",
+      "applicability": "Exact original/source conditions retained. Original specification project-neutral assumptions are resolved by current canonical/native project binding, not new authority.",
+      "outcome": "Satisfy exact source outcomes/constraints verbatim; source negative outcomes remain distinct from runtime proof",
+      "methodRefs": [
+        "P01",
+        "P07",
+        "P17",
+        "P18"
+      ],
+      "allocationStatus": "verified",
+      "verificationStatus": "blocked",
+      "verificationReason": "Independent acceptance pending; runtime explicitly NOT_RUN at Piece 01",
+      "execution": "NOT_RUN",
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/source-manifest.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/installer-handoff.md"
+      ],
+      "resume": "Re-read complete source/full plan at named owning gate; no predecessor grant, local ID, native finalization or later-pair authority inferred"
+    },
+    {
+      "id": "R24-0011",
+      "source": ".agents/skills/skill-application-router/references/installation-verification-plan.md",
+      "sourceSha256": "99bc98079967ed47f8f524c187b9823fc99dddca55d4b61a9220dcbb5b3f8cb9",
+      "startLine": 63,
+      "endLine": 63,
+      "section": "Separate the claims",
+      "text": "Report these as independent evidence tracks:",
+      "pieces": [
+        1,
+        8,
+        18
+      ],
+      "owner": "Input/result adapter owner",
+      "applicability": "Exact original/source conditions retained. Original specification project-neutral assumptions are resolved by current canonical/native project binding, not new authority.",
+      "outcome": "Satisfy exact source outcomes/constraints verbatim; source negative outcomes remain distinct from runtime proof",
+      "methodRefs": [
+        "P01",
+        "P08",
+        "P18"
+      ],
+      "allocationStatus": "verified",
+      "verificationStatus": "blocked",
+      "verificationReason": "Independent acceptance pending; runtime explicitly NOT_RUN at Piece 01",
+      "execution": "NOT_RUN",
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/source-manifest.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/installer-handoff.md"
+      ],
+      "resume": "Re-read complete source/full plan at named owning gate; no predecessor grant, local ID, native finalization or later-pair authority inferred"
+    },
+    {
+      "id": "R24-0012",
+      "source": ".agents/skills/skill-application-router/references/installation-verification-plan.md",
+      "sourceSha256": "99bc98079967ed47f8f524c187b9823fc99dddca55d4b61a9220dcbb5b3f8cb9",
+      "startLine": 65,
+      "endLine": 68,
+      "section": "Separate the claims",
+      "text": "- **Skill source and runtime parity:** canonical `.agents` source, its\n  implementation/acceptance references, and the text actually visible to the\n  runtime. Record differences; source availability or parity does not prove\n  installation.",
+      "pieces": [
+        1,
+        4,
+        5,
+        9,
+        16,
+        18
+      ],
+      "owner": "Supervisor/provider owner",
+      "applicability": "Exact original/source conditions retained. Original specification project-neutral assumptions are resolved by current canonical/native project binding, not new authority.",
+      "outcome": "Satisfy exact source outcomes/constraints verbatim; source negative outcomes remain distinct from runtime proof",
+      "methodRefs": [
+        "P01",
+        "P04",
+        "P05",
+        "P09",
+        "P16",
+        "P18"
+      ],
+      "allocationStatus": "verified",
+      "verificationStatus": "blocked",
+      "verificationReason": "Independent acceptance pending; runtime explicitly NOT_RUN at Piece 01",
+      "execution": "NOT_RUN",
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/source-manifest.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/installer-handoff.md"
+      ],
+      "resume": "Re-read complete source/full plan at named owning gate; no predecessor grant, local ID, native finalization or later-pair authority inferred"
+    },
+    {
+      "id": "R24-0013",
+      "source": ".agents/skills/skill-application-router/references/installation-verification-plan.md",
+      "sourceSha256": "99bc98079967ed47f8f524c187b9823fc99dddca55d4b61a9220dcbb5b3f8cb9",
+      "startLine": 69,
+      "endLine": 72,
+      "section": "Separate the claims",
+      "text": "- **Project-local installation and implementation:** actual Project files,\n  executable host wiring, tests, persisted records, approval evidence, and\n  behavior through the installed entry points. Documentation alone is not\n  implementation.",
+      "pieces": [
+        1,
+        4,
+        5,
+        7,
+        9,
+        18
+      ],
+      "owner": "Supervisor/provider owner",
+      "applicability": "Exact original/source conditions retained. Original specification project-neutral assumptions are resolved by current canonical/native project binding, not new authority.",
+      "outcome": "Satisfy exact source outcomes/constraints verbatim; source negative outcomes remain distinct from runtime proof",
+      "methodRefs": [
+        "P01",
+        "P04",
+        "P05",
+        "P07",
+        "P09",
+        "P18"
+      ],
+      "allocationStatus": "verified",
+      "verificationStatus": "blocked",
+      "verificationReason": "Independent acceptance pending; runtime explicitly NOT_RUN at Piece 01",
+      "execution": "NOT_RUN",
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/source-manifest.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/installer-handoff.md"
+      ],
+      "resume": "Re-read complete source/full plan at named owning gate; no predecessor grant, local ID, native finalization or later-pair authority inferred"
+    },
+    {
+      "id": "R24-0014",
+      "source": ".agents/skills/skill-application-router/references/installation-verification-plan.md",
+      "sourceSha256": "99bc98079967ed47f8f524c187b9823fc99dddca55d4b61a9220dcbb5b3f8cb9",
+      "startLine": 73,
+      "endLine": 76,
+      "section": "Separate the claims",
+      "text": "- **Replit platform task lifecycle:** platform task status or completion is\n  separate evidence. Do not claim that project code controls, blocks, or\n  completes a platform task lifecycle unless a verified platform adapter and\n  evidence establish that exact behavior.",
+      "pieces": [
+        1,
+        9,
+        14,
+        18
+      ],
+      "owner": "Runner/resource owner",
+      "applicability": "Exact original/source conditions retained. Original specification project-neutral assumptions are resolved by current canonical/native project binding, not new authority.",
+      "outcome": "Satisfy exact source outcomes/constraints verbatim; source negative outcomes remain distinct from runtime proof",
+      "methodRefs": [
+        "P01",
+        "P09",
+        "P14",
+        "P18"
+      ],
+      "allocationStatus": "verified",
+      "verificationStatus": "blocked",
+      "verificationReason": "Independent acceptance pending; runtime explicitly NOT_RUN at Piece 01",
+      "execution": "NOT_RUN",
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/source-manifest.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/installer-handoff.md"
+      ],
+      "resume": "Re-read complete source/full plan at named owning gate; no predecessor grant, local ID, native finalization or later-pair authority inferred"
+    },
+    {
+      "id": "R24-0015",
+      "source": ".agents/skills/skill-application-router/references/installation-verification-plan.md",
+      "sourceSha256": "99bc98079967ed47f8f524c187b9823fc99dddca55d4b61a9220dcbb5b3f8cb9",
+      "startLine": 78,
+      "endLine": 80,
+      "section": "Separate the claims",
+      "text": "Never use a skill being loadable, a task being marked complete, a README, a\nfixture, or a passing isolated unit test as a substitute for end-to-end host\nevidence.",
+      "pieces": [
+        1,
+        18
+      ],
+      "owner": "Discovery custodian",
+      "applicability": "Exact original/source conditions retained. Original specification project-neutral assumptions are resolved by current canonical/native project binding, not new authority.",
+      "outcome": "Satisfy exact source outcomes/constraints verbatim; source negative outcomes remain distinct from runtime proof",
+      "methodRefs": [
+        "P01",
+        "P18"
+      ],
+      "allocationStatus": "verified",
+      "verificationStatus": "blocked",
+      "verificationReason": "Independent acceptance pending; runtime explicitly NOT_RUN at Piece 01",
+      "execution": "NOT_RUN",
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/source-manifest.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/installer-handoff.md"
+      ],
+      "resume": "Re-read complete source/full plan at named owning gate; no predecessor grant, local ID, native finalization or later-pair authority inferred"
+    },
+    {
+      "id": "R24-0016",
+      "source": ".agents/skills/skill-application-router/references/installation-verification-plan.md",
+      "sourceSha256": "99bc98079967ed47f8f524c187b9823fc99dddca55d4b61a9220dcbb5b3f8cb9",
+      "startLine": 86,
+      "endLine": 93,
+      "section": "1. Extract the contract",
+      "text": "Read the canonical skill and every linked implementation or acceptance\nreference. Convert each applicable invariant, acceptance case, and explicit\nlimitation into its own checkable plan item. Preserve the source's meaning;\ndon't make the implementation easier to pass by weakening a requirement.\nIf a verification-only source/reference is unavailable, record blocked discovery\nand later extraction tasks rather than inventing target-specific requirements.\nDeliver the requested staged plan/report honestly; an explicitly requested\nalready extracted matrix remains Partial/Blocked until its source is available.",
+      "pieces": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        8,
+        9,
+        11,
+        18
+      ],
+      "owner": "Authority/budget integration owner",
+      "applicability": "Exact original/source conditions retained. Original specification project-neutral assumptions are resolved by current canonical/native project binding, not new authority.",
+      "outcome": "Satisfy exact source outcomes/constraints verbatim; source negative outcomes remain distinct from runtime proof",
+      "methodRefs": [
+        "P01",
+        "P02",
+        "P03",
+        "P04",
+        "P05",
+        "P08",
+        "P09",
+        "P11",
+        "P18"
+      ],
+      "allocationStatus": "verified",
+      "verificationStatus": "blocked",
+      "verificationReason": "Independent acceptance pending; runtime explicitly NOT_RUN at Piece 01",
+      "execution": "NOT_RUN",
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/source-manifest.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/installer-handoff.md"
+      ],
+      "resume": "Re-read complete source/full plan at named owning gate; no predecessor grant, local ID, native finalization or later-pair authority inferred"
+    },
+    {
+      "id": "R24-0017",
+      "source": ".agents/skills/skill-application-router/references/installation-verification-plan.md",
+      "sourceSha256": "99bc98079967ed47f8f524c187b9823fc99dddca55d4b61a9220dcbb5b3f8cb9",
+      "startLine": 95,
+      "endLine": 95,
+      "section": "1. Extract the contract",
+      "text": "For each item, define:",
+      "pieces": [
+        1,
+        18
+      ],
+      "owner": "Discovery custodian",
+      "applicability": "Exact original/source conditions retained. Original specification project-neutral assumptions are resolved by current canonical/native project binding, not new authority.",
+      "outcome": "Satisfy exact source outcomes/constraints verbatim; source negative outcomes remain distinct from runtime proof",
+      "methodRefs": [
+        "P01",
+        "P18"
+      ],
+      "allocationStatus": "verified",
+      "verificationStatus": "blocked",
+      "verificationReason": "Independent acceptance pending; runtime explicitly NOT_RUN at Piece 01",
+      "execution": "NOT_RUN",
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/source-manifest.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/installer-handoff.md"
+      ],
+      "resume": "Re-read complete source/full plan at named owning gate; no predecessor grant, local ID, native finalization or later-pair authority inferred"
+    },
+    {
+      "id": "R24-0018",
+      "source": ".agents/skills/skill-application-router/references/installation-verification-plan.md",
+      "sourceSha256": "99bc98079967ed47f8f524c187b9823fc99dddca55d4b61a9220dcbb5b3f8cb9",
+      "startLine": 97,
+      "endLine": 97,
+      "section": "1. Extract the contract",
+      "text": "- requirement and source location;",
+      "pieces": [
+        1,
+        18
+      ],
+      "owner": "Discovery custodian",
+      "applicability": "Exact original/source conditions retained. Original specification project-neutral assumptions are resolved by current canonical/native project binding, not new authority.",
+      "outcome": "Satisfy exact source outcomes/constraints verbatim; source negative outcomes remain distinct from runtime proof",
+      "methodRefs": [
+        "P01",
+        "P18"
+      ],
+      "allocationStatus": "verified",
+      "verificationStatus": "blocked",
+      "verificationReason": "Independent acceptance pending; runtime explicitly NOT_RUN at Piece 01",
+      "execution": "NOT_RUN",
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/source-manifest.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/installer-handoff.md"
+      ],
+      "resume": "Re-read complete source/full plan at named owning gate; no predecessor grant, local ID, native finalization or later-pair authority inferred"
+    },
+    {
+      "id": "R24-0019",
+      "source": ".agents/skills/skill-application-router/references/installation-verification-plan.md",
+      "sourceSha256": "99bc98079967ed47f8f524c187b9823fc99dddca55d4b61a9220dcbb5b3f8cb9",
+      "startLine": 98,
+      "endLine": 98,
+      "section": "1. Extract the contract",
+      "text": "- stable requirement ID, fixed expected outcome, and applicability;",
+      "pieces": [
+        1,
+        18
+      ],
+      "owner": "Discovery custodian",
+      "applicability": "Exact original/source conditions retained. Original specification project-neutral assumptions are resolved by current canonical/native project binding, not new authority.",
+      "outcome": "Satisfy exact source outcomes/constraints verbatim; source negative outcomes remain distinct from runtime proof",
+      "methodRefs": [
+        "P01",
+        "P18"
+      ],
+      "allocationStatus": "verified",
+      "verificationStatus": "blocked",
+      "verificationReason": "Independent acceptance pending; runtime explicitly NOT_RUN at Piece 01",
+      "execution": "NOT_RUN",
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/source-manifest.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/installer-handoff.md"
+      ],
+      "resume": "Re-read complete source/full plan at named owning gate; no predecessor grant, local ID, native finalization or later-pair authority inferred"
+    },
+    {
+      "id": "R24-0020",
+      "source": ".agents/skills/skill-application-router/references/installation-verification-plan.md",
+      "sourceSha256": "99bc98079967ed47f8f524c187b9823fc99dddca55d4b61a9220dcbb5b3f8cb9",
+      "startLine": 99,
+      "endLine": 100,
+      "section": "1. Extract the contract",
+      "text": "- intended verification method and relevant host path, distinguishing verified\n  details from fields explicitly pending delivery discovery;",
+      "pieces": [
+        1,
+        18
+      ],
+      "owner": "Discovery custodian",
+      "applicability": "Exact original/source conditions retained. Original specification project-neutral assumptions are resolved by current canonical/native project binding, not new authority.",
+      "outcome": "Satisfy exact source outcomes/constraints verbatim; source negative outcomes remain distinct from runtime proof",
+      "methodRefs": [
+        "P01",
+        "P18"
+      ],
+      "allocationStatus": "verified",
+      "verificationStatus": "blocked",
+      "verificationReason": "Independent acceptance pending; runtime explicitly NOT_RUN at Piece 01",
+      "execution": "NOT_RUN",
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/source-manifest.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/installer-handoff.md"
+      ],
+      "resume": "Re-read complete source/full plan at named owning gate; no predecessor grant, local ID, native finalization or later-pair authority inferred"
+    },
+    {
+      "id": "R24-0021",
+      "source": ".agents/skills/skill-application-router/references/installation-verification-plan.md",
+      "sourceSha256": "99bc98079967ed47f8f524c187b9823fc99dddca55d4b61a9220dcbb5b3f8cb9",
+      "startLine": 101,
+      "endLine": 101,
+      "section": "1. Extract the contract",
+      "text": "- expected evidence (code, test, live run, raw record, approval, or other);",
+      "pieces": [
+        1,
+        7,
+        18
+      ],
+      "owner": "Approval/lifecycle owner",
+      "applicability": "Exact original/source conditions retained. Original specification project-neutral assumptions are resolved by current canonical/native project binding, not new authority.",
+      "outcome": "Satisfy exact source outcomes/constraints verbatim; source negative outcomes remain distinct from runtime proof",
+      "methodRefs": [
+        "P01",
+        "P07",
+        "P18"
+      ],
+      "allocationStatus": "verified",
+      "verificationStatus": "blocked",
+      "verificationReason": "Independent acceptance pending; runtime explicitly NOT_RUN at Piece 01",
+      "execution": "NOT_RUN",
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/source-manifest.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/installer-handoff.md"
+      ],
+      "resume": "Re-read complete source/full plan at named owning gate; no predecessor grant, local ID, native finalization or later-pair authority inferred"
+    },
+    {
+      "id": "R24-0022",
+      "source": ".agents/skills/skill-application-router/references/installation-verification-plan.md",
+      "sourceSha256": "99bc98079967ed47f8f524c187b9823fc99dddca55d4b61a9220dcbb5b3f8cb9",
+      "startLine": 102,
+      "endLine": 103,
+      "section": "1. Extract the contract",
+      "text": "- responsible role (verification owner, implementation owner, reviewer, or\n  platform owner);",
+      "pieces": [
+        1,
+        18
+      ],
+      "owner": "Discovery custodian",
+      "applicability": "Exact original/source conditions retained. Original specification project-neutral assumptions are resolved by current canonical/native project binding, not new authority.",
+      "outcome": "Satisfy exact source outcomes/constraints verbatim; source negative outcomes remain distinct from runtime proof",
+      "methodRefs": [
+        "P01",
+        "P18"
+      ],
+      "allocationStatus": "verified",
+      "verificationStatus": "blocked",
+      "verificationReason": "Independent acceptance pending; runtime explicitly NOT_RUN at Piece 01",
+      "execution": "NOT_RUN",
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/source-manifest.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/installer-handoff.md"
+      ],
+      "resume": "Re-read complete source/full plan at named owning gate; no predecessor grant, local ID, native finalization or later-pair authority inferred"
+    },
+    {
+      "id": "R24-0023",
+      "source": ".agents/skills/skill-application-router/references/installation-verification-plan.md",
+      "sourceSha256": "99bc98079967ed47f8f524c187b9823fc99dddca55d4b61a9220dcbb5b3f8cb9",
+      "startLine": 104,
+      "endLine": 104,
+      "section": "1. Extract the contract",
+      "text": "- dependencies, safety/authorization preconditions, and pass/fail rule;",
+      "pieces": [
+        1,
+        7,
+        18
+      ],
+      "owner": "Approval/lifecycle owner",
+      "applicability": "Exact original/source conditions retained. Original specification project-neutral assumptions are resolved by current canonical/native project binding, not new authority.",
+      "outcome": "Satisfy exact source outcomes/constraints verbatim; source negative outcomes remain distinct from runtime proof",
+      "methodRefs": [
+        "P01",
+        "P07",
+        "P18"
+      ],
+      "allocationStatus": "verified",
+      "verificationStatus": "blocked",
+      "verificationReason": "Independent acceptance pending; runtime explicitly NOT_RUN at Piece 01",
+      "execution": "NOT_RUN",
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/source-manifest.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/installer-handoff.md"
+      ],
+      "resume": "Re-read complete source/full plan at named owning gate; no predecessor grant, local ID, native finalization or later-pair authority inferred"
+    },
+    {
+      "id": "R24-0024",
+      "source": ".agents/skills/skill-application-router/references/installation-verification-plan.md",
+      "sourceSha256": "99bc98079967ed47f8f524c187b9823fc99dddca55d4b61a9220dcbb5b3f8cb9",
+      "startLine": 105,
+      "endLine": 105,
+      "section": "1. Extract the contract",
+      "text": "- report status: `verified`, `failed`, `blocked`, or `not applicable`.",
+      "pieces": [
+        1,
+        8,
+        9,
+        18
+      ],
+      "owner": "Input/result adapter owner",
+      "applicability": "Exact original/source conditions retained. Original specification project-neutral assumptions are resolved by current canonical/native project binding, not new authority.",
+      "outcome": "Satisfy exact source outcomes/constraints verbatim; source negative outcomes remain distinct from runtime proof",
+      "methodRefs": [
+        "P01",
+        "P08",
+        "P09",
+        "P18"
+      ],
+      "allocationStatus": "verified",
+      "verificationStatus": "blocked",
+      "verificationReason": "Independent acceptance pending; runtime explicitly NOT_RUN at Piece 01",
+      "execution": "NOT_RUN",
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/source-manifest.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/installer-handoff.md"
+      ],
+      "resume": "Re-read complete source/full plan at named owning gate; no predecessor grant, local ID, native finalization or later-pair authority inferred"
+    },
+    {
+      "id": "R24-0025",
+      "source": ".agents/skills/skill-application-router/references/installation-verification-plan.md",
+      "sourceSha256": "99bc98079967ed47f8f524c187b9823fc99dddca55d4b61a9220dcbb5b3f8cb9",
+      "startLine": 107,
+      "endLine": 110,
+      "section": "1. Extract the contract",
+      "text": "Pin every requirement now when its authorized source is available. Do not invent\nunknown implementation paths or commands. Record bounded discovery/resolution\nrules for pending methods; at execution, unresolved required methods block the\naffected check. Original and resolved matrices must retain complete coverage.",
+      "pieces": [
+        1,
+        9,
+        18
+      ],
+      "owner": "Runner/resource owner",
+      "applicability": "Exact original/source conditions retained. Original specification project-neutral assumptions are resolved by current canonical/native project binding, not new authority.",
+      "outcome": "Satisfy exact source outcomes/constraints verbatim; source negative outcomes remain distinct from runtime proof",
+      "methodRefs": [
+        "P01",
+        "P09",
+        "P18"
+      ],
+      "allocationStatus": "verified",
+      "verificationStatus": "blocked",
+      "verificationReason": "Independent acceptance pending; runtime explicitly NOT_RUN at Piece 01",
+      "execution": "NOT_RUN",
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/source-manifest.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/installer-handoff.md"
+      ],
+      "resume": "Re-read complete source/full plan at named owning gate; no predecessor grant, local ID, native finalization or later-pair authority inferred"
+    },
+    {
+      "id": "R24-0026",
+      "source": ".agents/skills/skill-application-router/references/installation-verification-plan.md",
+      "sourceSha256": "99bc98079967ed47f8f524c187b9823fc99dddca55d4b61a9220dcbb5b3f8cb9",
+      "startLine": 112,
+      "endLine": 114,
+      "section": "1. Extract the contract",
+      "text": "Use `not applicable` only with a reason. Use `blocked` when evidence, a\ncapability, an approval, or safe authorization is missing. Name a concrete\nowner and next action for every blocked or failed item.",
+      "pieces": [
+        1,
+        7,
+        9,
+        18
+      ],
+      "owner": "Approval/lifecycle owner",
+      "applicability": "Exact original/source conditions retained. Original specification project-neutral assumptions are resolved by current canonical/native project binding, not new authority.",
+      "outcome": "Satisfy exact source outcomes/constraints verbatim; source negative outcomes remain distinct from runtime proof",
+      "methodRefs": [
+        "P01",
+        "P07",
+        "P09",
+        "P18"
+      ],
+      "allocationStatus": "verified",
+      "verificationStatus": "blocked",
+      "verificationReason": "Independent acceptance pending; runtime explicitly NOT_RUN at Piece 01",
+      "execution": "NOT_RUN",
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/source-manifest.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/installer-handoff.md"
+      ],
+      "resume": "Re-read complete source/full plan at named owning gate; no predecessor grant, local ID, native finalization or later-pair authority inferred"
+    },
+    {
+      "id": "R24-0027",
+      "source": ".agents/skills/skill-application-router/references/installation-verification-plan.md",
+      "sourceSha256": "99bc98079967ed47f8f524c187b9823fc99dddca55d4b61a9220dcbb5b3f8cb9",
+      "startLine": 118,
+      "endLine": 118,
+      "section": "2. Discover before specifying",
+      "text": "Plan a discovery task to inventory:",
+      "pieces": [
+        1,
+        18
+      ],
+      "owner": "Discovery custodian",
+      "applicability": "Exact original/source conditions retained. Original specification project-neutral assumptions are resolved by current canonical/native project binding, not new authority.",
+      "outcome": "Satisfy exact source outcomes/constraints verbatim; source negative outcomes remain distinct from runtime proof",
+      "methodRefs": [
+        "P01",
+        "P18"
+      ],
+      "allocationStatus": "verified",
+      "verificationStatus": "blocked",
+      "verificationReason": "Independent acceptance pending; runtime explicitly NOT_RUN at Piece 01",
+      "execution": "NOT_RUN",
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/source-manifest.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/installer-handoff.md"
+      ],
+      "resume": "Re-read complete source/full plan at named owning gate; no predecessor grant, local ID, native finalization or later-pair authority inferred"
+    },
+    {
+      "id": "R24-0028",
+      "source": ".agents/skills/skill-application-router/references/installation-verification-plan.md",
+      "sourceSha256": "99bc98079967ed47f8f524c187b9823fc99dddca55d4b61a9220dcbb5b3f8cb9",
+      "startLine": 120,
+      "endLine": 120,
+      "section": "2. Discover before specifying",
+      "text": "- canonical `.agents` source and linked references for the skill under review;",
+      "pieces": [
+        1,
+        18
+      ],
+      "owner": "Discovery custodian",
+      "applicability": "Exact original/source conditions retained. Original specification project-neutral assumptions are resolved by current canonical/native project binding, not new authority.",
+      "outcome": "Satisfy exact source outcomes/constraints verbatim; source negative outcomes remain distinct from runtime proof",
+      "methodRefs": [
+        "P01",
+        "P18"
+      ],
+      "allocationStatus": "verified",
+      "verificationStatus": "blocked",
+      "verificationReason": "Independent acceptance pending; runtime explicitly NOT_RUN at Piece 01",
+      "execution": "NOT_RUN",
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/source-manifest.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/installer-handoff.md"
+      ],
+      "resume": "Re-read complete source/full plan at named owning gate; no predecessor grant, local ID, native finalization or later-pair authority inferred"
+    },
+    {
+      "id": "R24-0029",
+      "source": ".agents/skills/skill-application-router/references/installation-verification-plan.md",
+      "sourceSha256": "99bc98079967ed47f8f524c187b9823fc99dddca55d4b61a9220dcbb5b3f8cb9",
+      "startLine": 121,
+      "endLine": 121,
+      "section": "2. Discover before specifying",
+      "text": "- runtime-visible skill text and source parity;",
+      "pieces": [
+        1,
+        18
+      ],
+      "owner": "Discovery custodian",
+      "applicability": "Exact original/source conditions retained. Original specification project-neutral assumptions are resolved by current canonical/native project binding, not new authority.",
+      "outcome": "Satisfy exact source outcomes/constraints verbatim; source negative outcomes remain distinct from runtime proof",
+      "methodRefs": [
+        "P01",
+        "P18"
+      ],
+      "allocationStatus": "verified",
+      "verificationStatus": "blocked",
+      "verificationReason": "Independent acceptance pending; runtime explicitly NOT_RUN at Piece 01",
+      "execution": "NOT_RUN",
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/source-manifest.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/installer-handoff.md"
+      ],
+      "resume": "Re-read complete source/full plan at named owning gate; no predecessor grant, local ID, native finalization or later-pair authority inferred"
+    },
+    {
+      "id": "R24-0030",
+      "source": ".agents/skills/skill-application-router/references/installation-verification-plan.md",
+      "sourceSha256": "99bc98079967ed47f8f524c187b9823fc99dddca55d4b61a9220dcbb5b3f8cb9",
+      "startLine": 122,
+      "endLine": 122,
+      "section": "2. Discover before specifying",
+      "text": "- Project-local implementation files and actual wired entry points;",
+      "pieces": [
+        1,
+        18
+      ],
+      "owner": "Discovery custodian",
+      "applicability": "Exact original/source conditions retained. Original specification project-neutral assumptions are resolved by current canonical/native project binding, not new authority.",
+      "outcome": "Satisfy exact source outcomes/constraints verbatim; source negative outcomes remain distinct from runtime proof",
+      "methodRefs": [
+        "P01",
+        "P18"
+      ],
+      "allocationStatus": "verified",
+      "verificationStatus": "blocked",
+      "verificationReason": "Independent acceptance pending; runtime explicitly NOT_RUN at Piece 01",
+      "execution": "NOT_RUN",
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/source-manifest.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/installer-handoff.md"
+      ],
+      "resume": "Re-read complete source/full plan at named owning gate; no predecessor grant, local ID, native finalization or later-pair authority inferred"
+    },
+    {
+      "id": "R24-0031",
+      "source": ".agents/skills/skill-application-router/references/installation-verification-plan.md",
+      "sourceSha256": "99bc98079967ed47f8f524c187b9823fc99dddca55d4b61a9220dcbb5b3f8cb9",
+      "startLine": 123,
+      "endLine": 124,
+      "section": "2. Discover before specifying",
+      "text": "- existing tests, run records, plan/task records, approval decisions, and\n  recovery documentation;",
+      "pieces": [
+        1,
+        7,
+        15,
+        18
+      ],
+      "owner": "Approval/lifecycle owner",
+      "applicability": "Exact original/source conditions retained. Original specification project-neutral assumptions are resolved by current canonical/native project binding, not new authority.",
+      "outcome": "Satisfy exact source outcomes/constraints verbatim; source negative outcomes remain distinct from runtime proof",
+      "methodRefs": [
+        "P01",
+        "P07",
+        "P15",
+        "P18"
+      ],
+      "allocationStatus": "verified",
+      "verificationStatus": "blocked",
+      "verificationReason": "Independent acceptance pending; runtime explicitly NOT_RUN at Piece 01",
+      "execution": "NOT_RUN",
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/source-manifest.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/installer-handoff.md"
+      ],
+      "resume": "Re-read complete source/full plan at named owning gate; no predecessor grant, local ID, native finalization or later-pair authority inferred"
+    },
+    {
+      "id": "R24-0032",
+      "source": ".agents/skills/skill-application-router/references/installation-verification-plan.md",
+      "sourceSha256": "99bc98079967ed47f8f524c187b9823fc99dddca55d4b61a9220dcbb5b3f8cb9",
+      "startLine": 125,
+      "endLine": 125,
+      "section": "2. Discover before specifying",
+      "text": "- the actual final completion writer and any locks or isolation mechanisms;",
+      "pieces": [
+        1,
+        9,
+        11,
+        18
+      ],
+      "owner": "Runner/resource owner",
+      "applicability": "Exact original/source conditions retained. Original specification project-neutral assumptions are resolved by current canonical/native project binding, not new authority.",
+      "outcome": "Satisfy exact source outcomes/constraints verbatim; source negative outcomes remain distinct from runtime proof",
+      "methodRefs": [
+        "P01",
+        "P09",
+        "P11",
+        "P18"
+      ],
+      "allocationStatus": "verified",
+      "verificationStatus": "blocked",
+      "verificationReason": "Independent acceptance pending; runtime explicitly NOT_RUN at Piece 01",
+      "execution": "NOT_RUN",
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/source-manifest.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/installer-handoff.md"
+      ],
+      "resume": "Re-read complete source/full plan at named owning gate; no predecessor grant, local ID, native finalization or later-pair authority inferred"
+    },
+    {
+      "id": "R24-0033",
+      "source": ".agents/skills/skill-application-router/references/installation-verification-plan.md",
+      "sourceSha256": "99bc98079967ed47f8f524c187b9823fc99dddca55d4b61a9220dcbb5b3f8cb9",
+      "startLine": 126,
+      "endLine": 126,
+      "section": "2. Discover before specifying",
+      "text": "- platform-owned task status separately from Project-local state.",
+      "pieces": [
+        1,
+        18
+      ],
+      "owner": "Discovery custodian",
+      "applicability": "Exact original/source conditions retained. Original specification project-neutral assumptions are resolved by current canonical/native project binding, not new authority.",
+      "outcome": "Satisfy exact source outcomes/constraints verbatim; source negative outcomes remain distinct from runtime proof",
+      "methodRefs": [
+        "P01",
+        "P18"
+      ],
+      "allocationStatus": "verified",
+      "verificationStatus": "blocked",
+      "verificationReason": "Independent acceptance pending; runtime explicitly NOT_RUN at Piece 01",
+      "execution": "NOT_RUN",
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/source-manifest.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/installer-handoff.md"
+      ],
+      "resume": "Re-read complete source/full plan at named owning gate; no predecessor grant, local ID, native finalization or later-pair authority inferred"
+    },
+    {
+      "id": "R24-0034",
+      "source": ".agents/skills/skill-application-router/references/installation-verification-plan.md",
+      "sourceSha256": "99bc98079967ed47f8f524c187b9823fc99dddca55d4b61a9220dcbb5b3f8cb9",
+      "startLine": 127,
+      "endLine": 128,
+      "section": "2. Discover before specifying",
+      "text": "- installer handoff, expected/actual Project mutations, delivered snapshot,\n  and differences from the separate obligation and pre-install baselines.",
+      "pieces": [
+        1,
+        4,
+        5,
+        8,
+        9,
+        12,
+        18
+      ],
+      "owner": "Supervisor/provider owner",
+      "applicability": "Exact original/source conditions retained. Original specification project-neutral assumptions are resolved by current canonical/native project binding, not new authority.",
+      "outcome": "Satisfy exact source outcomes/constraints verbatim; source negative outcomes remain distinct from runtime proof",
+      "methodRefs": [
+        "P01",
+        "P04",
+        "P05",
+        "P08",
+        "P09",
+        "P12",
+        "P18"
+      ],
+      "allocationStatus": "verified",
+      "verificationStatus": "blocked",
+      "verificationReason": "Independent acceptance pending; runtime explicitly NOT_RUN at Piece 01",
+      "execution": "NOT_RUN",
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/source-manifest.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/installer-handoff.md"
+      ],
+      "resume": "Re-read complete source/full plan at named owning gate; no predecessor grant, local ID, native finalization or later-pair authority inferred"
+    },
+    {
+      "id": "R24-0035",
+      "source": ".agents/skills/skill-application-router/references/installation-verification-plan.md",
+      "sourceSha256": "99bc98079967ed47f8f524c187b9823fc99dddca55d4b61a9220dcbb5b3f8cb9",
+      "startLine": 130,
+      "endLine": 132,
+      "section": "2. Discover before specifying",
+      "text": "Use evidence from the target Project itself. Link each claim to a path and line,\ntest name, run/record identifier, or approval reference. Never invent a path,\ncommand, record, approval, owner, or test result.",
+      "pieces": [
+        1,
+        7,
+        8,
+        18
+      ],
+      "owner": "Approval/lifecycle owner",
+      "applicability": "Exact original/source conditions retained. Original specification project-neutral assumptions are resolved by current canonical/native project binding, not new authority.",
+      "outcome": "Satisfy exact source outcomes/constraints verbatim; source negative outcomes remain distinct from runtime proof",
+      "methodRefs": [
+        "P01",
+        "P07",
+        "P08",
+        "P18"
+      ],
+      "allocationStatus": "verified",
+      "verificationStatus": "blocked",
+      "verificationReason": "Independent acceptance pending; runtime explicitly NOT_RUN at Piece 01",
+      "execution": "NOT_RUN",
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/source-manifest.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/installer-handoff.md"
+      ],
+      "resume": "Re-read complete source/full plan at named owning gate; no predecessor grant, local ID, native finalization or later-pair authority inferred"
+    },
+    {
+      "id": "R24-0036",
+      "source": ".agents/skills/skill-application-router/references/installation-verification-plan.md",
+      "sourceSha256": "99bc98079967ed47f8f524c187b9823fc99dddca55d4b61a9220dcbb5b3f8cb9",
+      "startLine": 136,
+      "endLine": 140,
+      "section": "3. Make the plan executable",
+      "text": "Use the target host's verified task format. Order tasks by dependency and include:\nowner, input, action, acceptance criteria, validation, evidence to retain, and\nblocked-state handling for every task. If the host has no verified task\nplanner, provide a durable Markdown plan in the Project's established\ndocumentation location and state that it is a plan, not activated work.",
+      "pieces": [
+        1,
+        7,
+        8,
+        9,
+        18
+      ],
+      "owner": "Approval/lifecycle owner",
+      "applicability": "Exact original/source conditions retained. Original specification project-neutral assumptions are resolved by current canonical/native project binding, not new authority.",
+      "outcome": "Satisfy exact source outcomes/constraints verbatim; source negative outcomes remain distinct from runtime proof",
+      "methodRefs": [
+        "P01",
+        "P07",
+        "P08",
+        "P09",
+        "P18"
+      ],
+      "allocationStatus": "verified",
+      "verificationStatus": "blocked",
+      "verificationReason": "Independent acceptance pending; runtime explicitly NOT_RUN at Piece 01",
+      "execution": "NOT_RUN",
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/source-manifest.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/installer-handoff.md"
+      ],
+      "resume": "Re-read complete source/full plan at named owning gate; no predecessor grant, local ID, native finalization or later-pair authority inferred"
+    },
+    {
+      "id": "R24-0037",
+      "source": ".agents/skills/skill-application-router/references/installation-verification-plan.md",
+      "sourceSha256": "99bc98079967ed47f8f524c187b9823fc99dddca55d4b61a9220dcbb5b3f8cb9",
+      "startLine": 142,
+      "endLine": 145,
+      "section": "3. Make the plan executable",
+      "text": "Do not assume a platform task number is a Project-local authorization ID, or\nthat a plan author's statement is approval. Where the reviewed skill requires\na local ID, authorization, reviewer decision, or exact execution profile, make\nthe plan verify the actual bound records and approval source.",
+      "pieces": [
+        1,
+        7,
+        18
+      ],
+      "owner": "Approval/lifecycle owner",
+      "applicability": "Exact original/source conditions retained. Original specification project-neutral assumptions are resolved by current canonical/native project binding, not new authority.",
+      "outcome": "Satisfy exact source outcomes/constraints verbatim; source negative outcomes remain distinct from runtime proof",
+      "methodRefs": [
+        "P01",
+        "P07",
+        "P18"
+      ],
+      "allocationStatus": "verified",
+      "verificationStatus": "blocked",
+      "verificationReason": "Independent acceptance pending; runtime explicitly NOT_RUN at Piece 01",
+      "execution": "NOT_RUN",
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/source-manifest.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/installer-handoff.md"
+      ],
+      "resume": "Re-read complete source/full plan at named owning gate; no predecessor grant, local ID, native finalization or later-pair authority inferred"
+    },
+    {
+      "id": "R24-0038",
+      "source": ".agents/skills/skill-application-router/references/installation-verification-plan.md",
+      "sourceSha256": "99bc98079967ed47f8f524c187b9823fc99dddca55d4b61a9220dcbb5b3f8cb9",
+      "startLine": 147,
+      "endLine": 154,
+      "section": "3. Make the plan executable",
+      "text": "For automatic handoffs, Phase A creates the fixed-obligation dependent task.\nPhase B first establishes readiness, independently discovers actual delivery,\nclassifies differences, and resolves its method matrix through the permitted\nroute; substantive verification follows. Installer assertions cannot authorize\ncriteria changes. Apply the reconciliation policy's logged resolution,\nmethod-only correction, and material-renewal routes, including payload readback\nand affected-evidence invalidation. Keep verification read-only except for\nauthorized plan/report writes and safe validation activity.",
+      "pieces": [
+        1,
+        4,
+        5,
+        7,
+        8,
+        9,
+        10,
+        12,
+        18
+      ],
+      "owner": "Supervisor/provider owner",
+      "applicability": "Exact original/source conditions retained. Original specification project-neutral assumptions are resolved by current canonical/native project binding, not new authority.",
+      "outcome": "Satisfy exact source outcomes/constraints verbatim; source negative outcomes remain distinct from runtime proof",
+      "methodRefs": [
+        "P01",
+        "P04",
+        "P05",
+        "P07",
+        "P08",
+        "P09",
+        "P10",
+        "P12",
+        "P18"
+      ],
+      "allocationStatus": "verified",
+      "verificationStatus": "blocked",
+      "verificationReason": "Independent acceptance pending; runtime explicitly NOT_RUN at Piece 01",
+      "execution": "NOT_RUN",
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/source-manifest.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/installer-handoff.md"
+      ],
+      "resume": "Re-read complete source/full plan at named owning gate; no predecessor grant, local ID, native finalization or later-pair authority inferred"
+    },
+    {
+      "id": "R24-0039",
+      "source": ".agents/skills/skill-application-router/references/installation-verification-plan.md",
+      "sourceSha256": "99bc98079967ed47f8f524c187b9823fc99dddca55d4b61a9220dcbb5b3f8cb9",
+      "startLine": 158,
+      "endLine": 161,
+      "section": "Handoff from a skill-application router",
+      "text": "Read the complete [binding and recovery protocol](handoff-binding-and-recovery.md)\nfor every automatic handoff. Preserve all its baseline, payload, lifecycle,\nreadiness, and recovery checks; verification-only requests use its applicable\nevidence rules without requiring an unrelated primary.",
+      "pieces": [
+        1,
+        12,
+        15,
+        18
+      ],
+      "owner": "Failure-policy/catalog owner",
+      "applicability": "Exact original/source conditions retained. Original specification project-neutral assumptions are resolved by current canonical/native project binding, not new authority.",
+      "outcome": "Satisfy exact source outcomes/constraints verbatim; source negative outcomes remain distinct from runtime proof",
+      "methodRefs": [
+        "P01",
+        "P12",
+        "P15",
+        "P18"
+      ],
+      "allocationStatus": "verified",
+      "verificationStatus": "blocked",
+      "verificationReason": "Independent acceptance pending; runtime explicitly NOT_RUN at Piece 01",
+      "execution": "NOT_RUN",
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/source-manifest.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/installer-handoff.md"
+      ],
+      "resume": "Re-read complete source/full plan at named owning gate; no predecessor grant, local ID, native finalization or later-pair authority inferred"
+    },
+    {
+      "id": "R24-0040",
+      "source": ".agents/skills/skill-application-router/references/installation-verification-plan.md",
+      "sourceSha256": "99bc98079967ed47f8f524c187b9823fc99dddca55d4b61a9220dcbb5b3f8cb9",
+      "startLine": 163,
+      "endLine": 180,
+      "section": "Handoff from a skill-application router",
+      "text": "The router uses this bundled planner internally during its normal Install or Apply\nflow, not through separate user wording. Accept the selected Project, canonical\n`.agents` skill path and immutable specification/source/reference manifest\n(future installed-source entries may be pending for planned installation), committed primary task\nID and plan digest (or direct-application record), outcome, and requested report\npath. Recheck these inputs against the target Project; caller assertions are\nnot proof of installation. Never read a mirror to fill a missing canonical\nsource.\nAccept the separate pre-install Project baseline, expected authorized mutations\nwhere known, installer handoff destination, and bounded deferred-method fields.\nRequire a delivered implementation snapshot at execution, not an invented\nfuture snapshot at planning. Verify the handoff independently; handle legacy\nprimaries without it under the reconciliation policy rather than silently\nadding obligations or waiving required evidence.\nThe primary may be newly created or an existing task surfaced by Replit Agent\nduring the Router invocation. Eligibility depends on the verified durable\nrecord and matching Install/Apply scope, not who created it or whether a create\nresponse is available in this invocation. Do not demand a replacement primary.",
+      "pieces": [
+        1,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        12,
+        18
+      ],
+      "owner": "Supervisor/provider owner",
+      "applicability": "Exact original/source conditions retained. Original specification project-neutral assumptions are resolved by current canonical/native project binding, not new authority.",
+      "outcome": "Satisfy exact source outcomes/constraints verbatim; source negative outcomes remain distinct from runtime proof",
+      "methodRefs": [
+        "P01",
+        "P04",
+        "P05",
+        "P06",
+        "P07",
+        "P08",
+        "P09",
+        "P12",
+        "P18"
+      ],
+      "allocationStatus": "verified",
+      "verificationStatus": "blocked",
+      "verificationReason": "Independent acceptance pending; runtime explicitly NOT_RUN at Piece 01",
+      "execution": "NOT_RUN",
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/source-manifest.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/installer-handoff.md"
+      ],
+      "resume": "Re-read complete source/full plan at named owning gate; no predecessor grant, local ID, native finalization or later-pair authority inferred"
+    },
+    {
+      "id": "R24-0041",
+      "source": ".agents/skills/skill-application-router/references/installation-verification-plan.md",
+      "sourceSha256": "99bc98079967ed47f8f524c187b9823fc99dddca55d4b61a9220dcbb5b3f8cb9",
+      "startLine": 182,
+      "endLine": 186,
+      "section": "Handoff from a skill-application router",
+      "text": "- `definition-install-planned`: the primary installation task and full plan\n  have been durably committed, but installation has not happened. Plan the\n  later source/reference/runtime checks. If the destination is not written,\n  use the authorized specification only for the *expected* obligations and\n  require discovery of the installed canonical source when verification runs.",
+      "pieces": [
+        1,
+        4,
+        5,
+        9,
+        18
+      ],
+      "owner": "Supervisor/provider owner",
+      "applicability": "Exact original/source conditions retained. Original specification project-neutral assumptions are resolved by current canonical/native project binding, not new authority.",
+      "outcome": "Satisfy exact source outcomes/constraints verbatim; source negative outcomes remain distinct from runtime proof",
+      "methodRefs": [
+        "P01",
+        "P04",
+        "P05",
+        "P09",
+        "P18"
+      ],
+      "allocationStatus": "verified",
+      "verificationStatus": "blocked",
+      "verificationReason": "Independent acceptance pending; runtime explicitly NOT_RUN at Piece 01",
+      "execution": "NOT_RUN",
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/source-manifest.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/installer-handoff.md"
+      ],
+      "resume": "Re-read complete source/full plan at named owning gate; no predecessor grant, local ID, native finalization or later-pair authority inferred"
+    },
+    {
+      "id": "R24-0042",
+      "source": ".agents/skills/skill-application-router/references/installation-verification-plan.md",
+      "sourceSha256": "99bc98079967ed47f8f524c187b9823fc99dddca55d4b61a9220dcbb5b3f8cb9",
+      "startLine": 187,
+      "endLine": 189,
+      "section": "Handoff from a skill-application router",
+      "text": "- `full-application-planned`: the primary implementation task and plan have\n  been durably committed, but implementation has not happened. Plan later\n  independent source, implementation, acceptance, and host-wiring checks.",
+      "pieces": [
+        1,
+        18
+      ],
+      "owner": "Discovery custodian",
+      "applicability": "Exact original/source conditions retained. Original specification project-neutral assumptions are resolved by current canonical/native project binding, not new authority.",
+      "outcome": "Satisfy exact source outcomes/constraints verbatim; source negative outcomes remain distinct from runtime proof",
+      "methodRefs": [
+        "P01",
+        "P18"
+      ],
+      "allocationStatus": "verified",
+      "verificationStatus": "blocked",
+      "verificationReason": "Independent acceptance pending; runtime explicitly NOT_RUN at Piece 01",
+      "execution": "NOT_RUN",
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/source-manifest.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/installer-handoff.md"
+      ],
+      "resume": "Re-read complete source/full plan at named owning gate; no predecessor grant, local ID, native finalization or later-pair authority inferred"
+    },
+    {
+      "id": "R24-0043",
+      "source": ".agents/skills/skill-application-router/references/installation-verification-plan.md",
+      "sourceSha256": "99bc98079967ed47f8f524c187b9823fc99dddca55d4b61a9220dcbb5b3f8cb9",
+      "startLine": 190,
+      "endLine": 192,
+      "section": "Handoff from a skill-application router",
+      "text": "- `definition-installed`: plan verification of the canonical skill file,\n  referenced files, and runtime visibility/parity. Do not imply the behavior\n  described by the skill was implemented.",
+      "pieces": [
+        1,
+        4,
+        5,
+        9,
+        18
+      ],
+      "owner": "Supervisor/provider owner",
+      "applicability": "Exact original/source conditions retained. Original specification project-neutral assumptions are resolved by current canonical/native project binding, not new authority.",
+      "outcome": "Satisfy exact source outcomes/constraints verbatim; source negative outcomes remain distinct from runtime proof",
+      "methodRefs": [
+        "P01",
+        "P04",
+        "P05",
+        "P09",
+        "P18"
+      ],
+      "allocationStatus": "verified",
+      "verificationStatus": "blocked",
+      "verificationReason": "Independent acceptance pending; runtime explicitly NOT_RUN at Piece 01",
+      "execution": "NOT_RUN",
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/source-manifest.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/installer-handoff.md"
+      ],
+      "resume": "Re-read complete source/full plan at named owning gate; no predecessor grant, local ID, native finalization or later-pair authority inferred"
+    },
+    {
+      "id": "R24-0044",
+      "source": ".agents/skills/skill-application-router/references/installation-verification-plan.md",
+      "sourceSha256": "99bc98079967ed47f8f524c187b9823fc99dddca55d4b61a9220dcbb5b3f8cb9",
+      "startLine": 193,
+      "endLine": 195,
+      "section": "Handoff from a skill-application router",
+      "text": "- `fully-applied`: plan the source checks plus independent Project-local\n  implementation, acceptance, host-wiring, approval, and live-behavior checks\n  applicable to the target skill.",
+      "pieces": [
+        1,
+        7,
+        18
+      ],
+      "owner": "Approval/lifecycle owner",
+      "applicability": "Exact original/source conditions retained. Original specification project-neutral assumptions are resolved by current canonical/native project binding, not new authority.",
+      "outcome": "Satisfy exact source outcomes/constraints verbatim; source negative outcomes remain distinct from runtime proof",
+      "methodRefs": [
+        "P01",
+        "P07",
+        "P18"
+      ],
+      "allocationStatus": "verified",
+      "verificationStatus": "blocked",
+      "verificationReason": "Independent acceptance pending; runtime explicitly NOT_RUN at Piece 01",
+      "execution": "NOT_RUN",
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/source-manifest.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/installer-handoff.md"
+      ],
+      "resume": "Re-read complete source/full plan at named owning gate; no predecessor grant, local ID, native finalization or later-pair authority inferred"
+    },
+    {
+      "id": "R24-0045",
+      "source": ".agents/skills/skill-application-router/references/installation-verification-plan.md",
+      "sourceSha256": "99bc98079967ed47f8f524c187b9823fc99dddca55d4b61a9220dcbb5b3f8cb9",
+      "startLine": 196,
+      "endLine": 199,
+      "section": "Handoff from a skill-application router",
+      "text": "- A chat proposal, uncommitted draft, definitively failed/cancelled primary\n  or uncommitted write, Invoke, or Audit\n  is not an eligible installation-verification trigger. If follow-up is needed,\n  label it as remediation or blocked work.",
+      "pieces": [
+        1,
+        4,
+        5,
+        6,
+        9,
+        18
+      ],
+      "owner": "Supervisor/provider owner",
+      "applicability": "Exact original/source conditions retained. Original specification project-neutral assumptions are resolved by current canonical/native project binding, not new authority.",
+      "outcome": "Satisfy exact source outcomes/constraints verbatim; source negative outcomes remain distinct from runtime proof",
+      "methodRefs": [
+        "P01",
+        "P04",
+        "P05",
+        "P06",
+        "P09",
+        "P18"
+      ],
+      "allocationStatus": "verified",
+      "verificationStatus": "blocked",
+      "verificationReason": "Independent acceptance pending; runtime explicitly NOT_RUN at Piece 01",
+      "execution": "NOT_RUN",
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/source-manifest.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/installer-handoff.md"
+      ],
+      "resume": "Re-read complete source/full plan at named owning gate; no predecessor grant, local ID, native finalization or later-pair authority inferred"
+    },
+    {
+      "id": "R24-0046",
+      "source": ".agents/skills/skill-application-router/references/installation-verification-plan.md",
+      "sourceSha256": "99bc98079967ed47f8f524c187b9823fc99dddca55d4b61a9220dcbb5b3f8cb9",
+      "startLine": 201,
+      "endLine": 248,
+      "section": "Handoff from a skill-application router",
+      "text": "Return the plan and a proposed verification-task payload; the planner cannot\nclaim a task exists. For a newly written primary, the Router checks the\nsuccessful write and finalized readback; for an existing/surfaced primary, it\nchecks authoritative committed/finalized-record evidence and matching identity,\nplan/version/digest, scope, and dependencies without a new create response.\nReconcile uncertain write responses before declaring non-delivery; recovered\ncommits use the existing-record route, not a replacement primary.\nAn already finalized record does not need an artificial rewrite or wait for\na new writer. If its writer is still active, wait with bounded polling and\nverify finalization; a timer, unchanged repeated reads, or platform status alone\ndoes not prove it. Then use the verified Project task-creation\ninterface, link the new task as dependent on the primary task, and record its\nreturned ID. Check the primary revision immediately before/after linkage and at\nexecution; enforce observed mismatches through blocked/reconciliation handling.\nKey duplicate detection by stable Project identity, exact target skill ID,\nprimary namespace/ID, committed primary-plan digest, and canonical scope using\nthe protocol's versioned unambiguous encoding. Persist the key;\nrecord the source digest as separately checked evidence, not a substitute key\nonce installation delivers that source. Before creating, reconcile matching\nexisting verifiers including legacy source-or-plan keys against the primary,\nplan, scope, full persisted payload, real dependency, lifecycle, and evidence\nfreshness. Repeated surfacing before/after installation\nmust reuse the same verifier. A changed primary-plan version/scope needs a\nnewly bound verification plan through the permitted route; source drift\ninvalidates affected evidence and must not silently create another verifier\nor inherit a prior pass. A later primary task may require a new verification\neven at the same source digest. Report `created`, `already\nexists`, or `blocked` with the actual task ID or reason, and state any\nnon-atomic duplicate risk. Do not mark the task active, approved, passing, or\ncomplete merely because it was created. Verify dependency release semantics\nand require the protocol's execution readiness check/resume route when release\ndoes not prove actual delivery. Read back the complete\nverifier and validate its executable payload/coverage, report path, dependency,\nduplicate key, and lifecycle before reporting\nsuccessful creation; mismatch requires an explicit blocked/repair result.\nRevalidate the verifier's actual executable revision/full payload immediately\nbefore substantive checks and at report acceptance, not only at linkage.\nChanged verifier instructions require blocked/authorized reconciliation and\ninvalidate affected prior evidence.\nExpected delivery changes and method assumptions use the explicit reconciliation\nclassification, not blanket source-drift exemptions. Preserve the task key for\nbounded method resolution/correction with unchanged primary plan and semantic\nscope; pin resolved matrices/payload revisions separately. Actual primary-plan\nor scope changes require renewed binding and linked history, not silent duplicates.\nCancelled/failed or blocked required verifiers are not satisfied follow-ups;\ncompleted verification needs current accepted snapshot/manifest-bound evidence.\nDo not launch a replacement for a running verifier or silently reopen a\nterminal one. Any retry/replan must use an authorized documented route.",
+      "pieces": [
+        1,
+        3,
+        4,
+        5,
+        7,
+        8,
+        9,
+        11,
+        12,
+        13,
+        18
+      ],
+      "owner": "Persistence/coordinator owner",
+      "applicability": "Exact original/source conditions retained. Original specification project-neutral assumptions are resolved by current canonical/native project binding, not new authority.",
+      "outcome": "Satisfy exact source outcomes/constraints verbatim; source negative outcomes remain distinct from runtime proof",
+      "methodRefs": [
+        "P01",
+        "P03",
+        "P04",
+        "P05",
+        "P07",
+        "P08",
+        "P09",
+        "P11",
+        "P12",
+        "P13",
+        "P18"
+      ],
+      "allocationStatus": "verified",
+      "verificationStatus": "blocked",
+      "verificationReason": "Independent acceptance pending; runtime explicitly NOT_RUN at Piece 01",
+      "execution": "NOT_RUN",
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/source-manifest.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/installer-handoff.md"
+      ],
+      "resume": "Re-read complete source/full plan at named owning gate; no predecessor grant, local ID, native finalization or later-pair authority inferred"
+    },
+    {
+      "id": "R24-0047",
+      "source": ".agents/skills/skill-application-router/references/installation-verification-plan.md",
+      "sourceSha256": "99bc98079967ed47f8f524c187b9823fc99dddca55d4b61a9220dcbb5b3f8cb9",
+      "startLine": 250,
+      "endLine": 256,
+      "section": "Handoff from a skill-application router",
+      "text": "Keep the verifier independent of the application task's own success statement.\nThe verifier must inspect actual host evidence and publish its report in the\nselected Project. Creation of the follow-up task is not itself a skill\napplication event; do not recursively create another verification task.\nUse the [task-handoff acceptance cases](router-task-handoff-acceptance.md)\nwhen verifying this Router integration; surfaced-primary support does not\nweaken authorization, finalization, dependency, or duplicate protections.",
+      "pieces": [
+        1,
+        3,
+        7,
+        8,
+        10,
+        18
+      ],
+      "owner": "Persistence/coordinator owner",
+      "applicability": "Exact original/source conditions retained. Original specification project-neutral assumptions are resolved by current canonical/native project binding, not new authority.",
+      "outcome": "Satisfy exact source outcomes/constraints verbatim; source negative outcomes remain distinct from runtime proof",
+      "methodRefs": [
+        "P01",
+        "P03",
+        "P07",
+        "P08",
+        "P10",
+        "P18"
+      ],
+      "allocationStatus": "verified",
+      "verificationStatus": "blocked",
+      "verificationReason": "Independent acceptance pending; runtime explicitly NOT_RUN at Piece 01",
+      "execution": "NOT_RUN",
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/source-manifest.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/installer-handoff.md"
+      ],
+      "resume": "Re-read complete source/full plan at named owning gate; no predecessor grant, local ID, native finalization or later-pair authority inferred"
+    },
+    {
+      "id": "R24-0048",
+      "source": ".agents/skills/skill-application-router/references/installation-verification-plan.md",
+      "sourceSha256": "99bc98079967ed47f8f524c187b9823fc99dddca55d4b61a9220dcbb5b3f8cb9",
+      "startLine": 260,
+      "endLine": 263,
+      "section": "Failure Gate v4 verification profile",
+      "text": "Use this section only when the target skill is Failure Gate v4. For every other\nskill, derive the checks from that skill's own canonical definition and linked\nimplementation/acceptance references; do not impose Failure Gate-specific\ncontrols on unrelated Projects or skills.",
+      "pieces": [
+        1,
+        12,
+        18
+      ],
+      "owner": "Failure-policy/catalog owner",
+      "applicability": "Exact original/source conditions retained. Original specification project-neutral assumptions are resolved by current canonical/native project binding, not new authority.",
+      "outcome": "Satisfy exact source outcomes/constraints verbatim; source negative outcomes remain distinct from runtime proof",
+      "methodRefs": [
+        "P01",
+        "P12",
+        "P18"
+      ],
+      "allocationStatus": "verified",
+      "verificationStatus": "blocked",
+      "verificationReason": "Independent acceptance pending; runtime explicitly NOT_RUN at Piece 01",
+      "execution": "NOT_RUN",
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/source-manifest.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/installer-handoff.md"
+      ],
+      "resume": "Re-read complete source/full plan at named owning gate; no predecessor grant, local ID, native finalization or later-pair authority inferred"
+    },
+    {
+      "id": "R24-0049",
+      "source": ".agents/skills/skill-application-router/references/installation-verification-plan.md",
+      "sourceSha256": "99bc98079967ed47f8f524c187b9823fc99dddca55d4b61a9220dcbb5b3f8cb9",
+      "startLine": 265,
+      "endLine": 267,
+      "section": "Failure Gate v4 verification profile",
+      "text": "When applicable, add discrete checks for every core invariant and required case\nin Failure Gate v4's canonical `implementation.md` and `acceptance.md`. At\nminimum, explicitly plan evidence for:",
+      "pieces": [
+        1,
+        3,
+        12,
+        18
+      ],
+      "owner": "Persistence/coordinator owner",
+      "applicability": "Exact original/source conditions retained. Original specification project-neutral assumptions are resolved by current canonical/native project binding, not new authority.",
+      "outcome": "Satisfy exact source outcomes/constraints verbatim; source negative outcomes remain distinct from runtime proof",
+      "methodRefs": [
+        "P01",
+        "P03",
+        "P12",
+        "P18"
+      ],
+      "allocationStatus": "verified",
+      "verificationStatus": "blocked",
+      "verificationReason": "Independent acceptance pending; runtime explicitly NOT_RUN at Piece 01",
+      "execution": "NOT_RUN",
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/source-manifest.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/installer-handoff.md"
+      ],
+      "resume": "Re-read complete source/full plan at named owning gate; no predecessor grant, local ID, native finalization or later-pair authority inferred"
+    },
+    {
+      "id": "R24-0050",
+      "source": ".agents/skills/skill-application-router/references/installation-verification-plan.md",
+      "sourceSha256": "99bc98079967ed47f8f524c187b9823fc99dddca55d4b61a9220dcbb5b3f8cb9",
+      "startLine": 269,
+      "endLine": 270,
+      "section": "Failure Gate v4 verification profile",
+      "text": "- transactional, non-reused Project-local IDs and exact plan/ID namespace\n  binding;",
+      "pieces": [
+        1,
+        3,
+        12,
+        18
+      ],
+      "owner": "Persistence/coordinator owner",
+      "applicability": "Exact original/source conditions retained. Original specification project-neutral assumptions are resolved by current canonical/native project binding, not new authority.",
+      "outcome": "Satisfy exact source outcomes/constraints verbatim; source negative outcomes remain distinct from runtime proof",
+      "methodRefs": [
+        "P01",
+        "P03",
+        "P12",
+        "P18"
+      ],
+      "allocationStatus": "verified",
+      "verificationStatus": "blocked",
+      "verificationReason": "Independent acceptance pending; runtime explicitly NOT_RUN at Piece 01",
+      "execution": "NOT_RUN",
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/source-manifest.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/installer-handoff.md"
+      ],
+      "resume": "Re-read complete source/full plan at named owning gate; no predecessor grant, local ID, native finalization or later-pair authority inferred"
+    },
+    {
+      "id": "R24-0051",
+      "source": ".agents/skills/skill-application-router/references/installation-verification-plan.md",
+      "sourceSha256": "99bc98079967ed47f8f524c187b9823fc99dddca55d4b61a9220dcbb5b3f8cb9",
+      "startLine": 271,
+      "endLine": 272,
+      "section": "Failure Gate v4 verification profile",
+      "text": "- one active authorized tier per local ID, exact tier-definition and plan\n  digests, and denial of other tiers;",
+      "pieces": [
+        1,
+        12,
+        18
+      ],
+      "owner": "Failure-policy/catalog owner",
+      "applicability": "Exact original/source conditions retained. Original specification project-neutral assumptions are resolved by current canonical/native project binding, not new authority.",
+      "outcome": "Satisfy exact source outcomes/constraints verbatim; source negative outcomes remain distinct from runtime proof",
+      "methodRefs": [
+        "P01",
+        "P12",
+        "P18"
+      ],
+      "allocationStatus": "verified",
+      "verificationStatus": "blocked",
+      "verificationReason": "Independent acceptance pending; runtime explicitly NOT_RUN at Piece 01",
+      "execution": "NOT_RUN",
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/source-manifest.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/installer-handoff.md"
+      ],
+      "resume": "Re-read complete source/full plan at named owning gate; no predecessor grant, local ID, native finalization or later-pair authority inferred"
+    },
+    {
+      "id": "R24-0052",
+      "source": ".agents/skills/skill-application-router/references/installation-verification-plan.md",
+      "sourceSha256": "99bc98079967ed47f8f524c187b9823fc99dddca55d4b61a9220dcbb5b3f8cb9",
+      "startLine": 273,
+      "endLine": 276,
+      "section": "Failure Gate v4 verification profile",
+      "text": "- a real approved local-ID plan and verifiable approval event/decision or\n  previously authorized policy decision under the current canonical contract,\n  not an agent-written approval flag; do not add an approver-identity\n  requirement when that contract accepts an identity-free Replit approval event;",
+      "pieces": [
+        1,
+        7,
+        10,
+        12,
+        18
+      ],
+      "owner": "Approval/lifecycle owner",
+      "applicability": "Exact original/source conditions retained. Original specification project-neutral assumptions are resolved by current canonical/native project binding, not new authority.",
+      "outcome": "Satisfy exact source outcomes/constraints verbatim; source negative outcomes remain distinct from runtime proof",
+      "methodRefs": [
+        "P01",
+        "P07",
+        "P10",
+        "P12",
+        "P18"
+      ],
+      "allocationStatus": "verified",
+      "verificationStatus": "blocked",
+      "verificationReason": "Independent acceptance pending; runtime explicitly NOT_RUN at Piece 01",
+      "execution": "NOT_RUN",
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/source-manifest.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/installer-handoff.md"
+      ],
+      "resume": "Re-read complete source/full plan at named owning gate; no predecessor grant, local ID, native finalization or later-pair authority inferred"
+    },
+    {
+      "id": "R24-0053",
+      "source": ".agents/skills/skill-application-router/references/installation-verification-plan.md",
+      "sourceSha256": "99bc98079967ed47f8f524c187b9823fc99dddca55d4b61a9220dcbb5b3f8cb9",
+      "startLine": 277,
+      "endLine": 278,
+      "section": "Failure Gate v4 verification profile",
+      "text": "- checked runner use with that ID and approved plan, followed by a checked run\n  after the relevant edits;",
+      "pieces": [
+        1,
+        7,
+        9,
+        12,
+        18
+      ],
+      "owner": "Approval/lifecycle owner",
+      "applicability": "Exact original/source conditions retained. Original specification project-neutral assumptions are resolved by current canonical/native project binding, not new authority.",
+      "outcome": "Satisfy exact source outcomes/constraints verbatim; source negative outcomes remain distinct from runtime proof",
+      "methodRefs": [
+        "P01",
+        "P07",
+        "P09",
+        "P12",
+        "P18"
+      ],
+      "allocationStatus": "verified",
+      "verificationStatus": "blocked",
+      "verificationReason": "Independent acceptance pending; runtime explicitly NOT_RUN at Piece 01",
+      "execution": "NOT_RUN",
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/source-manifest.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/installer-handoff.md"
+      ],
+      "resume": "Re-read complete source/full plan at named owning gate; no predecessor grant, local ID, native finalization or later-pair authority inferred"
+    },
+    {
+      "id": "R24-0054",
+      "source": ".agents/skills/skill-application-router/references/installation-verification-plan.md",
+      "sourceSha256": "99bc98079967ed47f8f524c187b9823fc99dddca55d4b61a9220dcbb5b3f8cb9",
+      "startLine": 279,
+      "endLine": 281,
+      "section": "Failure Gate v4 verification profile",
+      "text": "- complete raw evidence for every required step, including run identity,\n  purpose, arguments, tested snapshot, environment/configuration, results, and\n  report references;",
+      "pieces": [
+        1,
+        8,
+        12,
+        18
+      ],
+      "owner": "Input/result adapter owner",
+      "applicability": "Exact original/source conditions retained. Original specification project-neutral assumptions are resolved by current canonical/native project binding, not new authority.",
+      "outcome": "Satisfy exact source outcomes/constraints verbatim; source negative outcomes remain distinct from runtime proof",
+      "methodRefs": [
+        "P01",
+        "P08",
+        "P12",
+        "P18"
+      ],
+      "allocationStatus": "verified",
+      "verificationStatus": "blocked",
+      "verificationReason": "Independent acceptance pending; runtime explicitly NOT_RUN at Piece 01",
+      "execution": "NOT_RUN",
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/source-manifest.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/installer-handoff.md"
+      ],
+      "resume": "Re-read complete source/full plan at named owning gate; no predecessor grant, local ID, native finalization or later-pair authority inferred"
+    },
+    {
+      "id": "R24-0055",
+      "source": ".agents/skills/skill-application-router/references/installation-verification-plan.md",
+      "sourceSha256": "99bc98079967ed47f8f524c187b9823fc99dddca55d4b61a9220dcbb5b3f8cb9",
+      "startLine": 282,
+      "endLine": 283,
+      "section": "Failure Gate v4 verification profile",
+      "text": "- baseline ownership, exact catalog matching/expiry/applicability, diagnostic\n  attempt limits, provenance and corroboration, and failure-safe completion;",
+      "pieces": [
+        1,
+        2,
+        4,
+        5,
+        10,
+        11,
+        12,
+        18
+      ],
+      "owner": "Authority/budget integration owner",
+      "applicability": "Exact original/source conditions retained. Original specification project-neutral assumptions are resolved by current canonical/native project binding, not new authority.",
+      "outcome": "Satisfy exact source outcomes/constraints verbatim; source negative outcomes remain distinct from runtime proof",
+      "methodRefs": [
+        "P01",
+        "P02",
+        "P04",
+        "P05",
+        "P10",
+        "P11",
+        "P12",
+        "P18"
+      ],
+      "allocationStatus": "verified",
+      "verificationStatus": "blocked",
+      "verificationReason": "Independent acceptance pending; runtime explicitly NOT_RUN at Piece 01",
+      "execution": "NOT_RUN",
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/source-manifest.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/installer-handoff.md"
+      ],
+      "resume": "Re-read complete source/full plan at named owning gate; no predecessor grant, local ID, native finalization or later-pair authority inferred"
+    },
+    {
+      "id": "R24-0056",
+      "source": ".agents/skills/skill-application-router/references/installation-verification-plan.md",
+      "sourceSha256": "99bc98079967ed47f8f524c187b9823fc99dddca55d4b61a9220dcbb5b3f8cb9",
+      "startLine": 284,
+      "endLine": 285,
+      "section": "Failure Gate v4 verification profile",
+      "text": "- authorization changes, cancellation, timeout, still-running process handling,\n  and documented recovery, as applicable;",
+      "pieces": [
+        1,
+        7,
+        12,
+        15,
+        18
+      ],
+      "owner": "Approval/lifecycle owner",
+      "applicability": "Exact original/source conditions retained. Original specification project-neutral assumptions are resolved by current canonical/native project binding, not new authority.",
+      "outcome": "Satisfy exact source outcomes/constraints verbatim; source negative outcomes remain distinct from runtime proof",
+      "methodRefs": [
+        "P01",
+        "P07",
+        "P12",
+        "P15",
+        "P18"
+      ],
+      "allocationStatus": "verified",
+      "verificationStatus": "blocked",
+      "verificationReason": "Independent acceptance pending; runtime explicitly NOT_RUN at Piece 01",
+      "execution": "NOT_RUN",
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/source-manifest.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/installer-handoff.md"
+      ],
+      "resume": "Re-read complete source/full plan at named owning gate; no predecessor grant, local ID, native finalization or later-pair authority inferred"
+    },
+    {
+      "id": "R24-0057",
+      "source": ".agents/skills/skill-application-router/references/installation-verification-plan.md",
+      "sourceSha256": "99bc98079967ed47f8f524c187b9823fc99dddca55d4b61a9220dcbb5b3f8cb9",
+      "startLine": 286,
+      "endLine": 287,
+      "section": "Failure Gate v4 verification profile",
+      "text": "- final input check, evidence assessment, and terminal write coordination\n  through the actual host's final writer; and",
+      "pieces": [
+        1,
+        8,
+        12,
+        13,
+        18
+      ],
+      "owner": "Input/result adapter owner",
+      "applicability": "Exact original/source conditions retained. Original specification project-neutral assumptions are resolved by current canonical/native project binding, not new authority.",
+      "outcome": "Satisfy exact source outcomes/constraints verbatim; source negative outcomes remain distinct from runtime proof",
+      "methodRefs": [
+        "P01",
+        "P08",
+        "P12",
+        "P13",
+        "P18"
+      ],
+      "allocationStatus": "verified",
+      "verificationStatus": "blocked",
+      "verificationReason": "Independent acceptance pending; runtime explicitly NOT_RUN at Piece 01",
+      "execution": "NOT_RUN",
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/source-manifest.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/installer-handoff.md"
+      ],
+      "resume": "Re-read complete source/full plan at named owning gate; no predecessor grant, local ID, native finalization or later-pair authority inferred"
+    },
+    {
+      "id": "R24-0058",
+      "source": ".agents/skills/skill-application-router/references/installation-verification-plan.md",
+      "sourceSha256": "99bc98079967ed47f8f524c187b9823fc99dddca55d4b61a9220dcbb5b3f8cb9",
+      "startLine": 288,
+      "endLine": 289,
+      "section": "Failure Gate v4 verification profile",
+      "text": "- a live final-writer race through the installed host path when safe and\n  authorized.",
+      "pieces": [
+        1,
+        4,
+        5,
+        9,
+        12,
+        13,
+        18
+      ],
+      "owner": "Supervisor/provider owner",
+      "applicability": "Exact original/source conditions retained. Original specification project-neutral assumptions are resolved by current canonical/native project binding, not new authority.",
+      "outcome": "Satisfy exact source outcomes/constraints verbatim; source negative outcomes remain distinct from runtime proof",
+      "methodRefs": [
+        "P01",
+        "P04",
+        "P05",
+        "P09",
+        "P12",
+        "P13",
+        "P18"
+      ],
+      "allocationStatus": "verified",
+      "verificationStatus": "blocked",
+      "verificationReason": "Independent acceptance pending; runtime explicitly NOT_RUN at Piece 01",
+      "execution": "NOT_RUN",
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/source-manifest.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/installer-handoff.md"
+      ],
+      "resume": "Re-read complete source/full plan at named owning gate; no predecessor grant, local ID, native finalization or later-pair authority inferred"
+    },
+    {
+      "id": "R24-0059",
+      "source": ".agents/skills/skill-application-router/references/installation-verification-plan.md",
+      "sourceSha256": "99bc98079967ed47f8f524c187b9823fc99dddca55d4b61a9220dcbb5b3f8cb9",
+      "startLine": 291,
+      "endLine": 295,
+      "section": "Failure Gate v4 verification profile",
+      "text": "Fixture or mocked tests can support the evidence but do not prove live cutover.\nIf the live race cannot be run safely or authorized, mark that check `blocked`,\nname who must authorize or provide the safe environment, and prohibit a\nsuccessful protected-enforcement claim. Do not improvise a race against\nproduction or a real user's active work.",
+      "pieces": [
+        1,
+        8,
+        9,
+        12,
+        17,
+        18
+      ],
+      "owner": "Input/result adapter owner",
+      "applicability": "Exact original/source conditions retained. Original specification project-neutral assumptions are resolved by current canonical/native project binding, not new authority.",
+      "outcome": "Satisfy exact source outcomes/constraints verbatim; source negative outcomes remain distinct from runtime proof",
+      "methodRefs": [
+        "P01",
+        "P08",
+        "P09",
+        "P12",
+        "P17",
+        "P18"
+      ],
+      "allocationStatus": "verified",
+      "verificationStatus": "blocked",
+      "verificationReason": "Independent acceptance pending; runtime explicitly NOT_RUN at Piece 01",
+      "execution": "NOT_RUN",
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/source-manifest.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/installer-handoff.md"
+      ],
+      "resume": "Re-read complete source/full plan at named owning gate; no predecessor grant, local ID, native finalization or later-pair authority inferred"
+    },
+    {
+      "id": "R24-0060",
+      "source": ".agents/skills/skill-application-router/references/installation-verification-plan.md",
+      "sourceSha256": "99bc98079967ed47f8f524c187b9823fc99dddca55d4b61a9220dcbb5b3f8cb9",
+      "startLine": 297,
+      "endLine": 300,
+      "section": "Failure Gate v4 verification profile",
+      "text": "For Failure Gate v4, state plainly that Project-local cooperative controls and\nReplit platform task completion are distinct. Never claim platform gating,\ntamper-proof enforcement, or automatic task lifecycle integration without\ndirectly verified evidence for those capabilities.",
+      "pieces": [
+        1,
+        12,
+        14,
+        18
+      ],
+      "owner": "Failure-policy/catalog owner",
+      "applicability": "Exact original/source conditions retained. Original specification project-neutral assumptions are resolved by current canonical/native project binding, not new authority.",
+      "outcome": "Satisfy exact source outcomes/constraints verbatim; source negative outcomes remain distinct from runtime proof",
+      "methodRefs": [
+        "P01",
+        "P12",
+        "P14",
+        "P18"
+      ],
+      "allocationStatus": "verified",
+      "verificationStatus": "blocked",
+      "verificationReason": "Independent acceptance pending; runtime explicitly NOT_RUN at Piece 01",
+      "execution": "NOT_RUN",
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/source-manifest.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/installer-handoff.md"
+      ],
+      "resume": "Re-read complete source/full plan at named owning gate; no predecessor grant, local ID, native finalization or later-pair authority inferred"
+    },
+    {
+      "id": "R24-0061",
+      "source": ".agents/skills/skill-application-router/references/installation-verification-plan.md",
+      "sourceSha256": "99bc98079967ed47f8f524c187b9823fc99dddca55d4b61a9220dcbb5b3f8cb9",
+      "startLine": 304,
+      "endLine": 304,
+      "section": "Required plan output",
+      "text": "Use the host's format where possible; preserve these fields:",
+      "pieces": [
+        1,
+        18
+      ],
+      "owner": "Discovery custodian",
+      "applicability": "Exact original/source conditions retained. Original specification project-neutral assumptions are resolved by current canonical/native project binding, not new authority.",
+      "outcome": "Satisfy exact source outcomes/constraints verbatim; source negative outcomes remain distinct from runtime proof",
+      "methodRefs": [
+        "P01",
+        "P18"
+      ],
+      "allocationStatus": "verified",
+      "verificationStatus": "blocked",
+      "verificationReason": "Independent acceptance pending; runtime explicitly NOT_RUN at Piece 01",
+      "execution": "NOT_RUN",
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/source-manifest.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/installer-handoff.md"
+      ],
+      "resume": "Re-read complete source/full plan at named owning gate; no predecessor grant, local ID, native finalization or later-pair authority inferred"
+    },
+    {
+      "id": "R24-0062",
+      "source": ".agents/skills/skill-application-router/references/installation-verification-plan.md",
+      "sourceSha256": "99bc98079967ed47f8f524c187b9823fc99dddca55d4b61a9220dcbb5b3f8cb9",
+      "startLine": 306,
+      "endLine": 360,
+      "section": "Required plan output",
+      "text": "```markdown\n# Verification plan: [skill name] in [Project]\n\n## Objective and scope\n[What will be independently verified; what is explicitly out of scope.]\n\n## Source and evidence baseline\n- Canonical skill/specification baseline: [immutable revisions/digests/snapshots;\n  planned future source explicitly pending]\n- Pre-install Project baseline: [starting revision/relevant inputs, required\n  baseline checks, and evidenced pre-existing failures]\n- Delivered implementation baseline: [pending until delivery; then the actual\n  independently established tested snapshot and relevant inputs]\n- Implementation/acceptance references: [complete required closure and manifest]\n- Runtime-visible text: [source and parity status]\n- Project/task identity: [verified Project path and local IDs, if applicable]\n- Verifier payload/key: [canonical encoding, exact primary revision and scope,\n  complete coverage, safety conditions, report destination]\n- Delivery/evidence binding: [readiness/resume strategy, tested snapshot and\n  relevant environment inputs; lifecycle and freshness checks]\n- Installer handoff: [tracked destination/reference, delivery mapping,\n  independently checked claims, and omissions]\n- Two-phase resolution: [fixed requirement matrix, pending method fields/bounds,\n  resolved matrix revision, classified differences, and authorized amendments]\n\n## Guardrails\n[Read-only boundaries, required approvals, safe environment, and unavailable\ncapabilities.]\n\n## Ordered tasks\n| ID | Task and acceptance criteria | Owner | Depends on | Evidence to retain |\n|---|---|---|---|---|\n| V-01 | Discover available source, references, Project format, and host capabilities; keep future wiring pending | ... | — | Available input manifest and provenance; pending delivery fields |\n| V-02 | Pin clause-by-clause obligations; record provisional methods and permitted resolution bounds | ... | V-01 | Original matrix, obligation/pre-install identities, and delivered identity explicitly pending |\n| V-03 | After primary delivery, verify readiness and handoff, independently rediscover wiring, and classify differences | ... | V-02 and delivered primary | Delivered snapshot, discovery evidence, handoff checks, difference log |\n| V-04 | Resolve/correct methods through the authorized route without changing obligations; read back any revised executable payload | ... | V-03 | Original/resolved matrices, authority, revision and evidence-impact record |\n| V-05 | Run applicable required checks and recheck evidence binding at report acceptance | ... | V-04 | Raw required evidence, tested snapshot, per-requirement outcomes |\n| ... | ... | ... | ... | ... |\n\n## Required report\n[Project-relative tracked report path, evidence-link convention, and required\nstatus vocabulary.]\n\n## Blocked conditions and owners\n[Concrete next action and responsible role for each missing prerequisite.]\n\n## Planning delivery criteria\n[Requested evidence-linked plan is durably delivered; planned blocked checks\nretain owners/next actions and do not mean verification passed. If the requested\ndeliverable itself needs unavailable content, report its delivery Partial/Blocked.]\n\n## Verification execution criteria\n[No verification-success claim unless each applicable required check is\nevidenced; all other items are failed, blocked, or justified not applicable.]\n```",
+      "pieces": [
+        1,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        12,
+        14,
+        18
+      ],
+      "owner": "Supervisor/provider owner",
+      "applicability": "Exact original/source conditions retained. Original specification project-neutral assumptions are resolved by current canonical/native project binding, not new authority.",
+      "outcome": "Satisfy exact source outcomes/constraints verbatim; source negative outcomes remain distinct from runtime proof",
+      "methodRefs": [
+        "P01",
+        "P04",
+        "P05",
+        "P06",
+        "P07",
+        "P08",
+        "P09",
+        "P10",
+        "P12",
+        "P14",
+        "P18"
+      ],
+      "allocationStatus": "verified",
+      "verificationStatus": "blocked",
+      "verificationReason": "Independent acceptance pending; runtime explicitly NOT_RUN at Piece 01",
+      "execution": "NOT_RUN",
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/source-manifest.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/installer-handoff.md"
+      ],
+      "resume": "Re-read complete source/full plan at named owning gate; no predecessor grant, local ID, native finalization or later-pair authority inferred"
+    },
+    {
+      "id": "R24-0063",
+      "source": ".agents/skills/skill-application-router/references/installation-verification-plan.md",
+      "sourceSha256": "99bc98079967ed47f8f524c187b9823fc99dddca55d4b61a9220dcbb5b3f8cb9",
+      "startLine": 362,
+      "endLine": 369,
+      "section": "Required plan output",
+      "text": "If the user specifies a report path, use that exact path. Otherwise follow the\ntarget Project's established tracked validation-report location; if none exists,\npropose a descriptive path and state it in the plan. For a Failure Gate v4\nrequest specifying `docs/validation/failure-gate-v4-verification.md`, use that\nexact path. The report must include the applicable clause-by-clause matrix,\nevidence links, and ownership; distinguish source parity, Project-local\nimplementation, and platform completion; and list blocked checks with the next\nresponsible action. Do not mark a check verified until its evidence exists.",
+      "pieces": [
+        1,
+        8,
+        9,
+        12,
+        14,
+        18
+      ],
+      "owner": "Input/result adapter owner",
+      "applicability": "Exact original/source conditions retained. Original specification project-neutral assumptions are resolved by current canonical/native project binding, not new authority.",
+      "outcome": "Satisfy exact source outcomes/constraints verbatim; source negative outcomes remain distinct from runtime proof",
+      "methodRefs": [
+        "P01",
+        "P08",
+        "P09",
+        "P12",
+        "P14",
+        "P18"
+      ],
+      "allocationStatus": "verified",
+      "verificationStatus": "blocked",
+      "verificationReason": "Independent acceptance pending; runtime explicitly NOT_RUN at Piece 01",
+      "execution": "NOT_RUN",
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/source-manifest.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/installer-handoff.md"
+      ],
+      "resume": "Re-read complete source/full plan at named owning gate; no predecessor grant, local ID, native finalization or later-pair authority inferred"
+    },
+    {
+      "id": "R24-0064",
+      "source": ".agents/skills/skill-application-router/references/installation-verification-plan.md",
+      "sourceSha256": "99bc98079967ed47f8f524c187b9823fc99dddca55d4b61a9220dcbb5b3f8cb9",
+      "startLine": 373,
+      "endLine": 373,
+      "section": "Completion discipline",
+      "text": "- A task plan is not an implementation result, approval, or test run.",
+      "pieces": [
+        1,
+        7,
+        8,
+        18
+      ],
+      "owner": "Approval/lifecycle owner",
+      "applicability": "Exact original/source conditions retained. Original specification project-neutral assumptions are resolved by current canonical/native project binding, not new authority.",
+      "outcome": "Satisfy exact source outcomes/constraints verbatim; source negative outcomes remain distinct from runtime proof",
+      "methodRefs": [
+        "P01",
+        "P07",
+        "P08",
+        "P18"
+      ],
+      "allocationStatus": "verified",
+      "verificationStatus": "blocked",
+      "verificationReason": "Independent acceptance pending; runtime explicitly NOT_RUN at Piece 01",
+      "execution": "NOT_RUN",
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/source-manifest.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/installer-handoff.md"
+      ],
+      "resume": "Re-read complete source/full plan at named owning gate; no predecessor grant, local ID, native finalization or later-pair authority inferred"
+    },
+    {
+      "id": "R24-0065",
+      "source": ".agents/skills/skill-application-router/references/installation-verification-plan.md",
+      "sourceSha256": "99bc98079967ed47f8f524c187b9823fc99dddca55d4b61a9220dcbb5b3f8cb9",
+      "startLine": 374,
+      "endLine": 377,
+      "section": "Completion discipline",
+      "text": "- Report planning delivery separately from verification execution: Complete\n  plan delivery may contain blocked future checks with owners/next actions;\n  it never means those checks passed. Missing content needed for the requested\n  plan itself yields Partial/Blocked delivery, not an invented complete matrix.",
+      "pieces": [
+        1,
+        4,
+        5,
+        6,
+        8,
+        9,
+        18
+      ],
+      "owner": "Supervisor/provider owner",
+      "applicability": "Exact original/source conditions retained. Original specification project-neutral assumptions are resolved by current canonical/native project binding, not new authority.",
+      "outcome": "Satisfy exact source outcomes/constraints verbatim; source negative outcomes remain distinct from runtime proof",
+      "methodRefs": [
+        "P01",
+        "P04",
+        "P05",
+        "P06",
+        "P08",
+        "P09",
+        "P18"
+      ],
+      "allocationStatus": "verified",
+      "verificationStatus": "blocked",
+      "verificationReason": "Independent acceptance pending; runtime explicitly NOT_RUN at Piece 01",
+      "execution": "NOT_RUN",
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/source-manifest.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/installer-handoff.md"
+      ],
+      "resume": "Re-read complete source/full plan at named owning gate; no predecessor grant, local ID, native finalization or later-pair authority inferred"
+    },
+    {
+      "id": "R24-0066",
+      "source": ".agents/skills/skill-application-router/references/installation-verification-plan.md",
+      "sourceSha256": "99bc98079967ed47f8f524c187b9823fc99dddca55d4b61a9220dcbb5b3f8cb9",
+      "startLine": 378,
+      "endLine": 379,
+      "section": "Completion discipline",
+      "text": "- If asked to execute, use the Project's verified interfaces and authorization\n  routes; preserve the raw evidence and report observed outcomes only.",
+      "pieces": [
+        1,
+        7,
+        8,
+        18
+      ],
+      "owner": "Approval/lifecycle owner",
+      "applicability": "Exact original/source conditions retained. Original specification project-neutral assumptions are resolved by current canonical/native project binding, not new authority.",
+      "outcome": "Satisfy exact source outcomes/constraints verbatim; source negative outcomes remain distinct from runtime proof",
+      "methodRefs": [
+        "P01",
+        "P07",
+        "P08",
+        "P18"
+      ],
+      "allocationStatus": "verified",
+      "verificationStatus": "blocked",
+      "verificationReason": "Independent acceptance pending; runtime explicitly NOT_RUN at Piece 01",
+      "execution": "NOT_RUN",
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/source-manifest.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/installer-handoff.md"
+      ],
+      "resume": "Re-read complete source/full plan at named owning gate; no predecessor grant, local ID, native finalization or later-pair authority inferred"
+    },
+    {
+      "id": "R24-0067",
+      "source": ".agents/skills/skill-application-router/references/installation-verification-plan.md",
+      "sourceSha256": "99bc98079967ed47f8f524c187b9823fc99dddca55d4b61a9220dcbb5b3f8cb9",
+      "startLine": 380,
+      "endLine": 381,
+      "section": "Completion discipline",
+      "text": "- Keep all durable deliverables in tracked paths of the selected Project, never\n  under `.local/`.",
+      "pieces": [
+        1,
+        18
+      ],
+      "owner": "Discovery custodian",
+      "applicability": "Exact original/source conditions retained. Original specification project-neutral assumptions are resolved by current canonical/native project binding, not new authority.",
+      "outcome": "Satisfy exact source outcomes/constraints verbatim; source negative outcomes remain distinct from runtime proof",
+      "methodRefs": [
+        "P01",
+        "P18"
+      ],
+      "allocationStatus": "verified",
+      "verificationStatus": "blocked",
+      "verificationReason": "Independent acceptance pending; runtime explicitly NOT_RUN at Piece 01",
+      "execution": "NOT_RUN",
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/source-manifest.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/installer-handoff.md"
+      ],
+      "resume": "Re-read complete source/full plan at named owning gate; no predecessor grant, local ID, native finalization or later-pair authority inferred"
+    },
+    {
+      "id": "R24-0068",
+      "source": ".agents/skills/skill-application-router/references/installation-verification-plan.md",
+      "sourceSha256": "99bc98079967ed47f8f524c187b9823fc99dddca55d4b61a9220dcbb5b3f8cb9",
+      "startLine": 382,
+      "endLine": 385,
+      "section": "Completion discipline",
+      "text": "- If an execution prerequisite cannot be established, publish the closest\n  honest partial result and label unmet verification blocked, not passed.\n  A durably delivered staged discovery plan may still satisfy a planning-only\n  request; preserve the narrower scope and source-dependent blocked items.",
+      "pieces": [
+        1,
+        6,
+        8,
+        9,
+        18
+      ],
+      "owner": "Validation registry owner",
+      "applicability": "Exact original/source conditions retained. Original specification project-neutral assumptions are resolved by current canonical/native project binding, not new authority.",
+      "outcome": "Satisfy exact source outcomes/constraints verbatim; source negative outcomes remain distinct from runtime proof",
+      "methodRefs": [
+        "P01",
+        "P06",
+        "P08",
+        "P09",
+        "P18"
+      ],
+      "allocationStatus": "verified",
+      "verificationStatus": "blocked",
+      "verificationReason": "Independent acceptance pending; runtime explicitly NOT_RUN at Piece 01",
+      "execution": "NOT_RUN",
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/source-manifest.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/installer-handoff.md"
+      ],
+      "resume": "Re-read complete source/full plan at named owning gate; no predecessor grant, local ID, native finalization or later-pair authority inferred"
+    },
+    {
+      "id": "R24-0069",
+      "source": ".agents/skills/skill-application-router/references/installation-verification-plan.md",
+      "sourceSha256": "99bc98079967ed47f8f524c187b9823fc99dddca55d4b61a9220dcbb5b3f8cb9",
+      "startLine": 386,
+      "endLine": 389,
+      "section": "Completion discipline",
+      "text": "- Report all three baselines, original/resolved matrices, classified differences,\n  handoff checks, authorization/amendment history, and evidence impact. Expected\n  implementation change is not a pass; a stale method assumption is not proof\n  of an implementation defect. Verify the fixed obligations against delivery.",
+      "pieces": [
+        1,
+        7,
+        8,
+        12,
+        18
+      ],
+      "owner": "Approval/lifecycle owner",
+      "applicability": "Exact original/source conditions retained. Original specification project-neutral assumptions are resolved by current canonical/native project binding, not new authority.",
+      "outcome": "Satisfy exact source outcomes/constraints verbatim; source negative outcomes remain distinct from runtime proof",
+      "methodRefs": [
+        "P01",
+        "P07",
+        "P08",
+        "P12",
+        "P18"
+      ],
+      "allocationStatus": "verified",
+      "verificationStatus": "blocked",
+      "verificationReason": "Independent acceptance pending; runtime explicitly NOT_RUN at Piece 01",
+      "execution": "NOT_RUN",
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/source-manifest.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/installer-handoff.md"
+      ],
+      "resume": "Re-read complete source/full plan at named owning gate; no predecessor grant, local ID, native finalization or later-pair authority inferred"
+    }
+  ]
+}
