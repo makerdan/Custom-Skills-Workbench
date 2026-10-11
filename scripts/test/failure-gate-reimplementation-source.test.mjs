@@ -204,3 +204,156 @@ for (const [name, mutate] of unsafeMutations) {
     assert.throws(() => verifyDelivery(data));
   });
 }
+
+// Fresh verifier supplement: original delivery is history, not a live registry.
+// This version is AUTHORED / NOT_RUN; changed guard input needs fresh binding
+// and real independent review before its separately authorized Piece 05 use.
+function loadVerification() {
+  const index = json(`${base}verification-ledger.json`);
+  return {
+    index,
+    shards: index.sources.map((entry) => json(entry.path)),
+    binding: json(`${base}verification-binding.json`),
+    readback: json(`${base}verification-gate-readback.json`),
+    inventory: read(`${base}policy-caller-inventory.md`).toString("utf8"),
+  };
+}
+
+// Concrete omission regressions: a syntactically complete allocation is not
+// enough if the actual implementing piece is missing. These fixed case owners
+// cannot be weakened by changing the supplemental policy or a PASS label.
+const requiredIntegrationOwners = {
+  "R01-0011": [3],
+  "R01-0012": [3, 6, 7, 9],
+  "R01-0014": [3, 6, 7],
+  "R01-0020": [3, 7, 9],
+  "R02-0017": [8, 17],
+  "R02-0064": [4, 9, 15],
+  "R02-0077": [18],
+  "R02-0081": [6, 7, 9],
+  "R02-0091": [3, 6, 7],
+  "R02-0096": [8, 13],
+  "R02-0099": [8, 13],
+  "R02-0102": [3, 7],
+  "R02-0105": [8, 13],
+  "R02-0130": [3, 7, 8, 9],
+  "R02-0146": [3, 15],
+  "R02-0152": [3, 16],
+};
+
+function verifySupplement(data, original) {
+  const { binding: b, readback, index, shards } = data;
+  assert.deepEqual(b.project, {
+    repository: "https://github.com/makerdan/Custom-Skills-Workbench",
+    root: "/home/runner/workspace",
+  });
+  assert.equal(b.native.namespace, "current-project scope of the verified project task interface");
+  const duplicateBinding = {
+    version: 1,
+    project: b.project,
+    targetSkill: "failure-gate-v4",
+    primary: { namespace: b.native.namespace, taskRef: b.native.primaryRef },
+    primaryPlanSha256: b.native.primaryPlanSha256,
+    verificationScope: "Custom-Skills-Workbench/failure-gate-v4/reimplementation-18-piece/FG-R01/planning-discovery-independent-verification-and-scoped-repair",
+  };
+  assert.equal(sha(Buffer.from(JSON.stringify(duplicateBinding))),
+    "1d5c6dfa86ac868c2b1ea63fa4b0691a9dee24c7c5debe5a3eeb19292c360aff");
+  assert.equal(b.native.duplicateKeySha256,
+    "1d5c6dfa86ac868c2b1ea63fa4b0691a9dee24c7c5debe5a3eeb19292c360aff");
+  assert.equal(b.native.primaryRef, "#158");
+  assert.equal(b.native.verifierRef, "#160");
+  assert.deepEqual(b.native.verifierDependencies, ["#158"]);
+  assert.deepEqual(b.native.primaryDependencies, []);
+  assert.equal(readback.primary.taskRef, "#158");
+  assert.equal(readback.verifier.taskRef, "#160");
+  assert.deepEqual(readback.verifier.dependsOn, ["#158"]);
+  assert.deepEqual(readback.primary.dependsOn, []);
+  assert.equal(readback.primary.description, original.texts[`${base}native-primary-plan.md`]);
+  assert.equal(readback.verifier.description, read(`${base}native-verifier-plan.md`).toString("utf8"));
+  assert.equal(sha(Buffer.from(readback.primary.description)), b.native.primaryPlanSha256);
+  assert.equal(sha(Buffer.from(readback.verifier.description)), b.native.verifierPlanSha256);
+  assert.equal(b.delivery.primaryFinalization, "COMMITTED_PUBLICATION_EQUIVALENT");
+  assert.equal(b.delivery.atomicCrossWriterExclusion, false);
+  assert.equal(b.delivery.immutableNativeRevision, null);
+  for (const key of ["localId", "tier", "grant", "decision"]) assert.equal(b[key], null);
+  for (const key of ["inheritedApprovals", "inheritedAcceptance", "laterNativeCards"]) {
+    assert.deepEqual(b[key], []);
+  }
+  assert.equal(b.projectExecutionPerformed, false);
+  assert.equal(b.executionAuthorized, false);
+  assert.equal(b.automaticProgression, false);
+  assert.equal(b.governance, "UNKNOWN");
+  assert.equal(b.fixtureOutcome, "NOT_RUN");
+  assert.equal(b.guardOutcome, "NOT_RUN");
+  assert.equal(b.independentAcceptance, "PENDING", "authored binding cannot self-accept");
+  assert.equal(b.runtimeGate, 5);
+  assert.equal(index.independentAcceptance, "PENDING");
+  assert.equal(index.runtime, "NOT_RUN");
+  assert.ok(index.pieces.every((p) => p.nativeTask === null));
+  assert.deepEqual(index.sources.map((s) => s.source).sort(), [...expectedSources].sort());
+  assert.equal(shards.length, original.shards.length);
+  const originalRows = new Map(original.shards.flatMap((s) => s.records).map((r) => [r.id, r]));
+  const seen = new Set();
+  for (const shard of shards) {
+    for (const r of shard.records) {
+      const prior = originalRows.get(r.id);
+      assert.ok(prior && !seen.has(r.id), `missing/duplicate original ${r.id}`);
+      seen.add(r.id);
+      for (const key of ["source", "sourceSha256", "startLine", "endLine", "section"]) {
+        assert.equal(r[key], prior[key]);
+      }
+      assert.equal(r.expected, prior.text);
+      assert.deepEqual(r.originalPieces, prior.pieces);
+      assert.ok(r.effectivePieces.includes(1), `missing discovery ${r.id}`);
+      assert.ok(prior.pieces.every((p) => r.effectivePieces.includes(p)), `reduced coverage ${r.id}`);
+      assert.ok(r.requiredSemanticOwners.every((p) => r.effectivePieces.includes(p)));
+      assert.ok(r.effectivePieces.every((p) => Number.isInteger(p) && p >= 1 && p <= 18));
+      assert.deepEqual(r.ownerByPiece.map((p) => p.piece), r.effectivePieces);
+      for (const owner of r.ownerByPiece) {
+        assert.ok(owner.role);
+        assert.equal(owner.runtimeProofGate, owner.piece === 1 ? null :
+          owner.piece <= 4 ? 5 : owner.piece);
+      }
+      assert.equal(r.fixtureOutcome, "NOT_RUN");
+      assert.ok(r.evidence.length && r.resume);
+      assert.ok(r.evidence.every((p) => p.startsWith(base) && !p.includes("/.local/")));
+      assert.notEqual(r.requirementStatus, "verified", "repair author cannot supply independent acceptance");
+      for (const p of requiredIntegrationOwners[r.id] ?? []) {
+        assert.ok(r.effectivePieces.includes(p), `missing implementing piece ${p}: ${r.id}`);
+      }
+    }
+  }
+  assert.deepEqual([...seen].sort(), [...originalRows.keys()].sort());
+  assert.ok(data.inventory.includes(
+    "bash -c 'pnpm install --frozen-lockfile && pnpm --filter db push'",
+  ), "preserve actual post-merge argv; do not normalize its filter");
+}
+
+test("fresh complete source allocation and current native handoff supplement", options, () => {
+  verifySupplement(loadVerification(), loadDelivery());
+});
+
+for (const [name, mutate] of [
+  ["semantic owner removed while all clauses/counts remain", (d) => {
+    const r = d.shards.flatMap((s) => s.records).find((r) => r.id === "R01-0012");
+    r.effectivePieces = r.effectivePieces.filter((p) => p !== 9);
+    r.requiredSemanticOwners = r.requiredSemanticOwners.filter((p) => p !== 9);
+    r.ownerByPiece = r.ownerByPiece.filter((p) => p.piece !== 9);
+  }],
+  ["fresh native dependency dropped", (d) => { d.readback.verifier.dependsOn = []; }],
+  ["native namespace mapped to another repository", (d) => { d.binding.project.repository += "-other"; }],
+  ["fresh source execution claimed", (d) => { d.binding.projectExecutionPerformed = true; }],
+  ["fresh repair self-accepted", (d) => { d.binding.independentAcceptance = "ACCEPTED"; }],
+  ["old acceptance copied into new binding", (d) => { d.binding.inheritedAcceptance.push("old PASS"); }],
+  ["future piece receives native card", (d) => { d.index.pieces[1].nativeTask = "#invented"; }],
+  ["source guard converted to runtime pass", (d) => { d.binding.guardOutcome = "PASSED"; }],
+  ["caller string normalized instead of read back", (d) => {
+    d.inventory = d.inventory.replace("--filter db push", "--filter @workspace/db push");
+  }],
+]) {
+  test(`fresh supplement rejects ${name}`, options, () => {
+    const data = structuredClone(loadVerification());
+    mutate(data);
+    assert.throws(() => verifySupplement(data, loadDelivery()));
+  });
+}

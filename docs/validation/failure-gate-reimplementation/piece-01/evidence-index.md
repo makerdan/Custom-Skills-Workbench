@@ -1,3 +1,16 @@
+# Fresh independent verifier delivery locator
+
+The original entries below describe the primary delivery. Fresh current native
+mapping, actual delivery access, before-repair gaps and resolved allocations are
+in [verification.md](verification.md), [verification-binding.json](verification-binding.json),
+[verification-host-inventory.md](verification-host-inventory.md) and
+[verification-ledger.json](verification-ledger.json).
+The complete native entry/gate readbacks and raw source hashes remain accessible
+beside this index. [verification-snapshot.sha256](verification-snapshot.sha256)
+binds repaired inputs separately from the original delivery snapshot.
+No runtime evidence, approval or independent post-repair acceptance is supplied
+by this locator. Independent disposition remains pending the actual host review.
+
 # Fresh Piece 01 evidence index
 
 This is the **single locator index for this delivery**, not an authorization

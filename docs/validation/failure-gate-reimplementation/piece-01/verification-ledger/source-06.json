@@ -1,0 +1,1112 @@
+{
+  "schema": 1,
+  "source": ".agents/skills/failure-gate-v4/reference/implementation-autonomy-examples.md",
+  "sourceSha256": "0988107994ac055910a5707f878bd4ddabe5761d75501209bef4ec5c28755865",
+  "originalShard": "docs/validation/failure-gate-reimplementation/piece-01/ledger/source-06.json",
+  "records": [
+    {
+      "id": "R06-0001",
+      "originalLocator": "docs/validation/failure-gate-reimplementation/piece-01/ledger/source-06.json#R06-0001",
+      "source": ".agents/skills/failure-gate-v4/reference/implementation-autonomy-examples.md",
+      "sourceSha256": "0988107994ac055910a5707f878bd4ddabe5761d75501209bef4ec5c28755865",
+      "startLine": 3,
+      "endLine": 6,
+      "section": "Optional implementation examples",
+      "expected": "Illustrations only. Read this file when examples help explain the boundary; it\nis not a checklist, mandatory architecture, approval form or acceptance matrix.\nDo not document or independently approve each example used. The normative\nrule is in [implementation-autonomy.md](implementation-autonomy.md).",
+      "applicability": "optional guidance or separately authorized hook: not an additional Piece 01 acceptance gate",
+      "originalPieces": [
+        1,
+        6,
+        7,
+        18
+      ],
+      "effectivePieces": [
+        1,
+        6,
+        7,
+        18
+      ],
+      "requiredSemanticOwners": [
+        1,
+        7
+      ],
+      "ownerByPiece": [
+        {
+          "piece": 1,
+          "role": "Discovery custodian",
+          "stage": "Planning/discovery",
+          "runtimeProofGate": null
+        },
+        {
+          "piece": 6,
+          "role": "Validation registry owner",
+          "stage": "Bootstrap runtime",
+          "runtimeProofGate": 6
+        },
+        {
+          "piece": 7,
+          "role": "Approval/lifecycle owner",
+          "stage": "Bootstrap runtime",
+          "runtimeProofGate": 7
+        },
+        {
+          "piece": 18,
+          "role": "Cutover/independent acceptance owner",
+          "stage": "Ordinary-route acceptance",
+          "runtimeProofGate": 18
+        }
+      ],
+      "expectedStageOutcome": "Retain context without manufacturing an extra architecture or gate",
+      "actualStageOutcome": "Exact canonical source slice retained; actual host capabilities/callers indexed; source-stage allocation supplemented, not a runtime assertion",
+      "sourceReadbackStatus": "verified",
+      "allocationDisposition": "corrected integration allocation; awaiting independent post-repair disposition",
+      "requirementStatus": "justified not applicable",
+      "statusScope": "No separate execution obligation for structural/illustrative unit; substantive adjacent clauses retained",
+      "fixtureOutcome": "NOT_RUN",
+      "runtimeRequirementStatus": "justified not applicable",
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/verification-source-readback.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/verification-host-inventory.md",
+        "docs/validation/failure-gate-reimplementation/piece-01/verification.md"
+      ],
+      "resume": "Independent host review reads this exact bound source-stage delivery. Runtime owners resume only at named authorized gate with actual decisions/bounds/installed proof; no native successor drafting or invocation now"
+    },
+    {
+      "id": "R06-0002",
+      "originalLocator": "docs/validation/failure-gate-reimplementation/piece-01/ledger/source-06.json#R06-0002",
+      "source": ".agents/skills/failure-gate-v4/reference/implementation-autonomy-examples.md",
+      "sourceSha256": "0988107994ac055910a5707f878bd4ddabe5761d75501209bef4ec5c28755865",
+      "startLine": 8,
+      "endLine": 8,
+      "section": "Optional implementation examples",
+      "expected": "| Work family | Agent-selected implementation details | Preserve or escalate |",
+      "applicability": "optional guidance or separately authorized hook: not an additional Piece 01 acceptance gate",
+      "originalPieces": [
+        1,
+        6,
+        18
+      ],
+      "effectivePieces": [
+        1,
+        6,
+        7,
+        18
+      ],
+      "requiredSemanticOwners": [
+        1,
+        7
+      ],
+      "ownerByPiece": [
+        {
+          "piece": 1,
+          "role": "Discovery custodian",
+          "stage": "Planning/discovery",
+          "runtimeProofGate": null
+        },
+        {
+          "piece": 6,
+          "role": "Validation registry owner",
+          "stage": "Bootstrap runtime",
+          "runtimeProofGate": 6
+        },
+        {
+          "piece": 7,
+          "role": "Approval/lifecycle owner",
+          "stage": "Bootstrap runtime",
+          "runtimeProofGate": 7
+        },
+        {
+          "piece": 18,
+          "role": "Cutover/independent acceptance owner",
+          "stage": "Ordinary-route acceptance",
+          "runtimeProofGate": 18
+        }
+      ],
+      "expectedStageOutcome": "Retain context without manufacturing an extra architecture or gate",
+      "actualStageOutcome": "Exact canonical source slice retained; actual host capabilities/callers indexed; source-stage allocation supplemented, not a runtime assertion",
+      "sourceReadbackStatus": "verified",
+      "allocationDisposition": "corrected integration allocation; awaiting independent post-repair disposition",
+      "requirementStatus": "justified not applicable",
+      "statusScope": "No separate execution obligation for structural/illustrative unit; substantive adjacent clauses retained",
+      "fixtureOutcome": "NOT_RUN",
+      "runtimeRequirementStatus": "justified not applicable",
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/verification-source-readback.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/verification-host-inventory.md",
+        "docs/validation/failure-gate-reimplementation/piece-01/verification.md"
+      ],
+      "resume": "Independent host review reads this exact bound source-stage delivery. Runtime owners resume only at named authorized gate with actual decisions/bounds/installed proof; no native successor drafting or invocation now"
+    },
+    {
+      "id": "R06-0003",
+      "originalLocator": "docs/validation/failure-gate-reimplementation/piece-01/ledger/source-06.json#R06-0003",
+      "source": ".agents/skills/failure-gate-v4/reference/implementation-autonomy-examples.md",
+      "sourceSha256": "0988107994ac055910a5707f878bd4ddabe5761d75501209bef4ec5c28755865",
+      "startLine": 10,
+      "endLine": 10,
+      "section": "Optional implementation examples",
+      "expected": "| Discovery and obligation records | Inventory/ledger organization, traceability format, documentation layout | Actual capability evidence, immutable obligations, original history |",
+      "applicability": "optional guidance or separately authorized hook: not an additional Piece 01 acceptance gate",
+      "originalPieces": [
+        1,
+        6,
+        18
+      ],
+      "effectivePieces": [
+        1,
+        6,
+        7,
+        18
+      ],
+      "requiredSemanticOwners": [
+        1,
+        7
+      ],
+      "ownerByPiece": [
+        {
+          "piece": 1,
+          "role": "Discovery custodian",
+          "stage": "Planning/discovery",
+          "runtimeProofGate": null
+        },
+        {
+          "piece": 6,
+          "role": "Validation registry owner",
+          "stage": "Bootstrap runtime",
+          "runtimeProofGate": 6
+        },
+        {
+          "piece": 7,
+          "role": "Approval/lifecycle owner",
+          "stage": "Bootstrap runtime",
+          "runtimeProofGate": 7
+        },
+        {
+          "piece": 18,
+          "role": "Cutover/independent acceptance owner",
+          "stage": "Ordinary-route acceptance",
+          "runtimeProofGate": 18
+        }
+      ],
+      "expectedStageOutcome": "Retain context without manufacturing an extra architecture or gate",
+      "actualStageOutcome": "Exact canonical source slice retained; actual host capabilities/callers indexed; source-stage allocation supplemented, not a runtime assertion",
+      "sourceReadbackStatus": "verified",
+      "allocationDisposition": "corrected integration allocation; awaiting independent post-repair disposition",
+      "requirementStatus": "justified not applicable",
+      "statusScope": "No separate execution obligation for structural/illustrative unit; substantive adjacent clauses retained",
+      "fixtureOutcome": "NOT_RUN",
+      "runtimeRequirementStatus": "justified not applicable",
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/verification-source-readback.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/verification-host-inventory.md",
+        "docs/validation/failure-gate-reimplementation/piece-01/verification.md"
+      ],
+      "resume": "Independent host review reads this exact bound source-stage delivery. Runtime owners resume only at named authorized gate with actual decisions/bounds/installed proof; no native successor drafting or invocation now"
+    },
+    {
+      "id": "R06-0004",
+      "originalLocator": "docs/validation/failure-gate-reimplementation/piece-01/ledger/source-06.json#R06-0004",
+      "source": ".agents/skills/failure-gate-v4/reference/implementation-autonomy-examples.md",
+      "sourceSha256": "0988107994ac055910a5707f878bd4ddabe5761d75501209bef4ec5c28755865",
+      "startLine": 11,
+      "endLine": 11,
+      "section": "Optional implementation examples",
+      "expected": "| Admission adapters and schemas | Module structure, validation helpers, errors, equivalent encoding, authored rejection cases | Authentic approval source, exact subjects/bindings, operation and budget authority |",
+      "applicability": "optional guidance or separately authorized hook: not an additional Piece 01 acceptance gate",
+      "originalPieces": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        11,
+        18
+      ],
+      "effectivePieces": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        11,
+        18
+      ],
+      "requiredSemanticOwners": [
+        1,
+        7
+      ],
+      "ownerByPiece": [
+        {
+          "piece": 1,
+          "role": "Discovery custodian",
+          "stage": "Planning/discovery",
+          "runtimeProofGate": null
+        },
+        {
+          "piece": 2,
+          "role": "Authority/budget integration owner",
+          "stage": "Source/proposal",
+          "runtimeProofGate": 5
+        },
+        {
+          "piece": 3,
+          "role": "Persistence/coordinator owner",
+          "stage": "Source",
+          "runtimeProofGate": 5
+        },
+        {
+          "piece": 4,
+          "role": "Supervisor/provider owner",
+          "stage": "Source",
+          "runtimeProofGate": 5
+        },
+        {
+          "piece": 5,
+          "role": "Bootstrap acceptance owner",
+          "stage": "Bootstrap runtime",
+          "runtimeProofGate": 5
+        },
+        {
+          "piece": 6,
+          "role": "Validation registry owner",
+          "stage": "Bootstrap runtime",
+          "runtimeProofGate": 6
+        },
+        {
+          "piece": 7,
+          "role": "Approval/lifecycle owner",
+          "stage": "Bootstrap runtime",
+          "runtimeProofGate": 7
+        },
+        {
+          "piece": 11,
+          "role": "Diagnostic/accounting owner",
+          "stage": "Bootstrap runtime",
+          "runtimeProofGate": 11
+        },
+        {
+          "piece": 18,
+          "role": "Cutover/independent acceptance owner",
+          "stage": "Ordinary-route acceptance",
+          "runtimeProofGate": 18
+        }
+      ],
+      "expectedStageOutcome": "Retain context without manufacturing an extra architecture or gate",
+      "actualStageOutcome": "Exact canonical source slice retained; actual host capabilities/callers indexed; source-stage allocation supplemented, not a runtime assertion",
+      "sourceReadbackStatus": "verified",
+      "allocationDisposition": "corrected integration allocation; awaiting independent post-repair disposition",
+      "requirementStatus": "justified not applicable",
+      "statusScope": "No separate execution obligation for structural/illustrative unit; substantive adjacent clauses retained",
+      "fixtureOutcome": "NOT_RUN",
+      "runtimeRequirementStatus": "justified not applicable",
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/verification-source-readback.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/verification-host-inventory.md",
+        "docs/validation/failure-gate-reimplementation/piece-01/verification.md"
+      ],
+      "resume": "Independent host review reads this exact bound source-stage delivery. Runtime owners resume only at named authorized gate with actual decisions/bounds/installed proof; no native successor drafting or invocation now"
+    },
+    {
+      "id": "R06-0005",
+      "originalLocator": "docs/validation/failure-gate-reimplementation/piece-01/ledger/source-06.json#R06-0005",
+      "source": ".agents/skills/failure-gate-v4/reference/implementation-autonomy-examples.md",
+      "sourceSha256": "0988107994ac055910a5707f878bd4ddabe5761d75501209bef4ec5c28755865",
+      "startLine": 12,
+      "endLine": 12,
+      "section": "Optional implementation examples",
+      "expected": "| Coordinator and storage implementation | Internal schema/IDs, indexes, transactions, idempotency helpers | Approved persistence/concurrency/public contract; no live initialization or migration without scope |",
+      "applicability": "optional guidance or separately authorized hook: not an additional Piece 01 acceptance gate",
+      "originalPieces": [
+        1,
+        3,
+        6,
+        7,
+        9,
+        18
+      ],
+      "effectivePieces": [
+        1,
+        3,
+        6,
+        7,
+        9,
+        18
+      ],
+      "requiredSemanticOwners": [
+        1,
+        7
+      ],
+      "ownerByPiece": [
+        {
+          "piece": 1,
+          "role": "Discovery custodian",
+          "stage": "Planning/discovery",
+          "runtimeProofGate": null
+        },
+        {
+          "piece": 3,
+          "role": "Persistence/coordinator owner",
+          "stage": "Source",
+          "runtimeProofGate": 5
+        },
+        {
+          "piece": 6,
+          "role": "Validation registry owner",
+          "stage": "Bootstrap runtime",
+          "runtimeProofGate": 6
+        },
+        {
+          "piece": 7,
+          "role": "Approval/lifecycle owner",
+          "stage": "Bootstrap runtime",
+          "runtimeProofGate": 7
+        },
+        {
+          "piece": 9,
+          "role": "Runner/resource owner",
+          "stage": "Bootstrap runtime",
+          "runtimeProofGate": 9
+        },
+        {
+          "piece": 18,
+          "role": "Cutover/independent acceptance owner",
+          "stage": "Ordinary-route acceptance",
+          "runtimeProofGate": 18
+        }
+      ],
+      "expectedStageOutcome": "Retain context without manufacturing an extra architecture or gate",
+      "actualStageOutcome": "Exact canonical source slice retained; actual host capabilities/callers indexed; source-stage allocation supplemented, not a runtime assertion",
+      "sourceReadbackStatus": "verified",
+      "allocationDisposition": "corrected integration allocation; awaiting independent post-repair disposition",
+      "requirementStatus": "justified not applicable",
+      "statusScope": "No separate execution obligation for structural/illustrative unit; substantive adjacent clauses retained",
+      "fixtureOutcome": "NOT_RUN",
+      "runtimeRequirementStatus": "justified not applicable",
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/verification-source-readback.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/verification-host-inventory.md",
+        "docs/validation/failure-gate-reimplementation/piece-01/verification.md"
+      ],
+      "resume": "Independent host review reads this exact bound source-stage delivery. Runtime owners resume only at named authorized gate with actual decisions/bounds/installed proof; no native successor drafting or invocation now"
+    },
+    {
+      "id": "R06-0006",
+      "originalLocator": "docs/validation/failure-gate-reimplementation/piece-01/ledger/source-06.json#R06-0006",
+      "source": ".agents/skills/failure-gate-v4/reference/implementation-autonomy-examples.md",
+      "sourceSha256": "0988107994ac055910a5707f878bd4ddabe5761d75501209bef4ec5c28755865",
+      "startLine": 13,
+      "endLine": 13,
+      "section": "Optional implementation examples",
+      "expected": "| Supervision and checked execution | Adapter decomposition, event plumbing, parsing, bounded stream capture | Independent supervision, transitive scope, finite limits, ownership and verified termination |",
+      "applicability": "optional guidance or separately authorized hook: not an additional Piece 01 acceptance gate",
+      "originalPieces": [
+        1,
+        2,
+        4,
+        5,
+        6,
+        9,
+        10,
+        11,
+        18
+      ],
+      "effectivePieces": [
+        1,
+        2,
+        4,
+        5,
+        6,
+        7,
+        9,
+        10,
+        11,
+        18
+      ],
+      "requiredSemanticOwners": [
+        1,
+        7
+      ],
+      "ownerByPiece": [
+        {
+          "piece": 1,
+          "role": "Discovery custodian",
+          "stage": "Planning/discovery",
+          "runtimeProofGate": null
+        },
+        {
+          "piece": 2,
+          "role": "Authority/budget integration owner",
+          "stage": "Source/proposal",
+          "runtimeProofGate": 5
+        },
+        {
+          "piece": 4,
+          "role": "Supervisor/provider owner",
+          "stage": "Source",
+          "runtimeProofGate": 5
+        },
+        {
+          "piece": 5,
+          "role": "Bootstrap acceptance owner",
+          "stage": "Bootstrap runtime",
+          "runtimeProofGate": 5
+        },
+        {
+          "piece": 6,
+          "role": "Validation registry owner",
+          "stage": "Bootstrap runtime",
+          "runtimeProofGate": 6
+        },
+        {
+          "piece": 7,
+          "role": "Approval/lifecycle owner",
+          "stage": "Bootstrap runtime",
+          "runtimeProofGate": 7
+        },
+        {
+          "piece": 9,
+          "role": "Runner/resource owner",
+          "stage": "Bootstrap runtime",
+          "runtimeProofGate": 9
+        },
+        {
+          "piece": 10,
+          "role": "Telemetry owner",
+          "stage": "Bootstrap runtime",
+          "runtimeProofGate": 10
+        },
+        {
+          "piece": 11,
+          "role": "Diagnostic/accounting owner",
+          "stage": "Bootstrap runtime",
+          "runtimeProofGate": 11
+        },
+        {
+          "piece": 18,
+          "role": "Cutover/independent acceptance owner",
+          "stage": "Ordinary-route acceptance",
+          "runtimeProofGate": 18
+        }
+      ],
+      "expectedStageOutcome": "Retain context without manufacturing an extra architecture or gate",
+      "actualStageOutcome": "Exact canonical source slice retained; actual host capabilities/callers indexed; source-stage allocation supplemented, not a runtime assertion",
+      "sourceReadbackStatus": "verified",
+      "allocationDisposition": "corrected integration allocation; awaiting independent post-repair disposition",
+      "requirementStatus": "justified not applicable",
+      "statusScope": "No separate execution obligation for structural/illustrative unit; substantive adjacent clauses retained",
+      "fixtureOutcome": "NOT_RUN",
+      "runtimeRequirementStatus": "justified not applicable",
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/verification-source-readback.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/verification-host-inventory.md",
+        "docs/validation/failure-gate-reimplementation/piece-01/verification.md"
+      ],
+      "resume": "Independent host review reads this exact bound source-stage delivery. Runtime owners resume only at named authorized gate with actual decisions/bounds/installed proof; no native successor drafting or invocation now"
+    },
+    {
+      "id": "R06-0007",
+      "originalLocator": "docs/validation/failure-gate-reimplementation/piece-01/ledger/source-06.json#R06-0007",
+      "source": ".agents/skills/failure-gate-v4/reference/implementation-autonomy-examples.md",
+      "sourceSha256": "0988107994ac055910a5707f878bd4ddabe5761d75501209bef4ec5c28755865",
+      "startLine": 14,
+      "endLine": 14,
+      "section": "Optional implementation examples",
+      "expected": "| Configuration and snapshots | Existing loader reuse, redaction helpers, deterministic encoding/comparison | Relevant inputs, secret protection, real config/port provenance and approved destinations |",
+      "applicability": "optional guidance or separately authorized hook: not an additional Piece 01 acceptance gate",
+      "originalPieces": [
+        1,
+        6,
+        7,
+        8,
+        11,
+        12,
+        18
+      ],
+      "effectivePieces": [
+        1,
+        6,
+        7,
+        8,
+        11,
+        12,
+        18
+      ],
+      "requiredSemanticOwners": [
+        1,
+        7
+      ],
+      "ownerByPiece": [
+        {
+          "piece": 1,
+          "role": "Discovery custodian",
+          "stage": "Planning/discovery",
+          "runtimeProofGate": null
+        },
+        {
+          "piece": 6,
+          "role": "Validation registry owner",
+          "stage": "Bootstrap runtime",
+          "runtimeProofGate": 6
+        },
+        {
+          "piece": 7,
+          "role": "Approval/lifecycle owner",
+          "stage": "Bootstrap runtime",
+          "runtimeProofGate": 7
+        },
+        {
+          "piece": 8,
+          "role": "Input/result adapter owner",
+          "stage": "Bootstrap runtime",
+          "runtimeProofGate": 8
+        },
+        {
+          "piece": 11,
+          "role": "Diagnostic/accounting owner",
+          "stage": "Bootstrap runtime",
+          "runtimeProofGate": 11
+        },
+        {
+          "piece": 12,
+          "role": "Failure-policy/catalog owner",
+          "stage": "Bootstrap runtime",
+          "runtimeProofGate": 12
+        },
+        {
+          "piece": 18,
+          "role": "Cutover/independent acceptance owner",
+          "stage": "Ordinary-route acceptance",
+          "runtimeProofGate": 18
+        }
+      ],
+      "expectedStageOutcome": "Retain context without manufacturing an extra architecture or gate",
+      "actualStageOutcome": "Exact canonical source slice retained; actual host capabilities/callers indexed; source-stage allocation supplemented, not a runtime assertion",
+      "sourceReadbackStatus": "verified",
+      "allocationDisposition": "corrected integration allocation; awaiting independent post-repair disposition",
+      "requirementStatus": "justified not applicable",
+      "statusScope": "No separate execution obligation for structural/illustrative unit; substantive adjacent clauses retained",
+      "fixtureOutcome": "NOT_RUN",
+      "runtimeRequirementStatus": "justified not applicable",
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/verification-source-readback.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/verification-host-inventory.md",
+        "docs/validation/failure-gate-reimplementation/piece-01/verification.md"
+      ],
+      "resume": "Independent host review reads this exact bound source-stage delivery. Runtime owners resume only at named authorized gate with actual decisions/bounds/installed proof; no native successor drafting or invocation now"
+    },
+    {
+      "id": "R06-0008",
+      "originalLocator": "docs/validation/failure-gate-reimplementation/piece-01/ledger/source-06.json#R06-0008",
+      "source": ".agents/skills/failure-gate-v4/reference/implementation-autonomy-examples.md",
+      "sourceSha256": "0988107994ac055910a5707f878bd4ddabe5761d75501209bef4ec5c28755865",
+      "startLine": 15,
+      "endLine": 15,
+      "section": "Optional implementation examples",
+      "expected": "| Telemetry and inspection/export | Bounded queries, pagination, parsers and presentation | Authoritative records, required events, privacy, retention/deletion and export authority |",
+      "applicability": "optional guidance or separately authorized hook: not an additional Piece 01 acceptance gate",
+      "originalPieces": [
+        1,
+        6,
+        8,
+        10,
+        16,
+        18
+      ],
+      "effectivePieces": [
+        1,
+        6,
+        7,
+        8,
+        10,
+        16,
+        18
+      ],
+      "requiredSemanticOwners": [
+        1,
+        7
+      ],
+      "ownerByPiece": [
+        {
+          "piece": 1,
+          "role": "Discovery custodian",
+          "stage": "Planning/discovery",
+          "runtimeProofGate": null
+        },
+        {
+          "piece": 6,
+          "role": "Validation registry owner",
+          "stage": "Bootstrap runtime",
+          "runtimeProofGate": 6
+        },
+        {
+          "piece": 7,
+          "role": "Approval/lifecycle owner",
+          "stage": "Bootstrap runtime",
+          "runtimeProofGate": 7
+        },
+        {
+          "piece": 8,
+          "role": "Input/result adapter owner",
+          "stage": "Bootstrap runtime",
+          "runtimeProofGate": 8
+        },
+        {
+          "piece": 10,
+          "role": "Telemetry owner",
+          "stage": "Bootstrap runtime",
+          "runtimeProofGate": 10
+        },
+        {
+          "piece": 16,
+          "role": "Evidence/retention owner",
+          "stage": "Bootstrap runtime",
+          "runtimeProofGate": 16
+        },
+        {
+          "piece": 18,
+          "role": "Cutover/independent acceptance owner",
+          "stage": "Ordinary-route acceptance",
+          "runtimeProofGate": 18
+        }
+      ],
+      "expectedStageOutcome": "Retain context without manufacturing an extra architecture or gate",
+      "actualStageOutcome": "Exact canonical source slice retained; actual host capabilities/callers indexed; source-stage allocation supplemented, not a runtime assertion",
+      "sourceReadbackStatus": "verified",
+      "allocationDisposition": "corrected integration allocation; awaiting independent post-repair disposition",
+      "requirementStatus": "justified not applicable",
+      "statusScope": "No separate execution obligation for structural/illustrative unit; substantive adjacent clauses retained",
+      "fixtureOutcome": "NOT_RUN",
+      "runtimeRequirementStatus": "justified not applicable",
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/verification-source-readback.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/verification-host-inventory.md",
+        "docs/validation/failure-gate-reimplementation/piece-01/verification.md"
+      ],
+      "resume": "Independent host review reads this exact bound source-stage delivery. Runtime owners resume only at named authorized gate with actual decisions/bounds/installed proof; no native successor drafting or invocation now"
+    },
+    {
+      "id": "R06-0009",
+      "originalLocator": "docs/validation/failure-gate-reimplementation/piece-01/ledger/source-06.json#R06-0009",
+      "source": ".agents/skills/failure-gate-v4/reference/implementation-autonomy-examples.md",
+      "sourceSha256": "0988107994ac055910a5707f878bd4ddabe5761d75501209bef4ec5c28755865",
+      "startLine": 16,
+      "endLine": 16,
+      "section": "Optional implementation examples",
+      "expected": "| Diagnostics and classification | Fixture/test authoring, signature comparison, classification implementation | Launch/retry budgets, provenance, ownership, exact ignore authority and raw failures |",
+      "applicability": "optional guidance or separately authorized hook: not an additional Piece 01 acceptance gate",
+      "originalPieces": [
+        1,
+        2,
+        4,
+        5,
+        6,
+        11,
+        12,
+        18
+      ],
+      "effectivePieces": [
+        1,
+        2,
+        4,
+        5,
+        6,
+        7,
+        11,
+        12,
+        18
+      ],
+      "requiredSemanticOwners": [
+        1,
+        7
+      ],
+      "ownerByPiece": [
+        {
+          "piece": 1,
+          "role": "Discovery custodian",
+          "stage": "Planning/discovery",
+          "runtimeProofGate": null
+        },
+        {
+          "piece": 2,
+          "role": "Authority/budget integration owner",
+          "stage": "Source/proposal",
+          "runtimeProofGate": 5
+        },
+        {
+          "piece": 4,
+          "role": "Supervisor/provider owner",
+          "stage": "Source",
+          "runtimeProofGate": 5
+        },
+        {
+          "piece": 5,
+          "role": "Bootstrap acceptance owner",
+          "stage": "Bootstrap runtime",
+          "runtimeProofGate": 5
+        },
+        {
+          "piece": 6,
+          "role": "Validation registry owner",
+          "stage": "Bootstrap runtime",
+          "runtimeProofGate": 6
+        },
+        {
+          "piece": 7,
+          "role": "Approval/lifecycle owner",
+          "stage": "Bootstrap runtime",
+          "runtimeProofGate": 7
+        },
+        {
+          "piece": 11,
+          "role": "Diagnostic/accounting owner",
+          "stage": "Bootstrap runtime",
+          "runtimeProofGate": 11
+        },
+        {
+          "piece": 12,
+          "role": "Failure-policy/catalog owner",
+          "stage": "Bootstrap runtime",
+          "runtimeProofGate": 12
+        },
+        {
+          "piece": 18,
+          "role": "Cutover/independent acceptance owner",
+          "stage": "Ordinary-route acceptance",
+          "runtimeProofGate": 18
+        }
+      ],
+      "expectedStageOutcome": "Retain context without manufacturing an extra architecture or gate",
+      "actualStageOutcome": "Exact canonical source slice retained; actual host capabilities/callers indexed; source-stage allocation supplemented, not a runtime assertion",
+      "sourceReadbackStatus": "verified",
+      "allocationDisposition": "corrected integration allocation; awaiting independent post-repair disposition",
+      "requirementStatus": "justified not applicable",
+      "statusScope": "No separate execution obligation for structural/illustrative unit; substantive adjacent clauses retained",
+      "fixtureOutcome": "NOT_RUN",
+      "runtimeRequirementStatus": "justified not applicable",
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/verification-source-readback.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/verification-host-inventory.md",
+        "docs/validation/failure-gate-reimplementation/piece-01/verification.md"
+      ],
+      "resume": "Independent host review reads this exact bound source-stage delivery. Runtime owners resume only at named authorized gate with actual decisions/bounds/installed proof; no native successor drafting or invocation now"
+    },
+    {
+      "id": "R06-0010",
+      "originalLocator": "docs/validation/failure-gate-reimplementation/piece-01/ledger/source-06.json#R06-0010",
+      "source": ".agents/skills/failure-gate-v4/reference/implementation-autonomy-examples.md",
+      "sourceSha256": "0988107994ac055910a5707f878bd4ddabe5761d75501209bef4ec5c28755865",
+      "startLine": 17,
+      "endLine": 17,
+      "section": "Optional implementation examples",
+      "expected": "| Completion and closure | State/readers, transaction structure, accurate messages | Original completion criteria, writer exclusion and distinct owner-directed closure |",
+      "applicability": "optional guidance or separately authorized hook: not an additional Piece 01 acceptance gate",
+      "originalPieces": [
+        1,
+        3,
+        6,
+        14,
+        18
+      ],
+      "effectivePieces": [
+        1,
+        3,
+        6,
+        7,
+        14,
+        18
+      ],
+      "requiredSemanticOwners": [
+        1,
+        7
+      ],
+      "ownerByPiece": [
+        {
+          "piece": 1,
+          "role": "Discovery custodian",
+          "stage": "Planning/discovery",
+          "runtimeProofGate": null
+        },
+        {
+          "piece": 3,
+          "role": "Persistence/coordinator owner",
+          "stage": "Source",
+          "runtimeProofGate": 5
+        },
+        {
+          "piece": 6,
+          "role": "Validation registry owner",
+          "stage": "Bootstrap runtime",
+          "runtimeProofGate": 6
+        },
+        {
+          "piece": 7,
+          "role": "Approval/lifecycle owner",
+          "stage": "Bootstrap runtime",
+          "runtimeProofGate": 7
+        },
+        {
+          "piece": 14,
+          "role": "Administrative closure owner",
+          "stage": "Bootstrap runtime",
+          "runtimeProofGate": 14
+        },
+        {
+          "piece": 18,
+          "role": "Cutover/independent acceptance owner",
+          "stage": "Ordinary-route acceptance",
+          "runtimeProofGate": 18
+        }
+      ],
+      "expectedStageOutcome": "Retain context without manufacturing an extra architecture or gate",
+      "actualStageOutcome": "Exact canonical source slice retained; actual host capabilities/callers indexed; source-stage allocation supplemented, not a runtime assertion",
+      "sourceReadbackStatus": "verified",
+      "allocationDisposition": "corrected integration allocation; awaiting independent post-repair disposition",
+      "requirementStatus": "justified not applicable",
+      "statusScope": "No separate execution obligation for structural/illustrative unit; substantive adjacent clauses retained",
+      "fixtureOutcome": "NOT_RUN",
+      "runtimeRequirementStatus": "justified not applicable",
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/verification-source-readback.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/verification-host-inventory.md",
+        "docs/validation/failure-gate-reimplementation/piece-01/verification.md"
+      ],
+      "resume": "Independent host review reads this exact bound source-stage delivery. Runtime owners resume only at named authorized gate with actual decisions/bounds/installed proof; no native successor drafting or invocation now"
+    },
+    {
+      "id": "R06-0011",
+      "originalLocator": "docs/validation/failure-gate-reimplementation/piece-01/ledger/source-06.json#R06-0011",
+      "source": ".agents/skills/failure-gate-v4/reference/implementation-autonomy-examples.md",
+      "sourceSha256": "0988107994ac055910a5707f878bd4ddabe5761d75501209bef4ec5c28755865",
+      "startLine": 18,
+      "endLine": 18,
+      "section": "Optional implementation examples",
+      "expected": "| Backup and restore | Approved-format checkpoint helpers, isolated test-case authoring | Actual restore/migration/access/retention permission; no release of retained exclusion |",
+      "applicability": "optional guidance or separately authorized hook: not an additional Piece 01 acceptance gate",
+      "originalPieces": [
+        1,
+        3,
+        6,
+        7,
+        15,
+        16,
+        18
+      ],
+      "effectivePieces": [
+        1,
+        3,
+        6,
+        7,
+        15,
+        16,
+        18
+      ],
+      "requiredSemanticOwners": [
+        1,
+        7
+      ],
+      "ownerByPiece": [
+        {
+          "piece": 1,
+          "role": "Discovery custodian",
+          "stage": "Planning/discovery",
+          "runtimeProofGate": null
+        },
+        {
+          "piece": 3,
+          "role": "Persistence/coordinator owner",
+          "stage": "Source",
+          "runtimeProofGate": 5
+        },
+        {
+          "piece": 6,
+          "role": "Validation registry owner",
+          "stage": "Bootstrap runtime",
+          "runtimeProofGate": 6
+        },
+        {
+          "piece": 7,
+          "role": "Approval/lifecycle owner",
+          "stage": "Bootstrap runtime",
+          "runtimeProofGate": 7
+        },
+        {
+          "piece": 15,
+          "role": "Recovery/backup owner",
+          "stage": "Bootstrap runtime",
+          "runtimeProofGate": 15
+        },
+        {
+          "piece": 16,
+          "role": "Evidence/retention owner",
+          "stage": "Bootstrap runtime",
+          "runtimeProofGate": 16
+        },
+        {
+          "piece": 18,
+          "role": "Cutover/independent acceptance owner",
+          "stage": "Ordinary-route acceptance",
+          "runtimeProofGate": 18
+        }
+      ],
+      "expectedStageOutcome": "Retain context without manufacturing an extra architecture or gate",
+      "actualStageOutcome": "Exact canonical source slice retained; actual host capabilities/callers indexed; source-stage allocation supplemented, not a runtime assertion",
+      "sourceReadbackStatus": "verified",
+      "allocationDisposition": "corrected integration allocation; awaiting independent post-repair disposition",
+      "requirementStatus": "justified not applicable",
+      "statusScope": "No separate execution obligation for structural/illustrative unit; substantive adjacent clauses retained",
+      "fixtureOutcome": "NOT_RUN",
+      "runtimeRequirementStatus": "justified not applicable",
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/verification-source-readback.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/verification-host-inventory.md",
+        "docs/validation/failure-gate-reimplementation/piece-01/verification.md"
+      ],
+      "resume": "Independent host review reads this exact bound source-stage delivery. Runtime owners resume only at named authorized gate with actual decisions/bounds/installed proof; no native successor drafting or invocation now"
+    },
+    {
+      "id": "R06-0012",
+      "originalLocator": "docs/validation/failure-gate-reimplementation/piece-01/ledger/source-06.json#R06-0012",
+      "source": ".agents/skills/failure-gate-v4/reference/implementation-autonomy-examples.md",
+      "sourceSha256": "0988107994ac055910a5707f878bd4ddabe5761d75501209bef4ec5c28755865",
+      "startLine": 19,
+      "endLine": 19,
+      "section": "Optional implementation examples",
+      "expected": "| Independent verification/repair | Equivalent verification methods and already-authorized scoped defect fixes | Fixed requirements, permitted method-resolution route, actual evidence and independent post-repair acceptance |",
+      "applicability": "optional guidance or separately authorized hook: not an additional Piece 01 acceptance gate",
+      "originalPieces": [
+        1,
+        6,
+        18
+      ],
+      "effectivePieces": [
+        1,
+        6,
+        7,
+        18
+      ],
+      "requiredSemanticOwners": [
+        1,
+        7
+      ],
+      "ownerByPiece": [
+        {
+          "piece": 1,
+          "role": "Discovery custodian",
+          "stage": "Planning/discovery",
+          "runtimeProofGate": null
+        },
+        {
+          "piece": 6,
+          "role": "Validation registry owner",
+          "stage": "Bootstrap runtime",
+          "runtimeProofGate": 6
+        },
+        {
+          "piece": 7,
+          "role": "Approval/lifecycle owner",
+          "stage": "Bootstrap runtime",
+          "runtimeProofGate": 7
+        },
+        {
+          "piece": 18,
+          "role": "Cutover/independent acceptance owner",
+          "stage": "Ordinary-route acceptance",
+          "runtimeProofGate": 18
+        }
+      ],
+      "expectedStageOutcome": "Retain context without manufacturing an extra architecture or gate",
+      "actualStageOutcome": "Exact canonical source slice retained; actual host capabilities/callers indexed; source-stage allocation supplemented, not a runtime assertion",
+      "sourceReadbackStatus": "verified",
+      "allocationDisposition": "corrected integration allocation; awaiting independent post-repair disposition",
+      "requirementStatus": "justified not applicable",
+      "statusScope": "No separate execution obligation for structural/illustrative unit; substantive adjacent clauses retained",
+      "fixtureOutcome": "NOT_RUN",
+      "runtimeRequirementStatus": "justified not applicable",
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/verification-source-readback.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/verification-host-inventory.md",
+        "docs/validation/failure-gate-reimplementation/piece-01/verification.md"
+      ],
+      "resume": "Independent host review reads this exact bound source-stage delivery. Runtime owners resume only at named authorized gate with actual decisions/bounds/installed proof; no native successor drafting or invocation now"
+    },
+    {
+      "id": "R06-0013",
+      "originalLocator": "docs/validation/failure-gate-reimplementation/piece-01/ledger/source-06.json#R06-0013",
+      "source": ".agents/skills/failure-gate-v4/reference/implementation-autonomy-examples.md",
+      "sourceSha256": "0988107994ac055910a5707f878bd4ddabe5761d75501209bef4ec5c28755865",
+      "startLine": 21,
+      "endLine": 24,
+      "section": "Optional implementation examples",
+      "expected": "Internal schema or serialization choices are routine only when the scope permits\nthem and external/persisted compatibility and invariants are preserved. A new\npackage, service, store, secret source or external system is not implicitly\napproved merely because it would simplify implementation.",
+      "applicability": "optional guidance or separately authorized hook: not an additional Piece 01 acceptance gate",
+      "originalPieces": [
+        1,
+        6,
+        7,
+        8,
+        18
+      ],
+      "effectivePieces": [
+        1,
+        6,
+        7,
+        8,
+        18
+      ],
+      "requiredSemanticOwners": [
+        1,
+        7
+      ],
+      "ownerByPiece": [
+        {
+          "piece": 1,
+          "role": "Discovery custodian",
+          "stage": "Planning/discovery",
+          "runtimeProofGate": null
+        },
+        {
+          "piece": 6,
+          "role": "Validation registry owner",
+          "stage": "Bootstrap runtime",
+          "runtimeProofGate": 6
+        },
+        {
+          "piece": 7,
+          "role": "Approval/lifecycle owner",
+          "stage": "Bootstrap runtime",
+          "runtimeProofGate": 7
+        },
+        {
+          "piece": 8,
+          "role": "Input/result adapter owner",
+          "stage": "Bootstrap runtime",
+          "runtimeProofGate": 8
+        },
+        {
+          "piece": 18,
+          "role": "Cutover/independent acceptance owner",
+          "stage": "Ordinary-route acceptance",
+          "runtimeProofGate": 18
+        }
+      ],
+      "expectedStageOutcome": "Retain context without manufacturing an extra architecture or gate",
+      "actualStageOutcome": "Exact canonical source slice retained; actual host capabilities/callers indexed; source-stage allocation supplemented, not a runtime assertion",
+      "sourceReadbackStatus": "verified",
+      "allocationDisposition": "corrected integration allocation; awaiting independent post-repair disposition",
+      "requirementStatus": "justified not applicable",
+      "statusScope": "No separate execution obligation for structural/illustrative unit; substantive adjacent clauses retained",
+      "fixtureOutcome": "NOT_RUN",
+      "runtimeRequirementStatus": "justified not applicable",
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/verification-source-readback.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/verification-host-inventory.md",
+        "docs/validation/failure-gate-reimplementation/piece-01/verification.md"
+      ],
+      "resume": "Independent host review reads this exact bound source-stage delivery. Runtime owners resume only at named authorized gate with actual decisions/bounds/installed proof; no native successor drafting or invocation now"
+    }
+  ]
+}

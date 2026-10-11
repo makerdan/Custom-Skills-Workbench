@@ -1,0 +1,287 @@
+{
+  "schema": 1,
+  "method": "Literal delivered JSON/text readback against complete original source rows; not guard, syntax check, test or runtime evidence",
+  "observations": [
+    {
+      "path": "docs/validation/failure-gate-reimplementation/piece-01/verification-ledger/source-01.json",
+      "source": ".agents/skills/failure-gate-v4/SKILL.md",
+      "rows": 64,
+      "literalClauseReadbackMatches": true,
+      "originalAllocationsRetained": true,
+      "executionLabels": [
+        "NOT_RUN"
+      ]
+    },
+    {
+      "path": "docs/validation/failure-gate-reimplementation/piece-01/verification-ledger/source-02.json",
+      "source": ".agents/skills/failure-gate-v4/reference/acceptance.md",
+      "rows": 198,
+      "literalClauseReadbackMatches": true,
+      "originalAllocationsRetained": true,
+      "executionLabels": [
+        "NOT_RUN"
+      ]
+    },
+    {
+      "path": "docs/validation/failure-gate-reimplementation/piece-01/verification-ledger/source-03.json",
+      "source": ".agents/skills/failure-gate-v4/reference/authorized-continuation.md",
+      "rows": 27,
+      "literalClauseReadbackMatches": true,
+      "originalAllocationsRetained": true,
+      "executionLabels": [
+        "NOT_RUN"
+      ]
+    },
+    {
+      "path": "docs/validation/failure-gate-reimplementation/piece-01/verification-ledger/source-04.json",
+      "source": ".agents/skills/failure-gate-v4/reference/evidence-and-recovery.md",
+      "rows": 30,
+      "literalClauseReadbackMatches": true,
+      "originalAllocationsRetained": true,
+      "executionLabels": [
+        "NOT_RUN"
+      ]
+    },
+    {
+      "path": "docs/validation/failure-gate-reimplementation/piece-01/verification-ledger/source-05.json",
+      "source": ".agents/skills/failure-gate-v4/reference/execution-monitoring.md",
+      "rows": 41,
+      "literalClauseReadbackMatches": true,
+      "originalAllocationsRetained": true,
+      "executionLabels": [
+        "NOT_RUN"
+      ]
+    },
+    {
+      "path": "docs/validation/failure-gate-reimplementation/piece-01/verification-ledger/source-06.json",
+      "source": ".agents/skills/failure-gate-v4/reference/implementation-autonomy-examples.md",
+      "rows": 13,
+      "literalClauseReadbackMatches": true,
+      "originalAllocationsRetained": true,
+      "executionLabels": [
+        "NOT_RUN"
+      ]
+    },
+    {
+      "path": "docs/validation/failure-gate-reimplementation/piece-01/verification-ledger/source-07.json",
+      "source": ".agents/skills/failure-gate-v4/reference/implementation-autonomy.md",
+      "rows": 11,
+      "literalClauseReadbackMatches": true,
+      "originalAllocationsRetained": true,
+      "executionLabels": [
+        "NOT_RUN"
+      ]
+    },
+    {
+      "path": "docs/validation/failure-gate-reimplementation/piece-01/verification-ledger/source-08.json",
+      "source": ".agents/skills/failure-gate-v4/reference/implementation.md",
+      "rows": 113,
+      "literalClauseReadbackMatches": true,
+      "originalAllocationsRetained": true,
+      "executionLabels": [
+        "NOT_RUN"
+      ]
+    },
+    {
+      "path": "docs/validation/failure-gate-reimplementation/piece-01/verification-ledger/source-09.json",
+      "source": ".agents/skills/failure-gate-v4/reference/owner-directed-closure.md",
+      "rows": 20,
+      "literalClauseReadbackMatches": true,
+      "originalAllocationsRetained": true,
+      "executionLabels": [
+        "NOT_RUN"
+      ]
+    },
+    {
+      "path": "docs/validation/failure-gate-reimplementation/piece-01/verification-ledger/source-10.json",
+      "source": ".agents/skills/failure-gate-v4/reference/runtime-reclaim.md",
+      "rows": 61,
+      "literalClauseReadbackMatches": true,
+      "originalAllocationsRetained": true,
+      "executionLabels": [
+        "NOT_RUN"
+      ]
+    },
+    {
+      "path": "docs/validation/failure-gate-reimplementation/piece-01/verification-ledger/source-11.json",
+      "source": ".agents/skills/failure-gate-v4/reference/staging-and-lifecycle.md",
+      "rows": 25,
+      "literalClauseReadbackMatches": true,
+      "originalAllocationsRetained": true,
+      "executionLabels": [
+        "NOT_RUN"
+      ]
+    },
+    {
+      "path": "docs/validation/failure-gate-reimplementation/piece-01/verification-ledger/source-12.json",
+      "source": ".agents/skills/failure-gate-v4/reference/task-plan-template.md",
+      "rows": 5,
+      "literalClauseReadbackMatches": true,
+      "originalAllocationsRetained": true,
+      "executionLabels": [
+        "NOT_RUN"
+      ]
+    },
+    {
+      "path": "docs/validation/failure-gate-reimplementation/piece-01/verification-ledger/source-13.json",
+      "source": ".agents/skills/failure-gate-v4/reference/validation-budgets.md",
+      "rows": 47,
+      "literalClauseReadbackMatches": true,
+      "originalAllocationsRetained": true,
+      "executionLabels": [
+        "NOT_RUN"
+      ]
+    },
+    {
+      "path": "docs/validation/failure-gate-reimplementation/piece-01/verification-ledger/source-14.json",
+      "source": ".agents/skills/paired-task-orchestration/SKILL.md",
+      "rows": 95,
+      "literalClauseReadbackMatches": true,
+      "originalAllocationsRetained": true,
+      "executionLabels": [
+        "NOT_RUN"
+      ]
+    },
+    {
+      "path": "docs/validation/failure-gate-reimplementation/piece-01/verification-ledger/source-15.json",
+      "source": ".agents/skills/paired-task-orchestration/references/acceptance-and-confirmation.md",
+      "rows": 58,
+      "literalClauseReadbackMatches": true,
+      "originalAllocationsRetained": true,
+      "executionLabels": [
+        "NOT_RUN"
+      ]
+    },
+    {
+      "path": "docs/validation/failure-gate-reimplementation/piece-01/verification-ledger/source-16.json",
+      "source": ".agents/skills/paired-task-orchestration/references/host-hook-contract.md",
+      "rows": 54,
+      "literalClauseReadbackMatches": true,
+      "originalAllocationsRetained": true,
+      "executionLabels": [
+        "NOT_RUN"
+      ]
+    },
+    {
+      "path": "docs/validation/failure-gate-reimplementation/piece-01/verification-ledger/source-17.json",
+      "source": ".agents/skills/paired-task-orchestration/references/series-state-and-handoff.md",
+      "rows": 49,
+      "literalClauseReadbackMatches": true,
+      "originalAllocationsRetained": true,
+      "executionLabels": [
+        "NOT_RUN"
+      ]
+    },
+    {
+      "path": "docs/validation/failure-gate-reimplementation/piece-01/verification-ledger/source-18.json",
+      "source": ".agents/skills/port-authority/SKILL.md",
+      "rows": 122,
+      "literalClauseReadbackMatches": true,
+      "originalAllocationsRetained": true,
+      "executionLabels": [
+        "NOT_RUN"
+      ]
+    },
+    {
+      "path": "docs/validation/failure-gate-reimplementation/piece-01/verification-ledger/source-19.json",
+      "source": ".agents/skills/port-authority/reference/runtime-contract.md",
+      "rows": 146,
+      "literalClauseReadbackMatches": true,
+      "originalAllocationsRetained": true,
+      "executionLabels": [
+        "NOT_RUN"
+      ]
+    },
+    {
+      "path": "docs/validation/failure-gate-reimplementation/piece-01/verification-ledger/source-20.json",
+      "source": ".agents/skills/regression-guard/SKILL.md",
+      "rows": 93,
+      "literalClauseReadbackMatches": true,
+      "originalAllocationsRetained": true,
+      "executionLabels": [
+        "NOT_RUN"
+      ]
+    },
+    {
+      "path": "docs/validation/failure-gate-reimplementation/piece-01/verification-ledger/source-21.json",
+      "source": ".agents/skills/skill-application-router/SKILL.md",
+      "rows": 72,
+      "literalClauseReadbackMatches": true,
+      "originalAllocationsRetained": true,
+      "executionLabels": [
+        "NOT_RUN"
+      ]
+    },
+    {
+      "path": "docs/validation/failure-gate-reimplementation/piece-01/verification-ledger/source-22.json",
+      "source": ".agents/skills/skill-application-router/references/delivery-reconciliation.md",
+      "rows": 50,
+      "literalClauseReadbackMatches": true,
+      "originalAllocationsRetained": true,
+      "executionLabels": [
+        "NOT_RUN"
+      ]
+    },
+    {
+      "path": "docs/validation/failure-gate-reimplementation/piece-01/verification-ledger/source-23.json",
+      "source": ".agents/skills/skill-application-router/references/handoff-binding-and-recovery.md",
+      "rows": 28,
+      "literalClauseReadbackMatches": true,
+      "originalAllocationsRetained": true,
+      "executionLabels": [
+        "NOT_RUN"
+      ]
+    },
+    {
+      "path": "docs/validation/failure-gate-reimplementation/piece-01/verification-ledger/source-24.json",
+      "source": ".agents/skills/skill-application-router/references/installation-verification-plan.md",
+      "rows": 69,
+      "literalClauseReadbackMatches": true,
+      "originalAllocationsRetained": true,
+      "executionLabels": [
+        "NOT_RUN"
+      ]
+    },
+    {
+      "path": "docs/validation/failure-gate-reimplementation/piece-01/verification-ledger/source-25.json",
+      "source": ".agents/skills/skill-application-router/references/router-task-handoff-acceptance.md",
+      "rows": 55,
+      "literalClauseReadbackMatches": true,
+      "originalAllocationsRetained": true,
+      "executionLabels": [
+        "NOT_RUN"
+      ]
+    },
+    {
+      "path": "docs/validation/failure-gate-reimplementation/piece-01/verification-ledger/source-26.json",
+      "source": ".agents/skills/failure-gate-v4/reference/adapters/posix-writer-lock/README.md",
+      "rows": 16,
+      "literalClauseReadbackMatches": true,
+      "originalAllocationsRetained": true,
+      "executionLabels": [
+        "NOT_RUN"
+      ]
+    },
+    {
+      "path": "docs/validation/failure-gate-reimplementation/piece-01/verification-ledger/source-27.json",
+      "source": "docs/validation/failure-gate-reimplementation/piece-01/native-primary-plan.md",
+      "rows": 78,
+      "literalClauseReadbackMatches": true,
+      "originalAllocationsRetained": true,
+      "executionLabels": [
+        "NOT_RUN"
+      ]
+    },
+    {
+      "path": "docs/validation/failure-gate-reimplementation/piece-01/verification-ledger/source-28.json",
+      "source": "docs/validation/failure-gate-reimplementation-specification.md",
+      "rows": 321,
+      "literalClauseReadbackMatches": true,
+      "originalAllocationsRetained": true,
+      "executionLabels": [
+        "NOT_RUN"
+      ]
+    }
+  ],
+  "acceptance": "NOT established by this repair-author readback; independent source disposition pending"
+}

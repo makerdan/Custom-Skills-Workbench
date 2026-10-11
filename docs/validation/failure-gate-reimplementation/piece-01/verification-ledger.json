@@ -1,0 +1,354 @@
+{
+  "schema": 1,
+  "scope": "Planning/discovery; exact source clauses, preserved original allocations plus semantic integration owners",
+  "originalLedger": "docs/validation/failure-gate-reimplementation/piece-01/requirement-ledger.json",
+  "allocationPolicy": "docs/validation/failure-gate-reimplementation/piece-01/verification-allocation-policy.json",
+  "sourceBaseline": "docs/validation/failure-gate-reimplementation/piece-01/source-manifest.json",
+  "nativeReadback": "docs/validation/failure-gate-reimplementation/piece-01/verification-gate-readback.json",
+  "runtime": "NOT_RUN",
+  "controlState": "STAGED",
+  "governance": "UNKNOWN",
+  "independentAcceptance": "PENDING",
+  "requirementCount": 1961,
+  "pieces": [
+    {
+      "piece": 1,
+      "title": "Host binding, contract allocation",
+      "stage": "Planning/discovery",
+      "owner": "Discovery custodian",
+      "method": "Exact canonical/host/full native source readback; handoff and unknown capabilities",
+      "nativeTask": null,
+      "permission": "Inert authoring/readback only"
+    },
+    {
+      "piece": 2,
+      "title": "Admission and bootstrap budgets",
+      "stage": "Source/proposal",
+      "owner": "Authority/budget integration owner",
+      "method": "Authentic independent approvals and finite complete bounds; flags/guessed defaults/widening rejected; runtime at 05",
+      "nativeTask": null,
+      "permission": "NOT_AUTHORIZED_BY_PIECE_01"
+    },
+    {
+      "piece": 3,
+      "title": "Transactional coordinator and allocator",
+      "stage": "Source",
+      "owner": "Persistence/coordinator owner",
+      "method": "Atomic ID/tombstone/lifecycle/default recoveryRequired true; concurrency proof 05; real later-ID restore 15",
+      "nativeTask": null,
+      "permission": "NOT_AUTHORIZED_BY_PIECE_01"
+    },
+    {
+      "piece": 4,
+      "title": "Whole-entry independent supervisor",
+      "stage": "Source",
+      "owner": "Supervisor/provider owner",
+      "method": "Registered private gate before dispatch; complete owned tree; bounded synchronous stall/input/capture/stop-storage acknowledgement; proof 05",
+      "nativeTask": null,
+      "permission": "NOT_AUTHORIZED_BY_PIECE_01"
+    },
+    {
+      "piece": 5,
+      "title": "Authentic bootstrap proof",
+      "stage": "Bootstrap runtime",
+      "owner": "Bootstrap acceptance owner",
+      "method": "Authorized actual installed 02–04 positives/denials; whole-tree supervision and original accounting; scoped real callers twice; guard executed only here",
+      "nativeTask": null,
+      "permission": "NOT_AUTHORIZED_BY_PIECE_01"
+    },
+    {
+      "piece": 6,
+      "title": "Registry/scaffold/planning",
+      "stage": "Bootstrap runtime",
+      "owner": "Validation registry owner",
+      "method": "Complete actual tier definitions; meaningful plan/scaffold/guards; unassigned tier fixtures not live all-tier sweep",
+      "nativeTask": null,
+      "permission": "NOT_AUTHORIZED_BY_PIECE_01"
+    },
+    {
+      "piece": 7,
+      "title": "Approval/activation/atomic amendments",
+      "stage": "Bootstrap runtime",
+      "owner": "Approval/lifecycle owner",
+      "method": "Actual exact approved plan action or approved deterministic policy; fresh bound decision; no status/flags/merge/local receipt substitute",
+      "nativeTask": null,
+      "permission": "NOT_AUTHORIZED_BY_PIECE_01"
+    },
+    {
+      "piece": 8,
+      "title": "Config/snapshots/raw results",
+      "stage": "Bootstrap runtime",
+      "owner": "Input/result adapter owner",
+      "method": "Actual required settings before launch; secret-safe identity; assigned/dynamic-reserved ports; immutable executed inputs; raw nonzero/crash/zero/missing/skipped results",
+      "nativeTask": null,
+      "permission": "NOT_AUTHORIZED_BY_PIECE_01"
+    },
+    {
+      "piece": 9,
+      "title": "Checked runner/transitive resource locks",
+      "stage": "Bootstrap runtime",
+      "owner": "Runner/resource owner",
+      "method": "Exact selected-tier argv/cwd/branch/delegates; unknown expansion denies; queue revalidation; single-flight retained through known stop and healthy finalization",
+      "nativeTask": null,
+      "permission": "NOT_AUTHORIZED_BY_PIECE_01"
+    },
+    {
+      "piece": 10,
+      "title": "Durable monitor/overlap lookup",
+      "stage": "Bootstrap runtime",
+      "owner": "Telemetry owner",
+      "method": "Request/denial distinct from actual launch; durable file-first index and honest blind spots; required write failure retains exclusion",
+      "nativeTask": null,
+      "permission": "NOT_AUTHORIZED_BY_PIECE_01"
+    },
+    {
+      "piece": 11,
+      "title": "Diagnostics/comparison/accounting",
+      "stage": "Bootstrap runtime",
+      "owner": "Diagnostic/accounting owner",
+      "method": "Named bounded allowlist; exactly three authorized isolation retries when supported; insufficient budget blocked; original parent/attempt clocks never reset",
+      "nativeTask": null,
+      "permission": "NOT_AUTHORIZED_BY_PIECE_01"
+    },
+    {
+      "piece": 12,
+      "title": "Failure ownership/provenance/catalog",
+      "stage": "Bootstrap runtime",
+      "owner": "Failure-policy/catalog owner",
+      "method": "Owned repairs and exact independently approved ignores are disjoint; no copied corroboration, retry-pass provenance, deletion waiver or catalog invention",
+      "nativeTask": null,
+      "permission": "NOT_AUTHORIZED_BY_PIECE_01"
+    },
+    {
+      "piece": 13,
+      "title": "Final-writer local validated completion",
+      "stage": "Bootstrap runtime",
+      "owner": "Writer/completion integration owner",
+      "method": "Complete actual writers/isolation; safely authorized installed live final-writer race; atomic fresh selected-tier terminal evidence and owned repairs",
+      "nativeTask": null,
+      "permission": "NOT_AUTHORIZED_BY_PIECE_01"
+    },
+    {
+      "piece": 14,
+      "title": "Owner direction and truthful readers",
+      "stage": "Bootstrap runtime",
+      "owner": "Administrative closure owner",
+      "method": "Authentic task-scoped instruction; separate owner_direction mode; retain failures; local and native boundaries distinct; project code never proxies platform completion",
+      "nativeTask": null,
+      "permission": "NOT_AUTHORIZED_BY_PIECE_01"
+    },
+    {
+      "piece": 15,
+      "title": "Isolated restore/retained-error recovery",
+      "stage": "Bootstrap runtime",
+      "owner": "Recovery/backup owner",
+      "method": "Actual separately approved real-format restore + later-ID lineage/fence; exact incident/claims acknowledged; no grant revival/age takeover/unlink/reset",
+      "nativeTask": null,
+      "permission": "NOT_AUTHORIZED_BY_PIECE_01"
+    },
+    {
+      "piece": 16,
+      "title": "Eight evidence capabilities",
+      "stage": "Bootstrap runtime",
+      "owner": "Evidence/retention owner",
+      "method": "Actual single index, tested restore, provenance, availability, health, dependency-aware retention, sanitized nonauthorizing export and mode visibility; lost claim invalidation",
+      "nativeTask": null,
+      "permission": "NOT_AUTHORIZED_BY_PIECE_01"
+    },
+    {
+      "piece": 17,
+      "title": "Protected checked reclaim",
+      "stage": "Conditional runtime",
+      "owner": "Trusted-host/protected-reclaim owner",
+      "method": "Exact protocol from real independent attestation/approval/atomic claim; two scoped actual callers; unavailable provider BLOCKED not N/A; malformed/replayed/uncertain operations no signals",
+      "nativeTask": null,
+      "permission": "NOT_AUTHORIZED_BY_PIECE_01"
+    },
+    {
+      "piece": 18,
+      "title": "Independent callers/singular cutover",
+      "stage": "Ordinary-route acceptance",
+      "owner": "Cutover/independent acceptance owner",
+      "method": "Full independent current assessment; unchanged actual callers and two authorized ordinary runs; separately approved singular cutover; no automatic successor/merge/deploy",
+      "nativeTask": null,
+      "permission": "NOT_AUTHORIZED_BY_PIECE_01"
+    }
+  ],
+  "nativeContext": {
+    "namespace": "current-project scope of the verified project task interface",
+    "primary": "#158",
+    "verifier": "#160",
+    "localId": null
+  },
+  "sources": [
+    {
+      "source": ".agents/skills/failure-gate-v4/SKILL.md",
+      "sourceSha256": "01cb480f8a68437d4006b52bb5a8d93c50e645993cc7a830e3ba7343f9e41d7e",
+      "path": "docs/validation/failure-gate-reimplementation/piece-01/verification-ledger/source-01.json",
+      "count": 64
+    },
+    {
+      "source": ".agents/skills/failure-gate-v4/reference/acceptance.md",
+      "sourceSha256": "a1a225cc650d711b9b359151cd608016a5aa334d1daac80a359a7611b532b91b",
+      "path": "docs/validation/failure-gate-reimplementation/piece-01/verification-ledger/source-02.json",
+      "count": 198
+    },
+    {
+      "source": ".agents/skills/failure-gate-v4/reference/authorized-continuation.md",
+      "sourceSha256": "a937781de51c00071ce94fdd92c804476c0841c05ecdb5657d588fe2398a0e4b",
+      "path": "docs/validation/failure-gate-reimplementation/piece-01/verification-ledger/source-03.json",
+      "count": 27
+    },
+    {
+      "source": ".agents/skills/failure-gate-v4/reference/evidence-and-recovery.md",
+      "sourceSha256": "91a06ce5ed37eb161c45c440f26cdf42256ddf2265e64f17c47e7ccc03c49075",
+      "path": "docs/validation/failure-gate-reimplementation/piece-01/verification-ledger/source-04.json",
+      "count": 30
+    },
+    {
+      "source": ".agents/skills/failure-gate-v4/reference/execution-monitoring.md",
+      "sourceSha256": "9759842ae03a7f5cb5206a0e3f583c99a6cb7dcd4ff5e44570c6188c47d2f563",
+      "path": "docs/validation/failure-gate-reimplementation/piece-01/verification-ledger/source-05.json",
+      "count": 41
+    },
+    {
+      "source": ".agents/skills/failure-gate-v4/reference/implementation-autonomy-examples.md",
+      "sourceSha256": "0988107994ac055910a5707f878bd4ddabe5761d75501209bef4ec5c28755865",
+      "path": "docs/validation/failure-gate-reimplementation/piece-01/verification-ledger/source-06.json",
+      "count": 13
+    },
+    {
+      "source": ".agents/skills/failure-gate-v4/reference/implementation-autonomy.md",
+      "sourceSha256": "bec680505840b5dfa9a80cae1fd8c5e22985cb041a981fc5f70b66bdabf162e3",
+      "path": "docs/validation/failure-gate-reimplementation/piece-01/verification-ledger/source-07.json",
+      "count": 11
+    },
+    {
+      "source": ".agents/skills/failure-gate-v4/reference/implementation.md",
+      "sourceSha256": "b9d139c767d2dd474f4abae311cde111e29087fec8090007d5d8cb6f5a06b43d",
+      "path": "docs/validation/failure-gate-reimplementation/piece-01/verification-ledger/source-08.json",
+      "count": 113
+    },
+    {
+      "source": ".agents/skills/failure-gate-v4/reference/owner-directed-closure.md",
+      "sourceSha256": "9dff9d6e28e10b70224755d63a0f1aeb44be9f789c47a5700bab86dc46d3b4e4",
+      "path": "docs/validation/failure-gate-reimplementation/piece-01/verification-ledger/source-09.json",
+      "count": 20
+    },
+    {
+      "source": ".agents/skills/failure-gate-v4/reference/runtime-reclaim.md",
+      "sourceSha256": "bceea11fe66e7d4ef0433ee8306f87f3ec5cdc1520215fdf59393afcbbedb51f",
+      "path": "docs/validation/failure-gate-reimplementation/piece-01/verification-ledger/source-10.json",
+      "count": 61
+    },
+    {
+      "source": ".agents/skills/failure-gate-v4/reference/staging-and-lifecycle.md",
+      "sourceSha256": "a9ab52d787e44c7aa4e199c8662882521d8ccf0ef8a6de0706c7853b5fa69800",
+      "path": "docs/validation/failure-gate-reimplementation/piece-01/verification-ledger/source-11.json",
+      "count": 25
+    },
+    {
+      "source": ".agents/skills/failure-gate-v4/reference/task-plan-template.md",
+      "sourceSha256": "655df610db8ae2763bbab46449473168a8df1fe8dad41ee00308230036226842",
+      "path": "docs/validation/failure-gate-reimplementation/piece-01/verification-ledger/source-12.json",
+      "count": 5
+    },
+    {
+      "source": ".agents/skills/failure-gate-v4/reference/validation-budgets.md",
+      "sourceSha256": "62c19d7ef9cbedf9505ba45b3d45460fa909126db30a83fbeb43fa2ae7a09866",
+      "path": "docs/validation/failure-gate-reimplementation/piece-01/verification-ledger/source-13.json",
+      "count": 47
+    },
+    {
+      "source": ".agents/skills/paired-task-orchestration/SKILL.md",
+      "sourceSha256": "87ae488d875b3efa227114d298e79b4b23a43367a5efff224cfee5b49cb68127",
+      "path": "docs/validation/failure-gate-reimplementation/piece-01/verification-ledger/source-14.json",
+      "count": 95
+    },
+    {
+      "source": ".agents/skills/paired-task-orchestration/references/acceptance-and-confirmation.md",
+      "sourceSha256": "863c9dcc9596b1986c6d2389eb0ffb1a0c001f5d75442667b8e61d8c7cfb2c9b",
+      "path": "docs/validation/failure-gate-reimplementation/piece-01/verification-ledger/source-15.json",
+      "count": 58
+    },
+    {
+      "source": ".agents/skills/paired-task-orchestration/references/host-hook-contract.md",
+      "sourceSha256": "f8ff73d3318c677aa11797da2d66f540844e8a14d355ffb0548af69a6f342c85",
+      "path": "docs/validation/failure-gate-reimplementation/piece-01/verification-ledger/source-16.json",
+      "count": 54
+    },
+    {
+      "source": ".agents/skills/paired-task-orchestration/references/series-state-and-handoff.md",
+      "sourceSha256": "63e30f6dfd7ca3d410384f618b58848de6e02d69ad53132f8e7bbfadf7fabdf0",
+      "path": "docs/validation/failure-gate-reimplementation/piece-01/verification-ledger/source-17.json",
+      "count": 49
+    },
+    {
+      "source": ".agents/skills/port-authority/SKILL.md",
+      "sourceSha256": "33d6cd82ee6a66486d6b8e87507c1aebe2877ae84a1da27fed8cba39aec78e0e",
+      "path": "docs/validation/failure-gate-reimplementation/piece-01/verification-ledger/source-18.json",
+      "count": 122
+    },
+    {
+      "source": ".agents/skills/port-authority/reference/runtime-contract.md",
+      "sourceSha256": "8508f871bc90fa456850aa10df6b6ab9698ba83b1f43b6613b51b6be6909f85d",
+      "path": "docs/validation/failure-gate-reimplementation/piece-01/verification-ledger/source-19.json",
+      "count": 146
+    },
+    {
+      "source": ".agents/skills/regression-guard/SKILL.md",
+      "sourceSha256": "99b8edc59eeac835656b1098402d18b53525163fd763e18f832c6ebda2f91285",
+      "path": "docs/validation/failure-gate-reimplementation/piece-01/verification-ledger/source-20.json",
+      "count": 93
+    },
+    {
+      "source": ".agents/skills/skill-application-router/SKILL.md",
+      "sourceSha256": "49e3db86b0f5b8c7efba871d7404c40336cb3caf544427a429065b1088f6586f",
+      "path": "docs/validation/failure-gate-reimplementation/piece-01/verification-ledger/source-21.json",
+      "count": 72
+    },
+    {
+      "source": ".agents/skills/skill-application-router/references/delivery-reconciliation.md",
+      "sourceSha256": "fd908bd54a3d2db4d25cc6a3f2e6fbdfece0e9276a28e02db48d5dcfdfa3f3ca",
+      "path": "docs/validation/failure-gate-reimplementation/piece-01/verification-ledger/source-22.json",
+      "count": 50
+    },
+    {
+      "source": ".agents/skills/skill-application-router/references/handoff-binding-and-recovery.md",
+      "sourceSha256": "7e95d74645e0c1184b2ae24488ffd5936237fb6fc1d9596734a3e57bb1fe0ff5",
+      "path": "docs/validation/failure-gate-reimplementation/piece-01/verification-ledger/source-23.json",
+      "count": 28
+    },
+    {
+      "source": ".agents/skills/skill-application-router/references/installation-verification-plan.md",
+      "sourceSha256": "99bc98079967ed47f8f524c187b9823fc99dddca55d4b61a9220dcbb5b3f8cb9",
+      "path": "docs/validation/failure-gate-reimplementation/piece-01/verification-ledger/source-24.json",
+      "count": 69
+    },
+    {
+      "source": ".agents/skills/skill-application-router/references/router-task-handoff-acceptance.md",
+      "sourceSha256": "811bc5201d5067a4dc09d74c73880c4798f3407d7955182a923c95b3b897c849",
+      "path": "docs/validation/failure-gate-reimplementation/piece-01/verification-ledger/source-25.json",
+      "count": 55
+    },
+    {
+      "source": ".agents/skills/failure-gate-v4/reference/adapters/posix-writer-lock/README.md",
+      "sourceSha256": "3d635b1ae2307beb79e2369a616ac7b2a9d28bedec6daf80655fd1d4aa9a39d2",
+      "path": "docs/validation/failure-gate-reimplementation/piece-01/verification-ledger/source-26.json",
+      "count": 16
+    },
+    {
+      "source": "docs/validation/failure-gate-reimplementation/piece-01/native-primary-plan.md",
+      "sourceSha256": "57aefbee9236ce08533ef3d21d9d8d082387bbb1661463b9b7495de9987deb90",
+      "path": "docs/validation/failure-gate-reimplementation/piece-01/verification-ledger/source-27.json",
+      "count": 78
+    },
+    {
+      "source": "docs/validation/failure-gate-reimplementation-specification.md",
+      "sourceSha256": "7bd8aadd6007ed7c01f118d6cbb83d70ea52d79cecfc6eaafc2234ee869eb026",
+      "path": "docs/validation/failure-gate-reimplementation/piece-01/verification-ledger/source-28.json",
+      "count": 321
+    }
+  ],
+  "method": "Literal source outcomes in each row. Owner/stage/proof route in pieces and ownerByPiece. Structural context is not a separate runtime requirement. Counts only locate data; independent acceptance must compare semantics."
+}

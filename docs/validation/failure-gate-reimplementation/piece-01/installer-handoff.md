@@ -1,3 +1,28 @@
+# Additive current verifier handoff
+
+Fresh #160 is actually returned by the selected-project interface with dependency
+#158; primary #158 has no dependencies. Its complete authoritative plan is
+native-verifier-plan.md; full entry and gate readbacks are tracked alongside it.
+The current full primary description exactly matches committed publication
+ef9ea13b37a4309ba7d90ef557105d32df3ce1cb:native-primary-plan.md (path relative to
+this delivered directory); SHA-256
+57aefbee9236ce08533ef3d21d9d8d082387bbb1661463b9b7495de9987deb90.
+This is the permitted committed-publication equivalent, not an approval event,
+immutable native revision or atomic clone-wide exclusion. Older finalization and
+null verifier observations below remain pre-merge history.
+
+Current installer input is the original complete delivery PLUS
+verification-ledger.json and all its 28 exact-source resolved shards,
+verification-host-inventory.md, verification-gaps.md, verification-binding.json
+and the fixed verification.md report. The separate verification-snapshot.sha256
+binds repaired/current files; the old delivery-snapshot.sha256 is not rewritten.
+The source guard has concrete semantic-owner/native-boundary regression cases
+added and remains NOT_RUN. No policy, runtime wiring or canonical definition changed.
+Independent post-repair acceptance is pending actual independent host review;
+the installer must not advance based on a task label or this handoff alone.
+Runtime 02–04 proof remains 05; recovery 15, reclaim 17 and cutover 18 require
+their own real authorized gates. No successor native pair is drafted here.
+
 # FG-R01-I installer handoff
 
 ## Delivered stage and actual binding

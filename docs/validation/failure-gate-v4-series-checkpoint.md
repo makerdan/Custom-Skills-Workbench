@@ -1,3 +1,19 @@
+## Additive verifier source delivery — 2026-10-11
+
+Fresh native #160 has delivered the fixed Piece 01 verification.md report,
+complete resolved 28-shard ledger, current host/caller inventory, before-edit
+gaps, actual complete native readbacks and verification-binding.json. The
+separate verification-snapshot.sha256 binds source repairs; the original
+delivery snapshot and original primary/verifier plans remain history unchanged.
+
+Corrections concern semantic integration allocation, exact post-merge caller
+inventory and authored inert guard cases; no runtime enforcement or canonical
+definition changed. Execution/fixtures/guard remain NOT_RUN, governance UNKNOWN,
+local ID/tier/grant/decision NONE and limits UNESTABLISHED. Post-repair independent
+acceptance remains PENDING/BLOCKED until an actual source-only host review
+returns a disposition over the bound repairs. No self-acceptance, successor
+pair, hook, native lifecycle change or advancement is recorded here.
+
 # Failure Gate fresh-series checkpoint
 
 ## Binding
@@ -86,3 +102,31 @@ are not rewritten into native handoff proof.
 - Later pairs remain complete tracked backlog only. No native tasks/approvals/
   dependencies/statuses, hook, polling, automatic progression, merge or deployment
   were authored or invoked by this delivery.
+
+## Additive verifier entry observation — 2026-10-11
+
+Fresh assigned verifier full task readback returns **#160**, dependency **#158**;
+primary full readback returns #158 with no dependencies. Namespace is the
+current-project scope of the verified task interface mapped to the independently
+observed root `/home/runner/workspace` and origin
+`https://github.com/makerdan/Custom-Skills-Workbench`; no immutable UUID is exposed.
+Complete records and original-payload mapping are retained in
+`failure-gate-reimplementation/piece-01/verification-entry-readback.json`;
+complete authoritative verifier is `piece-01/native-verifier-plan.md`, SHA-256
+`900b951ab6fdb17cf781ee0d735df144187752190eed71083c70efbe17731be1`.
+
+The primary's complete current description matches published immutable object
+`ef9ea13b37a4309ba7d90ef557105d32df3ce1cb:docs/validation/failure-gate-reimplementation/piece-01/native-primary-plan.md`,
+SHA-256 `57aefbee9236ce08533ef3d21d9d8d082387bbb1661463b9b7495de9987deb90`.
+This establishes the approved committed-publication equivalent, not an invented
+native immutable revision, approval event or atomic writer exclusion. Earlier
+UNESTABLISHED observations remain pre-merge history. Duplicate scope/key is
+retained in the complete current verifier; key SHA-256
+`1d5c6dfa86ac868c2b1ea63fa4b0691a9dee24c7c5debe5a3eeb19292c360aff`.
+
+Verifier checkout entry is `3e229ee7cc41b8f603debae8c622fe8d631af756`.
+Every original delivery-snapshot entry was accessible and hash-matched before
+this additive checkpoint change. All 28 shards and named guard are delivered.
+This is entry readiness, not clause acceptance. Guard/runtime remain NOT_RUN;
+governance UNKNOWN, local ID/tier/decision/grant NONE. No later task drafting,
+runtime checks, native mutation, store operation, merge or deployment follows.

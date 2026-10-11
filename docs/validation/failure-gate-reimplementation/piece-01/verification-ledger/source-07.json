@@ -1,0 +1,911 @@
+{
+  "schema": 1,
+  "source": ".agents/skills/failure-gate-v4/reference/implementation-autonomy.md",
+  "sourceSha256": "bec680505840b5dfa9a80cae1fd8c5e22985cb041a981fc5f70b66bdabf162e3",
+  "originalShard": "docs/validation/failure-gate-reimplementation/piece-01/ledger/source-07.json",
+  "records": [
+    {
+      "id": "R07-0001",
+      "originalLocator": "docs/validation/failure-gate-reimplementation/piece-01/ledger/source-07.json#R07-0001",
+      "source": ".agents/skills/failure-gate-v4/reference/implementation-autonomy.md",
+      "sourceSha256": "bec680505840b5dfa9a80cae1fd8c5e22985cb041a981fc5f70b66bdabf162e3",
+      "startLine": 3,
+      "endLine": 5,
+      "section": "Govern exceptions and acceptance, not routine programming",
+      "expected": "Normative for planning, implementation, repair and verification. Apply the current\napproved scope and existing authorization, staging, execution, budget and evidence\ncontracts. This reference supplies no new permission, policy or host capability.",
+      "applicability": "applicable contract retained; conditional clauses apply only when their stated condition is established",
+      "originalPieces": [
+        1,
+        2,
+        4,
+        5,
+        6,
+        7,
+        11,
+        18
+      ],
+      "effectivePieces": [
+        1,
+        2,
+        4,
+        5,
+        6,
+        7,
+        11,
+        18
+      ],
+      "requiredSemanticOwners": [
+        1,
+        7
+      ],
+      "ownerByPiece": [
+        {
+          "piece": 1,
+          "role": "Discovery custodian",
+          "stage": "Planning/discovery",
+          "runtimeProofGate": null
+        },
+        {
+          "piece": 2,
+          "role": "Authority/budget integration owner",
+          "stage": "Source/proposal",
+          "runtimeProofGate": 5
+        },
+        {
+          "piece": 4,
+          "role": "Supervisor/provider owner",
+          "stage": "Source",
+          "runtimeProofGate": 5
+        },
+        {
+          "piece": 5,
+          "role": "Bootstrap acceptance owner",
+          "stage": "Bootstrap runtime",
+          "runtimeProofGate": 5
+        },
+        {
+          "piece": 6,
+          "role": "Validation registry owner",
+          "stage": "Bootstrap runtime",
+          "runtimeProofGate": 6
+        },
+        {
+          "piece": 7,
+          "role": "Approval/lifecycle owner",
+          "stage": "Bootstrap runtime",
+          "runtimeProofGate": 7
+        },
+        {
+          "piece": 11,
+          "role": "Diagnostic/accounting owner",
+          "stage": "Bootstrap runtime",
+          "runtimeProofGate": 11
+        },
+        {
+          "piece": 18,
+          "role": "Cutover/independent acceptance owner",
+          "stage": "Ordinary-route acceptance",
+          "runtimeProofGate": 18
+        }
+      ],
+      "expectedStageOutcome": "Discover exact clause, bind actual capability/caller or explicit missing input, and allocate later implementation/acceptance; no execution here",
+      "actualStageOutcome": "Exact canonical source slice retained; actual host capabilities/callers indexed; source-stage allocation supplemented, not a runtime assertion",
+      "sourceReadbackStatus": "verified",
+      "allocationDisposition": "corrected integration allocation; awaiting independent post-repair disposition",
+      "requirementStatus": "blocked",
+      "statusScope": "Independent final source acceptance pending; later runtime requirement explicitly unsatisfied at this stage",
+      "fixtureOutcome": "NOT_RUN",
+      "runtimeRequirementStatus": "blocked",
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/verification-source-readback.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/verification-host-inventory.md",
+        "docs/validation/failure-gate-reimplementation/piece-01/verification.md"
+      ],
+      "resume": "Independent host review reads this exact bound source-stage delivery. Runtime owners resume only at named authorized gate with actual decisions/bounds/installed proof; no native successor drafting or invocation now"
+    },
+    {
+      "id": "R07-0002",
+      "originalLocator": "docs/validation/failure-gate-reimplementation/piece-01/ledger/source-07.json#R07-0002",
+      "source": ".agents/skills/failure-gate-v4/reference/implementation-autonomy.md",
+      "sourceSha256": "bec680505840b5dfa9a80cae1fd8c5e22985cb041a981fc5f70b66bdabf162e3",
+      "startLine": 9,
+      "endLine": 13,
+      "section": "Default: normal programming inside approved boundaries",
+      "expected": "Agent chooses routine implementation methods within approved scope without separate\napproval, decision records, step-by-step narration or method-change ledgers. Specify\nrequired outcomes and acceptance evidence, not an exhaustive account of how to code.\nSelecting among unspecified equivalent methods is not itself a protected-plan amendment.\nAn expressly fixed requirement remains binding; do not relabel its change as routine.",
+      "applicability": "applicable contract retained; conditional clauses apply only when their stated condition is established",
+      "originalPieces": [
+        1,
+        6,
+        7,
+        18
+      ],
+      "effectivePieces": [
+        1,
+        6,
+        7,
+        18
+      ],
+      "requiredSemanticOwners": [
+        1,
+        7
+      ],
+      "ownerByPiece": [
+        {
+          "piece": 1,
+          "role": "Discovery custodian",
+          "stage": "Planning/discovery",
+          "runtimeProofGate": null
+        },
+        {
+          "piece": 6,
+          "role": "Validation registry owner",
+          "stage": "Bootstrap runtime",
+          "runtimeProofGate": 6
+        },
+        {
+          "piece": 7,
+          "role": "Approval/lifecycle owner",
+          "stage": "Bootstrap runtime",
+          "runtimeProofGate": 7
+        },
+        {
+          "piece": 18,
+          "role": "Cutover/independent acceptance owner",
+          "stage": "Ordinary-route acceptance",
+          "runtimeProofGate": 18
+        }
+      ],
+      "expectedStageOutcome": "Discover exact clause, bind actual capability/caller or explicit missing input, and allocate later implementation/acceptance; no execution here",
+      "actualStageOutcome": "Exact canonical source slice retained; actual host capabilities/callers indexed; source-stage allocation supplemented, not a runtime assertion",
+      "sourceReadbackStatus": "verified",
+      "allocationDisposition": "corrected integration allocation; awaiting independent post-repair disposition",
+      "requirementStatus": "blocked",
+      "statusScope": "Independent final source acceptance pending; later runtime requirement explicitly unsatisfied at this stage",
+      "fixtureOutcome": "NOT_RUN",
+      "runtimeRequirementStatus": "blocked",
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/verification-source-readback.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/verification-host-inventory.md",
+        "docs/validation/failure-gate-reimplementation/piece-01/verification.md"
+      ],
+      "resume": "Independent host review reads this exact bound source-stage delivery. Runtime owners resume only at named authorized gate with actual decisions/bounds/installed proof; no native successor drafting or invocation now"
+    },
+    {
+      "id": "R07-0003",
+      "originalLocator": "docs/validation/failure-gate-reimplementation/piece-01/ledger/source-07.json#R07-0003",
+      "source": ".agents/skills/failure-gate-v4/reference/implementation-autonomy.md",
+      "sourceSha256": "bec680505840b5dfa9a80cae1fd8c5e22985cb041a981fc5f70b66bdabf162e3",
+      "startLine": 15,
+      "endLine": 20,
+      "section": "Default: normal programming inside approved boundaries",
+      "expected": "Plans identify outcomes, scope, required validation and material escalation triggers.\nShared instructions must remain accessible and complete wherever the governing host\nrequires fully materialized task plans. Preserve original acceptance coverage and\nactual independent review requirements, not a mandatory per-work-family checklist.\n[Optional examples](implementation-autonomy-examples.md) illustrate this default;\nthey add no obligations and need not be enumerated in task plans or review reports.",
+      "applicability": "applicable contract retained; conditional clauses apply only when their stated condition is established",
+      "originalPieces": [
+        1,
+        6,
+        7,
+        8,
+        18
+      ],
+      "effectivePieces": [
+        1,
+        6,
+        7,
+        8,
+        18
+      ],
+      "requiredSemanticOwners": [
+        1,
+        7
+      ],
+      "ownerByPiece": [
+        {
+          "piece": 1,
+          "role": "Discovery custodian",
+          "stage": "Planning/discovery",
+          "runtimeProofGate": null
+        },
+        {
+          "piece": 6,
+          "role": "Validation registry owner",
+          "stage": "Bootstrap runtime",
+          "runtimeProofGate": 6
+        },
+        {
+          "piece": 7,
+          "role": "Approval/lifecycle owner",
+          "stage": "Bootstrap runtime",
+          "runtimeProofGate": 7
+        },
+        {
+          "piece": 8,
+          "role": "Input/result adapter owner",
+          "stage": "Bootstrap runtime",
+          "runtimeProofGate": 8
+        },
+        {
+          "piece": 18,
+          "role": "Cutover/independent acceptance owner",
+          "stage": "Ordinary-route acceptance",
+          "runtimeProofGate": 18
+        }
+      ],
+      "expectedStageOutcome": "Discover exact clause, bind actual capability/caller or explicit missing input, and allocate later implementation/acceptance; no execution here",
+      "actualStageOutcome": "Exact canonical source slice retained; actual host capabilities/callers indexed; source-stage allocation supplemented, not a runtime assertion",
+      "sourceReadbackStatus": "verified",
+      "allocationDisposition": "corrected integration allocation; awaiting independent post-repair disposition",
+      "requirementStatus": "blocked",
+      "statusScope": "Independent final source acceptance pending; later runtime requirement explicitly unsatisfied at this stage",
+      "fixtureOutcome": "NOT_RUN",
+      "runtimeRequirementStatus": "blocked",
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/verification-source-readback.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/verification-host-inventory.md",
+        "docs/validation/failure-gate-reimplementation/piece-01/verification.md"
+      ],
+      "resume": "Independent host review reads this exact bound source-stage delivery. Runtime owners resume only at named authorized gate with actual decisions/bounds/installed proof; no native successor drafting or invocation now"
+    },
+    {
+      "id": "R07-0004",
+      "originalLocator": "docs/validation/failure-gate-reimplementation/piece-01/ledger/source-07.json#R07-0004",
+      "source": ".agents/skills/failure-gate-v4/reference/implementation-autonomy.md",
+      "sourceSha256": "bec680505840b5dfa9a80cae1fd8c5e22985cb041a981fc5f70b66bdabf162e3",
+      "startLine": 24,
+      "endLine": 24,
+      "section": "Escalate actual exceptions and material boundary changes",
+      "expected": "Use the applicable approval/amendment route when a choice would change:",
+      "applicability": "applicable contract retained; conditional clauses apply only when their stated condition is established",
+      "originalPieces": [
+        1,
+        6,
+        7,
+        18
+      ],
+      "effectivePieces": [
+        1,
+        6,
+        7,
+        18
+      ],
+      "requiredSemanticOwners": [
+        1,
+        7
+      ],
+      "ownerByPiece": [
+        {
+          "piece": 1,
+          "role": "Discovery custodian",
+          "stage": "Planning/discovery",
+          "runtimeProofGate": null
+        },
+        {
+          "piece": 6,
+          "role": "Validation registry owner",
+          "stage": "Bootstrap runtime",
+          "runtimeProofGate": 6
+        },
+        {
+          "piece": 7,
+          "role": "Approval/lifecycle owner",
+          "stage": "Bootstrap runtime",
+          "runtimeProofGate": 7
+        },
+        {
+          "piece": 18,
+          "role": "Cutover/independent acceptance owner",
+          "stage": "Ordinary-route acceptance",
+          "runtimeProofGate": 18
+        }
+      ],
+      "expectedStageOutcome": "Discover exact clause, bind actual capability/caller or explicit missing input, and allocate later implementation/acceptance; no execution here",
+      "actualStageOutcome": "Exact canonical source slice retained; actual host capabilities/callers indexed; source-stage allocation supplemented, not a runtime assertion",
+      "sourceReadbackStatus": "verified",
+      "allocationDisposition": "corrected integration allocation; awaiting independent post-repair disposition",
+      "requirementStatus": "blocked",
+      "statusScope": "Independent final source acceptance pending; later runtime requirement explicitly unsatisfied at this stage",
+      "fixtureOutcome": "NOT_RUN",
+      "runtimeRequirementStatus": "blocked",
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/verification-source-readback.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/verification-host-inventory.md",
+        "docs/validation/failure-gate-reimplementation/piece-01/verification.md"
+      ],
+      "resume": "Independent host review reads this exact bound source-stage delivery. Runtime owners resume only at named authorized gate with actual decisions/bounds/installed proof; no native successor drafting or invocation now"
+    },
+    {
+      "id": "R07-0005",
+      "originalLocator": "docs/validation/failure-gate-reimplementation/piece-01/ledger/source-07.json#R07-0005",
+      "source": ".agents/skills/failure-gate-v4/reference/implementation-autonomy.md",
+      "sourceSha256": "bec680505840b5dfa9a80cae1fd8c5e22985cb041a981fc5f70b66bdabf162e3",
+      "startLine": 25,
+      "endLine": 25,
+      "section": "Escalate actual exceptions and material boundary changes",
+      "expected": "- Acceptance criteria, required behavior/coverage, fixed requirements or failure waivers.",
+      "applicability": "applicable contract retained; conditional clauses apply only when their stated condition is established",
+      "originalPieces": [
+        1,
+        6,
+        12,
+        18
+      ],
+      "effectivePieces": [
+        1,
+        6,
+        7,
+        12,
+        18
+      ],
+      "requiredSemanticOwners": [
+        1,
+        7
+      ],
+      "ownerByPiece": [
+        {
+          "piece": 1,
+          "role": "Discovery custodian",
+          "stage": "Planning/discovery",
+          "runtimeProofGate": null
+        },
+        {
+          "piece": 6,
+          "role": "Validation registry owner",
+          "stage": "Bootstrap runtime",
+          "runtimeProofGate": 6
+        },
+        {
+          "piece": 7,
+          "role": "Approval/lifecycle owner",
+          "stage": "Bootstrap runtime",
+          "runtimeProofGate": 7
+        },
+        {
+          "piece": 12,
+          "role": "Failure-policy/catalog owner",
+          "stage": "Bootstrap runtime",
+          "runtimeProofGate": 12
+        },
+        {
+          "piece": 18,
+          "role": "Cutover/independent acceptance owner",
+          "stage": "Ordinary-route acceptance",
+          "runtimeProofGate": 18
+        }
+      ],
+      "expectedStageOutcome": "Discover exact clause, bind actual capability/caller or explicit missing input, and allocate later implementation/acceptance; no execution here",
+      "actualStageOutcome": "Exact canonical source slice retained; actual host capabilities/callers indexed; source-stage allocation supplemented, not a runtime assertion",
+      "sourceReadbackStatus": "verified",
+      "allocationDisposition": "corrected integration allocation; awaiting independent post-repair disposition",
+      "requirementStatus": "blocked",
+      "statusScope": "Independent final source acceptance pending; later runtime requirement explicitly unsatisfied at this stage",
+      "fixtureOutcome": "NOT_RUN",
+      "runtimeRequirementStatus": "blocked",
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/verification-source-readback.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/verification-host-inventory.md",
+        "docs/validation/failure-gate-reimplementation/piece-01/verification.md"
+      ],
+      "resume": "Independent host review reads this exact bound source-stage delivery. Runtime owners resume only at named authorized gate with actual decisions/bounds/installed proof; no native successor drafting or invocation now"
+    },
+    {
+      "id": "R07-0006",
+      "originalLocator": "docs/validation/failure-gate-reimplementation/piece-01/ledger/source-07.json#R07-0006",
+      "source": ".agents/skills/failure-gate-v4/reference/implementation-autonomy.md",
+      "sourceSha256": "bec680505840b5dfa9a80cae1fd8c5e22985cb041a981fc5f70b66bdabf162e3",
+      "startLine": 26,
+      "endLine": 26,
+      "section": "Escalate actual exceptions and material boundary changes",
+      "expected": "- Approved task/repair/execution scope, tier, policy, governing tooling or resource limits.",
+      "applicability": "applicable contract retained; conditional clauses apply only when their stated condition is established",
+      "originalPieces": [
+        1,
+        2,
+        4,
+        5,
+        6,
+        7,
+        9,
+        11,
+        18
+      ],
+      "effectivePieces": [
+        1,
+        2,
+        4,
+        5,
+        6,
+        7,
+        9,
+        11,
+        18
+      ],
+      "requiredSemanticOwners": [
+        1,
+        7
+      ],
+      "ownerByPiece": [
+        {
+          "piece": 1,
+          "role": "Discovery custodian",
+          "stage": "Planning/discovery",
+          "runtimeProofGate": null
+        },
+        {
+          "piece": 2,
+          "role": "Authority/budget integration owner",
+          "stage": "Source/proposal",
+          "runtimeProofGate": 5
+        },
+        {
+          "piece": 4,
+          "role": "Supervisor/provider owner",
+          "stage": "Source",
+          "runtimeProofGate": 5
+        },
+        {
+          "piece": 5,
+          "role": "Bootstrap acceptance owner",
+          "stage": "Bootstrap runtime",
+          "runtimeProofGate": 5
+        },
+        {
+          "piece": 6,
+          "role": "Validation registry owner",
+          "stage": "Bootstrap runtime",
+          "runtimeProofGate": 6
+        },
+        {
+          "piece": 7,
+          "role": "Approval/lifecycle owner",
+          "stage": "Bootstrap runtime",
+          "runtimeProofGate": 7
+        },
+        {
+          "piece": 9,
+          "role": "Runner/resource owner",
+          "stage": "Bootstrap runtime",
+          "runtimeProofGate": 9
+        },
+        {
+          "piece": 11,
+          "role": "Diagnostic/accounting owner",
+          "stage": "Bootstrap runtime",
+          "runtimeProofGate": 11
+        },
+        {
+          "piece": 18,
+          "role": "Cutover/independent acceptance owner",
+          "stage": "Ordinary-route acceptance",
+          "runtimeProofGate": 18
+        }
+      ],
+      "expectedStageOutcome": "Discover exact clause, bind actual capability/caller or explicit missing input, and allocate later implementation/acceptance; no execution here",
+      "actualStageOutcome": "Exact canonical source slice retained; actual host capabilities/callers indexed; source-stage allocation supplemented, not a runtime assertion",
+      "sourceReadbackStatus": "verified",
+      "allocationDisposition": "corrected integration allocation; awaiting independent post-repair disposition",
+      "requirementStatus": "blocked",
+      "statusScope": "Independent final source acceptance pending; later runtime requirement explicitly unsatisfied at this stage",
+      "fixtureOutcome": "NOT_RUN",
+      "runtimeRequirementStatus": "blocked",
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/verification-source-readback.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/verification-host-inventory.md",
+        "docs/validation/failure-gate-reimplementation/piece-01/verification.md"
+      ],
+      "resume": "Independent host review reads this exact bound source-stage delivery. Runtime owners resume only at named authorized gate with actual decisions/bounds/installed proof; no native successor drafting or invocation now"
+    },
+    {
+      "id": "R07-0007",
+      "originalLocator": "docs/validation/failure-gate-reimplementation/piece-01/ledger/source-07.json#R07-0007",
+      "source": ".agents/skills/failure-gate-v4/reference/implementation-autonomy.md",
+      "sourceSha256": "bec680505840b5dfa9a80cae1fd8c5e22985cb041a981fc5f70b66bdabf162e3",
+      "startLine": 27,
+      "endLine": 27,
+      "section": "Escalate actual exceptions and material boundary changes",
+      "expected": "- Safety, privacy, compatibility, persistence, ownership, recovery or completion boundaries.",
+      "applicability": "applicable contract retained; conditional clauses apply only when their stated condition is established",
+      "originalPieces": [
+        1,
+        6,
+        15,
+        18
+      ],
+      "effectivePieces": [
+        1,
+        6,
+        7,
+        15,
+        18
+      ],
+      "requiredSemanticOwners": [
+        1,
+        7
+      ],
+      "ownerByPiece": [
+        {
+          "piece": 1,
+          "role": "Discovery custodian",
+          "stage": "Planning/discovery",
+          "runtimeProofGate": null
+        },
+        {
+          "piece": 6,
+          "role": "Validation registry owner",
+          "stage": "Bootstrap runtime",
+          "runtimeProofGate": 6
+        },
+        {
+          "piece": 7,
+          "role": "Approval/lifecycle owner",
+          "stage": "Bootstrap runtime",
+          "runtimeProofGate": 7
+        },
+        {
+          "piece": 15,
+          "role": "Recovery/backup owner",
+          "stage": "Bootstrap runtime",
+          "runtimeProofGate": 15
+        },
+        {
+          "piece": 18,
+          "role": "Cutover/independent acceptance owner",
+          "stage": "Ordinary-route acceptance",
+          "runtimeProofGate": 18
+        }
+      ],
+      "expectedStageOutcome": "Discover exact clause, bind actual capability/caller or explicit missing input, and allocate later implementation/acceptance; no execution here",
+      "actualStageOutcome": "Exact canonical source slice retained; actual host capabilities/callers indexed; source-stage allocation supplemented, not a runtime assertion",
+      "sourceReadbackStatus": "verified",
+      "allocationDisposition": "corrected integration allocation; awaiting independent post-repair disposition",
+      "requirementStatus": "blocked",
+      "statusScope": "Independent final source acceptance pending; later runtime requirement explicitly unsatisfied at this stage",
+      "fixtureOutcome": "NOT_RUN",
+      "runtimeRequirementStatus": "blocked",
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/verification-source-readback.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/verification-host-inventory.md",
+        "docs/validation/failure-gate-reimplementation/piece-01/verification.md"
+      ],
+      "resume": "Independent host review reads this exact bound source-stage delivery. Runtime owners resume only at named authorized gate with actual decisions/bounds/installed proof; no native successor drafting or invocation now"
+    },
+    {
+      "id": "R07-0008",
+      "originalLocator": "docs/validation/failure-gate-reimplementation/piece-01/ledger/source-07.json#R07-0008",
+      "source": ".agents/skills/failure-gate-v4/reference/implementation-autonomy.md",
+      "sourceSha256": "bec680505840b5dfa9a80cae1fd8c5e22985cb041a981fc5f70b66bdabf162e3",
+      "startLine": 29,
+      "endLine": 33,
+      "section": "Escalate actual exceptions and material boundary changes",
+      "expected": "Unavailable authority, capability or required evidence blocks only the dependent\naction. Continue independent permitted work and prepare the specific next proposal.\nChanging an explicitly constrained method or a protected executable plan follows\nits existing amendment rules; retain the actual decision and renew affected bindings.\nDo not require these change records for routine choices that leave those rules intact.",
+      "applicability": "applicable contract retained; conditional clauses apply only when their stated condition is established",
+      "originalPieces": [
+        1,
+        6,
+        7,
+        9,
+        18
+      ],
+      "effectivePieces": [
+        1,
+        6,
+        7,
+        9,
+        18
+      ],
+      "requiredSemanticOwners": [
+        1,
+        7
+      ],
+      "ownerByPiece": [
+        {
+          "piece": 1,
+          "role": "Discovery custodian",
+          "stage": "Planning/discovery",
+          "runtimeProofGate": null
+        },
+        {
+          "piece": 6,
+          "role": "Validation registry owner",
+          "stage": "Bootstrap runtime",
+          "runtimeProofGate": 6
+        },
+        {
+          "piece": 7,
+          "role": "Approval/lifecycle owner",
+          "stage": "Bootstrap runtime",
+          "runtimeProofGate": 7
+        },
+        {
+          "piece": 9,
+          "role": "Runner/resource owner",
+          "stage": "Bootstrap runtime",
+          "runtimeProofGate": 9
+        },
+        {
+          "piece": 18,
+          "role": "Cutover/independent acceptance owner",
+          "stage": "Ordinary-route acceptance",
+          "runtimeProofGate": 18
+        }
+      ],
+      "expectedStageOutcome": "Discover exact clause, bind actual capability/caller or explicit missing input, and allocate later implementation/acceptance; no execution here",
+      "actualStageOutcome": "Exact canonical source slice retained; actual host capabilities/callers indexed; source-stage allocation supplemented, not a runtime assertion",
+      "sourceReadbackStatus": "verified",
+      "allocationDisposition": "corrected integration allocation; awaiting independent post-repair disposition",
+      "requirementStatus": "blocked",
+      "statusScope": "Independent final source acceptance pending; later runtime requirement explicitly unsatisfied at this stage",
+      "fixtureOutcome": "NOT_RUN",
+      "runtimeRequirementStatus": "blocked",
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/verification-source-readback.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/verification-host-inventory.md",
+        "docs/validation/failure-gate-reimplementation/piece-01/verification.md"
+      ],
+      "resume": "Independent host review reads this exact bound source-stage delivery. Runtime owners resume only at named authorized gate with actual decisions/bounds/installed proof; no native successor drafting or invocation now"
+    },
+    {
+      "id": "R07-0009",
+      "originalLocator": "docs/validation/failure-gate-reimplementation/piece-01/ledger/source-07.json#R07-0009",
+      "source": ".agents/skills/failure-gate-v4/reference/implementation-autonomy.md",
+      "sourceSha256": "bec680505840b5dfa9a80cae1fd8c5e22985cb041a981fc5f70b66bdabf162e3",
+      "startLine": 37,
+      "endLine": 40,
+      "section": "Verify outcomes and retain required evidence",
+      "expected": "Ordinary app edits inside approved scope do not require renewed unchanged tier\nauthorization, but invalidate affected prior run evidence. Validate changed inputs\nthrough the applicable authorized route. Changed governing runner/checker/wrapper,\ntier or policy versions still require their applicable review and binding before use.",
+      "applicability": "applicable contract retained; conditional clauses apply only when their stated condition is established",
+      "originalPieces": [
+        1,
+        6,
+        7,
+        8,
+        9,
+        18
+      ],
+      "effectivePieces": [
+        1,
+        6,
+        7,
+        8,
+        9,
+        18
+      ],
+      "requiredSemanticOwners": [
+        1,
+        7
+      ],
+      "ownerByPiece": [
+        {
+          "piece": 1,
+          "role": "Discovery custodian",
+          "stage": "Planning/discovery",
+          "runtimeProofGate": null
+        },
+        {
+          "piece": 6,
+          "role": "Validation registry owner",
+          "stage": "Bootstrap runtime",
+          "runtimeProofGate": 6
+        },
+        {
+          "piece": 7,
+          "role": "Approval/lifecycle owner",
+          "stage": "Bootstrap runtime",
+          "runtimeProofGate": 7
+        },
+        {
+          "piece": 8,
+          "role": "Input/result adapter owner",
+          "stage": "Bootstrap runtime",
+          "runtimeProofGate": 8
+        },
+        {
+          "piece": 9,
+          "role": "Runner/resource owner",
+          "stage": "Bootstrap runtime",
+          "runtimeProofGate": 9
+        },
+        {
+          "piece": 18,
+          "role": "Cutover/independent acceptance owner",
+          "stage": "Ordinary-route acceptance",
+          "runtimeProofGate": 18
+        }
+      ],
+      "expectedStageOutcome": "Discover exact clause, bind actual capability/caller or explicit missing input, and allocate later implementation/acceptance; no execution here",
+      "actualStageOutcome": "Exact canonical source slice retained; actual host capabilities/callers indexed; source-stage allocation supplemented, not a runtime assertion",
+      "sourceReadbackStatus": "verified",
+      "allocationDisposition": "corrected integration allocation; awaiting independent post-repair disposition",
+      "requirementStatus": "blocked",
+      "statusScope": "Independent final source acceptance pending; later runtime requirement explicitly unsatisfied at this stage",
+      "fixtureOutcome": "NOT_RUN",
+      "runtimeRequirementStatus": "blocked",
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/verification-source-readback.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/verification-host-inventory.md",
+        "docs/validation/failure-gate-reimplementation/piece-01/verification.md"
+      ],
+      "resume": "Independent host review reads this exact bound source-stage delivery. Runtime owners resume only at named authorized gate with actual decisions/bounds/installed proof; no native successor drafting or invocation now"
+    },
+    {
+      "id": "R07-0010",
+      "originalLocator": "docs/validation/failure-gate-reimplementation/piece-01/ledger/source-07.json#R07-0010",
+      "source": ".agents/skills/failure-gate-v4/reference/implementation-autonomy.md",
+      "sourceSha256": "bec680505840b5dfa9a80cae1fd8c5e22985cb041a981fc5f70b66bdabf162e3",
+      "startLine": 42,
+      "endLine": 47,
+      "section": "Verify outcomes and retain required evidence",
+      "expected": "Code/test authorship does not imply execution authority. Preserve explicit inert\nstaging exclusions and task-wide gates; authorized execution still requires its\nactual scope, finite budgets and independent supervision. Required run, approval,\nincident, provenance and acceptance records remain mandatory; no programming diary\nor routine per-method approval/ledger is added. Scoped repairs retain applicable\nindependent post-repair acceptance, not review of every coding step.",
+      "applicability": "applicable contract retained; conditional clauses apply only when their stated condition is established",
+      "originalPieces": [
+        1,
+        2,
+        4,
+        5,
+        6,
+        7,
+        9,
+        11,
+        12,
+        18
+      ],
+      "effectivePieces": [
+        1,
+        2,
+        4,
+        5,
+        6,
+        7,
+        9,
+        11,
+        12,
+        18
+      ],
+      "requiredSemanticOwners": [
+        1,
+        7
+      ],
+      "ownerByPiece": [
+        {
+          "piece": 1,
+          "role": "Discovery custodian",
+          "stage": "Planning/discovery",
+          "runtimeProofGate": null
+        },
+        {
+          "piece": 2,
+          "role": "Authority/budget integration owner",
+          "stage": "Source/proposal",
+          "runtimeProofGate": 5
+        },
+        {
+          "piece": 4,
+          "role": "Supervisor/provider owner",
+          "stage": "Source",
+          "runtimeProofGate": 5
+        },
+        {
+          "piece": 5,
+          "role": "Bootstrap acceptance owner",
+          "stage": "Bootstrap runtime",
+          "runtimeProofGate": 5
+        },
+        {
+          "piece": 6,
+          "role": "Validation registry owner",
+          "stage": "Bootstrap runtime",
+          "runtimeProofGate": 6
+        },
+        {
+          "piece": 7,
+          "role": "Approval/lifecycle owner",
+          "stage": "Bootstrap runtime",
+          "runtimeProofGate": 7
+        },
+        {
+          "piece": 9,
+          "role": "Runner/resource owner",
+          "stage": "Bootstrap runtime",
+          "runtimeProofGate": 9
+        },
+        {
+          "piece": 11,
+          "role": "Diagnostic/accounting owner",
+          "stage": "Bootstrap runtime",
+          "runtimeProofGate": 11
+        },
+        {
+          "piece": 12,
+          "role": "Failure-policy/catalog owner",
+          "stage": "Bootstrap runtime",
+          "runtimeProofGate": 12
+        },
+        {
+          "piece": 18,
+          "role": "Cutover/independent acceptance owner",
+          "stage": "Ordinary-route acceptance",
+          "runtimeProofGate": 18
+        }
+      ],
+      "expectedStageOutcome": "Discover exact clause, bind actual capability/caller or explicit missing input, and allocate later implementation/acceptance; no execution here",
+      "actualStageOutcome": "Exact canonical source slice retained; actual host capabilities/callers indexed; source-stage allocation supplemented, not a runtime assertion",
+      "sourceReadbackStatus": "verified",
+      "allocationDisposition": "corrected integration allocation; awaiting independent post-repair disposition",
+      "requirementStatus": "blocked",
+      "statusScope": "Independent final source acceptance pending; later runtime requirement explicitly unsatisfied at this stage",
+      "fixtureOutcome": "NOT_RUN",
+      "runtimeRequirementStatus": "blocked",
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/verification-source-readback.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/verification-host-inventory.md",
+        "docs/validation/failure-gate-reimplementation/piece-01/verification.md"
+      ],
+      "resume": "Independent host review reads this exact bound source-stage delivery. Runtime owners resume only at named authorized gate with actual decisions/bounds/installed proof; no native successor drafting or invocation now"
+    },
+    {
+      "id": "R07-0011",
+      "originalLocator": "docs/validation/failure-gate-reimplementation/piece-01/ledger/source-07.json#R07-0011",
+      "source": ".agents/skills/failure-gate-v4/reference/implementation-autonomy.md",
+      "sourceSha256": "bec680505840b5dfa9a80cae1fd8c5e22985cb041a981fc5f70b66bdabf162e3",
+      "startLine": 49,
+      "endLine": 52,
+      "section": "Verify outcomes and retain required evidence",
+      "expected": "Exactly matching tasks may reuse a current verified already-approved deterministic\npolicy after verified integration and authorized cutover, with a fresh bound decision\nfor each. No repeated human policy approval is needed. Unmatched/uncertain tasks or\nchanged policy terms need the applicable decision; this reference activates nothing.",
+      "applicability": "applicable contract retained; conditional clauses apply only when their stated condition is established",
+      "originalPieces": [
+        1,
+        6,
+        7,
+        18
+      ],
+      "effectivePieces": [
+        1,
+        6,
+        7,
+        18
+      ],
+      "requiredSemanticOwners": [
+        1,
+        7
+      ],
+      "ownerByPiece": [
+        {
+          "piece": 1,
+          "role": "Discovery custodian",
+          "stage": "Planning/discovery",
+          "runtimeProofGate": null
+        },
+        {
+          "piece": 6,
+          "role": "Validation registry owner",
+          "stage": "Bootstrap runtime",
+          "runtimeProofGate": 6
+        },
+        {
+          "piece": 7,
+          "role": "Approval/lifecycle owner",
+          "stage": "Bootstrap runtime",
+          "runtimeProofGate": 7
+        },
+        {
+          "piece": 18,
+          "role": "Cutover/independent acceptance owner",
+          "stage": "Ordinary-route acceptance",
+          "runtimeProofGate": 18
+        }
+      ],
+      "expectedStageOutcome": "Discover exact clause, bind actual capability/caller or explicit missing input, and allocate later implementation/acceptance; no execution here",
+      "actualStageOutcome": "Exact canonical source slice retained; actual host capabilities/callers indexed; source-stage allocation supplemented, not a runtime assertion",
+      "sourceReadbackStatus": "verified",
+      "allocationDisposition": "corrected integration allocation; awaiting independent post-repair disposition",
+      "requirementStatus": "blocked",
+      "statusScope": "Independent final source acceptance pending; later runtime requirement explicitly unsatisfied at this stage",
+      "fixtureOutcome": "NOT_RUN",
+      "runtimeRequirementStatus": "blocked",
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/verification-source-readback.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/verification-host-inventory.md",
+        "docs/validation/failure-gate-reimplementation/piece-01/verification.md"
+      ],
+      "resume": "Independent host review reads this exact bound source-stage delivery. Runtime owners resume only at named authorized gate with actual decisions/bounds/installed proof; no native successor drafting or invocation now"
+    }
+  ]
+}

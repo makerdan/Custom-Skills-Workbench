@@ -1,0 +1,1432 @@
+{
+  "schema": 1,
+  "source": ".agents/skills/failure-gate-v4/reference/adapters/posix-writer-lock/README.md",
+  "sourceSha256": "3d635b1ae2307beb79e2369a616ac7b2a9d28bedec6daf80655fd1d4aa9a39d2",
+  "originalShard": "docs/validation/failure-gate-reimplementation/piece-01/ledger/source-26.json",
+  "records": [
+    {
+      "id": "R26-0001",
+      "originalLocator": "docs/validation/failure-gate-reimplementation/piece-01/ledger/source-26.json#R26-0001",
+      "source": ".agents/skills/failure-gate-v4/reference/adapters/posix-writer-lock/README.md",
+      "sourceSha256": "3d635b1ae2307beb79e2369a616ac7b2a9d28bedec6daf80655fd1d4aa9a39d2",
+      "startLine": 3,
+      "endLine": 9,
+      "section": "Optional POSIX file-writer coordination adapter",
+      "expected": "This **project-neutral reference implementation** is bundled with Failure\nGate v4. It is not automatically installed or enabled, and is not a gate\nrunner, approval route, completion checker, or Replit platform integration.\nIt uses Python 3 standard-library `fcntl.flock` on a supported local POSIX\nfilesystem. Hosts on other runtimes/operating systems can implement equivalent\nwriter coordination or isolated immutable final snapshots; this adapter is\nnot a universal dependency of the skill.",
+      "applicability": "Exact original/source conditions retained. Original specification project-neutral assumptions are resolved by current canonical/native project binding, not new authority.",
+      "originalPieces": [
+        4,
+        5,
+        7,
+        8,
+        9,
+        12,
+        13,
+        18
+      ],
+      "effectivePieces": [
+        1,
+        4,
+        5,
+        7,
+        8,
+        9,
+        12,
+        13,
+        18
+      ],
+      "requiredSemanticOwners": [
+        1,
+        8,
+        13
+      ],
+      "sourceReadbackStatus": "verified",
+      "requirementStatus": "blocked",
+      "statusScope": "Discovery retained; independent post-repair source disposition pending; runtime unsatisfied",
+      "fixtureOutcome": "NOT_RUN",
+      "ownerByPiece": [
+        {
+          "piece": 1,
+          "role": "Discovery custodian",
+          "runtimeProofGate": null
+        },
+        {
+          "piece": 4,
+          "role": "Supervisor/provider owner",
+          "runtimeProofGate": 5
+        },
+        {
+          "piece": 5,
+          "role": "Bootstrap acceptance owner",
+          "runtimeProofGate": 5
+        },
+        {
+          "piece": 7,
+          "role": "Approval/lifecycle owner",
+          "runtimeProofGate": 7
+        },
+        {
+          "piece": 8,
+          "role": "Input/result adapter owner",
+          "runtimeProofGate": 8
+        },
+        {
+          "piece": 9,
+          "role": "Runner/resource owner",
+          "runtimeProofGate": 9
+        },
+        {
+          "piece": 12,
+          "role": "Failure-policy/catalog owner",
+          "runtimeProofGate": 12
+        },
+        {
+          "piece": 13,
+          "role": "Writer/completion integration owner",
+          "runtimeProofGate": 13
+        },
+        {
+          "piece": 18,
+          "role": "Cutover/independent acceptance owner",
+          "runtimeProofGate": 18
+        }
+      ],
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/verification-source-readback.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/verification-host-inventory.md"
+      ],
+      "resume": "Independent host source review of bound repairs; later execution only at named authorized gate"
+    },
+    {
+      "id": "R26-0002",
+      "originalLocator": "docs/validation/failure-gate-reimplementation/piece-01/ledger/source-26.json#R26-0002",
+      "source": ".agents/skills/failure-gate-v4/reference/adapters/posix-writer-lock/README.md",
+      "sourceSha256": "3d635b1ae2307beb79e2369a616ac7b2a9d28bedec6daf80655fd1d4aa9a39d2",
+      "startLine": 13,
+      "endLine": 18,
+      "section": "Host implementation checklist",
+      "expected": "For verified ACTIVE Failure Gate governance or separately approved installation,\napply its checked writer/completion requirements below. Verified INACTIVE uses\nverified existing host policy and equivalent finite supervision, not imaginary\nFailure Gate APIs; UNKNOWN blocks dependent acceptance. Invalid explicit checked\nrequests never fall back. See [staging/lifecycle](../../staging-and-lifecycle.md)\nbefore staging or recovery; primitive fixtures do not activate a host control.",
+      "applicability": "Exact original/source conditions retained. Original specification project-neutral assumptions are resolved by current canonical/native project binding, not new authority.",
+      "originalPieces": [
+        2,
+        4,
+        5,
+        7,
+        9,
+        11,
+        12,
+        13,
+        15,
+        18
+      ],
+      "effectivePieces": [
+        1,
+        2,
+        4,
+        5,
+        7,
+        8,
+        9,
+        11,
+        12,
+        13,
+        15,
+        18
+      ],
+      "requiredSemanticOwners": [
+        1,
+        8,
+        13
+      ],
+      "sourceReadbackStatus": "verified",
+      "requirementStatus": "blocked",
+      "statusScope": "Discovery retained; independent post-repair source disposition pending; runtime unsatisfied",
+      "fixtureOutcome": "NOT_RUN",
+      "ownerByPiece": [
+        {
+          "piece": 1,
+          "role": "Discovery custodian",
+          "runtimeProofGate": null
+        },
+        {
+          "piece": 2,
+          "role": "Authority/budget integration owner",
+          "runtimeProofGate": 5
+        },
+        {
+          "piece": 4,
+          "role": "Supervisor/provider owner",
+          "runtimeProofGate": 5
+        },
+        {
+          "piece": 5,
+          "role": "Bootstrap acceptance owner",
+          "runtimeProofGate": 5
+        },
+        {
+          "piece": 7,
+          "role": "Approval/lifecycle owner",
+          "runtimeProofGate": 7
+        },
+        {
+          "piece": 8,
+          "role": "Input/result adapter owner",
+          "runtimeProofGate": 8
+        },
+        {
+          "piece": 9,
+          "role": "Runner/resource owner",
+          "runtimeProofGate": 9
+        },
+        {
+          "piece": 11,
+          "role": "Diagnostic/accounting owner",
+          "runtimeProofGate": 11
+        },
+        {
+          "piece": 12,
+          "role": "Failure-policy/catalog owner",
+          "runtimeProofGate": 12
+        },
+        {
+          "piece": 13,
+          "role": "Writer/completion integration owner",
+          "runtimeProofGate": 13
+        },
+        {
+          "piece": 15,
+          "role": "Recovery/backup owner",
+          "runtimeProofGate": 15
+        },
+        {
+          "piece": 18,
+          "role": "Cutover/independent acceptance owner",
+          "runtimeProofGate": 18
+        }
+      ],
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/verification-source-readback.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/verification-host-inventory.md"
+      ],
+      "resume": "Independent host source review of bound repairs; later execution only at named authorized gate"
+    },
+    {
+      "id": "R26-0003",
+      "originalLocator": "docs/validation/failure-gate-reimplementation/piece-01/ledger/source-26.json#R26-0003",
+      "source": ".agents/skills/failure-gate-v4/reference/adapters/posix-writer-lock/README.md",
+      "sourceSha256": "3d635b1ae2307beb79e2369a616ac7b2a9d28bedec6daf80655fd1d4aa9a39d2",
+      "startLine": 20,
+      "endLine": 26,
+      "section": "Host implementation checklist",
+      "expected": "Apply [authorized continuation](../../authorized-continuation.md) to approved\nwriter integration and completion work. Finish permitted wiring/review and checks\nonly when separately admitted with finite supervision. If coordination or proof\nis missing, prepare the exact integration/acceptance proposal rather than stop at\na generic gap. Proposal preparation cannot bypass writers, replace/unlink a lock,\nrelease uncertain work, execute an acquisition-only wrapper without supervision,\nor commit terminal completion without the applicable verified route.",
+      "applicability": "Exact original/source conditions retained. Original specification project-neutral assumptions are resolved by current canonical/native project binding, not new authority.",
+      "originalPieces": [
+        2,
+        4,
+        5,
+        7,
+        9,
+        11,
+        13,
+        18
+      ],
+      "effectivePieces": [
+        1,
+        2,
+        4,
+        5,
+        7,
+        8,
+        9,
+        11,
+        13,
+        18
+      ],
+      "requiredSemanticOwners": [
+        1,
+        8,
+        13
+      ],
+      "sourceReadbackStatus": "verified",
+      "requirementStatus": "blocked",
+      "statusScope": "Discovery retained; independent post-repair source disposition pending; runtime unsatisfied",
+      "fixtureOutcome": "NOT_RUN",
+      "ownerByPiece": [
+        {
+          "piece": 1,
+          "role": "Discovery custodian",
+          "runtimeProofGate": null
+        },
+        {
+          "piece": 2,
+          "role": "Authority/budget integration owner",
+          "runtimeProofGate": 5
+        },
+        {
+          "piece": 4,
+          "role": "Supervisor/provider owner",
+          "runtimeProofGate": 5
+        },
+        {
+          "piece": 5,
+          "role": "Bootstrap acceptance owner",
+          "runtimeProofGate": 5
+        },
+        {
+          "piece": 7,
+          "role": "Approval/lifecycle owner",
+          "runtimeProofGate": 7
+        },
+        {
+          "piece": 8,
+          "role": "Input/result adapter owner",
+          "runtimeProofGate": 8
+        },
+        {
+          "piece": 9,
+          "role": "Runner/resource owner",
+          "runtimeProofGate": 9
+        },
+        {
+          "piece": 11,
+          "role": "Diagnostic/accounting owner",
+          "runtimeProofGate": 11
+        },
+        {
+          "piece": 13,
+          "role": "Writer/completion integration owner",
+          "runtimeProofGate": 13
+        },
+        {
+          "piece": 18,
+          "role": "Cutover/independent acceptance owner",
+          "runtimeProofGate": 18
+        }
+      ],
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/verification-source-readback.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/verification-host-inventory.md"
+      ],
+      "resume": "Independent host source review of bound repairs; later execution only at named authorized gate"
+    },
+    {
+      "id": "R26-0004",
+      "originalLocator": "docs/validation/failure-gate-reimplementation/piece-01/ledger/source-26.json#R26-0004",
+      "source": ".agents/skills/failure-gate-v4/reference/adapters/posix-writer-lock/README.md",
+      "sourceSha256": "3d635b1ae2307beb79e2369a616ac7b2a9d28bedec6daf80655fd1d4aa9a39d2",
+      "startLine": 28,
+      "endLine": 33,
+      "section": "Host implementation checklist",
+      "expected": "1. **Discover and authorize.** Inventory the host's canonical writer entry\n   points, background workers, generators, formatters, project checkout/plan\n   projections, and local completion checker. Identify which inputs the final\n   manifest covers. Record the proposed adapter in the capability manifest and\n   obtain any required separate bootstrap/policy approval before changing the\n   active gate. Keep existing tier commands, resource locks, and tests.",
+      "applicability": "Exact original/source conditions retained. Original specification project-neutral assumptions are resolved by current canonical/native project binding, not new authority.",
+      "originalPieces": [
+        1,
+        2,
+        4,
+        5,
+        7,
+        8,
+        9,
+        11,
+        13,
+        18
+      ],
+      "effectivePieces": [
+        1,
+        2,
+        4,
+        5,
+        7,
+        8,
+        9,
+        11,
+        13,
+        18
+      ],
+      "requiredSemanticOwners": [
+        1,
+        8,
+        13
+      ],
+      "sourceReadbackStatus": "verified",
+      "requirementStatus": "blocked",
+      "statusScope": "Discovery retained; independent post-repair source disposition pending; runtime unsatisfied",
+      "fixtureOutcome": "NOT_RUN",
+      "ownerByPiece": [
+        {
+          "piece": 1,
+          "role": "Discovery custodian",
+          "runtimeProofGate": null
+        },
+        {
+          "piece": 2,
+          "role": "Authority/budget integration owner",
+          "runtimeProofGate": 5
+        },
+        {
+          "piece": 4,
+          "role": "Supervisor/provider owner",
+          "runtimeProofGate": 5
+        },
+        {
+          "piece": 5,
+          "role": "Bootstrap acceptance owner",
+          "runtimeProofGate": 5
+        },
+        {
+          "piece": 7,
+          "role": "Approval/lifecycle owner",
+          "runtimeProofGate": 7
+        },
+        {
+          "piece": 8,
+          "role": "Input/result adapter owner",
+          "runtimeProofGate": 8
+        },
+        {
+          "piece": 9,
+          "role": "Runner/resource owner",
+          "runtimeProofGate": 9
+        },
+        {
+          "piece": 11,
+          "role": "Diagnostic/accounting owner",
+          "runtimeProofGate": 11
+        },
+        {
+          "piece": 13,
+          "role": "Writer/completion integration owner",
+          "runtimeProofGate": 13
+        },
+        {
+          "piece": 18,
+          "role": "Cutover/independent acceptance owner",
+          "runtimeProofGate": 18
+        }
+      ],
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/verification-source-readback.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/verification-host-inventory.md"
+      ],
+      "resume": "Independent host source review of bound repairs; later execution only at named authorized gate"
+    },
+    {
+      "id": "R26-0005",
+      "originalLocator": "docs/validation/failure-gate-reimplementation/piece-01/ledger/source-26.json#R26-0005",
+      "source": ".agents/skills/failure-gate-v4/reference/adapters/posix-writer-lock/README.md",
+      "sourceSha256": "3d635b1ae2307beb79e2369a616ac7b2a9d28bedec6daf80655fd1d4aa9a39d2",
+      "startLine": 34,
+      "endLine": 46,
+      "section": "Host implementation checklist",
+      "expected": "2. **Choose a shared lock.** Configure one absolute lockfile path in a trusted,\n   persistent local directory; its parent must not be renamed or writable by\n   untrusted actors. All participating processes must use the **same inode** on\n   a filesystem with verified `flock` behavior. Do not assume a lock in one\n   clone, container, device, or unverified network mount coordinates another.\n   The lock file is runtime state, not a skill source or task deliverable.\n   Never unlink, rotate, replace, or clean up the lock file while any\n   participant may be running or waiting, including across restarts. A holder\n   keeps a lock on the old inode even if its pathname is removed; a later\n   participant could create a new file at the same path and acquire a\n   different lock concurrently. Exclude the lock file and its parent from\n   temp-file cleanup and deployment replacement. If stable inode lifetime\n   cannot be guaranteed, do not use this adapter for completion coordination.",
+      "applicability": "Exact original/source conditions retained. Original specification project-neutral assumptions are resolved by current canonical/native project binding, not new authority.",
+      "originalPieces": [
+        4,
+        5,
+        8,
+        9,
+        13,
+        18
+      ],
+      "effectivePieces": [
+        1,
+        4,
+        5,
+        8,
+        9,
+        13,
+        18
+      ],
+      "requiredSemanticOwners": [
+        1,
+        8,
+        13
+      ],
+      "sourceReadbackStatus": "verified",
+      "requirementStatus": "blocked",
+      "statusScope": "Discovery retained; independent post-repair source disposition pending; runtime unsatisfied",
+      "fixtureOutcome": "NOT_RUN",
+      "ownerByPiece": [
+        {
+          "piece": 1,
+          "role": "Discovery custodian",
+          "runtimeProofGate": null
+        },
+        {
+          "piece": 4,
+          "role": "Supervisor/provider owner",
+          "runtimeProofGate": 5
+        },
+        {
+          "piece": 5,
+          "role": "Bootstrap acceptance owner",
+          "runtimeProofGate": 5
+        },
+        {
+          "piece": 8,
+          "role": "Input/result adapter owner",
+          "runtimeProofGate": 8
+        },
+        {
+          "piece": 9,
+          "role": "Runner/resource owner",
+          "runtimeProofGate": 9
+        },
+        {
+          "piece": 13,
+          "role": "Writer/completion integration owner",
+          "runtimeProofGate": 13
+        },
+        {
+          "piece": 18,
+          "role": "Cutover/independent acceptance owner",
+          "runtimeProofGate": 18
+        }
+      ],
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/verification-source-readback.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/verification-host-inventory.md"
+      ],
+      "resume": "Independent host source review of bound repairs; later execution only at named authorized gate"
+    },
+    {
+      "id": "R26-0006",
+      "originalLocator": "docs/validation/failure-gate-reimplementation/piece-01/ledger/source-26.json#R26-0006",
+      "source": ".agents/skills/failure-gate-v4/reference/adapters/posix-writer-lock/README.md",
+      "sourceSha256": "3d635b1ae2307beb79e2369a616ac7b2a9d28bedec6daf80655fd1d4aa9a39d2",
+      "startLine": 47,
+      "endLine": 55,
+      "section": "Host implementation checklist",
+      "expected": "3. **Integrate every participating writer.** Route each relevant writing\n   command through this wrapper, or put its complete synchronous write inside\n   `with writer_lock(absolute_path, timeout=30):` in Python. Preserve the\n   command's original validation scope and existing resource locks. Do not\n   leave a direct checked route that bypasses the shared lock. Detached\n   workers, agents writing directly with shell/file tools, and writers that\n   close the inherited descriptor are **not** covered; if they can change\n   relevant inputs, either bring them under coordination or use proven\n   isolation. Do not claim this adapter covers arbitrary shell writes.",
+      "applicability": "Exact original/source conditions retained. Original specification project-neutral assumptions are resolved by current canonical/native project binding, not new authority.",
+      "originalPieces": [
+        4,
+        5,
+        8,
+        9,
+        11,
+        13,
+        18
+      ],
+      "effectivePieces": [
+        1,
+        4,
+        5,
+        8,
+        9,
+        11,
+        13,
+        18
+      ],
+      "requiredSemanticOwners": [
+        1,
+        8,
+        13
+      ],
+      "sourceReadbackStatus": "verified",
+      "requirementStatus": "blocked",
+      "statusScope": "Discovery retained; independent post-repair source disposition pending; runtime unsatisfied",
+      "fixtureOutcome": "NOT_RUN",
+      "ownerByPiece": [
+        {
+          "piece": 1,
+          "role": "Discovery custodian",
+          "runtimeProofGate": null
+        },
+        {
+          "piece": 4,
+          "role": "Supervisor/provider owner",
+          "runtimeProofGate": 5
+        },
+        {
+          "piece": 5,
+          "role": "Bootstrap acceptance owner",
+          "runtimeProofGate": 5
+        },
+        {
+          "piece": 8,
+          "role": "Input/result adapter owner",
+          "runtimeProofGate": 8
+        },
+        {
+          "piece": 9,
+          "role": "Runner/resource owner",
+          "runtimeProofGate": 9
+        },
+        {
+          "piece": 11,
+          "role": "Diagnostic/accounting owner",
+          "runtimeProofGate": 11
+        },
+        {
+          "piece": 13,
+          "role": "Writer/completion integration owner",
+          "runtimeProofGate": 13
+        },
+        {
+          "piece": 18,
+          "role": "Cutover/independent acceptance owner",
+          "runtimeProofGate": 18
+        }
+      ],
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/verification-source-readback.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/verification-host-inventory.md"
+      ],
+      "resume": "Independent host source review of bound repairs; later execution only at named authorized gate"
+    },
+    {
+      "id": "R26-0007",
+      "originalLocator": "docs/validation/failure-gate-reimplementation/piece-01/ledger/source-26.json#R26-0007",
+      "source": ".agents/skills/failure-gate-v4/reference/adapters/posix-writer-lock/README.md",
+      "sourceSha256": "3d635b1ae2307beb79e2369a616ac7b2a9d28bedec6daf80655fd1d4aa9a39d2",
+      "startLine": 56,
+      "endLine": 64,
+      "section": "Host implementation checklist",
+      "expected": "4. **Wire validated terminal completion as one operation.** Take the writer lock first,\n   then the coordinator's authorization lock/transaction (same lock order in\n   every code path needing both). In **one foreground invocation**, check the\n   actual final input manifest against the tested snapshot, assess all required\n   run evidence under the current authorization, and commit the terminal\n   project-local task status *before* releasing either protection. Keep final\n   validation/rejection fail-closed. Two separately locked calls for \"check\"\n   and \"complete\" leave a race. Do not invoke or import platform-managed\n   completion.",
+      "applicability": "Exact original/source conditions retained. Original specification project-neutral assumptions are resolved by current canonical/native project binding, not new authority.",
+      "originalPieces": [
+        1,
+        3,
+        7,
+        8,
+        9,
+        13,
+        18
+      ],
+      "effectivePieces": [
+        1,
+        3,
+        7,
+        8,
+        9,
+        13,
+        18
+      ],
+      "requiredSemanticOwners": [
+        1,
+        8,
+        13
+      ],
+      "sourceReadbackStatus": "verified",
+      "requirementStatus": "blocked",
+      "statusScope": "Discovery retained; independent post-repair source disposition pending; runtime unsatisfied",
+      "fixtureOutcome": "NOT_RUN",
+      "ownerByPiece": [
+        {
+          "piece": 1,
+          "role": "Discovery custodian",
+          "runtimeProofGate": null
+        },
+        {
+          "piece": 3,
+          "role": "Persistence/coordinator owner",
+          "runtimeProofGate": 5
+        },
+        {
+          "piece": 7,
+          "role": "Approval/lifecycle owner",
+          "runtimeProofGate": 7
+        },
+        {
+          "piece": 8,
+          "role": "Input/result adapter owner",
+          "runtimeProofGate": 8
+        },
+        {
+          "piece": 9,
+          "role": "Runner/resource owner",
+          "runtimeProofGate": 9
+        },
+        {
+          "piece": 13,
+          "role": "Writer/completion integration owner",
+          "runtimeProofGate": 13
+        },
+        {
+          "piece": 18,
+          "role": "Cutover/independent acceptance owner",
+          "runtimeProofGate": 18
+        }
+      ],
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/verification-source-readback.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/verification-host-inventory.md"
+      ],
+      "resume": "Independent host source review of bound repairs; later execution only at named authorized gate"
+    },
+    {
+      "id": "R26-0008",
+      "originalLocator": "docs/validation/failure-gate-reimplementation/piece-01/ledger/source-26.json#R26-0008",
+      "source": ".agents/skills/failure-gate-v4/reference/adapters/posix-writer-lock/README.md",
+      "sourceSha256": "3d635b1ae2307beb79e2369a616ac7b2a9d28bedec6daf80655fd1d4aa9a39d2",
+      "startLine": 65,
+      "endLine": 76,
+      "section": "Host implementation checklist",
+      "expected": "5. **Prove the host wiring.** First run the bundled primitive tests. Then\n   verify the actual host coordinator with concurrent writers while final\n   checking and committing, edits between validation and completion, lock\n   contention/timeouts, failures/signals, and recovery. Test that each checked\n   writer route uses the same lock and no asynchronous writer outlives the\n   protected operation. Confirm cleanup/redeploy/restart routines do not\n   remove or replace the lock path, and that no uncoordinated file writer or\n   lock order inversion remains. The acquisition-time inode check in the\n   wrapper cannot prevent a later out-of-band replacement. Fixture tests\n   alone do not prove the live local-ID checked route or cutover. If a required\n   capability is absent, leave ordinary-task activation/completion blocked\n   and name the gap.",
+      "applicability": "Exact original/source conditions retained. Original specification project-neutral assumptions are resolved by current canonical/native project binding, not new authority.",
+      "originalPieces": [
+        4,
+        5,
+        7,
+        9,
+        10,
+        12,
+        13,
+        15,
+        17,
+        18
+      ],
+      "effectivePieces": [
+        1,
+        4,
+        5,
+        7,
+        8,
+        9,
+        10,
+        12,
+        13,
+        15,
+        17,
+        18
+      ],
+      "requiredSemanticOwners": [
+        1,
+        8,
+        13
+      ],
+      "sourceReadbackStatus": "verified",
+      "requirementStatus": "blocked",
+      "statusScope": "Discovery retained; independent post-repair source disposition pending; runtime unsatisfied",
+      "fixtureOutcome": "NOT_RUN",
+      "ownerByPiece": [
+        {
+          "piece": 1,
+          "role": "Discovery custodian",
+          "runtimeProofGate": null
+        },
+        {
+          "piece": 4,
+          "role": "Supervisor/provider owner",
+          "runtimeProofGate": 5
+        },
+        {
+          "piece": 5,
+          "role": "Bootstrap acceptance owner",
+          "runtimeProofGate": 5
+        },
+        {
+          "piece": 7,
+          "role": "Approval/lifecycle owner",
+          "runtimeProofGate": 7
+        },
+        {
+          "piece": 8,
+          "role": "Input/result adapter owner",
+          "runtimeProofGate": 8
+        },
+        {
+          "piece": 9,
+          "role": "Runner/resource owner",
+          "runtimeProofGate": 9
+        },
+        {
+          "piece": 10,
+          "role": "Telemetry owner",
+          "runtimeProofGate": 10
+        },
+        {
+          "piece": 12,
+          "role": "Failure-policy/catalog owner",
+          "runtimeProofGate": 12
+        },
+        {
+          "piece": 13,
+          "role": "Writer/completion integration owner",
+          "runtimeProofGate": 13
+        },
+        {
+          "piece": 15,
+          "role": "Recovery/backup owner",
+          "runtimeProofGate": 15
+        },
+        {
+          "piece": 17,
+          "role": "Trusted-host/protected-reclaim owner",
+          "runtimeProofGate": 17
+        },
+        {
+          "piece": 18,
+          "role": "Cutover/independent acceptance owner",
+          "runtimeProofGate": 18
+        }
+      ],
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/verification-source-readback.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/verification-host-inventory.md"
+      ],
+      "resume": "Independent host source review of bound repairs; later execution only at named authorized gate"
+    },
+    {
+      "id": "R26-0009",
+      "originalLocator": "docs/validation/failure-gate-reimplementation/piece-01/ledger/source-26.json#R26-0009",
+      "source": ".agents/skills/failure-gate-v4/reference/adapters/posix-writer-lock/README.md",
+      "sourceSha256": "3d635b1ae2307beb79e2369a616ac7b2a9d28bedec6daf80655fd1d4aa9a39d2",
+      "startLine": 78,
+      "endLine": 85,
+      "section": "Host implementation checklist",
+      "expected": "The `--timeout` is **acquisition-only**, not an execution deadline. Once acquired,\nthe wrapper waits for the foreground command; its final child wait is unbounded.\nAn external interruption starts escalation, not an automatic execution timeout.\nEvery finite writer/completion launch therefore requires a separately verified\nouter supervisor with finite execution, transitive termination, verification and\ncapture budgets. It must retain exclusion on unknown work; killing this wrapper\nalone does not prove its child stopped. Do not change lock retention to unlock\nliving work. This primitive is not that supervisor or an approved budget source.",
+      "applicability": "Exact original/source conditions retained. Original specification project-neutral assumptions are resolved by current canonical/native project binding, not new authority.",
+      "originalPieces": [
+        2,
+        4,
+        5,
+        7,
+        9,
+        11,
+        13,
+        16,
+        18
+      ],
+      "effectivePieces": [
+        1,
+        2,
+        4,
+        5,
+        7,
+        8,
+        9,
+        11,
+        13,
+        16,
+        18
+      ],
+      "requiredSemanticOwners": [
+        1,
+        8,
+        13
+      ],
+      "sourceReadbackStatus": "verified",
+      "requirementStatus": "blocked",
+      "statusScope": "Discovery retained; independent post-repair source disposition pending; runtime unsatisfied",
+      "fixtureOutcome": "NOT_RUN",
+      "ownerByPiece": [
+        {
+          "piece": 1,
+          "role": "Discovery custodian",
+          "runtimeProofGate": null
+        },
+        {
+          "piece": 2,
+          "role": "Authority/budget integration owner",
+          "runtimeProofGate": 5
+        },
+        {
+          "piece": 4,
+          "role": "Supervisor/provider owner",
+          "runtimeProofGate": 5
+        },
+        {
+          "piece": 5,
+          "role": "Bootstrap acceptance owner",
+          "runtimeProofGate": 5
+        },
+        {
+          "piece": 7,
+          "role": "Approval/lifecycle owner",
+          "runtimeProofGate": 7
+        },
+        {
+          "piece": 8,
+          "role": "Input/result adapter owner",
+          "runtimeProofGate": 8
+        },
+        {
+          "piece": 9,
+          "role": "Runner/resource owner",
+          "runtimeProofGate": 9
+        },
+        {
+          "piece": 11,
+          "role": "Diagnostic/accounting owner",
+          "runtimeProofGate": 11
+        },
+        {
+          "piece": 13,
+          "role": "Writer/completion integration owner",
+          "runtimeProofGate": 13
+        },
+        {
+          "piece": 16,
+          "role": "Evidence/retention owner",
+          "runtimeProofGate": 16
+        },
+        {
+          "piece": 18,
+          "role": "Cutover/independent acceptance owner",
+          "runtimeProofGate": 18
+        }
+      ],
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/verification-source-readback.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/verification-host-inventory.md"
+      ],
+      "resume": "Independent host source review of bound repairs; later execution only at named authorized gate"
+    },
+    {
+      "id": "R26-0010",
+      "originalLocator": "docs/validation/failure-gate-reimplementation/piece-01/ledger/source-26.json#R26-0010",
+      "source": ".agents/skills/failure-gate-v4/reference/adapters/posix-writer-lock/README.md",
+      "sourceSha256": "3d635b1ae2307beb79e2369a616ac7b2a9d28bedec6daf80655fd1d4aa9a39d2",
+      "startLine": 87,
+      "endLine": 90,
+      "section": "Host implementation checklist",
+      "expected": "Examples below are the **inner invocation only**, never a complete launch recipe.\nPlace them inside the host's actual verified finite supervisor using its approved\nbindings/budgets. No universal host supervisor command or endpoint is supplied.\nReplace paths and commands with verified host mappings:",
+      "applicability": "Exact original/source conditions retained. Original specification project-neutral assumptions are resolved by current canonical/native project binding, not new authority.",
+      "originalPieces": [
+        2,
+        4,
+        5,
+        7,
+        9,
+        11,
+        13,
+        18
+      ],
+      "effectivePieces": [
+        1,
+        2,
+        4,
+        5,
+        7,
+        8,
+        9,
+        11,
+        13,
+        18
+      ],
+      "requiredSemanticOwners": [
+        1,
+        8,
+        13
+      ],
+      "sourceReadbackStatus": "verified",
+      "requirementStatus": "blocked",
+      "statusScope": "Discovery retained; independent post-repair source disposition pending; runtime unsatisfied",
+      "fixtureOutcome": "NOT_RUN",
+      "ownerByPiece": [
+        {
+          "piece": 1,
+          "role": "Discovery custodian",
+          "runtimeProofGate": null
+        },
+        {
+          "piece": 2,
+          "role": "Authority/budget integration owner",
+          "runtimeProofGate": 5
+        },
+        {
+          "piece": 4,
+          "role": "Supervisor/provider owner",
+          "runtimeProofGate": 5
+        },
+        {
+          "piece": 5,
+          "role": "Bootstrap acceptance owner",
+          "runtimeProofGate": 5
+        },
+        {
+          "piece": 7,
+          "role": "Approval/lifecycle owner",
+          "runtimeProofGate": 7
+        },
+        {
+          "piece": 8,
+          "role": "Input/result adapter owner",
+          "runtimeProofGate": 8
+        },
+        {
+          "piece": 9,
+          "role": "Runner/resource owner",
+          "runtimeProofGate": 9
+        },
+        {
+          "piece": 11,
+          "role": "Diagnostic/accounting owner",
+          "runtimeProofGate": 11
+        },
+        {
+          "piece": 13,
+          "role": "Writer/completion integration owner",
+          "runtimeProofGate": 13
+        },
+        {
+          "piece": 18,
+          "role": "Cutover/independent acceptance owner",
+          "runtimeProofGate": 18
+        }
+      ],
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/verification-source-readback.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/verification-host-inventory.md"
+      ],
+      "resume": "Independent host source review of bound repairs; later execution only at named authorized gate"
+    },
+    {
+      "id": "R26-0011",
+      "originalLocator": "docs/validation/failure-gate-reimplementation/piece-01/ledger/source-26.json#R26-0011",
+      "source": ".agents/skills/failure-gate-v4/reference/adapters/posix-writer-lock/README.md",
+      "sourceSha256": "3d635b1ae2307beb79e2369a616ac7b2a9d28bedec6daf80655fd1d4aa9a39d2",
+      "startLine": 92,
+      "endLine": 95,
+      "section": "Host implementation checklist",
+      "expected": "```sh\npython3 writer_lock.py --lock /absolute/trusted/path/writers.lock --timeout 30 -- your-foreground-writer arg1\npython3 writer_lock.py --lock /absolute/trusted/path/writers.lock --timeout 30 -- your-single-step-local-completion-command\n```",
+      "applicability": "Exact original/source conditions retained. Original specification project-neutral assumptions are resolved by current canonical/native project binding, not new authority.",
+      "originalPieces": [
+        9,
+        13,
+        18
+      ],
+      "effectivePieces": [
+        1,
+        8,
+        9,
+        13,
+        18
+      ],
+      "requiredSemanticOwners": [
+        1,
+        8,
+        13
+      ],
+      "sourceReadbackStatus": "verified",
+      "requirementStatus": "blocked",
+      "statusScope": "Discovery retained; independent post-repair source disposition pending; runtime unsatisfied",
+      "fixtureOutcome": "NOT_RUN",
+      "ownerByPiece": [
+        {
+          "piece": 1,
+          "role": "Discovery custodian",
+          "runtimeProofGate": null
+        },
+        {
+          "piece": 8,
+          "role": "Input/result adapter owner",
+          "runtimeProofGate": 8
+        },
+        {
+          "piece": 9,
+          "role": "Runner/resource owner",
+          "runtimeProofGate": 9
+        },
+        {
+          "piece": 13,
+          "role": "Writer/completion integration owner",
+          "runtimeProofGate": 13
+        },
+        {
+          "piece": 18,
+          "role": "Cutover/independent acceptance owner",
+          "runtimeProofGate": 18
+        }
+      ],
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/verification-source-readback.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/verification-host-inventory.md"
+      ],
+      "resume": "Independent host source review of bound repairs; later execution only at named authorized gate"
+    },
+    {
+      "id": "R26-0012",
+      "originalLocator": "docs/validation/failure-gate-reimplementation/piece-01/ledger/source-26.json#R26-0012",
+      "source": ".agents/skills/failure-gate-v4/reference/adapters/posix-writer-lock/README.md",
+      "sourceSha256": "3d635b1ae2307beb79e2369a616ac7b2a9d28bedec6daf80655fd1d4aa9a39d2",
+      "startLine": 97,
+      "endLine": 104,
+      "section": "Host implementation checklist",
+      "expected": "The wrapper passes the child's exit status through; acquisition timeout exits 75 and\nunavailable/invalid locking exits 69. On interruption it forwards the signal\nand waits for its foreground child (killing after five seconds if necessary).\nThe foreground child inherits the descriptor, so a killed wrapper does not\nrelease the lock while that child still holds it. The kernel releases the lock\non the final descriptor close. A daemonized or detached writer is outside the\ncontract. A caller with shell/write access can bypass or alter the adapter:\nthese checks are cooperative, not tamper-proof or reviewer authentication.",
+      "applicability": "Exact original/source conditions retained. Original specification project-neutral assumptions are resolved by current canonical/native project binding, not new authority.",
+      "originalPieces": [
+        9,
+        13,
+        17,
+        18
+      ],
+      "effectivePieces": [
+        1,
+        8,
+        9,
+        13,
+        17,
+        18
+      ],
+      "requiredSemanticOwners": [
+        1,
+        8,
+        13
+      ],
+      "sourceReadbackStatus": "verified",
+      "requirementStatus": "blocked",
+      "statusScope": "Discovery retained; independent post-repair source disposition pending; runtime unsatisfied",
+      "fixtureOutcome": "NOT_RUN",
+      "ownerByPiece": [
+        {
+          "piece": 1,
+          "role": "Discovery custodian",
+          "runtimeProofGate": null
+        },
+        {
+          "piece": 8,
+          "role": "Input/result adapter owner",
+          "runtimeProofGate": 8
+        },
+        {
+          "piece": 9,
+          "role": "Runner/resource owner",
+          "runtimeProofGate": 9
+        },
+        {
+          "piece": 13,
+          "role": "Writer/completion integration owner",
+          "runtimeProofGate": 13
+        },
+        {
+          "piece": 17,
+          "role": "Trusted-host/protected-reclaim owner",
+          "runtimeProofGate": 17
+        },
+        {
+          "piece": 18,
+          "role": "Cutover/independent acceptance owner",
+          "runtimeProofGate": 18
+        }
+      ],
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/verification-source-readback.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/verification-host-inventory.md"
+      ],
+      "resume": "Independent host source review of bound repairs; later execution only at named authorized gate"
+    },
+    {
+      "id": "R26-0013",
+      "originalLocator": "docs/validation/failure-gate-reimplementation/piece-01/ledger/source-26.json#R26-0013",
+      "source": ".agents/skills/failure-gate-v4/reference/adapters/posix-writer-lock/README.md",
+      "sourceSha256": "3d635b1ae2307beb79e2369a616ac7b2a9d28bedec6daf80655fd1d4aa9a39d2",
+      "startLine": 106,
+      "endLine": 108,
+      "section": "Host implementation checklist",
+      "expected": "Run the bundled adapter tests through the Linux-only finite authoring launcher\nfrom the project root (30-second suite execution bound, 200 ms TERM grace,\n1-second verification and 500 ms bounded capture):",
+      "applicability": "Exact original/source conditions retained. Original specification project-neutral assumptions are resolved by current canonical/native project binding, not new authority.",
+      "originalPieces": [
+        2,
+        4,
+        5,
+        9,
+        11,
+        13,
+        18
+      ],
+      "effectivePieces": [
+        1,
+        2,
+        4,
+        5,
+        8,
+        9,
+        11,
+        13,
+        18
+      ],
+      "requiredSemanticOwners": [
+        1,
+        8,
+        13
+      ],
+      "sourceReadbackStatus": "verified",
+      "requirementStatus": "blocked",
+      "statusScope": "Discovery retained; independent post-repair source disposition pending; runtime unsatisfied",
+      "fixtureOutcome": "NOT_RUN",
+      "ownerByPiece": [
+        {
+          "piece": 1,
+          "role": "Discovery custodian",
+          "runtimeProofGate": null
+        },
+        {
+          "piece": 2,
+          "role": "Authority/budget integration owner",
+          "runtimeProofGate": 5
+        },
+        {
+          "piece": 4,
+          "role": "Supervisor/provider owner",
+          "runtimeProofGate": 5
+        },
+        {
+          "piece": 5,
+          "role": "Bootstrap acceptance owner",
+          "runtimeProofGate": 5
+        },
+        {
+          "piece": 8,
+          "role": "Input/result adapter owner",
+          "runtimeProofGate": 8
+        },
+        {
+          "piece": 9,
+          "role": "Runner/resource owner",
+          "runtimeProofGate": 9
+        },
+        {
+          "piece": 11,
+          "role": "Diagnostic/accounting owner",
+          "runtimeProofGate": 11
+        },
+        {
+          "piece": 13,
+          "role": "Writer/completion integration owner",
+          "runtimeProofGate": 13
+        },
+        {
+          "piece": 18,
+          "role": "Cutover/independent acceptance owner",
+          "runtimeProofGate": 18
+        }
+      ],
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/verification-source-readback.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/verification-host-inventory.md"
+      ],
+      "resume": "Independent host source review of bound repairs; later execution only at named authorized gate"
+    },
+    {
+      "id": "R26-0014",
+      "originalLocator": "docs/validation/failure-gate-reimplementation/piece-01/ledger/source-26.json#R26-0014",
+      "source": ".agents/skills/failure-gate-v4/reference/adapters/posix-writer-lock/README.md",
+      "sourceSha256": "3d635b1ae2307beb79e2369a616ac7b2a9d28bedec6daf80655fd1d4aa9a39d2",
+      "startLine": 110,
+      "endLine": 112,
+      "section": "Host implementation checklist",
+      "expected": "```sh\npython3 -B .agents/skills/failure-gate-v4/scripts/run-authoring-tests.py --suite writer\n```",
+      "applicability": "Exact original/source conditions retained. Original specification project-neutral assumptions are resolved by current canonical/native project binding, not new authority.",
+      "originalPieces": [
+        12,
+        13,
+        18
+      ],
+      "effectivePieces": [
+        1,
+        8,
+        12,
+        13,
+        18
+      ],
+      "requiredSemanticOwners": [
+        1,
+        8,
+        13
+      ],
+      "sourceReadbackStatus": "verified",
+      "requirementStatus": "blocked",
+      "statusScope": "Discovery retained; independent post-repair source disposition pending; runtime unsatisfied",
+      "fixtureOutcome": "NOT_RUN",
+      "ownerByPiece": [
+        {
+          "piece": 1,
+          "role": "Discovery custodian",
+          "runtimeProofGate": null
+        },
+        {
+          "piece": 8,
+          "role": "Input/result adapter owner",
+          "runtimeProofGate": 8
+        },
+        {
+          "piece": 12,
+          "role": "Failure-policy/catalog owner",
+          "runtimeProofGate": 12
+        },
+        {
+          "piece": 13,
+          "role": "Writer/completion integration owner",
+          "runtimeProofGate": 13
+        },
+        {
+          "piece": 18,
+          "role": "Cutover/independent acceptance owner",
+          "runtimeProofGate": 18
+        }
+      ],
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/verification-source-readback.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/verification-host-inventory.md"
+      ],
+      "resume": "Independent host source review of bound repairs; later execution only at named authorized gate"
+    },
+    {
+      "id": "R26-0015",
+      "originalLocator": "docs/validation/failure-gate-reimplementation/piece-01/ledger/source-26.json#R26-0015",
+      "source": ".agents/skills/failure-gate-v4/reference/adapters/posix-writer-lock/README.md",
+      "sourceSha256": "3d635b1ae2307beb79e2369a616ac7b2a9d28bedec6daf80655fd1d4aa9a39d2",
+      "startLine": 114,
+      "endLine": 117,
+      "section": "Host implementation checklist",
+      "expected": "They check serialization, timeout, failure release, symlink rejection, a\ncooperating final-check/write race, and wrapper-kill lock retention. Passing\nthem verifies only this adapter in the test environment; **it does not prove\nany project's final-write coordination**.",
+      "applicability": "Exact original/source conditions retained. Original specification project-neutral assumptions are resolved by current canonical/native project binding, not new authority.",
+      "originalPieces": [
+        9,
+        12,
+        13,
+        16,
+        18
+      ],
+      "effectivePieces": [
+        1,
+        8,
+        9,
+        12,
+        13,
+        16,
+        18
+      ],
+      "requiredSemanticOwners": [
+        1,
+        8,
+        13
+      ],
+      "sourceReadbackStatus": "verified",
+      "requirementStatus": "blocked",
+      "statusScope": "Discovery retained; independent post-repair source disposition pending; runtime unsatisfied",
+      "fixtureOutcome": "NOT_RUN",
+      "ownerByPiece": [
+        {
+          "piece": 1,
+          "role": "Discovery custodian",
+          "runtimeProofGate": null
+        },
+        {
+          "piece": 8,
+          "role": "Input/result adapter owner",
+          "runtimeProofGate": 8
+        },
+        {
+          "piece": 9,
+          "role": "Runner/resource owner",
+          "runtimeProofGate": 9
+        },
+        {
+          "piece": 12,
+          "role": "Failure-policy/catalog owner",
+          "runtimeProofGate": 12
+        },
+        {
+          "piece": 13,
+          "role": "Writer/completion integration owner",
+          "runtimeProofGate": 13
+        },
+        {
+          "piece": 16,
+          "role": "Evidence/retention owner",
+          "runtimeProofGate": 16
+        },
+        {
+          "piece": 18,
+          "role": "Cutover/independent acceptance owner",
+          "runtimeProofGate": 18
+        }
+      ],
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/verification-source-readback.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/verification-host-inventory.md"
+      ],
+      "resume": "Independent host source review of bound repairs; later execution only at named authorized gate"
+    },
+    {
+      "id": "R26-0016",
+      "originalLocator": "docs/validation/failure-gate-reimplementation/piece-01/ledger/source-26.json#R26-0016",
+      "source": ".agents/skills/failure-gate-v4/reference/adapters/posix-writer-lock/README.md",
+      "sourceSha256": "3d635b1ae2307beb79e2369a616ac7b2a9d28bedec6daf80655fd1d4aa9a39d2",
+      "startLine": 119,
+      "endLine": 123,
+      "section": "Host implementation checklist",
+      "expected": "The launcher supervises only the inspected owned static fixture tree, including\nnew sessions/adopted descendants. It signals no application processes and is not\na checked host tier, authority, adversarial pidfd containment or deployment proof.\nIf Linux/subreaper support is unavailable, use a separately verified equivalent\nauthoring supervisor; do not fall back to a bare test command.",
+      "applicability": "Exact original/source conditions retained. Original specification project-neutral assumptions are resolved by current canonical/native project binding, not new authority.",
+      "originalPieces": [
+        4,
+        5,
+        8,
+        9,
+        13,
+        17,
+        18
+      ],
+      "effectivePieces": [
+        1,
+        4,
+        5,
+        8,
+        9,
+        13,
+        17,
+        18
+      ],
+      "requiredSemanticOwners": [
+        1,
+        8,
+        13
+      ],
+      "sourceReadbackStatus": "verified",
+      "requirementStatus": "blocked",
+      "statusScope": "Discovery retained; independent post-repair source disposition pending; runtime unsatisfied",
+      "fixtureOutcome": "NOT_RUN",
+      "ownerByPiece": [
+        {
+          "piece": 1,
+          "role": "Discovery custodian",
+          "runtimeProofGate": null
+        },
+        {
+          "piece": 4,
+          "role": "Supervisor/provider owner",
+          "runtimeProofGate": 5
+        },
+        {
+          "piece": 5,
+          "role": "Bootstrap acceptance owner",
+          "runtimeProofGate": 5
+        },
+        {
+          "piece": 8,
+          "role": "Input/result adapter owner",
+          "runtimeProofGate": 8
+        },
+        {
+          "piece": 9,
+          "role": "Runner/resource owner",
+          "runtimeProofGate": 9
+        },
+        {
+          "piece": 13,
+          "role": "Writer/completion integration owner",
+          "runtimeProofGate": 13
+        },
+        {
+          "piece": 17,
+          "role": "Trusted-host/protected-reclaim owner",
+          "runtimeProofGate": 17
+        },
+        {
+          "piece": 18,
+          "role": "Cutover/independent acceptance owner",
+          "runtimeProofGate": 18
+        }
+      ],
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/verification-source-readback.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/verification-host-inventory.md"
+      ],
+      "resume": "Independent host source review of bound repairs; later execution only at named authorized gate"
+    }
+  ]
+}

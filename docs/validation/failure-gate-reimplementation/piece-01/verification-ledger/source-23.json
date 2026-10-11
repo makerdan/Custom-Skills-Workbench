@@ -1,0 +1,2115 @@
+{
+  "schema": 1,
+  "source": ".agents/skills/skill-application-router/references/handoff-binding-and-recovery.md",
+  "sourceSha256": "7e95d74645e0c1184b2ae24488ffd5936237fb6fc1d9596734a3e57bb1fe0ff5",
+  "originalShard": "docs/validation/failure-gate-reimplementation/piece-01/ledger/source-23.json",
+  "records": [
+    {
+      "id": "R23-0001",
+      "originalLocator": "docs/validation/failure-gate-reimplementation/piece-01/ledger/source-23.json#R23-0001",
+      "source": ".agents/skills/skill-application-router/references/handoff-binding-and-recovery.md",
+      "sourceSha256": "7e95d74645e0c1184b2ae24488ffd5936237fb6fc1d9596734a3e57bb1fe0ff5",
+      "startLine": 3,
+      "endLine": 8,
+      "section": "Handoff binding and recovery protocol",
+      "expected": "Mandatory for every Router Install/Apply handoff, whether the primary is new\nor surfaced. Verification-only requests use its evidence and safety rules\nwithout requiring an unrelated primary or recursive follow-up.\nThese are semantic host requirements, not supplied APIs or platform hooks.\nMap them to verified equivalents; unavailable required capabilities block the\naffected claim. Do not invent commands, approvals, locks, IDs, or passing tests.",
+      "applicability": "exact conditional source obligations retained; conditions must be established, not presumed",
+      "originalPieces": [
+        1,
+        4,
+        5,
+        7,
+        9,
+        15,
+        18
+      ],
+      "effectivePieces": [
+        1,
+        4,
+        5,
+        7,
+        9,
+        15,
+        18
+      ],
+      "requiredSemanticOwners": [
+        1,
+        18
+      ],
+      "sourceReadbackStatus": "verified",
+      "requirementStatus": "blocked",
+      "statusScope": "Discovery retained; independent post-repair source disposition pending; runtime unsatisfied",
+      "fixtureOutcome": "NOT_RUN",
+      "ownerByPiece": [
+        {
+          "piece": 1,
+          "role": "Discovery custodian",
+          "runtimeProofGate": null
+        },
+        {
+          "piece": 4,
+          "role": "Supervisor/provider owner",
+          "runtimeProofGate": 5
+        },
+        {
+          "piece": 5,
+          "role": "Bootstrap acceptance owner",
+          "runtimeProofGate": 5
+        },
+        {
+          "piece": 7,
+          "role": "Approval/lifecycle owner",
+          "runtimeProofGate": 7
+        },
+        {
+          "piece": 9,
+          "role": "Runner/resource owner",
+          "runtimeProofGate": 9
+        },
+        {
+          "piece": 15,
+          "role": "Recovery/backup owner",
+          "runtimeProofGate": 15
+        },
+        {
+          "piece": 18,
+          "role": "Cutover/independent acceptance owner",
+          "runtimeProofGate": 18
+        }
+      ],
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/verification-source-readback.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/verification-host-inventory.md"
+      ],
+      "resume": "Independent host source review of bound repairs; later execution only at named authorized gate"
+    },
+    {
+      "id": "R23-0002",
+      "originalLocator": "docs/validation/failure-gate-reimplementation/piece-01/ledger/source-23.json#R23-0002",
+      "source": ".agents/skills/skill-application-router/references/handoff-binding-and-recovery.md",
+      "sourceSha256": "7e95d74645e0c1184b2ae24488ffd5936237fb6fc1d9596734a3e57bb1fe0ff5",
+      "startLine": 10,
+      "endLine": 12,
+      "section": "Handoff binding and recovery protocol",
+      "expected": "Read the complete [delivery reconciliation policy](delivery-reconciliation.md).\nIts two-phase method resolution is part of the pinned executable procedure,\nnot an exception to authorization, payload comparison, or immutable obligations.",
+      "applicability": "exact conditional source obligations retained; conditions must be established, not presumed",
+      "originalPieces": [
+        1,
+        7,
+        11,
+        15,
+        18
+      ],
+      "effectivePieces": [
+        1,
+        7,
+        11,
+        15,
+        18
+      ],
+      "requiredSemanticOwners": [
+        1,
+        18
+      ],
+      "sourceReadbackStatus": "verified",
+      "requirementStatus": "blocked",
+      "statusScope": "Discovery retained; independent post-repair source disposition pending; runtime unsatisfied",
+      "fixtureOutcome": "NOT_RUN",
+      "ownerByPiece": [
+        {
+          "piece": 1,
+          "role": "Discovery custodian",
+          "runtimeProofGate": null
+        },
+        {
+          "piece": 7,
+          "role": "Approval/lifecycle owner",
+          "runtimeProofGate": 7
+        },
+        {
+          "piece": 11,
+          "role": "Diagnostic/accounting owner",
+          "runtimeProofGate": 11
+        },
+        {
+          "piece": 15,
+          "role": "Recovery/backup owner",
+          "runtimeProofGate": 15
+        },
+        {
+          "piece": 18,
+          "role": "Cutover/independent acceptance owner",
+          "runtimeProofGate": 18
+        }
+      ],
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/verification-source-readback.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/verification-host-inventory.md"
+      ],
+      "resume": "Independent host source review of bound repairs; later execution only at named authorized gate"
+    },
+    {
+      "id": "R23-0003",
+      "originalLocator": "docs/validation/failure-gate-reimplementation/piece-01/ledger/source-23.json#R23-0003",
+      "source": ".agents/skills/skill-application-router/references/handoff-binding-and-recovery.md",
+      "sourceSha256": "7e95d74645e0c1184b2ae24488ffd5936237fb6fc1d9596734a3e57bb1fe0ff5",
+      "startLine": 16,
+      "endLine": 20,
+      "section": "1. Resolve authority, mode, and dependencies",
+      "expected": "Use minimal authorized read-only evidence to resolve the intended Project,\nthen confirm it before substantive target reads/discovery or any writes.\nA display name, most recently opened Project, or platform task number alone\nis not a stable binding. Use verified stable Project identity; require the\ntask namespace only for task-bound operations, not standalone file-based plans.",
+      "applicability": "exact conditional source obligations retained; conditions must be established, not presumed",
+      "originalPieces": [
+        1,
+        3,
+        18
+      ],
+      "effectivePieces": [
+        1,
+        3,
+        18
+      ],
+      "requiredSemanticOwners": [
+        1,
+        18
+      ],
+      "sourceReadbackStatus": "verified",
+      "requirementStatus": "blocked",
+      "statusScope": "Discovery retained; independent post-repair source disposition pending; runtime unsatisfied",
+      "fixtureOutcome": "NOT_RUN",
+      "ownerByPiece": [
+        {
+          "piece": 1,
+          "role": "Discovery custodian",
+          "runtimeProofGate": null
+        },
+        {
+          "piece": 3,
+          "role": "Persistence/coordinator owner",
+          "runtimeProofGate": 5
+        },
+        {
+          "piece": 18,
+          "role": "Cutover/independent acceptance owner",
+          "runtimeProofGate": 18
+        }
+      ],
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/verification-source-readback.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/verification-host-inventory.md"
+      ],
+      "resume": "Independent host source review of bound repairs; later execution only at named authorized gate"
+    },
+    {
+      "id": "R23-0004",
+      "originalLocator": "docs/validation/failure-gate-reimplementation/piece-01/ledger/source-23.json#R23-0004",
+      "source": ".agents/skills/skill-application-router/references/handoff-binding-and-recovery.md",
+      "sourceSha256": "7e95d74645e0c1184b2ae24488ffd5936237fb6fc1d9596734a3e57bb1fe0ff5",
+      "startLine": 22,
+      "endLine": 28,
+      "section": "1. Resolve authority, mode, and dependencies",
+      "expected": "Classify the requested operation, then reconcile it with the target's actual\nmode and the user's authorized scope. Invoking a report-only contract through\nwords such as \"fully apply\" remains Invoke/Audit; do not turn that label into\nimplementation or host-task creation permission. A separately authorized\ndefinition Install or genuine implementation primary may still need its own\nhandoff. Resolve mixed outcomes separately; do not suppress an eligible\nInstall/Apply primary merely because a verification substep is read-only.",
+      "applicability": "exact conditional source obligations retained; conditions must be established, not presumed",
+      "originalPieces": [
+        1,
+        4,
+        5,
+        8,
+        9,
+        12,
+        18
+      ],
+      "effectivePieces": [
+        1,
+        4,
+        5,
+        8,
+        9,
+        12,
+        18
+      ],
+      "requiredSemanticOwners": [
+        1,
+        18
+      ],
+      "sourceReadbackStatus": "verified",
+      "requirementStatus": "blocked",
+      "statusScope": "Discovery retained; independent post-repair source disposition pending; runtime unsatisfied",
+      "fixtureOutcome": "NOT_RUN",
+      "ownerByPiece": [
+        {
+          "piece": 1,
+          "role": "Discovery custodian",
+          "runtimeProofGate": null
+        },
+        {
+          "piece": 4,
+          "role": "Supervisor/provider owner",
+          "runtimeProofGate": 5
+        },
+        {
+          "piece": 5,
+          "role": "Bootstrap acceptance owner",
+          "runtimeProofGate": 5
+        },
+        {
+          "piece": 8,
+          "role": "Input/result adapter owner",
+          "runtimeProofGate": 8
+        },
+        {
+          "piece": 9,
+          "role": "Runner/resource owner",
+          "runtimeProofGate": 9
+        },
+        {
+          "piece": 12,
+          "role": "Failure-policy/catalog owner",
+          "runtimeProofGate": 12
+        },
+        {
+          "piece": 18,
+          "role": "Cutover/independent acceptance owner",
+          "runtimeProofGate": 18
+        }
+      ],
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/verification-source-readback.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/verification-host-inventory.md"
+      ],
+      "resume": "Independent host source review of bound repairs; later execution only at named authorized gate"
+    },
+    {
+      "id": "R23-0005",
+      "originalLocator": "docs/validation/failure-gate-reimplementation/piece-01/ledger/source-23.json#R23-0005",
+      "source": ".agents/skills/skill-application-router/references/handoff-binding-and-recovery.md",
+      "sourceSha256": "7e95d74645e0c1184b2ae24488ffd5936237fb6fc1d9596734a3e57bb1fe0ff5",
+      "startLine": 30,
+      "endLine": 36,
+      "section": "1. Resolve authority, mode, and dependencies",
+      "expected": "Resolve the dependency closure of applicable required companion contracts\nunder canonical `.agents` paths before planning affected actions. Use exact,\nverified identities, not guessed aliases or historical catalog prompts.\nAbsent required contracts block their obligations; do not substitute mirrors,\ninvent their rules, or install them without authorization. Optional or\nirrelevant companions are not prerequisites. Companion-specific applicability,\napproval, and ordering remain authoritative.",
+      "applicability": "exact conditional source obligations retained; conditions must be established, not presumed",
+      "originalPieces": [
+        1,
+        4,
+        5,
+        6,
+        7,
+        9,
+        10,
+        12,
+        14,
+        18
+      ],
+      "effectivePieces": [
+        1,
+        4,
+        5,
+        6,
+        7,
+        9,
+        10,
+        12,
+        14,
+        18
+      ],
+      "requiredSemanticOwners": [
+        1,
+        18
+      ],
+      "sourceReadbackStatus": "verified",
+      "requirementStatus": "blocked",
+      "statusScope": "Discovery retained; independent post-repair source disposition pending; runtime unsatisfied",
+      "fixtureOutcome": "NOT_RUN",
+      "ownerByPiece": [
+        {
+          "piece": 1,
+          "role": "Discovery custodian",
+          "runtimeProofGate": null
+        },
+        {
+          "piece": 4,
+          "role": "Supervisor/provider owner",
+          "runtimeProofGate": 5
+        },
+        {
+          "piece": 5,
+          "role": "Bootstrap acceptance owner",
+          "runtimeProofGate": 5
+        },
+        {
+          "piece": 6,
+          "role": "Validation registry owner",
+          "runtimeProofGate": 6
+        },
+        {
+          "piece": 7,
+          "role": "Approval/lifecycle owner",
+          "runtimeProofGate": 7
+        },
+        {
+          "piece": 9,
+          "role": "Runner/resource owner",
+          "runtimeProofGate": 9
+        },
+        {
+          "piece": 10,
+          "role": "Telemetry owner",
+          "runtimeProofGate": 10
+        },
+        {
+          "piece": 12,
+          "role": "Failure-policy/catalog owner",
+          "runtimeProofGate": 12
+        },
+        {
+          "piece": 14,
+          "role": "Administrative closure owner",
+          "runtimeProofGate": 14
+        },
+        {
+          "piece": 18,
+          "role": "Cutover/independent acceptance owner",
+          "runtimeProofGate": 18
+        }
+      ],
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/verification-source-readback.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/verification-host-inventory.md"
+      ],
+      "resume": "Independent host source review of bound repairs; later execution only at named authorized gate"
+    },
+    {
+      "id": "R23-0006",
+      "originalLocator": "docs/validation/failure-gate-reimplementation/piece-01/ledger/source-23.json#R23-0006",
+      "source": ".agents/skills/skill-application-router/references/handoff-binding-and-recovery.md",
+      "sourceSha256": "7e95d74645e0c1184b2ae24488ffd5936237fb6fc1d9596734a3e57bb1fe0ff5",
+      "startLine": 38,
+      "endLine": 42,
+      "section": "1. Resolve authority, mode, and dependencies",
+      "expected": "For a new definition Install, an absent destination is allowed only with an\nauthorized original specification/package and expected canonical destination.\nThis is not permission to Apply an unknown or missing canonical contract.\nInstall the required resource package as well as SKILL.md; file-only\nconfirmation checks/repairs remain distinct from resource verification.",
+      "applicability": "exact conditional source obligations retained; conditions must be established, not presumed",
+      "originalPieces": [
+        1,
+        4,
+        5,
+        9,
+        18
+      ],
+      "effectivePieces": [
+        1,
+        4,
+        5,
+        9,
+        18
+      ],
+      "requiredSemanticOwners": [
+        1,
+        18
+      ],
+      "sourceReadbackStatus": "verified",
+      "requirementStatus": "blocked",
+      "statusScope": "Discovery retained; independent post-repair source disposition pending; runtime unsatisfied",
+      "fixtureOutcome": "NOT_RUN",
+      "ownerByPiece": [
+        {
+          "piece": 1,
+          "role": "Discovery custodian",
+          "runtimeProofGate": null
+        },
+        {
+          "piece": 4,
+          "role": "Supervisor/provider owner",
+          "runtimeProofGate": 5
+        },
+        {
+          "piece": 5,
+          "role": "Bootstrap acceptance owner",
+          "runtimeProofGate": 5
+        },
+        {
+          "piece": 9,
+          "role": "Runner/resource owner",
+          "runtimeProofGate": 9
+        },
+        {
+          "piece": 18,
+          "role": "Cutover/independent acceptance owner",
+          "runtimeProofGate": 18
+        }
+      ],
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/verification-source-readback.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/verification-host-inventory.md"
+      ],
+      "resume": "Independent host source review of bound repairs; later execution only at named authorized gate"
+    },
+    {
+      "id": "R23-0007",
+      "originalLocator": "docs/validation/failure-gate-reimplementation/piece-01/ledger/source-23.json#R23-0007",
+      "source": ".agents/skills/skill-application-router/references/handoff-binding-and-recovery.md",
+      "sourceSha256": "7e95d74645e0c1184b2ae24488ffd5936237fb6fc1d9596734a3e57bb1fe0ff5",
+      "startLine": 46,
+      "endLine": 50,
+      "section": "2. Record the immutable obligation baseline",
+      "expected": "Record obligation, pre-install Project, and delivered implementation baselines\nseparately as defined in the reconciliation policy. Installation is expected to\nchange Project files and implementation snapshots; never compare the delivered\nimplementation digest to the starting digest as a requirement of unchanged\ncontent. Contract/source parity remains a separate, explicitly scoped check.",
+      "applicability": "exact conditional source obligations retained; conditions must be established, not presumed",
+      "originalPieces": [
+        1,
+        4,
+        5,
+        7,
+        8,
+        9,
+        12,
+        18
+      ],
+      "effectivePieces": [
+        1,
+        4,
+        5,
+        7,
+        8,
+        9,
+        12,
+        18
+      ],
+      "requiredSemanticOwners": [
+        1,
+        18
+      ],
+      "sourceReadbackStatus": "verified",
+      "requirementStatus": "blocked",
+      "statusScope": "Discovery retained; independent post-repair source disposition pending; runtime unsatisfied",
+      "fixtureOutcome": "NOT_RUN",
+      "ownerByPiece": [
+        {
+          "piece": 1,
+          "role": "Discovery custodian",
+          "runtimeProofGate": null
+        },
+        {
+          "piece": 4,
+          "role": "Supervisor/provider owner",
+          "runtimeProofGate": 5
+        },
+        {
+          "piece": 5,
+          "role": "Bootstrap acceptance owner",
+          "runtimeProofGate": 5
+        },
+        {
+          "piece": 7,
+          "role": "Approval/lifecycle owner",
+          "runtimeProofGate": 7
+        },
+        {
+          "piece": 8,
+          "role": "Input/result adapter owner",
+          "runtimeProofGate": 8
+        },
+        {
+          "piece": 9,
+          "role": "Runner/resource owner",
+          "runtimeProofGate": 9
+        },
+        {
+          "piece": 12,
+          "role": "Failure-policy/catalog owner",
+          "runtimeProofGate": 12
+        },
+        {
+          "piece": 18,
+          "role": "Cutover/independent acceptance owner",
+          "runtimeProofGate": 18
+        }
+      ],
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/verification-source-readback.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/verification-host-inventory.md"
+      ],
+      "resume": "Independent host source review of bound repairs; later execution only at named authorized gate"
+    },
+    {
+      "id": "R23-0008",
+      "originalLocator": "docs/validation/failure-gate-reimplementation/piece-01/ledger/source-23.json#R23-0008",
+      "source": ".agents/skills/skill-application-router/references/handoff-binding-and-recovery.md",
+      "sourceSha256": "7e95d74645e0c1184b2ae24488ffd5936237fb6fc1d9596734a3e57bb1fe0ff5",
+      "startLine": 52,
+      "endLine": 57,
+      "section": "2. Record the immutable obligation baseline",
+      "expected": "Capture immutable revisions, content digests, or verified immutable snapshots\nfor every authoritative input: target SKILL.md, all required transitive\ncontract/implementation/acceptance references, and any original specification\nor attachment used for planned installation. Record identities, relative paths,\nresolution rules, and absence/pending states; a mutable path is not a snapshot.\nDo not follow untrusted links outside authorized sources or Project scope.",
+      "applicability": "exact conditional source obligations retained; conditions must be established, not presumed",
+      "originalPieces": [
+        1,
+        4,
+        5,
+        8,
+        9,
+        12,
+        16,
+        18
+      ],
+      "effectivePieces": [
+        1,
+        4,
+        5,
+        8,
+        9,
+        12,
+        16,
+        18
+      ],
+      "requiredSemanticOwners": [
+        1,
+        18
+      ],
+      "sourceReadbackStatus": "verified",
+      "requirementStatus": "blocked",
+      "statusScope": "Discovery retained; independent post-repair source disposition pending; runtime unsatisfied",
+      "fixtureOutcome": "NOT_RUN",
+      "ownerByPiece": [
+        {
+          "piece": 1,
+          "role": "Discovery custodian",
+          "runtimeProofGate": null
+        },
+        {
+          "piece": 4,
+          "role": "Supervisor/provider owner",
+          "runtimeProofGate": 5
+        },
+        {
+          "piece": 5,
+          "role": "Bootstrap acceptance owner",
+          "runtimeProofGate": 5
+        },
+        {
+          "piece": 8,
+          "role": "Input/result adapter owner",
+          "runtimeProofGate": 8
+        },
+        {
+          "piece": 9,
+          "role": "Runner/resource owner",
+          "runtimeProofGate": 9
+        },
+        {
+          "piece": 12,
+          "role": "Failure-policy/catalog owner",
+          "runtimeProofGate": 12
+        },
+        {
+          "piece": 16,
+          "role": "Evidence/retention owner",
+          "runtimeProofGate": 16
+        },
+        {
+          "piece": 18,
+          "role": "Cutover/independent acceptance owner",
+          "runtimeProofGate": 18
+        }
+      ],
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/verification-source-readback.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/verification-host-inventory.md"
+      ],
+      "resume": "Independent host source review of bound repairs; later execution only at named authorized gate"
+    },
+    {
+      "id": "R23-0009",
+      "originalLocator": "docs/validation/failure-gate-reimplementation/piece-01/ledger/source-23.json#R23-0009",
+      "source": ".agents/skills/skill-application-router/references/handoff-binding-and-recovery.md",
+      "sourceSha256": "7e95d74645e0c1184b2ae24488ffd5936237fb6fc1d9596734a3e57bb1fe0ff5",
+      "startLine": 59,
+      "endLine": 69,
+      "section": "2. Record the immutable obligation baseline",
+      "expected": "For planned installation, pin the available authorized specification and its\nrequired supplied references now. Record expected canonical destinations and\nfuture source-dependent checks as pending, without inventing future digests.\nAt delivery, discover the installed source/reference closure, capture its\nmanifest, and compare it with the pinned specification and expected obligations.\nInitial source availability fills evidence; it does not change the duplicate\nkey or authorize a different contract. Material obligation changes require\nexplicit reconciliation and authorized plan renewal.\nInclude explicitly authorized definition adaptations in the expected obligation\nmanifest; never infer permission to edit a definition from an Apply request.\nRetain the original contract and acceptance coverage when resolving methods.",
+      "applicability": "exact conditional source obligations retained; conditions must be established, not presumed",
+      "originalPieces": [
+        1,
+        4,
+        5,
+        9,
+        12,
+        14,
+        16,
+        18
+      ],
+      "effectivePieces": [
+        1,
+        4,
+        5,
+        9,
+        12,
+        14,
+        16,
+        18
+      ],
+      "requiredSemanticOwners": [
+        1,
+        18
+      ],
+      "sourceReadbackStatus": "verified",
+      "requirementStatus": "blocked",
+      "statusScope": "Discovery retained; independent post-repair source disposition pending; runtime unsatisfied",
+      "fixtureOutcome": "NOT_RUN",
+      "ownerByPiece": [
+        {
+          "piece": 1,
+          "role": "Discovery custodian",
+          "runtimeProofGate": null
+        },
+        {
+          "piece": 4,
+          "role": "Supervisor/provider owner",
+          "runtimeProofGate": 5
+        },
+        {
+          "piece": 5,
+          "role": "Bootstrap acceptance owner",
+          "runtimeProofGate": 5
+        },
+        {
+          "piece": 9,
+          "role": "Runner/resource owner",
+          "runtimeProofGate": 9
+        },
+        {
+          "piece": 12,
+          "role": "Failure-policy/catalog owner",
+          "runtimeProofGate": 12
+        },
+        {
+          "piece": 14,
+          "role": "Administrative closure owner",
+          "runtimeProofGate": 14
+        },
+        {
+          "piece": 16,
+          "role": "Evidence/retention owner",
+          "runtimeProofGate": 16
+        },
+        {
+          "piece": 18,
+          "role": "Cutover/independent acceptance owner",
+          "runtimeProofGate": 18
+        }
+      ],
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/verification-source-readback.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/verification-host-inventory.md"
+      ],
+      "resume": "Independent host source review of bound repairs; later execution only at named authorized gate"
+    },
+    {
+      "id": "R23-0010",
+      "originalLocator": "docs/validation/failure-gate-reimplementation/piece-01/ledger/source-23.json#R23-0010",
+      "source": ".agents/skills/skill-application-router/references/handoff-binding-and-recovery.md",
+      "sourceSha256": "7e95d74645e0c1184b2ae24488ffd5936237fb6fc1d9596734a3e57bb1fe0ff5",
+      "startLine": 71,
+      "endLine": 77,
+      "section": "2. Record the immutable obligation baseline",
+      "expected": "Bind verifier results to the actual tested implementation snapshot, relevant\ntransitive/configuration/environment inputs, contract manifest, and verifier\nplan revision. If those inputs change or cannot be established, affected\nevidence is stale/blocked, not inherited as a pass. Recheck this binding when\naccepting a report. Use verified isolation/final-writer coordination for a\nsnapshot-current completion claim; without it, report only what snapshot was\nverified, not a guarantee about concurrently changing current inputs.",
+      "applicability": "exact conditional source obligations retained; conditions must be established, not presumed",
+      "originalPieces": [
+        1,
+        8,
+        9,
+        11,
+        12,
+        13,
+        18
+      ],
+      "effectivePieces": [
+        1,
+        8,
+        9,
+        11,
+        12,
+        13,
+        18
+      ],
+      "requiredSemanticOwners": [
+        1,
+        18
+      ],
+      "sourceReadbackStatus": "verified",
+      "requirementStatus": "blocked",
+      "statusScope": "Discovery retained; independent post-repair source disposition pending; runtime unsatisfied",
+      "fixtureOutcome": "NOT_RUN",
+      "ownerByPiece": [
+        {
+          "piece": 1,
+          "role": "Discovery custodian",
+          "runtimeProofGate": null
+        },
+        {
+          "piece": 8,
+          "role": "Input/result adapter owner",
+          "runtimeProofGate": 8
+        },
+        {
+          "piece": 9,
+          "role": "Runner/resource owner",
+          "runtimeProofGate": 9
+        },
+        {
+          "piece": 11,
+          "role": "Diagnostic/accounting owner",
+          "runtimeProofGate": 11
+        },
+        {
+          "piece": 12,
+          "role": "Failure-policy/catalog owner",
+          "runtimeProofGate": 12
+        },
+        {
+          "piece": 13,
+          "role": "Writer/completion integration owner",
+          "runtimeProofGate": 13
+        },
+        {
+          "piece": 18,
+          "role": "Cutover/independent acceptance owner",
+          "runtimeProofGate": 18
+        }
+      ],
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/verification-source-readback.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/verification-host-inventory.md"
+      ],
+      "resume": "Independent host source review of bound repairs; later execution only at named authorized gate"
+    },
+    {
+      "id": "R23-0011",
+      "originalLocator": "docs/validation/failure-gate-reimplementation/piece-01/ledger/source-23.json#R23-0011",
+      "source": ".agents/skills/skill-application-router/references/handoff-binding-and-recovery.md",
+      "sourceSha256": "7e95d74645e0c1184b2ae24488ffd5936237fb6fc1d9596734a3e57bb1fe0ff5",
+      "startLine": 81,
+      "endLine": 81,
+      "section": "3. Normalize the duplicate identity",
+      "expected": "Use a versioned canonical encoding of:",
+      "applicability": "exact conditional source obligations retained; conditions must be established, not presumed",
+      "originalPieces": [
+        1,
+        18
+      ],
+      "effectivePieces": [
+        1,
+        18
+      ],
+      "requiredSemanticOwners": [
+        1,
+        18
+      ],
+      "sourceReadbackStatus": "verified",
+      "requirementStatus": "blocked",
+      "statusScope": "Discovery retained; independent post-repair source disposition pending; runtime unsatisfied",
+      "fixtureOutcome": "NOT_RUN",
+      "ownerByPiece": [
+        {
+          "piece": 1,
+          "role": "Discovery custodian",
+          "runtimeProofGate": null
+        },
+        {
+          "piece": 18,
+          "role": "Cutover/independent acceptance owner",
+          "runtimeProofGate": 18
+        }
+      ],
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/verification-source-readback.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/verification-host-inventory.md"
+      ],
+      "resume": "Independent host source review of bound repairs; later execution only at named authorized gate"
+    },
+    {
+      "id": "R23-0012",
+      "originalLocator": "docs/validation/failure-gate-reimplementation/piece-01/ledger/source-23.json#R23-0012",
+      "source": ".agents/skills/skill-application-router/references/handoff-binding-and-recovery.md",
+      "sourceSha256": "7e95d74645e0c1184b2ae24488ffd5936237fb6fc1d9596734a3e57bb1fe0ff5",
+      "startLine": 83,
+      "endLine": 84,
+      "section": "3. Normalize the duplicate identity",
+      "expected": "`[Project identity, exact target skill ID, primary task namespace/ID,\ncommitted primary-plan digest, canonical verification scope]`.",
+      "applicability": "exact conditional source obligations retained; conditions must be established, not presumed",
+      "originalPieces": [
+        1,
+        3,
+        18
+      ],
+      "effectivePieces": [
+        1,
+        3,
+        18
+      ],
+      "requiredSemanticOwners": [
+        1,
+        18
+      ],
+      "sourceReadbackStatus": "verified",
+      "requirementStatus": "blocked",
+      "statusScope": "Discovery retained; independent post-repair source disposition pending; runtime unsatisfied",
+      "fixtureOutcome": "NOT_RUN",
+      "ownerByPiece": [
+        {
+          "piece": 1,
+          "role": "Discovery custodian",
+          "runtimeProofGate": null
+        },
+        {
+          "piece": 3,
+          "role": "Persistence/coordinator owner",
+          "runtimeProofGate": 5
+        },
+        {
+          "piece": 18,
+          "role": "Cutover/independent acceptance owner",
+          "runtimeProofGate": 18
+        }
+      ],
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/verification-source-readback.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/verification-host-inventory.md"
+      ],
+      "resume": "Independent host source review of bound repairs; later execution only at named authorized gate"
+    },
+    {
+      "id": "R23-0013",
+      "originalLocator": "docs/validation/failure-gate-reimplementation/piece-01/ledger/source-23.json#R23-0013",
+      "source": ".agents/skills/skill-application-router/references/handoff-binding-and-recovery.md",
+      "sourceSha256": "7e95d74645e0c1184b2ae24488ffd5936237fb6fc1d9596734a3e57bb1fe0ff5",
+      "startLine": 86,
+      "endLine": 94,
+      "section": "3. Normalize the duplicate identity",
+      "expected": "Use verified stable identifiers; encode fields unambiguously, preserving\ncase/bytes where meaningful. Scope must explicitly distinguish definition\ninstallation from implementation, target boundaries, and material verification\nobligations. Normalize equivalent unordered sets and wording aliases through a\ndocumented host mapping; preserve ordering where semantic and never merge\ndifferent scopes. If equivalence is uncertain, reconcile before creation.\nRecord encoding/version and full components as well as any derived hash.\nDigest the authoritative finalized plan representation, not transient status,\ndisplay labels, or a newly reformatted copy of the same plan.",
+      "applicability": "exact conditional source obligations retained; conditions must be established, not presumed",
+      "originalPieces": [
+        1,
+        3,
+        4,
+        5,
+        9,
+        18
+      ],
+      "effectivePieces": [
+        1,
+        3,
+        4,
+        5,
+        9,
+        18
+      ],
+      "requiredSemanticOwners": [
+        1,
+        18
+      ],
+      "sourceReadbackStatus": "verified",
+      "requirementStatus": "blocked",
+      "statusScope": "Discovery retained; independent post-repair source disposition pending; runtime unsatisfied",
+      "fixtureOutcome": "NOT_RUN",
+      "ownerByPiece": [
+        {
+          "piece": 1,
+          "role": "Discovery custodian",
+          "runtimeProofGate": null
+        },
+        {
+          "piece": 3,
+          "role": "Persistence/coordinator owner",
+          "runtimeProofGate": 5
+        },
+        {
+          "piece": 4,
+          "role": "Supervisor/provider owner",
+          "runtimeProofGate": 5
+        },
+        {
+          "piece": 5,
+          "role": "Bootstrap acceptance owner",
+          "runtimeProofGate": 5
+        },
+        {
+          "piece": 9,
+          "role": "Runner/resource owner",
+          "runtimeProofGate": 9
+        },
+        {
+          "piece": 18,
+          "role": "Cutover/independent acceptance owner",
+          "runtimeProofGate": 18
+        }
+      ],
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/verification-source-readback.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/verification-host-inventory.md"
+      ],
+      "resume": "Independent host source review of bound repairs; later execution only at named authorized gate"
+    },
+    {
+      "id": "R23-0014",
+      "originalLocator": "docs/validation/failure-gate-reimplementation/piece-01/ledger/source-23.json#R23-0014",
+      "source": ".agents/skills/skill-application-router/references/handoff-binding-and-recovery.md",
+      "sourceSha256": "7e95d74645e0c1184b2ae24488ffd5936237fb6fc1d9596734a3e57bb1fe0ff5",
+      "startLine": 96,
+      "endLine": 102,
+      "section": "3. Normalize the duplicate identity",
+      "expected": "Persist the key once per binding. Source manifests, evidence snapshots, report\npaths, and later source availability are checked separately, not silently\nsubstituted into that key. Search normalized and applicable legacy bindings\nbefore creation. Verify legacy identity, primary revision, scope, payload,\ndependency, lifecycle, and evidence; ambiguous records remain blocked.\nReport non-atomic duplicate risk where atomic idempotency is unavailable.\nLocal serialization cannot guarantee exclusion against other writers.",
+      "applicability": "exact conditional source obligations retained; conditions must be established, not presumed",
+      "originalPieces": [
+        1,
+        3,
+        8,
+        9,
+        16,
+        18
+      ],
+      "effectivePieces": [
+        1,
+        3,
+        8,
+        9,
+        16,
+        18
+      ],
+      "requiredSemanticOwners": [
+        1,
+        18
+      ],
+      "sourceReadbackStatus": "verified",
+      "requirementStatus": "blocked",
+      "statusScope": "Discovery retained; independent post-repair source disposition pending; runtime unsatisfied",
+      "fixtureOutcome": "NOT_RUN",
+      "ownerByPiece": [
+        {
+          "piece": 1,
+          "role": "Discovery custodian",
+          "runtimeProofGate": null
+        },
+        {
+          "piece": 3,
+          "role": "Persistence/coordinator owner",
+          "runtimeProofGate": 5
+        },
+        {
+          "piece": 8,
+          "role": "Input/result adapter owner",
+          "runtimeProofGate": 8
+        },
+        {
+          "piece": 9,
+          "role": "Runner/resource owner",
+          "runtimeProofGate": 9
+        },
+        {
+          "piece": 16,
+          "role": "Evidence/retention owner",
+          "runtimeProofGate": 16
+        },
+        {
+          "piece": 18,
+          "role": "Cutover/independent acceptance owner",
+          "runtimeProofGate": 18
+        }
+      ],
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/verification-source-readback.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/verification-host-inventory.md"
+      ],
+      "resume": "Independent host source review of bound repairs; later execution only at named authorized gate"
+    },
+    {
+      "id": "R23-0015",
+      "originalLocator": "docs/validation/failure-gate-reimplementation/piece-01/ledger/source-23.json#R23-0015",
+      "source": ".agents/skills/skill-application-router/references/handoff-binding-and-recovery.md",
+      "sourceSha256": "7e95d74645e0c1184b2ae24488ffd5936237fb6fc1d9596734a3e57bb1fe0ff5",
+      "startLine": 106,
+      "endLine": 110,
+      "section": "4. Reconcile uncertain writes",
+      "expected": "Distinguish definite rejection/non-commit, confirmed committed success, and\nunknown outcome. A timeout or failed response alone does not prove rollback.\nAfter an uncertain primary or verifier write, look up its authoritative record\nusing a trusted request identity/idempotency key or a uniquely verified binding.\nNever guess IDs or blindly repeat a possibly committed write.",
+      "applicability": "exact conditional source obligations retained; conditions must be established, not presumed",
+      "originalPieces": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        11,
+        18
+      ],
+      "effectivePieces": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        11,
+        18
+      ],
+      "requiredSemanticOwners": [
+        1,
+        18
+      ],
+      "sourceReadbackStatus": "verified",
+      "requirementStatus": "blocked",
+      "statusScope": "Discovery retained; independent post-repair source disposition pending; runtime unsatisfied",
+      "fixtureOutcome": "NOT_RUN",
+      "ownerByPiece": [
+        {
+          "piece": 1,
+          "role": "Discovery custodian",
+          "runtimeProofGate": null
+        },
+        {
+          "piece": 2,
+          "role": "Authority/budget integration owner",
+          "runtimeProofGate": 5
+        },
+        {
+          "piece": 3,
+          "role": "Persistence/coordinator owner",
+          "runtimeProofGate": 5
+        },
+        {
+          "piece": 4,
+          "role": "Supervisor/provider owner",
+          "runtimeProofGate": 5
+        },
+        {
+          "piece": 5,
+          "role": "Bootstrap acceptance owner",
+          "runtimeProofGate": 5
+        },
+        {
+          "piece": 11,
+          "role": "Diagnostic/accounting owner",
+          "runtimeProofGate": 11
+        },
+        {
+          "piece": 18,
+          "role": "Cutover/independent acceptance owner",
+          "runtimeProofGate": 18
+        }
+      ],
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/verification-source-readback.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/verification-host-inventory.md"
+      ],
+      "resume": "Independent host source review of bound repairs; later execution only at named authorized gate"
+    },
+    {
+      "id": "R23-0016",
+      "originalLocator": "docs/validation/failure-gate-reimplementation/piece-01/ledger/source-23.json#R23-0016",
+      "source": ".agents/skills/skill-application-router/references/handoff-binding-and-recovery.md",
+      "sourceSha256": "7e95d74645e0c1184b2ae24488ffd5936237fb6fc1d9596734a3e57bb1fe0ff5",
+      "startLine": 112,
+      "endLine": 115,
+      "section": "4. Reconcile uncertain writes",
+      "expected": "A recovered committed primary uses the existing-primary finalization barrier;\na recovered verifier must pass all reuse checks below. A definitively failed\nor cancelled primary is ineligible. Unknown outcome, multiple matches, or an\nunavailable lookup remains blocked with owner and next action.",
+      "applicability": "exact conditional source obligations retained; conditions must be established, not presumed",
+      "originalPieces": [
+        1,
+        9,
+        18
+      ],
+      "effectivePieces": [
+        1,
+        9,
+        18
+      ],
+      "requiredSemanticOwners": [
+        1,
+        18
+      ],
+      "sourceReadbackStatus": "verified",
+      "requirementStatus": "blocked",
+      "statusScope": "Discovery retained; independent post-repair source disposition pending; runtime unsatisfied",
+      "fixtureOutcome": "NOT_RUN",
+      "ownerByPiece": [
+        {
+          "piece": 1,
+          "role": "Discovery custodian",
+          "runtimeProofGate": null
+        },
+        {
+          "piece": 9,
+          "role": "Runner/resource owner",
+          "runtimeProofGate": 9
+        },
+        {
+          "piece": 18,
+          "role": "Cutover/independent acceptance owner",
+          "runtimeProofGate": 18
+        }
+      ],
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/verification-source-readback.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/verification-host-inventory.md"
+      ],
+      "resume": "Independent host source review of bound repairs; later execution only at named authorized gate"
+    },
+    {
+      "id": "R23-0017",
+      "originalLocator": "docs/validation/failure-gate-reimplementation/piece-01/ledger/source-23.json#R23-0017",
+      "source": ".agents/skills/skill-application-router/references/handoff-binding-and-recovery.md",
+      "sourceSha256": "7e95d74645e0c1184b2ae24488ffd5936237fb6fc1d9596734a3e57bb1fe0ff5",
+      "startLine": 119,
+      "endLine": 124,
+      "section": "5. Bind the complete persisted verifier plan",
+      "expected": "Before creation or reuse, construct the expected executable payload: Project\nand target identities, exact primary revision/digest, normalized key, immutable\nobligation baseline, clause-by-clause coverage, dependencies, safety and\nauthorization conditions, responsible roles, blocked/resume rules, and exact\ntracked report destination. Pin the payload revision/digest or a verified\nsemantic equivalent.",
+      "applicability": "exact conditional source obligations retained; conditions must be established, not presumed",
+      "originalPieces": [
+        1,
+        7,
+        8,
+        9,
+        12,
+        18
+      ],
+      "effectivePieces": [
+        1,
+        7,
+        8,
+        9,
+        12,
+        18
+      ],
+      "requiredSemanticOwners": [
+        1,
+        18
+      ],
+      "sourceReadbackStatus": "verified",
+      "requirementStatus": "blocked",
+      "statusScope": "Discovery retained; independent post-repair source disposition pending; runtime unsatisfied",
+      "fixtureOutcome": "NOT_RUN",
+      "ownerByPiece": [
+        {
+          "piece": 1,
+          "role": "Discovery custodian",
+          "runtimeProofGate": null
+        },
+        {
+          "piece": 7,
+          "role": "Approval/lifecycle owner",
+          "runtimeProofGate": 7
+        },
+        {
+          "piece": 8,
+          "role": "Input/result adapter owner",
+          "runtimeProofGate": 8
+        },
+        {
+          "piece": 9,
+          "role": "Runner/resource owner",
+          "runtimeProofGate": 9
+        },
+        {
+          "piece": 12,
+          "role": "Failure-policy/catalog owner",
+          "runtimeProofGate": 12
+        },
+        {
+          "piece": 18,
+          "role": "Cutover/independent acceptance owner",
+          "runtimeProofGate": 18
+        }
+      ],
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/verification-source-readback.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/verification-host-inventory.md"
+      ],
+      "resume": "Independent host source review of bound repairs; later execution only at named authorized gate"
+    },
+    {
+      "id": "R23-0018",
+      "originalLocator": "docs/validation/failure-gate-reimplementation/piece-01/ledger/source-23.json#R23-0018",
+      "source": ".agents/skills/skill-application-router/references/handoff-binding-and-recovery.md",
+      "sourceSha256": "7e95d74645e0c1184b2ae24488ffd5936237fb6fc1d9596734a3e57bb1fe0ff5",
+      "startLine": 126,
+      "endLine": 143,
+      "section": "5. Bind the complete persisted verifier plan",
+      "expected": "Read the whole persisted verifier plan back and compare it with that expected\npayload on creation, reuse, immediately before substantive verification, and\nat report acceptance. Check the actual executable revision, not only an earlier\nreadback. Verifier amendments during execution invalidate affected evidence\nand require authorized reconciliation; do not execute or accept a substituted\npayload merely because the primary still matches.\nThe initial payload may contain explicitly pending method fields and a bounded\npost-delivery resolution procedure. Their authorized resolution must retain\nthe pinned obligations and coverage, record the original/resolved matrix and\nrevision, and use a verified permitted route. A method-only correction is an\nexplicit logged amendment, not silent substitution. Rebind/read back revised\nexecutable payloads; absent a permitted route, block affected execution.\nFormatting changes may be ignored only through\na documented semantics-preserving comparison. Check matrix completeness and\nmeaning, not just a hash asserted by the task writer. Missing/truncated checks,\nbroadened scope, changed report path, or weaker safety rules block success.\nMetadata containing the right key and dependency is insufficient.\nRequested plan/report writes do not permit unrelated file mutations.",
+      "applicability": "exact conditional source obligations retained; conditions must be established, not presumed",
+      "originalPieces": [
+        1,
+        4,
+        5,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        18
+      ],
+      "effectivePieces": [
+        1,
+        4,
+        5,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        18
+      ],
+      "requiredSemanticOwners": [
+        1,
+        18
+      ],
+      "sourceReadbackStatus": "verified",
+      "requirementStatus": "blocked",
+      "statusScope": "Discovery retained; independent post-repair source disposition pending; runtime unsatisfied",
+      "fixtureOutcome": "NOT_RUN",
+      "ownerByPiece": [
+        {
+          "piece": 1,
+          "role": "Discovery custodian",
+          "runtimeProofGate": null
+        },
+        {
+          "piece": 4,
+          "role": "Supervisor/provider owner",
+          "runtimeProofGate": 5
+        },
+        {
+          "piece": 5,
+          "role": "Bootstrap acceptance owner",
+          "runtimeProofGate": 5
+        },
+        {
+          "piece": 7,
+          "role": "Approval/lifecycle owner",
+          "runtimeProofGate": 7
+        },
+        {
+          "piece": 8,
+          "role": "Input/result adapter owner",
+          "runtimeProofGate": 8
+        },
+        {
+          "piece": 9,
+          "role": "Runner/resource owner",
+          "runtimeProofGate": 9
+        },
+        {
+          "piece": 10,
+          "role": "Telemetry owner",
+          "runtimeProofGate": 10
+        },
+        {
+          "piece": 11,
+          "role": "Diagnostic/accounting owner",
+          "runtimeProofGate": 11
+        },
+        {
+          "piece": 12,
+          "role": "Failure-policy/catalog owner",
+          "runtimeProofGate": 12
+        },
+        {
+          "piece": 18,
+          "role": "Cutover/independent acceptance owner",
+          "runtimeProofGate": 18
+        }
+      ],
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/verification-source-readback.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/verification-host-inventory.md"
+      ],
+      "resume": "Independent host source review of bound repairs; later execution only at named authorized gate"
+    },
+    {
+      "id": "R23-0019",
+      "originalLocator": "docs/validation/failure-gate-reimplementation/piece-01/ledger/source-23.json#R23-0019",
+      "source": ".agents/skills/skill-application-router/references/handoff-binding-and-recovery.md",
+      "sourceSha256": "7e95d74645e0c1184b2ae24488ffd5936237fb6fc1d9596734a3e57bb1fe0ff5",
+      "startLine": 147,
+      "endLine": 157,
+      "section": "6. Recheck the primary at attachment and execution",
+      "expected": "After the initial primary barrier, re-read the authoritative primary immediately\nbefore attachment and after verifier creation/reuse. Verify ID, finalized\nrevision/digest, operation, targets, scope, eligibility, and dependency state.\nUse verified atomic version preconditions at linkage when supported. If absent,\nreport the race boundary and use bracketing reads; do not claim atomic linkage.\nObserved changes invalidate the old payload and require reconciliation, not\nsilent successful linkage or duplicate creation.\nCompare the authoritative primary plan representation, not its changing status\nor expected delivered Project contents. Unchanged obligations with resolved\nmethods are handled by the reconciliation policy; an actual changed primary\nplan digest still requires explicit renewal and a renewed binding.",
+      "applicability": "exact conditional source obligations retained; conditions must be established, not presumed",
+      "originalPieces": [
+        1,
+        3,
+        7,
+        8,
+        18
+      ],
+      "effectivePieces": [
+        1,
+        3,
+        7,
+        8,
+        18
+      ],
+      "requiredSemanticOwners": [
+        1,
+        18
+      ],
+      "sourceReadbackStatus": "verified",
+      "requirementStatus": "blocked",
+      "statusScope": "Discovery retained; independent post-repair source disposition pending; runtime unsatisfied",
+      "fixtureOutcome": "NOT_RUN",
+      "ownerByPiece": [
+        {
+          "piece": 1,
+          "role": "Discovery custodian",
+          "runtimeProofGate": null
+        },
+        {
+          "piece": 3,
+          "role": "Persistence/coordinator owner",
+          "runtimeProofGate": 5
+        },
+        {
+          "piece": 7,
+          "role": "Approval/lifecycle owner",
+          "runtimeProofGate": 7
+        },
+        {
+          "piece": 8,
+          "role": "Input/result adapter owner",
+          "runtimeProofGate": 8
+        },
+        {
+          "piece": 18,
+          "role": "Cutover/independent acceptance owner",
+          "runtimeProofGate": 18
+        }
+      ],
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/verification-source-readback.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/verification-host-inventory.md"
+      ],
+      "resume": "Independent host source review of bound repairs; later execution only at named authorized gate"
+    },
+    {
+      "id": "R23-0020",
+      "originalLocator": "docs/validation/failure-gate-reimplementation/piece-01/ledger/source-23.json#R23-0020",
+      "source": ".agents/skills/skill-application-router/references/handoff-binding-and-recovery.md",
+      "sourceSha256": "7e95d74645e0c1184b2ae24488ffd5936237fb6fc1d9596734a3e57bb1fe0ff5",
+      "startLine": 159,
+      "endLine": 166,
+      "section": "6. Recheck the primary at attachment and execution",
+      "expected": "Retain any verifier created during a mismatch as a stale/blocked obligation;\nrecord its real ID and request authorized repair. Do not delete, approve,\nactivate, or cancel it automatically. Blocked execution must be expressed in\nthe verifier's plan through the host's verified route.\nAt execution, repeat identity/revision/manifest/readiness checks before substantive\nverification, including the verifier's own complete executable payload binding.\nWithout atomic host exclusion, these cooperative checks cannot\nprevent platform scheduling or untrusted writes; report that limitation.",
+      "applicability": "exact conditional source obligations retained; conditions must be established, not presumed",
+      "originalPieces": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        7,
+        8,
+        9,
+        10,
+        11,
+        18
+      ],
+      "effectivePieces": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        7,
+        8,
+        9,
+        10,
+        11,
+        18
+      ],
+      "requiredSemanticOwners": [
+        1,
+        18
+      ],
+      "sourceReadbackStatus": "verified",
+      "requirementStatus": "blocked",
+      "statusScope": "Discovery retained; independent post-repair source disposition pending; runtime unsatisfied",
+      "fixtureOutcome": "NOT_RUN",
+      "ownerByPiece": [
+        {
+          "piece": 1,
+          "role": "Discovery custodian",
+          "runtimeProofGate": null
+        },
+        {
+          "piece": 2,
+          "role": "Authority/budget integration owner",
+          "runtimeProofGate": 5
+        },
+        {
+          "piece": 3,
+          "role": "Persistence/coordinator owner",
+          "runtimeProofGate": 5
+        },
+        {
+          "piece": 4,
+          "role": "Supervisor/provider owner",
+          "runtimeProofGate": 5
+        },
+        {
+          "piece": 5,
+          "role": "Bootstrap acceptance owner",
+          "runtimeProofGate": 5
+        },
+        {
+          "piece": 7,
+          "role": "Approval/lifecycle owner",
+          "runtimeProofGate": 7
+        },
+        {
+          "piece": 8,
+          "role": "Input/result adapter owner",
+          "runtimeProofGate": 8
+        },
+        {
+          "piece": 9,
+          "role": "Runner/resource owner",
+          "runtimeProofGate": 9
+        },
+        {
+          "piece": 10,
+          "role": "Telemetry owner",
+          "runtimeProofGate": 10
+        },
+        {
+          "piece": 11,
+          "role": "Diagnostic/accounting owner",
+          "runtimeProofGate": 11
+        },
+        {
+          "piece": 18,
+          "role": "Cutover/independent acceptance owner",
+          "runtimeProofGate": 18
+        }
+      ],
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/verification-source-readback.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/verification-host-inventory.md"
+      ],
+      "resume": "Independent host source review of bound repairs; later execution only at named authorized gate"
+    },
+    {
+      "id": "R23-0021",
+      "originalLocator": "docs/validation/failure-gate-reimplementation/piece-01/ledger/source-23.json#R23-0021",
+      "source": ".agents/skills/skill-application-router/references/handoff-binding-and-recovery.md",
+      "sourceSha256": "7e95d74645e0c1184b2ae24488ffd5936237fb6fc1d9596734a3e57bb1fe0ff5",
+      "startLine": 170,
+      "endLine": 173,
+      "section": "7. Reconcile verifier lifecycle",
+      "expected": "Only a valid pending/runnable or running verifier with the expected payload,\nbinding, and dependency counts as a viable existing follow-up. Pending approval\nis allowed; creation does not approve or activate it. A running verifier is\nin progress, never a passed result and never a reason to launch a replacement.",
+      "applicability": "exact conditional source obligations retained; conditions must be established, not presumed",
+      "originalPieces": [
+        1,
+        7,
+        8,
+        18
+      ],
+      "effectivePieces": [
+        1,
+        7,
+        8,
+        18
+      ],
+      "requiredSemanticOwners": [
+        1,
+        18
+      ],
+      "sourceReadbackStatus": "verified",
+      "requirementStatus": "blocked",
+      "statusScope": "Discovery retained; independent post-repair source disposition pending; runtime unsatisfied",
+      "fixtureOutcome": "NOT_RUN",
+      "ownerByPiece": [
+        {
+          "piece": 1,
+          "role": "Discovery custodian",
+          "runtimeProofGate": null
+        },
+        {
+          "piece": 7,
+          "role": "Approval/lifecycle owner",
+          "runtimeProofGate": 7
+        },
+        {
+          "piece": 8,
+          "role": "Input/result adapter owner",
+          "runtimeProofGate": 8
+        },
+        {
+          "piece": 18,
+          "role": "Cutover/independent acceptance owner",
+          "runtimeProofGate": 18
+        }
+      ],
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/verification-source-readback.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/verification-host-inventory.md"
+      ],
+      "resume": "Independent host source review of bound repairs; later execution only at named authorized gate"
+    },
+    {
+      "id": "R23-0022",
+      "originalLocator": "docs/validation/failure-gate-reimplementation/piece-01/ledger/source-23.json#R23-0022",
+      "source": ".agents/skills/skill-application-router/references/handoff-binding-and-recovery.md",
+      "sourceSha256": "7e95d74645e0c1184b2ae24488ffd5936237fb6fc1d9596734a3e57bb1fe0ff5",
+      "startLine": 175,
+      "endLine": 179,
+      "section": "7. Reconcile verifier lifecycle",
+      "expected": "A completed verifier may satisfy verification only when its report and every\napplicable required check have accepted evidence matching current obligations\nand the relevant delivered/tested snapshot. A terminal label is insufficient.\nIf evidence is stale, failed, incomplete, or unavailable, report that state and\nthe required authorized renewal/repair; do not present an old pass as current.",
+      "applicability": "exact conditional source obligations retained; conditions must be established, not presumed",
+      "originalPieces": [
+        1,
+        8,
+        13,
+        18
+      ],
+      "effectivePieces": [
+        1,
+        8,
+        13,
+        18
+      ],
+      "requiredSemanticOwners": [
+        1,
+        18
+      ],
+      "sourceReadbackStatus": "verified",
+      "requirementStatus": "blocked",
+      "statusScope": "Discovery retained; independent post-repair source disposition pending; runtime unsatisfied",
+      "fixtureOutcome": "NOT_RUN",
+      "ownerByPiece": [
+        {
+          "piece": 1,
+          "role": "Discovery custodian",
+          "runtimeProofGate": null
+        },
+        {
+          "piece": 8,
+          "role": "Input/result adapter owner",
+          "runtimeProofGate": 8
+        },
+        {
+          "piece": 13,
+          "role": "Writer/completion integration owner",
+          "runtimeProofGate": 13
+        },
+        {
+          "piece": 18,
+          "role": "Cutover/independent acceptance owner",
+          "runtimeProofGate": 18
+        }
+      ],
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/verification-source-readback.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/verification-host-inventory.md"
+      ],
+      "resume": "Independent host source review of bound repairs; later execution only at named authorized gate"
+    },
+    {
+      "id": "R23-0023",
+      "originalLocator": "docs/validation/failure-gate-reimplementation/piece-01/ledger/source-23.json#R23-0023",
+      "source": ".agents/skills/skill-application-router/references/handoff-binding-and-recovery.md",
+      "sourceSha256": "7e95d74645e0c1184b2ae24488ffd5936237fb6fc1d9596734a3e57bb1fe0ff5",
+      "startLine": 181,
+      "endLine": 189,
+      "section": "7. Reconcile verifier lifecycle",
+      "expected": "Cancelled or failed verifiers do not satisfy a viable-follow-up requirement.\nUse a verified, authorized retry/reopen/replan route or report blocked. A blocked\nverifier counts only as an explicitly blocked obligation until readiness and\nits documented resume route are verified. Preserve history and the stable\nbinding; record explicit generations/renewals if the host needs a successor.\nNo silent duplicate, reactivation, or status rewrite is permitted.\nAn explicit user waiver/cancellation changes scope only through its applicable\nauthorized route; report unverified/waived scope, not satisfied verification.\nPrimary delivery/validation and follow-up health remain separate claims.",
+      "applicability": "exact conditional source obligations retained; conditions must be established, not presumed",
+      "originalPieces": [
+        1,
+        7,
+        8,
+        9,
+        11,
+        16,
+        18
+      ],
+      "effectivePieces": [
+        1,
+        7,
+        8,
+        9,
+        11,
+        16,
+        18
+      ],
+      "requiredSemanticOwners": [
+        1,
+        18
+      ],
+      "sourceReadbackStatus": "verified",
+      "requirementStatus": "blocked",
+      "statusScope": "Discovery retained; independent post-repair source disposition pending; runtime unsatisfied",
+      "fixtureOutcome": "NOT_RUN",
+      "ownerByPiece": [
+        {
+          "piece": 1,
+          "role": "Discovery custodian",
+          "runtimeProofGate": null
+        },
+        {
+          "piece": 7,
+          "role": "Approval/lifecycle owner",
+          "runtimeProofGate": 7
+        },
+        {
+          "piece": 8,
+          "role": "Input/result adapter owner",
+          "runtimeProofGate": 8
+        },
+        {
+          "piece": 9,
+          "role": "Runner/resource owner",
+          "runtimeProofGate": 9
+        },
+        {
+          "piece": 11,
+          "role": "Diagnostic/accounting owner",
+          "runtimeProofGate": 11
+        },
+        {
+          "piece": 16,
+          "role": "Evidence/retention owner",
+          "runtimeProofGate": 16
+        },
+        {
+          "piece": 18,
+          "role": "Cutover/independent acceptance owner",
+          "runtimeProofGate": 18
+        }
+      ],
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/verification-source-readback.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/verification-host-inventory.md"
+      ],
+      "resume": "Independent host source review of bound repairs; later execution only at named authorized gate"
+    },
+    {
+      "id": "R23-0024",
+      "originalLocator": "docs/validation/failure-gate-reimplementation/piece-01/ledger/source-23.json#R23-0024",
+      "source": ".agents/skills/skill-application-router/references/handoff-binding-and-recovery.md",
+      "sourceSha256": "7e95d74645e0c1184b2ae24488ffd5936237fb6fc1d9596734a3e57bb1fe0ff5",
+      "startLine": 193,
+      "endLine": 198,
+      "section": "8. Establish delivery readiness and recovery",
+      "expected": "Verify what the host's dependency actually releases on. A link to a task ID\nor platform Done status is not proof that the intended implementation snapshot\nis delivered and accessible. Require the primary's actual delivered outputs\nand baseline obligations to be available in the verifier's environment.\nPlanned inputs may remain pending during task creation, but the executable\nverifier plan must gate substantive checks on readiness.",
+      "applicability": "exact conditional source obligations retained; conditions must be established, not presumed",
+      "originalPieces": [
+        1,
+        8,
+        12,
+        15,
+        18
+      ],
+      "effectivePieces": [
+        1,
+        8,
+        12,
+        15,
+        18
+      ],
+      "requiredSemanticOwners": [
+        1,
+        18
+      ],
+      "sourceReadbackStatus": "verified",
+      "requirementStatus": "blocked",
+      "statusScope": "Discovery retained; independent post-repair source disposition pending; runtime unsatisfied",
+      "fixtureOutcome": "NOT_RUN",
+      "ownerByPiece": [
+        {
+          "piece": 1,
+          "role": "Discovery custodian",
+          "runtimeProofGate": null
+        },
+        {
+          "piece": 8,
+          "role": "Input/result adapter owner",
+          "runtimeProofGate": 8
+        },
+        {
+          "piece": 12,
+          "role": "Failure-policy/catalog owner",
+          "runtimeProofGate": 12
+        },
+        {
+          "piece": 15,
+          "role": "Recovery/backup owner",
+          "runtimeProofGate": 15
+        },
+        {
+          "piece": 18,
+          "role": "Cutover/independent acceptance owner",
+          "runtimeProofGate": 18
+        }
+      ],
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/verification-source-readback.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/verification-host-inventory.md"
+      ],
+      "resume": "Independent host source review of bound repairs; later execution only at named authorized gate"
+    },
+    {
+      "id": "R23-0025",
+      "originalLocator": "docs/validation/failure-gate-reimplementation/piece-01/ledger/source-23.json#R23-0025",
+      "source": ".agents/skills/skill-application-router/references/handoff-binding-and-recovery.md",
+      "sourceSha256": "7e95d74645e0c1184b2ae24488ffd5936237fb6fc1d9596734a3e57bb1fe0ff5",
+      "startLine": 200,
+      "endLine": 205,
+      "section": "8. Establish delivery readiness and recovery",
+      "expected": "Once ready, independently inspect the actual delivered snapshot and installer\nhandoff, classify differences, and resolve methods before substantive checks.\nDo not fail installation merely because a provisional method location changed;\ndo not accept a weakened requirement as an implementation adaptation. Missing\nhandoff handling follows the reconciliation policy, without waiving required\ndelivery or evidence.",
+      "applicability": "exact conditional source obligations retained; conditions must be established, not presumed",
+      "originalPieces": [
+        1,
+        4,
+        5,
+        7,
+        8,
+        9,
+        12,
+        15,
+        18
+      ],
+      "effectivePieces": [
+        1,
+        4,
+        5,
+        7,
+        8,
+        9,
+        12,
+        15,
+        18
+      ],
+      "requiredSemanticOwners": [
+        1,
+        18
+      ],
+      "sourceReadbackStatus": "verified",
+      "requirementStatus": "blocked",
+      "statusScope": "Discovery retained; independent post-repair source disposition pending; runtime unsatisfied",
+      "fixtureOutcome": "NOT_RUN",
+      "ownerByPiece": [
+        {
+          "piece": 1,
+          "role": "Discovery custodian",
+          "runtimeProofGate": null
+        },
+        {
+          "piece": 4,
+          "role": "Supervisor/provider owner",
+          "runtimeProofGate": 5
+        },
+        {
+          "piece": 5,
+          "role": "Bootstrap acceptance owner",
+          "runtimeProofGate": 5
+        },
+        {
+          "piece": 7,
+          "role": "Approval/lifecycle owner",
+          "runtimeProofGate": 7
+        },
+        {
+          "piece": 8,
+          "role": "Input/result adapter owner",
+          "runtimeProofGate": 8
+        },
+        {
+          "piece": 9,
+          "role": "Runner/resource owner",
+          "runtimeProofGate": 9
+        },
+        {
+          "piece": 12,
+          "role": "Failure-policy/catalog owner",
+          "runtimeProofGate": 12
+        },
+        {
+          "piece": 15,
+          "role": "Recovery/backup owner",
+          "runtimeProofGate": 15
+        },
+        {
+          "piece": 18,
+          "role": "Cutover/independent acceptance owner",
+          "runtimeProofGate": 18
+        }
+      ],
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/verification-source-readback.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/verification-host-inventory.md"
+      ],
+      "resume": "Independent host source review of bound repairs; later execution only at named authorized gate"
+    },
+    {
+      "id": "R23-0026",
+      "originalLocator": "docs/validation/failure-gate-reimplementation/piece-01/ledger/source-23.json#R23-0026",
+      "source": ".agents/skills/skill-application-router/references/handoff-binding-and-recovery.md",
+      "sourceSha256": "7e95d74645e0c1184b2ae24488ffd5936237fb6fc1d9596734a3e57bb1fe0ff5",
+      "startLine": 207,
+      "endLine": 212,
+      "section": "8. Establish delivery readiness and recovery",
+      "expected": "If release semantics do not ensure delivery, use a verified readiness check and\nblocked/resume route. When delivery is missing, retain the task and report\nowner, concrete next action, and how readiness will be rechecked. Do not\napprove/activate work to manufacture readiness, poll indefinitely, or repeatedly\nrun a failed verifier without authorization. An instruction-only readiness\nrule is not evidence of a platform scheduler gate.",
+      "applicability": "exact conditional source obligations retained; conditions must be established, not presumed",
+      "originalPieces": [
+        1,
+        2,
+        4,
+        5,
+        7,
+        8,
+        9,
+        11,
+        15,
+        18
+      ],
+      "effectivePieces": [
+        1,
+        2,
+        4,
+        5,
+        7,
+        8,
+        9,
+        11,
+        15,
+        18
+      ],
+      "requiredSemanticOwners": [
+        1,
+        18
+      ],
+      "sourceReadbackStatus": "verified",
+      "requirementStatus": "blocked",
+      "statusScope": "Discovery retained; independent post-repair source disposition pending; runtime unsatisfied",
+      "fixtureOutcome": "NOT_RUN",
+      "ownerByPiece": [
+        {
+          "piece": 1,
+          "role": "Discovery custodian",
+          "runtimeProofGate": null
+        },
+        {
+          "piece": 2,
+          "role": "Authority/budget integration owner",
+          "runtimeProofGate": 5
+        },
+        {
+          "piece": 4,
+          "role": "Supervisor/provider owner",
+          "runtimeProofGate": 5
+        },
+        {
+          "piece": 5,
+          "role": "Bootstrap acceptance owner",
+          "runtimeProofGate": 5
+        },
+        {
+          "piece": 7,
+          "role": "Approval/lifecycle owner",
+          "runtimeProofGate": 7
+        },
+        {
+          "piece": 8,
+          "role": "Input/result adapter owner",
+          "runtimeProofGate": 8
+        },
+        {
+          "piece": 9,
+          "role": "Runner/resource owner",
+          "runtimeProofGate": 9
+        },
+        {
+          "piece": 11,
+          "role": "Diagnostic/accounting owner",
+          "runtimeProofGate": 11
+        },
+        {
+          "piece": 15,
+          "role": "Recovery/backup owner",
+          "runtimeProofGate": 15
+        },
+        {
+          "piece": 18,
+          "role": "Cutover/independent acceptance owner",
+          "runtimeProofGate": 18
+        }
+      ],
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/verification-source-readback.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/verification-host-inventory.md"
+      ],
+      "resume": "Independent host source review of bound repairs; later execution only at named authorized gate"
+    },
+    {
+      "id": "R23-0027",
+      "originalLocator": "docs/validation/failure-gate-reimplementation/piece-01/ledger/source-23.json#R23-0027",
+      "source": ".agents/skills/skill-application-router/references/handoff-binding-and-recovery.md",
+      "sourceSha256": "7e95d74645e0c1184b2ae24488ffd5936237fb6fc1d9596734a3e57bb1fe0ff5",
+      "startLine": 216,
+      "endLine": 219,
+      "section": "Completion and bundle accounting",
+      "expected": "For every target/scope in a bundle, retain its primary binding, verifier\npayload/readback, lifecycle, and actual dependency/readiness strategy. One\ntarget's verifier does not satisfy another unless the persisted matrix explicitly\ncovers both and each binding is independently verified.",
+      "applicability": "exact conditional source obligations retained; conditions must be established, not presumed",
+      "originalPieces": [
+        1,
+        2,
+        4,
+        5,
+        11,
+        18
+      ],
+      "effectivePieces": [
+        1,
+        2,
+        4,
+        5,
+        11,
+        18
+      ],
+      "requiredSemanticOwners": [
+        1,
+        18
+      ],
+      "sourceReadbackStatus": "verified",
+      "requirementStatus": "blocked",
+      "statusScope": "Discovery retained; independent post-repair source disposition pending; runtime unsatisfied",
+      "fixtureOutcome": "NOT_RUN",
+      "ownerByPiece": [
+        {
+          "piece": 1,
+          "role": "Discovery custodian",
+          "runtimeProofGate": null
+        },
+        {
+          "piece": 2,
+          "role": "Authority/budget integration owner",
+          "runtimeProofGate": 5
+        },
+        {
+          "piece": 4,
+          "role": "Supervisor/provider owner",
+          "runtimeProofGate": 5
+        },
+        {
+          "piece": 5,
+          "role": "Bootstrap acceptance owner",
+          "runtimeProofGate": 5
+        },
+        {
+          "piece": 11,
+          "role": "Diagnostic/accounting owner",
+          "runtimeProofGate": 11
+        },
+        {
+          "piece": 18,
+          "role": "Cutover/independent acceptance owner",
+          "runtimeProofGate": 18
+        }
+      ],
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/verification-source-readback.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/verification-host-inventory.md"
+      ],
+      "resume": "Independent host source review of bound repairs; later execution only at named authorized gate"
+    },
+    {
+      "id": "R23-0028",
+      "originalLocator": "docs/validation/failure-gate-reimplementation/piece-01/ledger/source-23.json#R23-0028",
+      "source": ".agents/skills/skill-application-router/references/handoff-binding-and-recovery.md",
+      "sourceSha256": "7e95d74645e0c1184b2ae24488ffd5936237fb6fc1d9596734a3e57bb1fe0ff5",
+      "startLine": 221,
+      "endLine": 228,
+      "section": "Completion and bundle accounting",
+      "expected": "Install/Apply planning is Complete only with durable eligible primaries and\nall required viable follow-ups or current accepted verification results, with\ncorrect payloads/dependencies and no unresolved required obligations.\nInstall/Apply execution additionally requires delivery and applicable validation.\nCancelled, failed, stale, or blocked required follow-ups yield Partial/Blocked\nor Failed as appropriate. A pending viable verifier means verification is\npending, not passed. State actual delivery status; planning a follow-up for an\nalready delivered primary must not falsely say it is not installed.",
+      "applicability": "exact conditional source obligations retained; conditions must be established, not presumed",
+      "originalPieces": [
+        1,
+        2,
+        4,
+        5,
+        6,
+        8,
+        9,
+        11,
+        18
+      ],
+      "effectivePieces": [
+        1,
+        2,
+        4,
+        5,
+        6,
+        8,
+        9,
+        11,
+        18
+      ],
+      "requiredSemanticOwners": [
+        1,
+        18
+      ],
+      "sourceReadbackStatus": "verified",
+      "requirementStatus": "blocked",
+      "statusScope": "Discovery retained; independent post-repair source disposition pending; runtime unsatisfied",
+      "fixtureOutcome": "NOT_RUN",
+      "ownerByPiece": [
+        {
+          "piece": 1,
+          "role": "Discovery custodian",
+          "runtimeProofGate": null
+        },
+        {
+          "piece": 2,
+          "role": "Authority/budget integration owner",
+          "runtimeProofGate": 5
+        },
+        {
+          "piece": 4,
+          "role": "Supervisor/provider owner",
+          "runtimeProofGate": 5
+        },
+        {
+          "piece": 5,
+          "role": "Bootstrap acceptance owner",
+          "runtimeProofGate": 5
+        },
+        {
+          "piece": 6,
+          "role": "Validation registry owner",
+          "runtimeProofGate": 6
+        },
+        {
+          "piece": 8,
+          "role": "Input/result adapter owner",
+          "runtimeProofGate": 8
+        },
+        {
+          "piece": 9,
+          "role": "Runner/resource owner",
+          "runtimeProofGate": 9
+        },
+        {
+          "piece": 11,
+          "role": "Diagnostic/accounting owner",
+          "runtimeProofGate": 11
+        },
+        {
+          "piece": 18,
+          "role": "Cutover/independent acceptance owner",
+          "runtimeProofGate": 18
+        }
+      ],
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/verification-source-readback.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/verification-host-inventory.md"
+      ],
+      "resume": "Independent host source review of bound repairs; later execution only at named authorized gate"
+    }
+  ]
+}

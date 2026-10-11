@@ -1,3 +1,18 @@
+# Additive proposal reconciliation from the fresh verifier
+
+This proposal's original pre-merge observations remain history. Current primary
+publication/full native mapping and the actual #160 dependency are established
+in verification-binding.json and the complete tracked native readbacks; this
+does not supply policy, bootstrap or ordinary approval.
+Use verification-host-inventory.md and verification-ledger.json as the current
+source-stage installation input. They retain every original clause/acceptance
+case, add missing integration owners and preserve exact caller strings.
+Independent source acceptance of these repairs remains pending an actual host
+review over verification-snapshot.sha256; no source-author statement accepts it.
+No runtime command, current grant, changed boundary, canonical reinstallation,
+later pair creation, hook, cutover, merge or deployment is proposed or authorized
+by this reconciliation. Current governance remains UNKNOWN.
+
 # Scoped installation handoff proposal — authorizes nothing
 
 ## Current operation binding

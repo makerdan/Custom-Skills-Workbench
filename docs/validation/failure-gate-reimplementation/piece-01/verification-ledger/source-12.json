@@ -1,0 +1,373 @@
+{
+  "schema": 1,
+  "source": ".agents/skills/failure-gate-v4/reference/task-plan-template.md",
+  "sourceSha256": "655df610db8ae2763bbab46449473168a8df1fe8dad41ee00308230036226842",
+  "originalShard": "docs/validation/failure-gate-reimplementation/piece-01/ledger/source-12.json",
+  "records": [
+    {
+      "id": "R12-0001",
+      "originalLocator": "docs/validation/failure-gate-reimplementation/piece-01/ledger/source-12.json#R12-0001",
+      "source": ".agents/skills/failure-gate-v4/reference/task-plan-template.md",
+      "sourceSha256": "655df610db8ae2763bbab46449473168a8df1fe8dad41ee00308230036226842",
+      "startLine": 3,
+      "endLine": 4,
+      "section": "Task plan semantic scaffold",
+      "expected": "Read before planning or activation. The fields are normative semantic requirements,\nnot a mandatory Markdown format, installed host scaffold or source of authority.",
+      "applicability": "applicable contract retained; conditional clauses apply only when their stated condition is established",
+      "originalPieces": [
+        4,
+        5,
+        6,
+        7,
+        9,
+        12,
+        18
+      ],
+      "effectivePieces": [
+        1,
+        4,
+        5,
+        6,
+        7,
+        9,
+        12,
+        18
+      ],
+      "requiredSemanticOwners": [
+        1,
+        6,
+        7,
+        12
+      ],
+      "sourceReadbackStatus": "verified",
+      "requirementStatus": "blocked",
+      "statusScope": "Discovery retained; independent post-repair source disposition pending; runtime unsatisfied",
+      "fixtureOutcome": "NOT_RUN",
+      "ownerByPiece": [
+        {
+          "piece": 1,
+          "role": "Discovery custodian",
+          "runtimeProofGate": null
+        },
+        {
+          "piece": 4,
+          "role": "Supervisor/provider owner",
+          "runtimeProofGate": 5
+        },
+        {
+          "piece": 5,
+          "role": "Bootstrap acceptance owner",
+          "runtimeProofGate": 5
+        },
+        {
+          "piece": 6,
+          "role": "Validation registry owner",
+          "runtimeProofGate": 6
+        },
+        {
+          "piece": 7,
+          "role": "Approval/lifecycle owner",
+          "runtimeProofGate": 7
+        },
+        {
+          "piece": 9,
+          "role": "Runner/resource owner",
+          "runtimeProofGate": 9
+        },
+        {
+          "piece": 12,
+          "role": "Failure-policy/catalog owner",
+          "runtimeProofGate": 12
+        },
+        {
+          "piece": 18,
+          "role": "Cutover/independent acceptance owner",
+          "runtimeProofGate": 18
+        }
+      ],
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/verification-source-readback.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/verification-host-inventory.md"
+      ],
+      "resume": "Independent host source review of bound repairs; later execution only at named authorized gate"
+    },
+    {
+      "id": "R12-0002",
+      "originalLocator": "docs/validation/failure-gate-reimplementation/piece-01/ledger/source-12.json#R12-0002",
+      "source": ".agents/skills/failure-gate-v4/reference/task-plan-template.md",
+      "sourceSha256": "655df610db8ae2763bbab46449473168a8df1fe8dad41ee00308230036226842",
+      "startLine": 6,
+      "endLine": 8,
+      "section": "Task plan semantic scaffold",
+      "expected": "Use the host scaffold once verified. The following Markdown illustrates required\nsemantic fields; other project-local task formats may map equivalent fields\nwithout adopting these exact headings:",
+      "applicability": "applicable contract retained; conditional clauses apply only when their stated condition is established",
+      "originalPieces": [
+        6,
+        7,
+        12,
+        18
+      ],
+      "effectivePieces": [
+        1,
+        6,
+        7,
+        12,
+        18
+      ],
+      "requiredSemanticOwners": [
+        1,
+        6,
+        7,
+        12
+      ],
+      "sourceReadbackStatus": "verified",
+      "requirementStatus": "blocked",
+      "statusScope": "Discovery retained; independent post-repair source disposition pending; runtime unsatisfied",
+      "fixtureOutcome": "NOT_RUN",
+      "ownerByPiece": [
+        {
+          "piece": 1,
+          "role": "Discovery custodian",
+          "runtimeProofGate": null
+        },
+        {
+          "piece": 6,
+          "role": "Validation registry owner",
+          "runtimeProofGate": 6
+        },
+        {
+          "piece": 7,
+          "role": "Approval/lifecycle owner",
+          "runtimeProofGate": 7
+        },
+        {
+          "piece": 12,
+          "role": "Failure-policy/catalog owner",
+          "runtimeProofGate": 12
+        },
+        {
+          "piece": 18,
+          "role": "Cutover/independent acceptance owner",
+          "runtimeProofGate": 18
+        }
+      ],
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/verification-source-readback.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/verification-host-inventory.md"
+      ],
+      "resume": "Independent host source review of bound repairs; later execution only at named authorized gate"
+    },
+    {
+      "id": "R12-0003",
+      "originalLocator": "docs/validation/failure-gate-reimplementation/piece-01/ledger/source-12.json#R12-0003",
+      "source": ".agents/skills/failure-gate-v4/reference/task-plan-template.md",
+      "sourceSha256": "655df610db8ae2763bbab46449473168a8df1fe8dad41ee00308230036226842",
+      "startLine": 10,
+      "endLine": 25,
+      "section": "Task plan semantic scaffold",
+      "expected": "```markdown\n## Task identity\n**Task ID:** `TASK-001042`\n\n## Pre-existing failures to ignore\nNone known at plan time. Treat new failures as potential regressions.\n**Flaky-test rule:** A passing retry proves intermittency, not provenance.\n\n## Task-local environment observations\nNone observed.\n\n## Validation\n**Command:** `<registered-tier>`\n**Why:** Covers the changed behavior and its relevant integration boundary.\n**Do not escalate:** Run only the authorized tier; request approval for changes.\n```",
+      "applicability": "applicable contract retained; conditional clauses apply only when their stated condition is established",
+      "originalPieces": [
+        6,
+        7,
+        11,
+        12,
+        18
+      ],
+      "effectivePieces": [
+        1,
+        6,
+        7,
+        11,
+        12,
+        18
+      ],
+      "requiredSemanticOwners": [
+        1,
+        6,
+        7,
+        12
+      ],
+      "sourceReadbackStatus": "verified",
+      "requirementStatus": "blocked",
+      "statusScope": "Discovery retained; independent post-repair source disposition pending; runtime unsatisfied",
+      "fixtureOutcome": "NOT_RUN",
+      "ownerByPiece": [
+        {
+          "piece": 1,
+          "role": "Discovery custodian",
+          "runtimeProofGate": null
+        },
+        {
+          "piece": 6,
+          "role": "Validation registry owner",
+          "runtimeProofGate": 6
+        },
+        {
+          "piece": 7,
+          "role": "Approval/lifecycle owner",
+          "runtimeProofGate": 7
+        },
+        {
+          "piece": 11,
+          "role": "Diagnostic/accounting owner",
+          "runtimeProofGate": 11
+        },
+        {
+          "piece": 12,
+          "role": "Failure-policy/catalog owner",
+          "runtimeProofGate": 12
+        },
+        {
+          "piece": 18,
+          "role": "Cutover/independent acceptance owner",
+          "runtimeProofGate": 18
+        }
+      ],
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/verification-source-readback.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/verification-host-inventory.md"
+      ],
+      "resume": "Independent host source review of bound repairs; later execution only at named authorized gate"
+    },
+    {
+      "id": "R12-0004",
+      "originalLocator": "docs/validation/failure-gate-reimplementation/piece-01/ledger/source-12.json#R12-0004",
+      "source": ".agents/skills/failure-gate-v4/reference/task-plan-template.md",
+      "sourceSha256": "655df610db8ae2763bbab46449473168a8df1fe8dad41ee00308230036226842",
+      "startLine": 27,
+      "endLine": 30,
+      "section": "Task plan semantic scaffold",
+      "expected": "Replace examples with real registered values. Record an exact matching baseline\nas either `**Ignored baseline:** <ID>` or `**Owned baseline repair:** <ID>`,\nnever both. Include suite, test, applicable variant/environment, and signature.\nKeep task-local observations separate from reusable catalog authority.",
+      "applicability": "applicable contract retained; conditional clauses apply only when their stated condition is established",
+      "originalPieces": [
+        6,
+        7,
+        10,
+        12,
+        18
+      ],
+      "effectivePieces": [
+        1,
+        6,
+        7,
+        10,
+        12,
+        18
+      ],
+      "requiredSemanticOwners": [
+        1,
+        6,
+        7,
+        12
+      ],
+      "sourceReadbackStatus": "verified",
+      "requirementStatus": "blocked",
+      "statusScope": "Discovery retained; independent post-repair source disposition pending; runtime unsatisfied",
+      "fixtureOutcome": "NOT_RUN",
+      "ownerByPiece": [
+        {
+          "piece": 1,
+          "role": "Discovery custodian",
+          "runtimeProofGate": null
+        },
+        {
+          "piece": 6,
+          "role": "Validation registry owner",
+          "runtimeProofGate": 6
+        },
+        {
+          "piece": 7,
+          "role": "Approval/lifecycle owner",
+          "runtimeProofGate": 7
+        },
+        {
+          "piece": 10,
+          "role": "Telemetry owner",
+          "runtimeProofGate": 10
+        },
+        {
+          "piece": 12,
+          "role": "Failure-policy/catalog owner",
+          "runtimeProofGate": 12
+        },
+        {
+          "piece": 18,
+          "role": "Cutover/independent acceptance owner",
+          "runtimeProofGate": 18
+        }
+      ],
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/verification-source-readback.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/verification-host-inventory.md"
+      ],
+      "resume": "Independent host source review of bound repairs; later execution only at named authorized gate"
+    },
+    {
+      "id": "R12-0005",
+      "originalLocator": "docs/validation/failure-gate-reimplementation/piece-01/ledger/source-12.json#R12-0005",
+      "source": ".agents/skills/failure-gate-v4/reference/task-plan-template.md",
+      "sourceSha256": "655df610db8ae2763bbab46449473168a8df1fe8dad41ee00308230036226842",
+      "startLine": 32,
+      "endLine": 33,
+      "section": "Task plan semantic scaffold",
+      "expected": "Preserve other host-required sections and regression protections.\nUse the main skill and applicable references for approval, execution and completion.",
+      "applicability": "applicable contract retained; conditional clauses apply only when their stated condition is established",
+      "originalPieces": [
+        6,
+        7,
+        12,
+        18
+      ],
+      "effectivePieces": [
+        1,
+        6,
+        7,
+        12,
+        18
+      ],
+      "requiredSemanticOwners": [
+        1,
+        6,
+        7,
+        12
+      ],
+      "sourceReadbackStatus": "verified",
+      "requirementStatus": "blocked",
+      "statusScope": "Discovery retained; independent post-repair source disposition pending; runtime unsatisfied",
+      "fixtureOutcome": "NOT_RUN",
+      "ownerByPiece": [
+        {
+          "piece": 1,
+          "role": "Discovery custodian",
+          "runtimeProofGate": null
+        },
+        {
+          "piece": 6,
+          "role": "Validation registry owner",
+          "runtimeProofGate": 6
+        },
+        {
+          "piece": 7,
+          "role": "Approval/lifecycle owner",
+          "runtimeProofGate": 7
+        },
+        {
+          "piece": 12,
+          "role": "Failure-policy/catalog owner",
+          "runtimeProofGate": 12
+        },
+        {
+          "piece": 18,
+          "role": "Cutover/independent acceptance owner",
+          "runtimeProofGate": 18
+        }
+      ],
+      "evidence": [
+        "docs/validation/failure-gate-reimplementation/piece-01/verification-source-readback.json",
+        "docs/validation/failure-gate-reimplementation/piece-01/verification-host-inventory.md"
+      ],
+      "resume": "Independent host source review of bound repairs; later execution only at named authorized gate"
+    }
+  ]
+}

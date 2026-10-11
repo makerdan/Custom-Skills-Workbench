@@ -50,9 +50,12 @@ There is no authorized ignore for this task.
 
 - `.replit` postMerge runs `scripts/post-merge.sh` (configured timeout 120000 is
   not a fresh grant). The script launches the writer with acquisition timeout 30
-  around `bash -c 'pnpm install --frozen-lockfile && pnpm --filter @workspace/db push'`.
+  around `bash -c 'pnpm install --frozen-lockfile && pnpm --filter db push'`.
   Install lifecycle/build-dependency scripts and schema push are transitive side
   effects; automatic post-merge configuration does not authorize invoking it here.
+  Fresh verifier correction: the actual filter is `db`, not `@workspace/db`.
+  Whether it selects the intended package has NOT_RUN evidence; no invocation
+  or caller change was made. Preserve this exact argv for the later caller gate.
 - Root preinstall removes package-lock/yarn locks and enforces pnpm. Workspace
   catalog, minimum release age and onlyBuiltDependencies remain unchanged.
 - Artifact managed development commands: API

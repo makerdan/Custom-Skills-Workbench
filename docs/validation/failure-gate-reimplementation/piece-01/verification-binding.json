@@ -1,0 +1,59 @@
+{
+  "schema": 1,
+  "project": {
+    "repository": "https://github.com/makerdan/Custom-Skills-Workbench",
+    "root": "/home/runner/workspace"
+  },
+  "native": {
+    "namespace": "current-project scope of the verified project task interface",
+    "primaryRef": "#158",
+    "verifierRef": "#160",
+    "verifierDependencies": [
+      "#158"
+    ],
+    "primaryDependencies": [],
+    "primaryPublication": "ef9ea13b37a4309ba7d90ef557105d32df3ce1cb:docs/validation/failure-gate-reimplementation/piece-01/native-primary-plan.md",
+    "primaryPlanSha256": "57aefbee9236ce08533ef3d21d9d8d082387bbb1661463b9b7495de9987deb90",
+    "verifierPlanSha256": "900b951ab6fdb17cf781ee0d735df144187752190eed71083c70efbe17731be1",
+    "originalVerifierSha256": "d2560eaa3702bf6e0c3254f2bfc3bd0b26b3f3e6091da390a97be3bac454d96d",
+    "duplicateKeySha256": "1d5c6dfa86ac868c2b1ea63fa4b0691a9dee24c7c5debe5a3eeb19292c360aff"
+  },
+  "delivery": {
+    "entryCheckout": "3e229ee7cc41b8f603debae8c622fe8d631af756",
+    "primaryMerge": "ef9ea13b37a4309ba7d90ef557105d32df3ce1cb",
+    "originalHostBaseline": "d87e8ad7667d7661657c588327c99ba2813b9ee2",
+    "planningBaseline": "a9bb36163439f69f190e8271b013c780254e2d43",
+    "originalSnapshot": "docs/validation/failure-gate-reimplementation/piece-01/delivery-snapshot.sha256",
+    "originalSnapshotAtEntry": "All recorded SHA-256 entries matched before verifier writes",
+    "currentSnapshot": "docs/validation/failure-gate-reimplementation/piece-01/verification-snapshot.sha256",
+    "primaryFinalization": "COMMITTED_PUBLICATION_EQUIVALENT",
+    "immutableNativeRevision": null,
+    "atomicCrossWriterExclusion": false,
+    "deliveryReadiness": "accessible in this verifier checkout"
+  },
+  "stage": "Planning/discovery",
+  "scope": "inert source readback and scoped repair only",
+  "governance": "UNKNOWN",
+  "controlState": "STAGED",
+  "fixtureOutcome": "NOT_RUN",
+  "guardOutcome": "NOT_RUN",
+  "projectExecutionPerformed": false,
+  "executionAuthorized": false,
+  "localId": null,
+  "tier": null,
+  "grant": null,
+  "decision": null,
+  "effectiveConsumed": "UNESTABLISHED",
+  "effectiveRemaining": "UNESTABLISHED",
+  "inheritedApprovals": [],
+  "inheritedAcceptance": [],
+  "laterNativeCards": [],
+  "automaticProgression": false,
+  "independentAcceptance": "PENDING",
+  "independentPostRepairRoute": "Actual independent host completion review; unavailable/not-accepted result retains BLOCKED. No self-acceptance.",
+  "report": "docs/validation/failure-gate-reimplementation/piece-01/verification.md",
+  "runtimeGate": 5,
+  "recoveryGate": 15,
+  "reclaimGate": 17,
+  "cutoverGate": 18
+}
