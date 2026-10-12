@@ -1,5 +1,5 @@
 /**
- * Prospective source-only guard. AUTHORED, NOT_RUN in Pair 01.
+ * Prospective source-only guard. AUTHORED, NOT_RUN.
  * Running this file requires later genuine bounded authorization.
  * It never imports project runtime modules or initializes a Gate store.
  */
@@ -132,8 +132,40 @@ mutation('truncated actual persisted verifier is not complete', 'VERIFIER_PAYLOA
 });
 mutation('source acceptance requires separately bound review evidence', 'SOURCE_ACCEPTANCE_EVIDENCE', f => {
   f.manifest.sourceAcceptance = 'VERIFIED_SOURCE_ONLY';
-  delete f.manifest.sourceReview;
 });
+mutation('stale prior Core binding cannot establish current source acceptance',
+  'CURRENT_SOURCE_ACCEPTANCE_BINDING', f => {
+    f.manifest.currentSourceReview.currentCoreSha256 =
+      f.manifest.historicalSourceAcceptance.coreSha256;
+  });
+mutation('a Pair 02 MERGED label cannot substitute for a review decision',
+  'PAIR02_ACCEPTANCE_RECEIPT', f => {
+    f.manifest.pair02Verifier.freshIndependentAcceptance.decision = 'ACCEPTED';
+  });
+mutation('a reconciliation status label cannot substitute for its non-author receipt',
+  'FINAL_RECONCILIATION_REVIEW', f => {
+    f.manifest.currentSourceReconciliation.finalReconciliationReview.status =
+      'VERIFIED_SOURCE_ONLY';
+  });
+mutation('a Pair 02 snapshot bound to the old Core is not current acceptance',
+  'PAIR02_ACCEPTANCE_RECEIPT', f => {
+    f.manifest.pair02Verifier.freshIndependentAcceptance.currentFinalSnapshot =
+      'pair-02-verifier-final-snapshot.json';
+  });
+mutation('Pair 02 matrix rows cannot retain a stale pending-acceptance claim',
+  'PAIR02_CURRENT_MATRIX', f => {
+    f.matrix.rows.find(r => r.id === 'C01').pair02Source.status =
+      'AUTHORED_PENDING_INDEPENDENT_SOURCE_ACCEPTANCE';
+  });
+mutation('Pair 02 fixed-criteria matrix cannot claim independent acceptance pending',
+  'PAIR02_CURRENT_MATRIX', f => {
+    f.matrix.pair02Foundation.fixedRows[0].independent = 'PENDING';
+  });
+mutation('Pair 03 remains blocked without separate bootstrap prerequisites',
+  'PAIR03_ADMISSION', f => {
+    f.manifest.pair03Eligibility.eligible = true;
+    f.backlog.pairs[2].eligibility.eligible = true;
+  });
 mutation('06-I cannot silently perform the transition', 'STAGE_ORDER_OR_ADVANCEMENT', f => {
   f.backlog.pairs[5].stage = '06-I ordinary cutover';
 });

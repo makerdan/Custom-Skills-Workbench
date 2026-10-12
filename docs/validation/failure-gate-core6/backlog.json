@@ -1,10 +1,10 @@
 {
   "pair02VerifierDisposition": {
     "nativeRef": "#170",
-    "status": "SOURCE_DELIVERY_READY_PENDING_HOST_ACCEPTANCE",
+    "status": "BLOCKED_STALE_FINAL_BINDING_AND_REVIEW_RESULT_UNAVAILABLE",
     "report": "pair-02-acceptance.md",
     "nextOwner": "Independent host completion review",
-    "nextAction": "Accept final repaired source through actual fresh host review; G4 owner-reconciled without payload amendment. No successor preparation/execution or automatic progression.",
+    "nextAction": "Expose the actual #170 review decision and accepted snapshot, or conduct a fresh source-only review against a current final vector bound to the rewritten Core. G4 remains owner-reconciled without payload amendment. No successor preparation/execution or automatic progression.",
     "runtime": "NOT_RUN"
   },
   "schema": "core6-backlog/v1",
@@ -31,9 +31,13 @@
       },
       "nativePrimary": "#167",
       "nativeVerifier": "#168",
-      "stageAcceptance": "VERIFIED_SOURCE_ONLY",
+      "stageAcceptance": "BLOCKED_CURRENT_BINDING_REVIEW",
+      "historicalStageAcceptance": "VERIFIED_SOURCE_ONLY",
+      "currentCoreSha256": "ac545015b1f54686c9dd2ac9776d5f38b3ba31dc1d3c378f453f11fbf29b8322",
       "requiredRealRuns": "NOT_APPLICABLE_AT_SOURCE_STAGE; deferred to 03–06",
-      "acceptanceEvidence": "docs/validation/failure-gate-core6/independent-source-review.md"
+      "acceptanceEvidence": "docs/validation/failure-gate-core6/independent-source-review.md",
+      "currentAcceptanceEvidence": "docs/validation/failure-gate-core6/source-acceptance-reconciliation.md",
+      "nextAction": "Preserve the accepted prior snapshot; obtain fresh independent source acceptance bound to the rewritten Core before any later-stage handoff."
     },
     {
       "pair": "02",
@@ -54,7 +58,8 @@
       },
       "nativePrimary": "#169",
       "nativeVerifier": "#170",
-      "stageAcceptance": "PENDING",
+      "stageAcceptance": "BLOCKED_STALE_FINAL_BINDING_AND_REVIEW_RESULT_UNAVAILABLE",
+      "historicalStageAcceptance": "PENDING",
       "requiredRealRuns": "NOT_APPLICABLE_AT_SOURCE_STAGE; deferred to 03–06",
       "nativePrimaryPlan": {
         "ref": "#169",
@@ -77,13 +82,18 @@
         "sha256": "45121eadd004e3b8c3e822e6a7768e0ead0d0b5f4a1e989c0ce03b5c94333f8b"
       },
       "delivery": {
-        "status": "AUTHORED_PENDING_INDEPENDENT_SOURCE_ACCEPTANCE",
+        "status": "BLOCKED_STALE_FINAL_BINDING_AND_REVIEW_RESULT_UNAVAILABLE",
         "primary": "#169",
         "verifier": "#170",
         "snapshot": "pair-02-snapshot.json",
         "report": "pair-02-acceptance.md",
+        "historicalFinalSnapshot": "pair-02-verifier-final-snapshot.json",
+        "historicalFinalSnapshotCoreSha256": "712559320ce2234d6c7954ca12dca173e618089becf83901f9d15cd572c2aac4",
+        "currentCoreSha256": "ac545015b1f54686c9dd2ac9776d5f38b3ba31dc1d3c378f453f11fbf29b8322",
+        "currentReviewDecision": null,
+        "currentReviewDecisionAvailable": false,
         "runtime": "NOT_RUN",
-        "nextAction": "Independent verifier inspects this byte-bound source delivery and resolves scoped gaps; no runtime/successor start implied."
+        "nextAction": "Independent host-review owner exposes the actual decision and accepted final snapshot, or reviews a current final vector bound to the rewritten Core. No lifecycle status substitutes for acceptance."
       }
     },
     {
@@ -126,6 +136,15 @@
         "bytes": 25486,
         "exactReadback": true,
         "sha256": "b67c5cadafb32c3245c44163be5b59ecc8c4bcf77f5f3ba6af5c2be5b6742bf9"
+      },
+      "eligibility": {
+        "eligible": false,
+        "currentPair01SourceAcceptance": "BLOCKED_CURRENT_BINDING_REVIEW",
+        "currentPair02SourceAcceptance": "BLOCKED_STALE_FINAL_BINDING_AND_REVIEW_RESULT_UNAVAILABLE",
+        "separateBootstrapAuthority": "UNESTABLISHED",
+        "approvedFiniteBoundsAndRemainingAllowance": "UNESTABLISHED",
+        "safeIndependentCarrier": "UNESTABLISHED",
+        "nextAction": "Do not prepare or attempt Pair 03 until both current source-stage acceptances and separate genuine bootstrap authority, approved finite bounds/remaining allowance and safe independent carrier are established."
       }
     },
     {

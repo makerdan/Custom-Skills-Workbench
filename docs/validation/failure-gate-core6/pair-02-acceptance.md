@@ -1,7 +1,18 @@
-# Pair 02 — verifier report and independent acceptance submission
+# Pair 02 — verifier report and historical independent-acceptance submission
 
-**Disposition: SOURCE DELIVERY READY — final independent acceptance submitted
-through the host completion review, not self-certified in this report.**
+**Historical submitted-vector disposition:** SOURCE DELIVERY READY — final
+independent acceptance was requested through the host completion review, not
+self-certified in this report.
+
+**Current disposition: BLOCKED / INCOMPLETE.** The submitted final publication
+snapshot binds the prior 29,077-byte Core definition, not the current rewritten
+Core. The actual #170 task read returns `MERGED` but no review decision or
+accepted-snapshot record. The current review outcome is unavailable/not observed;
+it is not accepted or rejected. See
+[`source-acceptance-reconciliation.md`](source-acceptance-reconciliation.md) for
+the current binding and exact next action. The historical submission details
+and snapshot file remain retained; neither establishes current acceptance.
+
 This is not runtime, bootstrap, adoption, recovery, cutover or task-completion
 authority. The original primary handoff is preserved byte-for-byte in
 `pair-02-primary-handoff.md` and reproduced unchanged below as a historical

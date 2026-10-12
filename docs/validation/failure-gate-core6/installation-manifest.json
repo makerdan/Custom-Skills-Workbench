@@ -5,7 +5,7 @@
     "primaryRef": "#169",
     "soleDependency": "#169",
     "stage": "inert-source-schema-test-authorship",
-    "status": "SOURCE_DELIVERY_READY_PENDING_HOST_ACCEPTANCE",
+    "status": "BLOCKED_STALE_BINDING_AND_REVIEW_RECORD_UNAVAILABLE",
     "report": "docs/validation/failure-gate-core6/pair-02-acceptance.md",
     "gapsBeforeRepair": "docs/validation/failure-gate-core6/pair-02-gaps.md",
     "historicalPrimaryHandoff": "docs/validation/failure-gate-core6/pair-02-primary-handoff.md",
@@ -17,11 +17,19 @@
     "finalNativeReadback": "docs/validation/failure-gate-core6/pair-02-verifier-final-native-readback.json",
     "freshIndependentAcceptance": {
       "route": "Host completion code review, explicitly requested fresh on final submission",
-      "receipt": "Actual returned independent review decision over finalPublicationBytes, not native Done",
-      "status": "PENDING_EXTERNAL_DECISION_NOT_SELF_CERTIFIED",
+      "receipt": null,
+      "decision": null,
+      "decisionRecordAvailable": false,
+      "nativeLifecycle": "MERGED; not source acceptance",
+      "reviewedSnapshotCoreSha256": "712559320ce2234d6c7954ca12dca173e618089becf83901f9d15cd572c2aac4",
+      "currentCoreSha256": "ac545015b1f54686c9dd2ac9776d5f38b3ba31dc1d3c378f453f11fbf29b8322",
+      "currentFinalSnapshot": null,
+      "status": "BLOCKED_STALE_FINAL_BINDING_AND_REVIEW_RESULT_UNAVAILABLE",
       "sourceOnly": true,
       "testsAndRuntimePermitted": false
     },
+    "finalPublicationBindingStatus": "HISTORICAL_STALE_CORE_BINDING",
+    "nextAction": "Independent host completion-review owner must expose the actual Pair 02 decision and accepted snapshot, or run a fresh source-only review against a current final vector. Preserve this historical snapshot; do not infer acceptance from #170 MERGED.",
     "finalizedKey": {
       "version": "core6-verifier-key/v1",
       "components": [
@@ -76,7 +84,7 @@
     "normativeSources": [
       ".agents/skills/failure-gate-core/SKILL.md"
     ],
-    "sha256": "712559320ce2234d6c7954ca12dca173e618089becf83901f9d15cd572c2aac4",
+    "sha256": "ac545015b1f54686c9dd2ac9776d5f38b3ba31dc1d3c378f453f11fbf29b8322",
     "frozenPlanningSha256": "712559320ce2234d6c7954ca12dca173e618089becf83901f9d15cd572c2aac4",
     "companionSources": [
       ".agents/skills/failure-gate-core/SKILL.md",
@@ -233,8 +241,8 @@
   "inputBindings": [
     {
       "path": ".agents/skills/failure-gate-core/SKILL.md",
-      "bytes": 29077,
-      "sha256": "712559320ce2234d6c7954ca12dca173e618089becf83901f9d15cd572c2aac4"
+      "bytes": 28256,
+      "sha256": "ac545015b1f54686c9dd2ac9776d5f38b3ba31dc1d3c378f453f11fbf29b8322"
     },
     {
       "path": ".agents/skills/paired-task-orchestration/SKILL.md",
@@ -528,8 +536,8 @@
     },
     {
       "path": "docs/validation/failure-gate-core6/README.md",
-      "bytes": 9206,
-      "sha256": "ad4baa7b96d800e4ba1468a5b620fdbd494583e297e584cc43cfe805922214e1"
+      "bytes": 10353,
+      "sha256": "70bf91aa56347baf139255bd8ed090aac3ec94e73e409df0ab8196c0c1695a20"
     },
     {
       "path": "docs/validation/failure-gate-core6/authority-proposals.md",
@@ -863,13 +871,13 @@
     },
     {
       "path": "scripts/test/failure-gate-core6-source-contract.mjs",
-      "bytes": 26348,
-      "sha256": "f5b4437de01e94ae05d61154e05f0461c01bce79c4f8c5a763bc38af0896dbd8"
+      "bytes": 37936,
+      "sha256": "cd9c442813bfaed14a501ecabca3b98dad4dc0490b649546c65464b8379e59fd"
     },
     {
       "path": "scripts/test/failure-gate-core6-source.test.mjs",
-      "bytes": 6584,
-      "sha256": "c8756d1169fc0891b28ef155d64c82c69821d047b1aa518f2ee9b219a22ac3ba"
+      "bytes": 8120,
+      "sha256": "7ef79d96dd2c37cae2c98dafe31c751d7d8ea2bbbb2e65e869946cb8ca2f861f"
     },
     {
       "path": "scripts/test/failure-gate-reimplementation-source.test.mjs",
@@ -890,6 +898,86 @@
       "path": "tsconfig.json",
       "bytes": 352,
       "sha256": "df948da56e771a91ec9ac2df98ef978cbdcfa8ae0229d7616af8af14a05b580c"
+    },
+    {
+      "path": "scripts/failure_gate/core6/README.md",
+      "bytes": 7470,
+      "sha256": "bc6f1e4492b8957e2663630c751c8d84bb133a7f1c7e8e31d13850cae720cea4"
+    },
+    {
+      "path": "scripts/failure_gate/core6/__init__.py",
+      "bytes": 80,
+      "sha256": "0064658ae1510fc4110377fcf14222d5ef05362215182297a0813fce7ecb481c"
+    },
+    {
+      "path": "scripts/failure_gate/core6/capture.py",
+      "bytes": 1939,
+      "sha256": "a29d7c35e1df6cad043008e120f44ca1ebaa526e4d4f4bb59ea70d856beae774"
+    },
+    {
+      "path": "scripts/failure_gate/core6/migration.py",
+      "bytes": 19843,
+      "sha256": "17c38ba0bd09d96804041f4166c0ced960ef3dacc67d6af3827a748277224c0d"
+    },
+    {
+      "path": "scripts/failure_gate/core6/model.py",
+      "bytes": 8864,
+      "sha256": "a860972409e327b28450278b789f2786fef97a24d22a2aa21033ce01c02a83ef"
+    },
+    {
+      "path": "scripts/failure_gate/core6/provider.py",
+      "bytes": 5710,
+      "sha256": "f71ebf5cb21bfe7f77a415b370cd5eb8bc76823752f5ce088efd332e52e358e2"
+    },
+    {
+      "path": "scripts/failure_gate/core6/schema.sql",
+      "bytes": 8894,
+      "sha256": "de2a4da259f76e1257f6bab16e21038c3940da1c52ce5b4360840e5e7ccd3d60"
+    },
+    {
+      "path": "scripts/failure_gate/core6/store.py",
+      "bytes": 25594,
+      "sha256": "7a574172ac374bb8b59a92022854a3eb13c9c0cfb06deead225389168fefe829"
+    },
+    {
+      "path": "scripts/failure_gate/core6/tests_foundation.py",
+      "bytes": 40067,
+      "sha256": "11159c56c6ad8f34c38364affc7ed84acab8cc9464ea1f5f9673202dd194adac"
+    },
+    {
+      "path": "docs/validation/task-plans/failure-gate-core6/core6-02-i.md",
+      "bytes": 22114,
+      "sha256": "fb57d5cecbf690794ea0fd3e627c1050265741649e66987cfcec64e84677b8ce"
+    },
+    {
+      "path": "docs/validation/task-plans/failure-gate-core6/core6-02-v.md",
+      "bytes": 25310,
+      "sha256": "45121eadd004e3b8c3e822e6a7768e0ead0d0b5f4a1e989c0ce03b5c94333f8b"
+    },
+    {
+      "path": "docs/validation/task-plans/failure-gate-core-definition-update/primary.md",
+      "bytes": 58004,
+      "sha256": "cf63c37c36015c980b04038a6beb4859b7a3380c1e212f732824ee75dbf3c4ab"
+    },
+    {
+      "path": "docs/validation/task-plans/failure-gate-core-definition-update/confirmation.md",
+      "bytes": 8804,
+      "sha256": "dbdbf5b5c5249f220e6c72abe78cff57ea7ce36b861b9b9115e41558b020a701"
+    },
+    {
+      "path": "docs/validation/failure-gate-core6/pair-02-acceptance.md",
+      "bytes": 24353,
+      "sha256": "43c67eafde4487b619ab8304f0026a27cb944dea7ae5fd399bff7e28f26cc566"
+    },
+    {
+      "path": "docs/validation/failure-gate-core6/source-acceptance-reconciliation.md",
+      "bytes": 7395,
+      "sha256": "36d74d1169c71b36924fbee9612a21563b424336bcd09e09e64559e6830d1c99"
+    },
+    {
+      "path": "docs/validation/failure-gate-core6/source-acceptance-reconciliation-gaps.md",
+      "bytes": 3734,
+      "sha256": "261abcde3d3e4a357d5833eb7e6aa482fbf74166eb57a09298681434bd5750b5"
     }
   ],
   "originalArchiveMemberComparisons": [
@@ -1147,7 +1235,149 @@
   "backlog": "backlog.json",
   "runtime": "NOT_RUN",
   "cutover": "NOT_RUN",
-  "sourceAcceptance": "VERIFIED_SOURCE_ONLY",
+  "sourceAcceptance": "BLOCKED_CURRENT_BINDING_REVIEW",
+  "historicalSourceAcceptance": {
+    "status": "VERIFIED_SOURCE_ONLY",
+    "coreSha256": "712559320ce2234d6c7954ca12dca173e618089becf83901f9d15cd572c2aac4",
+    "report": "docs/validation/failure-gate-core6/independent-source-review.md",
+    "finalSnapshot": "docs/validation/failure-gate-core6/verifier-final-snapshot.json",
+    "scope": "Historical Pair 01 discovery/inert-source acceptance for the pre-rewrite Core only."
+  },
+  "currentSourceReview": {
+    "status": "BLOCKED_CURRENT_BINDING_REVIEW",
+    "currentCoreSha256": "ac545015b1f54686c9dd2ac9776d5f38b3ba31dc1d3c378f453f11fbf29b8322",
+    "decision": null,
+    "decisionRecordAvailable": false,
+    "reviewedSnapshot": null,
+    "pairs": {
+      "01": {
+        "status": "BLOCKED_CURRENT_BINDING_REVIEW",
+        "currentCoreSha256": "ac545015b1f54686c9dd2ac9776d5f38b3ba31dc1d3c378f453f11fbf29b8322",
+        "decision": null,
+        "decisionRecordAvailable": false,
+        "reviewedSnapshot": null,
+        "fixedCriteria": "Current Core binding and unchanged C01–C20/six-pair obligations, including Pair 01's frozen source criteria."
+      },
+      "02": {
+        "status": "BLOCKED_STALE_FINAL_BINDING_AND_REVIEW_RESULT_UNAVAILABLE",
+        "currentCoreSha256": "ac545015b1f54686c9dd2ac9776d5f38b3ba31dc1d3c378f453f11fbf29b8322",
+        "decision": null,
+        "decisionRecordAvailable": false,
+        "historicalFinalSnapshotCoreSha256": "712559320ce2234d6c7954ca12dca173e618089becf83901f9d15cd572c2aac4",
+        "reviewedSnapshot": null,
+        "fixedCriteria": ["C01", "C02", "C03", "C06", "C07", "C08", "C10", "C15", "C16", "C18", "SOURCE_ONLY_EXIT"]
+      }
+    },
+    "responsibleRoute": "Independent non-author host source-review/completion-review owner",
+    "nextAction": "Record an accessible actual decision and complete final snapshot bound to current source bytes and fixed criteria. Keep current acceptance blocked if the review record is unavailable."
+  },
+  "currentSourceReconciliation": {
+    "status": "BLOCKED_CURRENT_BINDING_REVIEW",
+    "report": "docs/validation/failure-gate-core6/source-acceptance-reconciliation.md",
+    "publishedGaps": "docs/validation/failure-gate-core6/source-acceptance-reconciliation-gaps.md",
+    "finalReconciliationReview": {
+      "status": "BLOCKED_NONAUTHOR_ACCEPTANCE_UNAVAILABLE",
+      "decision": null,
+      "receiptAvailable": false,
+      "reviewedSnapshot": null,
+      "responsibleRoute": "Independent host completion-review owner",
+      "nextAction": "Review the final current reconciliation records and source bindings through a supported non-author route; record no acceptance until the actual decision and complete reviewed snapshot are accessible."
+    },
+    "currentCore": {
+      "path": ".agents/skills/failure-gate-core/SKILL.md",
+      "bytes": 28256,
+      "sha256": "ac545015b1f54686c9dd2ac9776d5f38b3ba31dc1d3c378f453f11fbf29b8322",
+      "deliveryCommit": "63126cad0cdc231dedfe551c60e5af1000e38d66"
+    },
+    "frozenPlanningCoreSha256": "712559320ce2234d6c7954ca12dca173e618089becf83901f9d15cd572c2aac4",
+    "fixedC01C20AndSixPairObligationsChanged": false,
+    "pair01": {
+      "historicalAcceptance": "VERIFIED_SOURCE_ONLY",
+      "historicalCoreSha256": "712559320ce2234d6c7954ca12dca173e618089becf83901f9d15cd572c2aac4",
+      "currentAcceptance": "BLOCKED_CURRENT_BINDING_REVIEW",
+      "currentFinalSnapshot": null
+    },
+    "pair02": {
+      "nativeRef": "#170",
+      "nativeLifecycle": "MERGED",
+      "historicalFinalSnapshot": "docs/validation/failure-gate-core6/pair-02-verifier-final-snapshot.json",
+      "historicalSnapshotCoreSha256": "712559320ce2234d6c7954ca12dca173e618089becf83901f9d15cd572c2aac4",
+      "reviewDecision": null,
+      "reviewDecisionRecordAvailable": false,
+      "currentFinalSnapshot": null,
+      "status": "BLOCKED_STALE_FINAL_BINDING_AND_REVIEW_RESULT_UNAVAILABLE"
+    },
+    "currentNativeReadback": {
+      "route": "getProjectTask",
+      "records": [
+        {
+          "ref": "#167",
+          "state": "MERGED",
+          "dependsOn": ["#166"],
+          "plan": "docs/validation/task-plans/failure-gate-core6/core6-01-i.md",
+          "bytes": 28504,
+          "sha256": "35359b85bd50546c468e87bcc9221b58e10919e2f6888e37a3f7df5e19f90adf",
+          "completeDescriptionMatchesTrackedPlan": true
+        },
+        {
+          "ref": "#168",
+          "state": "MERGED",
+          "dependsOn": ["#167"],
+          "plan": "docs/validation/task-plans/failure-gate-core6/core6-01-v.md",
+          "bytes": 34210,
+          "sha256": "b4dd09530b335562f3f71b7a5c2868589bc57c0299ae0e5693c3c6d4fdff964b",
+          "completeDescriptionMatchesTrackedPlan": true
+        },
+        {
+          "ref": "#169",
+          "state": "MERGED",
+          "dependsOn": ["#168"],
+          "plan": "docs/validation/task-plans/failure-gate-core6/core6-02-i.md",
+          "bytes": 22114,
+          "sha256": "fb57d5cecbf690794ea0fd3e627c1050265741649e66987cfcec64e84677b8ce",
+          "completeDescriptionMatchesTrackedPlan": true
+        },
+        {
+          "ref": "#170",
+          "state": "MERGED",
+          "dependsOn": ["#169"],
+          "plan": "docs/validation/task-plans/failure-gate-core6/core6-02-v.md",
+          "bytes": 25310,
+          "sha256": "45121eadd004e3b8c3e822e6a7768e0ead0d0b5f4a1e989c0ce03b5c94333f8b",
+          "completeDescriptionMatchesTrackedPlan": true
+        },
+        {
+          "ref": "#179",
+          "state": "MERGED",
+          "dependsOn": [],
+          "plan": "docs/validation/task-plans/failure-gate-core-definition-update/primary.md",
+          "bytes": 58004,
+          "sha256": "cf63c37c36015c980b04038a6beb4859b7a3380c1e212f732824ee75dbf3c4ab",
+          "completeDescriptionMatchesTrackedPlan": true
+        },
+        {
+          "ref": "#180",
+          "state": "MERGED",
+          "dependsOn": ["#179"],
+          "plan": "docs/validation/task-plans/failure-gate-core-definition-update/confirmation.md",
+          "bytes": 8804,
+          "sha256": "dbdbf5b5c5249f220e6c72abe78cff57ea7ce36b861b9b9115e41558b020a701",
+          "completeDescriptionMatchesTrackedPlan": true
+        }
+      ],
+      "reviewDecisionFieldsReturned": false
+    },
+    "nextAction": "Independent review owner must expose or run a current source-only review bound to current source bytes and the complete final snapshot. Preserve prior snapshots and do not advance Pair 03."
+  },
+  "pair03Eligibility": {
+    "eligible": false,
+    "currentPair01SourceAcceptance": "BLOCKED_CURRENT_BINDING_REVIEW",
+    "currentPair02SourceAcceptance": "BLOCKED_STALE_FINAL_BINDING_AND_REVIEW_RESULT_UNAVAILABLE",
+    "separateBootstrapAuthority": "UNESTABLISHED",
+    "approvedFiniteBoundsAndRemainingAllowance": "UNESTABLISHED",
+    "safeIndependentCarrier": "UNESTABLISHED",
+    "nextAction": "Do not prepare or attempt Pair 03. First establish both current independent source-stage acceptances and separately obtain genuine bootstrap authority, approved finite bounds/remaining allowance, and a safe independent carrier."
+  },
   "historicalEvidenceAcceptedAsCurrent": false,
   "storeObservation": {
     "state": "unavailable",
@@ -1156,6 +1386,7 @@
     "nextAction": "Supply already permitted genuinely bounded nonmutating host read provider and exact input/time authority. No project module import, CLI initialization or current namespace/high-water/lease assertion here."
   },
   "handoff": {
+    "scope": "Historical Pair 01 assigned handoff; current Core source acceptance and exact next action are in currentSourceReconciliation.",
     "primary": "#167",
     "changedPaths": [
       "docs/validation/failure-gate-core6/",
@@ -1519,10 +1750,10 @@
       "sha256": "e1aac568c67d5e5767f839ee6a4bb5e203f6b075bf3e60c1c8231ff349039340",
       "fullCopyEqual": true
     },
-    "sourceAssessment": "Assigned verifier independently read both complete original definition plans, compared frozen candidate/full installed Core and assessed all nine plus two confirmation criteria; see pair-01-acceptance.md. No substantive omission identified.",
-    "independentAcceptance": "CURRENT_SOURCE_VERIFIED_BY_FRESH_NON_AUTHOR_CONTEXT against all eleven original criteria; no historical #166 conversation/receipt or runtime acceptance claimed.",
+    "sourceAssessment": "Historical source assessment covered the earlier 29,077-byte Core bound to 712559320ce2234d6c7954ca12dca173e618089becf83901f9d15cd572c2aac4. The rewritten current Core has separate delivered/confirmation plans; their lifecycle and file-only readback do not provide an accessible independent acceptance receipt.",
+    "independentAcceptance": "HISTORICAL_SOURCE_ACCEPTANCE_ONLY_FOR_712559320ce2234d6c7954ca12dca173e618089becf83901f9d15cd572c2aac4; current rewritten Core acceptance is NOT_ESTABLISHED.",
     "owner": "Independent definition confirmer/host delivery owner",
-    "nextAction": "Preserve current source acceptance bindings; genuine adoption/operational permission and installed runtime proof remain at their actual later gates. Do not duplicate the definition."
+    "nextAction": "Obtain an accessible non-author source-stage decision bound to the current rewritten Core and fixed C01–C20/six-pair criteria. Do not infer acceptance from #179/#180 lifecycle state; adoption, operational permission and runtime proof remain separate."
   },
   "sourceClosureRoles": {
     "normative": "Only .agents/skills/failure-gate-core/SKILL.md",
@@ -1694,7 +1925,7 @@
     "localIntakeNormalization": "Removed task-number heading and blank separator; trailing whitespace normalized only for local-body comparison. Native-to-tracked comparison is exact, without normalization.",
     "immutableRevisionReceipt": "NOT_EXPOSED",
     "authority": "Inert assigned source review only; local ID NONE; admitted executable graph NONE",
-    "acceptance": "VERIFIED_SOURCE_ONLY; actual independent-source-review.md, final publication readback separately required"
+    "acceptance": "HISTORICAL_VERIFIED_SOURCE_ONLY for Core SHA-256 712559320ce2234d6c7954ca12dca173e618089becf83901f9d15cd572c2aac4; current rewritten-Core acceptance is recorded separately as BLOCKED."
   },
   "historicalPrimaryNative": {
     "primary": {
@@ -1761,6 +1992,8 @@
   },
   "sourceReview": {
     "status": "VERIFIED_SOURCE_ONLY",
+    "scope": "Historical Pair 01 acceptance for the pre-rewrite Core binding only; not current acceptance.",
+    "coreSha256": "712559320ce2234d6c7954ca12dca173e618089becf83901f9d15cd572c2aac4",
     "route": "Actual fresh independent non-repair-author source context core6-source-independent; assigned task step 5",
     "report": "docs/validation/failure-gate-core6/independent-source-review.md",
     "reviewedSnapshot": "docs/validation/failure-gate-core6/verifier-snapshot.json",
@@ -1932,13 +2165,19 @@
   },
   "pair02Foundation": {
     "stage": "inert-source-schema-test-authorship",
-    "delivery": "AUTHORED_PENDING_INDEPENDENT_SOURCE_ACCEPTANCE",
+    "delivery": "BLOCKED_STALE_FINAL_BINDING_AND_REVIEW_RESULT_UNAVAILABLE",
     "primary": "#169",
     "verifier": "#170",
     "snapshot": "docs/validation/failure-gate-core6/pair-02-snapshot.json",
     "report": "docs/validation/failure-gate-core6/pair-02-acceptance.md",
     "sourceRoot": "scripts/failure_gate/core6/",
     "sourceClosureReconfirmed": true,
+    "historicalFinalSnapshot": "docs/validation/failure-gate-core6/pair-02-verifier-final-snapshot.json",
+    "historicalFinalSnapshotCoreSha256": "712559320ce2234d6c7954ca12dca173e618089becf83901f9d15cd572c2aac4",
+    "currentCoreSha256": "ac545015b1f54686c9dd2ac9776d5f38b3ba31dc1d3c378f453f11fbf29b8322",
+    "currentReviewDecision": null,
+    "currentReviewDecisionAvailable": false,
+    "nextAction": "Preserve the historical final snapshot. The independent host-review owner must expose its actual decision and accepted vector or review a complete current final vector bound to the rewritten Core; do not infer acceptance from #170 MERGED.",
     "predecessor": {
       "ref": "#168",
       "acceptance": "SOURCE_ONLY",
@@ -1969,7 +2208,14 @@
         "next": "Independent source inspection at #170; actual isolated allocation at Pair 03 and restore at Pair 05.",
         "observed": "Owning source and concrete isolated regression assertions authored; no behavioral result asserted.",
         "status": "AUTHORED_SOURCE_NOT_RUN",
-        "independent": "PENDING",
+        "historicalIndependent": "PENDING",
+        "independent": "BLOCKED_STALE_FINAL_BINDING_AND_REVIEW_RESULT_UNAVAILABLE",
+        "currentReviewDecision": null,
+        "currentReviewDecisionAvailable": false,
+        "currentFinalSnapshot": null,
+        "bindingScope": "Repaired source-authorship vector only; not a current final review snapshot for the rewritten Core.",
+        "currentReviewNextOwner": "Independent host completion-review owner",
+        "currentReviewNextAction": "Expose the actual #170 decision and accepted snapshot, or conduct a fresh source-only review against a complete current final vector bound to the rewritten Core.",
         "runtime": "NOT_RUN",
         "environment": "source-only; private runtime NOT_PROBED",
         "binding": "pair-02-snapshot.json",
@@ -2003,7 +2249,14 @@
         "next": "Inspect source at #170; supply authentic current installed registry/approval proof in Pair 04.",
         "observed": "Owning source and concrete isolated regression assertions authored; no behavioral result asserted.",
         "status": "AUTHORED_SOURCE_NOT_RUN",
-        "independent": "PENDING",
+        "historicalIndependent": "PENDING",
+        "independent": "BLOCKED_STALE_FINAL_BINDING_AND_REVIEW_RESULT_UNAVAILABLE",
+        "currentReviewDecision": null,
+        "currentReviewDecisionAvailable": false,
+        "currentFinalSnapshot": null,
+        "bindingScope": "Repaired source-authorship vector only; not a current final review snapshot for the rewritten Core.",
+        "currentReviewNextOwner": "Independent host completion-review owner",
+        "currentReviewNextAction": "Expose the actual #170 decision and accepted snapshot, or conduct a fresh source-only review against a complete current final vector bound to the rewritten Core.",
         "runtime": "NOT_RUN",
         "environment": "source-only; private runtime NOT_PROBED",
         "binding": "pair-02-snapshot.json",
@@ -2041,7 +2294,14 @@
         "next": "Supply actual whole-entry carrier/guardian, private gate, exact owned scope, approved finite original limits and typed durable acknowledgements before Pair 03 first dispatch.",
         "observed": "Owning source and concrete isolated regression assertions authored; no behavioral result asserted.",
         "status": "AUTHORED_SOURCE_NOT_RUN",
-        "independent": "PENDING",
+        "historicalIndependent": "PENDING",
+        "independent": "BLOCKED_STALE_FINAL_BINDING_AND_REVIEW_RESULT_UNAVAILABLE",
+        "currentReviewDecision": null,
+        "currentReviewDecisionAvailable": false,
+        "currentFinalSnapshot": null,
+        "bindingScope": "Repaired source-authorship vector only; not a current final review snapshot for the rewritten Core.",
+        "currentReviewNextOwner": "Independent host completion-review owner",
+        "currentReviewNextAction": "Expose the actual #170 decision and accepted snapshot, or conduct a fresh source-only review against a complete current final vector bound to the rewritten Core.",
         "runtime": "NOT_RUN",
         "environment": "source-only; private runtime NOT_PROBED",
         "binding": "pair-02-snapshot.json",
@@ -2076,7 +2336,14 @@
         "next": "Inspect source at #170; actual registered races/transition proof at Pairs 03-04.",
         "observed": "Owning source and concrete isolated regression assertions authored; no behavioral result asserted.",
         "status": "AUTHORED_SOURCE_NOT_RUN",
-        "independent": "PENDING",
+        "historicalIndependent": "PENDING",
+        "independent": "BLOCKED_STALE_FINAL_BINDING_AND_REVIEW_RESULT_UNAVAILABLE",
+        "currentReviewDecision": null,
+        "currentReviewDecisionAvailable": false,
+        "currentFinalSnapshot": null,
+        "bindingScope": "Repaired source-authorship vector only; not a current final review snapshot for the rewritten Core.",
+        "currentReviewNextOwner": "Independent host completion-review owner",
+        "currentReviewNextAction": "Expose the actual #170 decision and accepted snapshot, or conduct a fresh source-only review against a complete current final vector bound to the rewritten Core.",
         "runtime": "NOT_RUN",
         "environment": "source-only; private runtime NOT_PROBED",
         "binding": "pair-02-snapshot.json",
@@ -2113,7 +2380,14 @@
         "next": "Actual isolated host-format restore, complete post-backup accounting/owned-state union, external old-writer fence and separately approved recovery acknowledgement at Pair 05.",
         "observed": "Owning source and concrete isolated regression assertions authored; no behavioral result asserted.",
         "status": "AUTHORED_SOURCE_NOT_RUN",
-        "independent": "PENDING",
+        "historicalIndependent": "PENDING",
+        "independent": "BLOCKED_STALE_FINAL_BINDING_AND_REVIEW_RESULT_UNAVAILABLE",
+        "currentReviewDecision": null,
+        "currentReviewDecisionAvailable": false,
+        "currentFinalSnapshot": null,
+        "bindingScope": "Repaired source-authorship vector only; not a current final review snapshot for the rewritten Core.",
+        "currentReviewNextOwner": "Independent host completion-review owner",
+        "currentReviewNextAction": "Expose the actual #170 decision and accepted snapshot, or conduct a fresh source-only review against a complete current final vector bound to the rewritten Core.",
         "runtime": "NOT_RUN",
         "environment": "source-only; private runtime NOT_PROBED",
         "binding": "pair-02-snapshot.json",
@@ -2144,7 +2418,14 @@
         "next": "Inspect actual delivered source; resolve retained primary-I versus verifier-V duplicate-key scope wording via authorized amendment before key-equivalence acceptance. Runtime remains NOT_RUN.",
         "observed": "Owning source and concrete isolated regression assertions authored; no behavioral result asserted.",
         "status": "AUTHORED_SOURCE_NOT_RUN",
-        "independent": "PENDING",
+        "historicalIndependent": "PENDING",
+        "independent": "BLOCKED_STALE_FINAL_BINDING_AND_REVIEW_RESULT_UNAVAILABLE",
+        "currentReviewDecision": null,
+        "currentReviewDecisionAvailable": false,
+        "currentFinalSnapshot": null,
+        "bindingScope": "Repaired source-authorship vector only; not a current final review snapshot for the rewritten Core.",
+        "currentReviewNextOwner": "Independent host completion-review owner",
+        "currentReviewNextAction": "Expose the actual #170 decision and accepted snapshot, or conduct a fresh source-only review against a complete current final vector bound to the rewritten Core.",
         "runtime": "NOT_RUN",
         "environment": "source-only; private runtime NOT_PROBED",
         "binding": "pair-02-snapshot.json",

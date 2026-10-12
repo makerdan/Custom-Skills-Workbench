@@ -235,15 +235,16 @@ const EXPECTED = {
     "automatic progression/pruning",
     "remote/distributed dispatch"
   ],
-  "coreHash": "712559320ce2234d6c7954ca12dca173e618089becf83901f9d15cd572c2aac4",
+  "coreHash": "ac545015b1f54686c9dd2ac9776d5f38b3ba31dc1d3c378f453f11fbf29b8322",
+  "historicalCoreHash": "712559320ce2234d6c7954ca12dca173e618089becf83901f9d15cd572c2aac4",
   "primaryHash": "35359b85bd50546c468e87bcc9221b58e10919e2f6888e37a3f7df5e19f90adf"
 };
 
 const SOURCE_INPUTS = [
   {
     "path": ".agents/skills/failure-gate-core/SKILL.md",
-    "bytes": 29077,
-    "sha256": "712559320ce2234d6c7954ca12dca173e618089becf83901f9d15cd572c2aac4"
+    "bytes": 28256,
+    "sha256": "ac545015b1f54686c9dd2ac9776d5f38b3ba31dc1d3c378f453f11fbf29b8322"
   },
   {
     "path": ".agents/skills/paired-task-orchestration/SKILL.md",
@@ -359,6 +360,91 @@ const SOURCE_INPUTS = [
     "path": "scripts/post-merge.sh",
     "bytes": 151,
     "sha256": "fcab762be8addc1cff99ca3745b023103e807dde3d68914056c91d7a94579b25"
+  },
+  {
+    "path": "scripts/failure_gate/core6/README.md",
+    "bytes": 7470,
+    "sha256": "bc6f1e4492b8957e2663630c751c8d84bb133a7f1c7e8e31d13850cae720cea4"
+  },
+  {
+    "path": "scripts/failure_gate/core6/__init__.py",
+    "bytes": 80,
+    "sha256": "0064658ae1510fc4110377fcf14222d5ef05362215182297a0813fce7ecb481c"
+  },
+  {
+    "path": "scripts/failure_gate/core6/capture.py",
+    "bytes": 1939,
+    "sha256": "a29d7c35e1df6cad043008e120f44ca1ebaa526e4d4f4bb59ea70d856beae774"
+  },
+  {
+    "path": "scripts/failure_gate/core6/migration.py",
+    "bytes": 19843,
+    "sha256": "17c38ba0bd09d96804041f4166c0ced960ef3dacc67d6af3827a748277224c0d"
+  },
+  {
+    "path": "scripts/failure_gate/core6/model.py",
+    "bytes": 8864,
+    "sha256": "a860972409e327b28450278b789f2786fef97a24d22a2aa21033ce01c02a83ef"
+  },
+  {
+    "path": "scripts/failure_gate/core6/provider.py",
+    "bytes": 5710,
+    "sha256": "f71ebf5cb21bfe7f77a415b370cd5eb8bc76823752f5ce088efd332e52e358e2"
+  },
+  {
+    "path": "scripts/failure_gate/core6/schema.sql",
+    "bytes": 8894,
+    "sha256": "de2a4da259f76e1257f6bab16e21038c3940da1c52ce5b4360840e5e7ccd3d60"
+  },
+  {
+    "path": "scripts/failure_gate/core6/store.py",
+    "bytes": 25594,
+    "sha256": "7a574172ac374bb8b59a92022854a3eb13c9c0cfb06deead225389168fefe829"
+  },
+  {
+    "path": "scripts/failure_gate/core6/tests_foundation.py",
+    "bytes": 40067,
+    "sha256": "11159c56c6ad8f34c38364affc7ed84acab8cc9464ea1f5f9673202dd194adac"
+  },
+  {
+    "path": "docs/validation/task-plans/failure-gate-core6/core6-02-i.md",
+    "bytes": 22114,
+    "sha256": "fb57d5cecbf690794ea0fd3e627c1050265741649e66987cfcec64e84677b8ce"
+  },
+  {
+    "path": "docs/validation/task-plans/failure-gate-core6/core6-02-v.md",
+    "bytes": 25310,
+    "sha256": "45121eadd004e3b8c3e822e6a7768e0ead0d0b5f4a1e989c0ce03b5c94333f8b"
+  },
+  {
+    "path": "docs/validation/task-plans/failure-gate-core-definition-update/primary.md",
+    "bytes": 58004,
+    "sha256": "cf63c37c36015c980b04038a6beb4859b7a3380c1e212f732824ee75dbf3c4ab"
+  },
+  {
+    "path": "docs/validation/task-plans/failure-gate-core-definition-update/confirmation.md",
+    "bytes": 8804,
+    "sha256": "dbdbf5b5c5249f220e6c72abe78cff57ea7ce36b861b9b9115e41558b020a701"
+  },
+  {
+    "path": "docs/validation/failure-gate-core6/README.md",
+    "bytes": 10353,
+    "sha256": "70bf91aa56347baf139255bd8ed090aac3ec94e73e409df0ab8196c0c1695a20"
+  },
+  {
+    "path": "docs/validation/failure-gate-core6/pair-02-acceptance.md",
+    "bytes": 24353,
+    "sha256": "43c67eafde4487b619ab8304f0026a27cb944dea7ae5fd399bff7e28f26cc566"
+  },
+  {
+    "path": "docs/validation/failure-gate-core6/source-acceptance-reconciliation.md",
+    "bytes": 7395,
+    "sha256": "36d74d1169c71b36924fbee9612a21563b424336bcd09e09e64559e6830d1c99"
+  },
+  {
+    "path": "docs/validation/failure-gate-core6/source-acceptance-reconciliation-gaps.md",
+    "bytes": 3734,
+    "sha256": "261abcde3d3e4a357d5833eb7e6aa482fbf74166eb57a09298681434bd5750b5"
   }
 ];
 const SOURCE_CRITERIA = [
@@ -407,6 +493,8 @@ export function validateSourceProposal({ manifest, matrix, backlog, texts }) {
   requireValue(manifest.contract.sha256 === EXPECTED.coreHash &&
     sha256(texts['.agents/skills/failure-gate-core/SKILL.md']) === EXPECTED.coreHash,
     'CORE_SOURCE_BINDING');
+  requireValue(manifest.contract.frozenPlanningSha256 === EXPECTED.historicalCoreHash,
+    'FROZEN_PLANNING_IDENTITY');
   requireValue(EXPECTED.exclusions.every(x => manifest.excludedCapabilities.includes(x)),
     'EXCLUDED_SCOPE');
   requireValue(matrix.rows.length === EXPECTED.rows.length, 'RETAINED_OUTCOME');
@@ -432,24 +520,161 @@ export function validateSourceProposal({ manifest, matrix, backlog, texts }) {
     'BORROWED_AUTHORITY');
   requireValue(manifest.historicalEvidenceAcceptedAsCurrent === false, 'HISTORICAL_PASS');
   requireValue(manifest.runtime === 'NOT_RUN' && manifest.cutover === 'NOT_RUN' &&
-    matrix.runtime === 'NOT_RUN' &&
-    ['PENDING_INDEPENDENT_VERIFICATION', 'VERIFIED_SOURCE_ONLY'].includes(manifest.sourceAcceptance),
-    'SOURCE_IS_NOT_RUNTIME');
-  // Structural evidence only. This helper never authenticates independent review
-  // or grants execution; actual external source readback is a separate gate.
+    matrix.runtime === 'NOT_RUN', 'SOURCE_IS_NOT_RUNTIME');
+  const currentReview = manifest.currentSourceReview;
   if (manifest.sourceAcceptance === 'VERIFIED_SOURCE_ONLY') {
-    const review = manifest.sourceReview;
-    requireValue(review?.status === 'VERIFIED_SOURCE_ONLY' &&
-      review.runtime === 'NOT_RUN' && review.authorityGranted === false &&
-      review.report === 'docs/validation/failure-gate-core6/independent-source-review.md' &&
-      typeof texts[review.report] === 'string' &&
-      manifest.inputBindings.some(p => p.path === review.report &&
-        p.sha256 === sha256(texts[review.report])) &&
+    const pair01Review = currentReview?.pairs?.['01'];
+    const pair02Review = currentReview?.pairs?.['02'];
+    const hasCurrentSnapshot = review => {
+      const snapshot = review?.reviewedSnapshot;
+      const pin = manifest.inputBindings.find(input => input.path === snapshot?.path);
+      return typeof snapshot?.path === 'string' && snapshot.path.length > 0 &&
+        typeof snapshot.sha256 === 'string' && snapshot.sha256.length === 64 &&
+        snapshot.coreSha256 === EXPECTED.coreHash && pin?.sha256 === snapshot.sha256 &&
+        typeof texts[snapshot.path] === 'string' &&
+        Buffer.byteLength(texts[snapshot.path]) === pin.bytes &&
+        sha256(texts[snapshot.path]) === snapshot.sha256;
+    };
+    requireValue(currentReview?.status === 'VERIFIED_SOURCE_ONLY' &&
+      currentReview.currentCoreSha256 === EXPECTED.coreHash &&
+      pair01Review?.status === 'VERIFIED_SOURCE_ONLY' &&
+      pair01Review.currentCoreSha256 === EXPECTED.coreHash &&
+      pair01Review.decision === 'ACCEPTED' &&
+      typeof pair01Review.decisionRef === 'string' &&
+      pair01Review.decisionRef.length > 0 &&
+      pair01Review.reviewerIndependent === true &&
+      pair01Review.decisionRecordAvailable === true &&
+      hasCurrentSnapshot(pair01Review) &&
+      pair01Review.fixedCriteria.includes('C01–C20/six-pair obligations') &&
+      pair02Review?.status === 'VERIFIED_SOURCE_ONLY' &&
+      pair02Review.currentCoreSha256 === EXPECTED.coreHash &&
+      pair02Review.decision === 'ACCEPTED' &&
+      typeof pair02Review.decisionRef === 'string' &&
+      pair02Review.decisionRef.length > 0 &&
+      pair02Review.reviewerIndependent === true &&
+      pair02Review.decisionRecordAvailable === true &&
+      hasCurrentSnapshot(pair02Review) &&
+      JSON.stringify(pair02Review.fixedCriteria) === JSON.stringify(
+        ['C01', 'C02', 'C03', 'C06', 'C07', 'C08', 'C10', 'C15', 'C16', 'C18',
+          'SOURCE_ONLY_EXIT']) &&
       matrix.sourceAssessment === 'VERIFIED_SOURCE_ONLY' &&
       matrix.sourceCriteria.every(row => row.assessment === 'verified') &&
-      backlog.pairs[0].stageAcceptance === 'VERIFIED_SOURCE_ONLY',
+      backlog.pairs[0].stageAcceptance === 'VERIFIED_SOURCE_ONLY' &&
+      backlog.pairs[1].stageAcceptance === 'VERIFIED_SOURCE_ONLY',
       'SOURCE_ACCEPTANCE_EVIDENCE');
+  } else {
+    requireValue(manifest.sourceAcceptance === 'BLOCKED_CURRENT_BINDING_REVIEW' &&
+      currentReview?.status === 'BLOCKED_CURRENT_BINDING_REVIEW' &&
+      currentReview.currentCoreSha256 === EXPECTED.coreHash &&
+      currentReview.decision === null &&
+      currentReview.decisionRecordAvailable === false &&
+      currentReview.reviewedSnapshot === null &&
+      currentReview.pairs?.['01']?.status === 'BLOCKED_CURRENT_BINDING_REVIEW' &&
+      currentReview.pairs['01'].currentCoreSha256 === EXPECTED.coreHash &&
+      currentReview.pairs['01'].decision === null &&
+      currentReview.pairs['01'].decisionRecordAvailable === false &&
+      currentReview.pairs['01'].reviewedSnapshot === null &&
+      currentReview.pairs?.['02']?.status ===
+        'BLOCKED_STALE_FINAL_BINDING_AND_REVIEW_RESULT_UNAVAILABLE' &&
+      currentReview.pairs['02'].currentCoreSha256 === EXPECTED.coreHash &&
+      currentReview.pairs['02'].decision === null &&
+      currentReview.pairs['02'].decisionRecordAvailable === false &&
+      currentReview.pairs['02'].reviewedSnapshot === null &&
+      currentReview.pairs['02'].historicalFinalSnapshotCoreSha256 ===
+        EXPECTED.historicalCoreHash &&
+      manifest.historicalSourceAcceptance?.coreSha256 === EXPECTED.historicalCoreHash &&
+      manifest.historicalSourceAcceptance?.status === 'VERIFIED_SOURCE_ONLY' &&
+      manifest.sourceReview?.coreSha256 === EXPECTED.historicalCoreHash &&
+      manifest.sourceReview?.status === 'VERIFIED_SOURCE_ONLY' &&
+      matrix.sourceAssessment === 'BLOCKED_CURRENT_BINDING_REVIEW' &&
+      matrix.sourceCriteria.every(row => row.assessment === 'blocked') &&
+      backlog.pairs[0].stageAcceptance === 'BLOCKED_CURRENT_BINDING_REVIEW' &&
+      backlog.pairs[1].stageAcceptance ===
+        'BLOCKED_STALE_FINAL_BINDING_AND_REVIEW_RESULT_UNAVAILABLE',
+      'CURRENT_SOURCE_ACCEPTANCE_BINDING');
   }
+  const pair02Review = manifest.pair02Verifier.freshIndependentAcceptance;
+  const reconciliation = manifest.currentSourceReconciliation;
+  const pair02Native = reconciliation.currentNativeReadback;
+  const pair02Task = pair02Native.records.find(record => record.ref === '#170');
+  const finalReconciliationReview = reconciliation.finalReconciliationReview;
+  requireValue(finalReconciliationReview?.status ===
+      'BLOCKED_NONAUTHOR_ACCEPTANCE_UNAVAILABLE' &&
+    finalReconciliationReview.decision === null &&
+    finalReconciliationReview.receiptAvailable === false &&
+    finalReconciliationReview.reviewedSnapshot === null &&
+    finalReconciliationReview.responsibleRoute ===
+      'Independent host completion-review owner' &&
+    matrix.sourceAcceptanceReconciliation.finalReconciliationAcceptance ===
+      'BLOCKED_NONAUTHOR_ACCEPTANCE_UNAVAILABLE',
+    'FINAL_RECONCILIATION_REVIEW');
+  requireValue(reconciliation.currentCore.sha256 === EXPECTED.coreHash &&
+    reconciliation.pair02.status ===
+      'BLOCKED_STALE_FINAL_BINDING_AND_REVIEW_RESULT_UNAVAILABLE' &&
+    reconciliation.pair02.reviewDecision === null &&
+    reconciliation.pair02.reviewDecisionRecordAvailable === false &&
+    reconciliation.pair02.historicalSnapshotCoreSha256 === EXPECTED.historicalCoreHash &&
+    reconciliation.pair02.currentFinalSnapshot === null &&
+    manifest.pair02Verifier.status ===
+      'BLOCKED_STALE_BINDING_AND_REVIEW_RECORD_UNAVAILABLE' &&
+    pair02Review?.status === 'BLOCKED_STALE_FINAL_BINDING_AND_REVIEW_RESULT_UNAVAILABLE' &&
+    pair02Review.decision === null && pair02Review.receipt === null &&
+    pair02Review.decisionRecordAvailable === false &&
+    pair02Review.nativeLifecycle === 'MERGED; not source acceptance' &&
+    pair02Review.reviewedSnapshotCoreSha256 === EXPECTED.historicalCoreHash &&
+    pair02Review.currentCoreSha256 === EXPECTED.coreHash &&
+    pair02Review.currentFinalSnapshot === null &&
+    pair02Native.reviewDecisionFieldsReturned === false &&
+    pair02Task?.state === 'MERGED',
+    'PAIR02_ACCEPTANCE_RECEIPT');
+  const pair02MatrixRows = matrix.rows.filter(row => row.pair02Source);
+  requireValue(pair02MatrixRows.length === 10 && pair02MatrixRows.every(row =>
+    row.pair02Source.status ===
+      'BLOCKED_STALE_FINAL_BINDING_AND_REVIEW_RESULT_UNAVAILABLE' &&
+    row.pair02Source.historicalStatus ===
+      'AUTHORED_PENDING_INDEPENDENT_SOURCE_ACCEPTANCE' &&
+    row.pair02Source.bindingScope?.includes('not a current final review snapshot') &&
+    row.pair02Source.currentReviewNextOwner ===
+      'Independent host completion-review owner' &&
+    row.pair02Source.currentReviewNextAction?.includes('actual #170 decision') &&
+    row.pair02Source.runtime === 'NOT_RUN'), 'PAIR02_CURRENT_MATRIX');
+  const pair02FixedRows = manifest.pair02Foundation.fixedRows;
+  requireValue(pair02FixedRows.length === 6 && pair02FixedRows.every(row =>
+    row.independent ===
+      'BLOCKED_STALE_FINAL_BINDING_AND_REVIEW_RESULT_UNAVAILABLE' &&
+    row.historicalIndependent === 'PENDING' &&
+    row.currentReviewDecision === null &&
+    row.currentReviewDecisionAvailable === false &&
+    row.currentFinalSnapshot === null &&
+    row.bindingScope?.includes('not a current final review snapshot') &&
+    row.currentReviewNextOwner === 'Independent host completion-review owner' &&
+    row.currentReviewNextAction?.includes('actual #170 decision') &&
+    row.runtime === 'NOT_RUN'), 'PAIR02_CURRENT_MATRIX');
+  const matrixPair02FixedRows = matrix.pair02Foundation.fixedRows;
+  requireValue(matrixPair02FixedRows.length === 6 && matrixPair02FixedRows.every(row =>
+    row.independent ===
+      'BLOCKED_STALE_FINAL_BINDING_AND_REVIEW_RESULT_UNAVAILABLE' &&
+    row.historicalIndependent === 'PENDING' &&
+    row.currentReviewDecision === null &&
+    row.currentReviewDecisionAvailable === false &&
+    row.currentFinalSnapshot === null &&
+    row.bindingScope?.includes('not a current final review snapshot') &&
+    row.currentReviewNextOwner === 'Independent host completion-review owner' &&
+    row.currentReviewNextAction?.includes('actual #170 decision') &&
+    row.runtime === 'NOT_RUN'), 'PAIR02_CURRENT_MATRIX');
+  const pair03Gate = manifest.pair03Eligibility;
+  const pair03BacklogGate = backlog.pairs[2].eligibility;
+  requireValue(pair03Gate?.eligible === false && pair03BacklogGate?.eligible === false &&
+    pair03Gate.currentPair01SourceAcceptance === 'BLOCKED_CURRENT_BINDING_REVIEW' &&
+    pair03Gate.currentPair02SourceAcceptance ===
+      'BLOCKED_STALE_FINAL_BINDING_AND_REVIEW_RESULT_UNAVAILABLE' &&
+    pair03Gate.separateBootstrapAuthority === 'UNESTABLISHED' &&
+    pair03Gate.approvedFiniteBoundsAndRemainingAllowance === 'UNESTABLISHED' &&
+    pair03Gate.safeIndependentCarrier === 'UNESTABLISHED' &&
+    pair03BacklogGate.separateBootstrapAuthority === 'UNESTABLISHED' &&
+    pair03BacklogGate.approvedFiniteBoundsAndRemainingAllowance === 'UNESTABLISHED' &&
+    pair03BacklogGate.safeIndependentCarrier === 'UNESTABLISHED',
+    'PAIR03_ADMISSION');
   requireValue(manifest.native.primary.ref === '#167' &&
     JSON.stringify(manifest.native.primary.dependsOn) === JSON.stringify(['#166']) &&
     manifest.native.primary.sha256 === EXPECTED.primaryHash &&
@@ -481,8 +706,11 @@ export function validateSourceProposal({ manifest, matrix, backlog, texts }) {
     p.pair === String(i + 1).padStart(2, '0') && p.stage === EXPECTED.stages[i] &&
     p.nativeVerifier === (i === 0 ? '#168' : null) &&
     p.nativePrimary === (i === 0 ? '#167' : null) &&
-    (i === 0 ? ['PENDING', 'VERIFIED_SOURCE_ONLY'].includes(p.stageAcceptance) :
-      p.stageAcceptance === 'PENDING')), 'STAGE_ORDER_OR_ADVANCEMENT');
+    (i === 0 ? p.stageAcceptance === 'BLOCKED_CURRENT_BINDING_REVIEW' &&
+        p.historicalStageAcceptance === 'VERIFIED_SOURCE_ONLY' :
+      i === 1 ? p.stageAcceptance ===
+        'BLOCKED_STALE_FINAL_BINDING_AND_REVIEW_RESULT_UNAVAILABLE' :
+        p.stageAcceptance === 'PENDING')), 'STAGE_ORDER_OR_ADVANCEMENT');
   const payloads = backlog.pairs.flatMap(p => [p.primary, p.verifier]);
   for (const expected of EXPECTED.payloads) {
     const matches = payloads.filter(p => p?.path === expected.path);
@@ -504,7 +732,7 @@ export function validateSourceProposal({ manifest, matrix, backlog, texts }) {
   requireValue(matrix.sourceCriteria.length === SOURCE_CRITERIA.length &&
     SOURCE_CRITERIA.every(expected => matrix.sourceCriteria.some(row =>
       Object.entries(expected).every(([key, value]) => row[key] === value) &&
-       ['blocked', 'verified'].includes(row.assessment) &&
+       row.assessment === 'blocked' &&
        Boolean(row.owner) && Boolean(row.nextAction))),
     'SOURCE_CRITERIA');
   for (const input of manifest.inputBindings) {

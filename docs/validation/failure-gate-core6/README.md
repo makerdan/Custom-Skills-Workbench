@@ -1,9 +1,11 @@
 # Failure Gate Core: Pair 01 source delivery
 
 This is discovery and inert source authorship, **not runtime readiness**.
-Current independent source acceptance is recorded separately in
-[pair-01-acceptance.md](pair-01-acceptance.md); no historical lifecycle label
-establishes it. The single installation/evidence index is
+Pair 01's accepted report is historical for its earlier Core binding. The
+current source-stage disposition is **BLOCKED / INCOMPLETE**; see the
+[current reconciliation](source-acceptance-reconciliation.md) and
+[published gap list](source-acceptance-reconciliation-gaps.md). No lifecycle
+label establishes acceptance. The single installation/evidence index is
 [installation-manifest.json](installation-manifest.json); the single C01–C20
 matrix is [requirements.json](requirements.json). Every runtime row remains
 blocked/NOT_RUN with its responsible role and later gate.
@@ -16,7 +18,12 @@ Standalone Core, rather than the original “v4-derived profile” wording, is t
 current normative installation proposal. Later executable payloads require their
 own authorized reconciliation and complete readback.
 
-## Actual plan and delivery boundary
+The prior Pair 01 acceptance and Pair 02 final publication snapshot are retained
+unchanged as historical evidence. Neither accepts the rewritten Core binding.
+Pair 02's current independent review decision is unavailable through the
+supported task readback; its `MERGED` task state is not a review receipt.
+
+## Historical Pair 01 plan and delivery boundary
 
 The complete supported task read returned primary **#167**, depending on **#166**.
 Its exact description is preserved at
@@ -32,17 +39,18 @@ it is not current. The complete staged draft is preserved as
 `docs/validation/task-plans/failure-gate-core6/verifier-proposal.md`, explicitly a
 proposal, not the actual authoritative `core6-01-v.md`.
 
-Current assigned verifier **#168** actually depends on **#167**. Its complete
+Pair 01's assigned verifier **#168** actually depended on **#167**. Its complete
 34,210-byte native description was preserved and compared exactly at
 `docs/validation/task-plans/failure-gate-core6/core6-01-v.md` before substantive
 verification; SHA-256
 `b4dd09530b335562f3f71b7a5c2868589bc57c0299ae0e5693c3c6d4fdff964b`.
-Primary delivery is actually accessible at Git object
+The primary delivery was accessible at Git object
 `39bb11e0fdf9623dd05e5c491f6f5205d6b3000a`; dependency alone was not treated as
-delivery. Current full native records/readbacks are in
-[verifier-native-readback.json](verifier-native-readback.json).
+delivery. Pair 01's full native records/readbacks are in
+[verifier-native-readback.json](verifier-native-readback.json); current #167–#170
+and #179–#180 readbacks are recorded in the current reconciliation manifest.
 No new task, duplicate, dependency write, native lifecycle change or later pair
-was created during this verification.
+was created during the Pair 01 verification.
 The Pair 01 staging exception changes drafting location only.
 
 Native records and full definition prerequisite plans are retained in
@@ -51,13 +59,17 @@ dependencies and lifecycle, not immutable revision/final-write receipts, an
 approval-event adapter, the confirmer's conversation, or a delivery guarantee.
 No stronger claim is inferred from repeated reads, titles or merged labels.
 
-## Definition prerequisite assessment
+## Historical Pair 01 definition-prerequisite assessment
 
-Actual #165 and #166 records are merged; #166 depends on #165. The actual Core
-definition is present at SHA-256
-`712559320ce2234d6c7954ca12dca173e618089becf83901f9d15cd572c2aac4`,
-matching this pair's frozen planning identity. The historical migration README's
-“Core absent” observation is no longer current; that history remains unchanged.
+Actual #165 and #166 records are merged; #166 depends on #165. The Core
+definition at SHA-256
+`712559320ce2234d6c7954ca12dca173e618089becf83901f9d15cd572c2aac4` was the
+source bound by this pair's frozen planning identity. The rewritten Core was
+later delivered in #179 and confirmed by #180, but those task lifecycle/readback
+records do not expose a current independent acceptance decision. Current
+acceptance is blocked as stated in the reconciliation above. The historical
+migration README's “Core absent” observation is no longer current; that history
+remains unchanged.
 
 The full #165 frozen candidate is 24,930 bytes, SHA-256
 `7e28718ca68a3f666a4895f1131c386e2fa66f8afbae5ef40ba2384de2636dbd`.
@@ -81,24 +93,29 @@ checks and the confirmer's two additions as follows:
 11. The stages, denied conditions, evidence and escalation rules are explicit
     for a future planner reading this definition alone.
 
-These are the primary's **source observations**, not a recovered independent
-confirmation receipt. Because #166's actual acceptance conversation and
-post-repair independent acceptance are unavailable through the read interface,
-the prerequisite is **delivered / independently accepted status unestablished**,
-not declared accepted solely from lifecycle.
+The Pair 01 independent report remains a historical acceptance of its earlier
+29,077-byte Core binding
+(`712559320ce2234d6c7954ca12dca173e618089becf83901f9d15cd572c2aac4`). The
+current rewritten Core is 28,256 bytes
+(`ac545015b1f54686c9dd2ac9776d5f38b3ba31dc1d3c378f453f11fbf29b8322`); Pair 01
+acceptance for this binding is not established.
 
-The current verifier has independently assessed all eleven frozen source criteria
-against both complete plans and actual delivered Core. See the pair report for
-each actual result. This is new current source evidence, not an invented #166
-conversation receipt. Fresh non-author post-repair assessment is required before
-the final source-only disposition; actual definition/runtime authority is separate.
+The repaired Pair 02 source remains bound to its accessible source delivery, but
+its preserved final snapshot binds the earlier Core hash. The supported #170
+task readback reports `MERGED` and exposes no review decision or accepted
+snapshot. Its fresh independent acceptance is unavailable/not observed, not
+accepted or rejected. Read the current reconciliation for the actual bindings,
+recorded gap and responsible review route. Lifecycle status and source hashes
+are not acceptance or runtime authority.
 
 ## Current source reconciliation and preserved history
 
-Current Core and the four supplied companion planning hashes match the frozen
-Pair 01 bindings. The complete applicable `.agents` package/reference bindings
-are in the manifest. Full-v4 sources remain historical/prior-governance context,
-never Core normative dependencies. Runtime mirrors were not consulted.
+The current Core binding and fixed C01–C20/six-pair obligations are reconciled in
+the manifest and source-stage handoff; the previous accepted snapshot and
+Pair 02 final snapshot remain historical. The complete applicable `.agents`
+package/reference bindings are in the manifest. Full-v4 sources remain
+historical/prior-governance context, never Core normative dependencies. Runtime
+mirrors were not consulted.
 
 The historical post-repair assessment remains BLOCKED at its original snapshot.
 The later independent reconciliation remains FAILED for its own original delivery.
@@ -118,13 +135,16 @@ standalone adoption. Unaffected caller configuration observations can be reused
 only where current byte bindings still match. Old reports, ledgers, snapshots,
 grants, IDs and consumed accounting are preserved; none becomes a current PASS.
 
-## Source-stage exit and independent verifier
+## Historical Pair 01 source-stage report and current source guards
 
 The positive and targeted negative guard sources are **AUTHORED / NOT_RUN**.
 They check the actual owning source-proposal boundary, exact fixed outcomes,
 complete original payload bytes, stage ordering, missing-provider owner/actions,
-and the absence of borrowed operational authority. Each mutation starts from
-the valid positive and asserts its targeted rejection reason.
+and the absence of borrowed operational authority. The reconciliation also
+authors assertions for stale current-Core bindings, acceptance inferred only
+from task lifecycle labels and Pair 03's separate source/bootstrap gates. Each
+mutation starts from the valid positive and asserts its targeted rejection
+reason. None was executed.
 
 Ordinary text/JSON/Git/hash/ZIP readback was performed. No project module import,
 guard, syntax/type check, test, build, package command, Gate CLI/store operation,
@@ -133,14 +153,13 @@ Configured commands and numerical legacy defaults are not permissions.
 The new `.test.mjs` is discoverable by the existing scripts wildcard; this does
 not authorize that runner now. No package script was changed.
 
-The assigned independent verifier owns
-`docs/validation/failure-gate-core6/pair-01-acceptance.md`; the primary does not
-write a self-acceptance report there. Before substantive review and at report
-acceptance, recheck the complete actual plans, dependencies, canonical inputs and
-[delivery-snapshot.json](delivery-snapshot.json). Audit first, publish gaps before
-authorized scoped repair, renew affected bindings and obtain genuinely independent
-post-repair acceptance. Missing delivery retains the same obligation and routes
-to the primary/delivery owner on explicit authorized resumption.
+The historical assigned verifier report at
+`docs/validation/failure-gate-core6/pair-01-acceptance.md` is preserved without
+rewriting its outcome. The current reconciliation separately records the
+rewritten Core binding and the unavailable non-author decision route. The
+independent review owner must expose the actual decision and complete current
+snapshot, or conduct a fresh source-only review through a supported host route;
+keep acceptance blocked if that evidence remains unavailable.
 
 Current source-only disposition and its fresh independent readback are published
 in the pair report and single manifest/matrix. Pending records do not claim
