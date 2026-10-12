@@ -1,141 +1,127 @@
-# Acceptance and definition confirmation
+# Check the definition and the actual workflow separately
 
-These are checks to perform, not assertions that a host installation or tests
-already passed. Use actual source/plan/environment bindings and applicable safe
-authorization. Do not run platform writes just to verify this skill's text.
+These are required checks, not claims that installation or tests passed.
+Use actual source/plan/environment and safe applicable authority.
+Do not perform platform writes merely to check instruction text.
+Authoring-only changes do not imply confirmation tasks or execution.
 
-## Outcome-based control
+## 1. Preserve original outcomes, not a coding diary
 
-Normal programming within approved boundaries is the default. A primary delivers
-the required outcome; its independent verifier assesses that outcome against
-approved acceptance criteria and evidence. Do not require separate approval,
-per-choice decision records, step-by-step narration, exhaustive method checklists,
-or routine method-change ledgers for routine coding.
+Implementation finishes the approved result; verification checks that result against
+original criteria/evidence. Routine equivalent methods need no per-choice approval,
+method ledger or narrated programming diary.
+Actual fixed/protected changes, waivers, changed coverage/criteria or material scope/
+authority/execution/limits/safety/privacy/compatibility/data-integrity/ownership/
+recovery/completion changes retain their real amendment/full-readback requirements.
+Required approval/execution/incident/provenance/review evidence remains necessary.
+Tables specify outcomes, not mandatory internal methods or extra example-based gates.
 
-Selecting among unspecified equivalent methods is not itself a protected-plan
-amendment. Exceptions, waivers, changed criteria/coverage, material changes to
-scope/authority/execution/limits or safety/privacy/compatibility/data integrity/
-ownership/recovery/completion, and changes to fixed requirements or protected
-plans retain their applicable approval and amendment routes. Actual protected
-payload changes retain full readback and affected-evidence renewal requirements.
-Required approval, execution, incident, provenance, and acceptance evidence
-remains mandatory; omitting a programming diary does not waive that evidence.
+## 2. Confirm an installed definition/package
 
-The tables below state required acceptance outcomes, not mandatory internal coding
-methods or extra work-family gates. Optional examples do not add obligations.
-Assess every applicable requirement; do not invent an assertion for every example.
+When installation through project tasks requires dependent definition confirmation,
+use actual supported host interfaces and applicable canonical companions.
+SKILL.md-only confirmation/repair stays in that file; check required resources
+separately. Definition confirmation does not enable a hook or apply a framework.
+Compare actual files with the complete authorized original specification.
 
-## Definition-only confirmation
+Check that:
 
-When installing this skill through project tasks, create the required dependent
-definition confirmation using actual host interfaces and canonical companion
-contracts where applicable. Scope SKILL.md-only corrections to that file; verify
-references separately. Do not imply the hook or series was applied.
+- Identity remains `paired-task-orchestration`, meaningful triggers and entry point
+  below 500 lines.
+- The package is portable: no mandatory router, Failure Gate, task API, backlog,
+  stack or fixed pair count.
+- Definition delivery, actual app implementation, independent review and runtime
+  readiness remain separate. Real entry-point/state/config proof is required.
+- Complete per-target requirements, applicability, fixed expected positive/negative
+  outcomes, shared coverage/conflicts and original/delivered bindings are retained.
+- All canonical relative links resolve; complete source/resources are supplied.
+- Original specification is pinned and real project/namespace/task references are used.
+- Full finalized primary/verifier plans, dependencies, delivery and original/resolved
+  matrices survive handoff. Titles/status/metadata alone are insufficient.
+- Sequential creation or required joint-batch alias/commit/readback is real, not guessed.
+- Stable duplicates/unknown writes are reconciled before retry; current pairs are reused.
+- Default one-pair window respects actual approved exceptions and leaves unrelated
+  historical cards alone.
+- Audit precedes authorized repair, changed evidence is invalidated and fresh separate
+  post-repair acceptance is obtained.
+- Source/bootstrap/runtime stages do not require future proof too early or claim
+  operational readiness from authored files.
+- User approval stays separate from drafting; no silent tests/activation/CI/recovery/
+  disruption/merge/deploy/recurring work.
+- Actual required extra confirmation/resource/app obligations are explained before
+  creation, not hidden or recursively expanded.
+- Advancement needs current review and accessible files. Expected negatives may pass
+  their original cases; unmet obligations and administrative closure do not pass.
+- Authoritative deliverables/progress stay outside `.local`; its exception only allows
+  required disposable copies after tracked original readback/full comparison and
+  independent full persisted readback. No initial drafts/sole copies/runtime evidence.
+- Optional hooks need actual events AND wake-up/task/coordination routes, separate
+  approval and real proof. Fixtures/flags/unsupported APIs cannot supply them.
+- Manual resumption works without an automatic route; polling remains optional
+  separately approved recurring work.
+- Reports require plain English, distinguish approval/capability/access/usage gaps,
+  name the actual responsible task/agent and never require original owner receipts.
 
-Compare the installed package against the authorized original specification:
+Publish gaps before authorized correction. Preserve unrelated canonical skills and
+original obligations. Separate author readback from actual independent acceptance.
+Do not quietly adopt new requirements into existing protected task plans.
 
-- Valid frontmatter uses `paired-task-orchestration`, with a meaningful trigger
-  description and a SKILL.md entry point below 500 lines.
-- All required relative reference links resolve to canonical package files.
-- Exactly one current implementation/verifier pair is the default drafting
-  window; history/unrelated UI cards remain untouched.
-- Full task payloads, genuine finalized primary readback before verifier creation,
-  exact dependencies, full verifier readback, and real delivered-input readiness
-  are required rather than title/status/metadata-only proof.
-- Original specification/contracts are pinned; target/series/task IDs are real,
-  namespace distinctions preserved, and no project is guessed.
-- Actual duplicate lookup, stable keys, full payload reuse checks, partial pair
-  recovery, and uncertain-write reconciliation precede retries.
-- Verifiers audit first, list gaps, repair only explicitly approved scope, rebind
-  changed evidence, renew validation, and obtain independent post-repair acceptance.
-- Routine programming is delegated within approved boundaries; the verifier
-  independently checks outcomes rather than each coding choice. Material
-  exceptions and actual protected-plan amendments remain controlled.
-- Source-only/bootstrap/runtime stages are distinguished without circular initial
-  proof, hidden checks, or false operational readiness.
-- User task approval remains separate; future drafting permission is conditional
-  and scoped. No automatic test/activation/CI/recovery/disruption/merge/deploy grant.
-- Required extra confirmation/verification tasks are not silently dropped to
-  satisfy two cards; batching conflicts are surfaced before creation.
-- Advancement requires actual current independent acceptance and successor
-  delivery readiness. Genuinely unmet blocked/stale/failed tasks and
-  administrative closure do not pass; expected negative/non-zero results are
-  assessed against the declared criteria, not treated as automatic blockers.
-- Every materialized primary/verifier plan preserves expected outcomes and their
-  evidence requirements. Matching negative/non-zero results satisfy their
-  criteria; they are not repair gaps or reasons to substitute zero/PASS.
-- Tracked backlog/checkpoints and required repository deliverables are outside
-  `.local/`, are not authorization registries, and do not claim clone-wide exclusion
-  without shared host coordination. The `.local/` exception permits disposable
-  submission copies only when the actual host requires the submission path.
-  Complete authoritative tracked plans must exist outside `.local/` and be fully
-  read back before a temporary copy is created; it must never be the only copy.
-  Full copy comparison, independent persisted-plan/dependency/binding readback,
-  and ordinary approval/readiness gates remain required. Initial drafting,
-  authoritative deliverables, canonical sources, and runtime artifacts are excluded.
-- Hook installation is optional, separately authorized, and begins with visible
-  invocation-driven implementation/verification rather than a circular dependency.
-- Automatic progression needs verified trigger AND actual wake-up/task-access/
-  coordinator routes. Unsupported APIs, flags, local fixtures, and callback text
-  cannot provide them.
-- Manual resumption is available; polling is separately approved recurring work.
-- Reports separate skill availability, definition/package delivery, real project
-  installation, native task lifecycle, fixture outcomes, and enabled hook behavior.
+## 3. Check actual host behavior
 
-List gaps before correction. Preserve unrelated canonical skills and the original
-obligation baseline; material scope changes require applicable approval. Record
-source readback separately from actual host acceptance.
+Use safely authorized native operations and real returned records.
+Fixtures can test logic, not real task UI/integration.
 
-## Host orchestration acceptance
-
-Use safe authorized native host operations and retain actual refs/reports.
-Instrumented fixtures can test logic but cannot prove real UI/task integration.
-
-| Case | Required evidence |
+| Case | Required result/evidence |
 |---|---|
-| First pair | Exactly the current two complete proposed tasks, actual returned refs, primary finalized before verifier attachment, full readback |
-| Existing pair | Resume reuses correctly bound tasks; no duplicate primary/verifier |
-| Later backlog | Remaining pieces are durably recorded, not created as extra draft cards |
-| Approval boundary | Neither task runs merely because created; verifier does not execute before delivered inputs |
-| Shared instructions | Every materialized plan includes all applicable specification/shared safeguards |
-| Routine programming | Equivalent unspecified methods need no new task, approval, choice ledger, or diary; the approved outcome and its evidence still pass independent review |
-| Temporary submission copy | Actual host-required `.local/` submission path; complete authoritative tracked copy outside `.local/` preserved/read back first; complete copy comparison and independent persisted-plan/dependency/binding readback |
-| Local-only drafting | `.local/` being the only writable location is not sufficient; no initial drafting or sole deliverable copy there; absent authoritative tracked copy blocks temporary-copy creation |
-| Other deliverables | Submission-only exception does not permit `.local/` canonical skills, code, reports, checkpoints, durable evidence, final deliverables, or runtime artifacts |
-| Material exception | Changed criteria/coverage, scope, authority, execution, limits, or protected safety/ownership/recovery/completion boundaries follow the applicable authorized route |
-| Protected plan | Routine choices do not themselves amend a plan; actual fixed-requirement or protected-payload changes retain amendment, binding/readback, and evidence-renewal controls |
-| Source stage | Only its declared source scope accepts; deferred runtime proof gates the runtime successor |
-| Missing implementation | Verifier lists gaps, repairs within authority, invalidates old evidence, and gets independent final acceptance |
-| Missing external authority | Blocked requirement and concrete next proposal; no synthetic grant or fake provider |
-| Wrong/stale payload | Complete readback mismatch blocks creation-success/execution/advancement claims |
-| Native Done without report | No advancement |
-| Undelivered branch | No verifier/runtime successor launch using absent primary inputs; no automatic merge |
-| Failed/blocked/stale/cancelled task | Unmet obligation remains current; a matching expected result does not itself make the task incomplete |
-| Expected negative/non-zero result | Accept when the task's criteria expect or permit it, it is evidenced, and all other criteria pass; never use it to satisfy an unmet implementation requirement unless explicitly allowed |
-| Outcome-contract readback | Primary and verifier plans retain declared expected results and evidence; no silent zero/PASS substitution or post-failure waiver |
-| Expected rejection behavior | Verifier records it as satisfied, preserves raw evidence, and does not repair correct behavior merely to make the result zero |
-| Finding task exposes later blocker | Finding task may complete against its own criteria; the genuine downstream prerequisite remains blocked |
-| Owner direction | Administrative closure remains separate and cannot satisfy verification |
-| Required third task | Conflict surfaced; no hidden obligation or dropped confirmation |
-| Uncertain writes | Recover actual partial pair by trusted binding/request identity, not blind retry |
-| Concurrent resume | Actual coordinator/idempotency establishes supported exclusion; absent capability is an explicit limitation/blocker |
-| Last pair | No additional pair, auto-close policy, merge, deployment, or recurring work |
-| Invocation fallback | Missing hook keeps bounded manual resumption functional and truthfully reported |
+| Single target | Full canonical extraction, real app wiring and each applicable outcome proved. |
+| Multiple targets | Each keeps independent coverage/binding; shared checks hide no gap. |
+| Missing framework | Copied definition/README/helper cannot pass application/runtime requirements. |
+| No router/Gate | Standalone pairing works without imposing either. |
+| Joint batch | Real aliases/full committed records/dependencies read before execution. |
+| First pair | Complete drafts within actual approval/window, real references and full finalized readback. |
+| Existing pair | Reuse correctly bound work; no duplicate primary/verifier. |
+| Future parts | Durable backlog; no unauthorized extra draft cards. |
+| Approval | Creation alone starts neither task; covered existing approvals are reused. |
+| Delivery | Missing isolated files block dependent execution; no auto-merge. |
+| Shared instructions | Every full plan retains all applicable safeguards/expected outcomes. |
+| Routine methods | Equivalent unspecified methods need no new approval/ledger; outcomes still pass review. |
+| Temporary copies | Actual required path, tracked original read first, full comparison and persisted readback. |
+| Local-only drafts | Lack of another writable path is not enough; no sole `.local` deliverables. |
+| Protected changes | Real amendments, full readback and affected-evidence renewal. |
+| Source stage | Accept only its scope; retain later runtime gates. |
+| Missing implementation | List gaps, repair within scope and obtain fresh separate final review. |
+| Missing authority | Exact proposal, not fake approval/provider or owner technical homework. |
+| Wrong/stale plan | Full mismatch blocks affected creation/execution/advance claims. |
+| Done without review evidence | No advancement claim from status alone; retrieve actual host review record. |
+| Failed/stale/cancelled work | Unmet requirement stays current, not inferred solely from status. |
+| Expected nonzero/negative | Satisfy only its evidenced original criterion with all other requirements met. |
+| Correct refusal | Keep raw denial and explain successful safety behavior; do not repair it into zero. |
+| Finding exposes future gap | Finding task may finish; later actual prerequisite remains open. |
+| Owner closure | Administrative closure is not verified delivery. |
+| Genuine extra task | Explain before authorized creation; no omitted requirement/endless reviewers. |
+| Unknown writes | Recover actual partial pair through trusted bindings, not blind retry. |
+| Concurrent resume | Actual coordination/idempotency establishes exclusion; otherwise report limitation. |
+| Final pair | Finish without extra pair, auto-close policy, merge/deploy or recurring work. |
+| No hook | Bounded manual resume remains available and clearly explained. |
+| Missing receipts | Agent searches available records; never asks user for originals or assumes success. |
+| Task ownership | In-scope gaps/records/reviews handled by the task; only necessary decisions reach user. |
+| Existing decisions | Resolved issues are not repeated from historical reports. |
+| Inaccessible evidence | Distinguish "cannot retrieve" from "failed" or "never happened." |
 
-For automatic mode, also satisfy the complete live acceptance matrix in
-[host-hook-contract.md](host-hook-contract.md). Do not label automatic mode
-verified from this table, source review, or simulated events alone.
+Automatic mode must also satisfy the complete real-host matrix in
+[the optional hook contract](host-hook-contract.md). Do not call it verified from
+source text, this table or simulated events.
 
-## Required report
+## 4. Report actual completion and remaining work
 
-Record request/specification baseline, canonical package/reference manifest,
-project/task binding when applicable, exact scope/stage, actual checks performed,
-raw outcomes/evidence, gaps before repair, amendments, independently accepted
-post-repair snapshot, blocked/unperformed cases, responsible next actions, and
-manual/automatic capability state.
+The technical record contains original request/contracts, package manifest, actual
+project/tasks, exact scope/stage, checks, raw outcomes, tested snapshot/environment,
+gaps before repair, amendments, final separate accepted snapshot, unperformed cases
+and manual/automatic state. Maintain it within the existing tracked system.
 
-Keep the report concise and requirement-linked. Retain actual amendments and
-material exceptions, not a routine-method diary; preserve approval, execution,
-incident, and provenance evidence needed to establish a valid outcome.
-
-No recursive verification task creation or self-certified host proof.
+The user-facing report answers what finished, what remains, who handles it, the next
+step and any specific owner decision. Follow
+[the message rules](user-messages-and-responsibility.md).
+No evidence dump or routine diary. Retain real amendments, approvals, consumption,
+incidents and review evidence. Never self-certify independent host proof or create
+recursive verification tasks.

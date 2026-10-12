@@ -1,50 +1,32 @@
-# Series state, task binding, and handoff
+# Keep the right tasks, records and delivered work together
 
-Read completely for initialization, creation, resume, reconciliation, and
-advancement. These are semantic requirements, not supplied runtime services.
+Read fully for initialization, creation, resume or advancement.
+These are required meanings/outcomes, not supplied runtime services.
+All technical bookkeeping here belongs to the agent/workflow.
 
-## 1. Authority and baseline
+## 1. Bind the actual request
 
-Bind the project identity, exact series specification/version/digest, canonical
-contract closure, user instruction authorizing planning or conditional drafting,
-and task scope. Keep immutable baseline contents or verified immutable references;
-a mutable path is not a pinned specification.
+Record stable project identity, exact specification/version/digest, canonical source
+closure, actual user planning/drafting instruction and scope.
+Pin immutable contents or verified immutable references, not a mutable path alone.
+Future draft permission does not approve tasks/tests/repairs outside scope, new
+infrastructure, recurring scheduling or changed policy.
 
-User instructions authorizing future draft creation are scoped permission, not
-permission for task approval, tests, repair without the stated scope, infrastructure
-installation, recurring scheduling, or altered policy. Record exact conditions.
+Reconcile changes to pieces, contracts, checks/repair, approval modes or specification
+through their real renewed scope. Do not silently rebase on a new attachment or
+self-modified backlog. Unspecified equivalent methods need no per-choice approval/
+ledger. Protected plans/fixed criteria/material safety/scope/limits changes keep
+their amendment/readback route. Relevant changed inputs invalidate affected evidence.
+Missing future definitions can use only the authorized original-package exception;
+dependent checks remain pending until actual canonical files exist.
 
-Treat changes to pieces, contracts, validation/repair obligations, approval modes,
-or specification as changes needing reconciliation and applicable renewed scope.
-Do not silently rebase current tasks on a new attachment or self-modified backlog.
+## 2. Maintain durable progress without another approval registry
 
-These controls protect requirements and governing plans, not routine programming.
-Normal programming within approved boundaries is the default. Selecting among
-unspecified equivalent methods is not itself a protected-plan amendment; it needs
-no separate approval, per-choice record, or routine method-change ledger.
-Changes to fixed requirements, acceptance/coverage, scope, authority, execution
-permissions, limits, or material safety/privacy/compatibility/data-integrity/
-ownership/recovery/completion boundaries use the applicable escalation route.
-Actual protected-payload changes still require authorized amendment and readback.
-Preserve required approval, execution, incident, provenance, and acceptance
-evidence; changed relevant inputs still invalidate affected prior evidence.
-
-Optional source preparation with missing future installed definitions uses the
-authorized specification/package exception only. Source-dependent checks stay
-pending until the actual canonical destination/resource closure is available.
-
-## 2. Durable records
-
-Reuse host equivalents. The following layout is optional guidance, not a mandated
-schema, architecture, work-family checklist, or additional acceptance gate.
-Required identity, authority, delivery, and acceptance bindings remain mandatory;
-equivalent records may establish them without these literal field names:
+Reuse host equivalents. Optional record shape:
 
 ```text
 series:
-  schemaVersion
-  verifiedProjectIdentity
-  seriesIdentity
+  schemaVersion, verifiedProjectIdentity, seriesIdentity
   specificationReference + version + digest
   canonicalSourceManifestReference
   preparationAuthorizationReference + scope
@@ -55,7 +37,6 @@ series:
   checkpointLocation + writer/coordination mapping
   hookCapabilityReference + enabledState
   unresolvedWrites/conflicts
-
 piece:
   pieceKey + generation
   declaredDeliveryStage + prerequisiteEvidence
@@ -70,162 +51,156 @@ piece:
   nextAction + responsibleRole
 ```
 
-The backlog/checkpoint is an orchestration locator, not an authoritative task,
-approval, allocator, validation, or run registry. Native/project-local records and
-original evidence remain authoritative.
+Equivalent records can satisfy these bindings without literal names/schema.
+No extra acceptance gate or prescribed architecture is implied.
+Backlog/checkpoint locates work; original/native/local task, approval, allocation,
+run and evidence records remain authoritative.
+ResponsibleRole must identify the actual task/agent/provider and action, not become
+"the owner must supply technical evidence." Never require original receipts.
 
-The entry point permits `.local/` only for a temporary submission copy of an
-already-authored paired-task plan when the actual host requires that submission
-path. Preserve and fully read back the complete authoritative tracked repository
-copy outside `.local/` before creating the temporary copy; it must never be the
-only copy. Initial drafting, authoritative series state, backlogs, checkpoints,
-manifests, reports, and other deliverables are not exempt. Compare the complete
-temporary copy before submission and independently read back the complete
-persisted plan, dependencies, and bindings afterward. Missing authoritative
-copies or incomplete/mismatched readback block the affected submission or handoff
-claims. Preserve ordinary approval, readiness, and uncertain-write gates.
+Tracked plans, checkpoints, reports and canonical sources stay outside `.local`.
+Only a genuinely required temporary submission copy is allowed: complete tracked
+plan read first, full copy comparison, independent full persisted readback afterward,
+no initial drafting/sole copy/runtime evidence, and ordinary readiness/approval gates.
+Missing originals/readback block the affected handoff, not all independent work.
 
-A tracked file checkpoint can support serialized invocation-driven planning,
-with documented writer/atomic publication and interrupted-write handling. It
-does not coordinate independent clones, isolated task branches, or callbacks.
-Concurrent automatic advancement requires a real shared coordinator with verified
-CAS/idempotency/exclusion appropriate to the host; no JSON read-modify-write loop
-or branch-local lock is called global coordination.
+A tracked checkpoint may support serialized invocation-driven planning with actual
+atomic writes/interruption handling. It does not coordinate independent clones,
+branches or callbacks. Concurrent automatic preparation needs real shared CAS/
+idempotency/exclusion; no branch-local lock or JSON read-modify-write is global.
+Do not merge live database binaries as authoritative state.
+Record genuine safe store/access/persistence mappings; exclude secrets/private context.
 
-Do not store live database binaries in task branches or merge them as authoritative
-state. Record safe durable store/access mappings outside `.local/`, with actual
-persistence boundaries and responsible roles. Exclude secrets/private context.
+## 3. State means progress, not a verdict from one error code
 
-## 3. States and transitions
-
-Use equivalent host states with these semantics:
-
-| State | Meaning / permitted action |
+| State | Meaning |
 |---|---|
-| UNBOUND | Resolve target and specification; no task creation |
-| BACKLOG_READY | Complete scoped plans known; earliest pair may be prepared |
-| PAIR_PREPARING | A creation intent is in progress; exclude competing preparation |
-| PAIR_INCOMPLETE | One write/dependency/readback missing; reconcile same pair |
-| AWAITING_USER | Pair correctly persisted as drafts; user decides approval |
-| IN_PROGRESS | Actual authorized work is running; do not duplicate or advance |
-| AWAITING_DELIVERY | Work exists but required accessible inputs are not proved |
-| VERIFYING | Actual verifier running; do not create replacement |
-| BLOCKED | Required authority/capability/evidence is missing; preserve obligation |
-| RECONCILIATION_REQUIRED | Drift/duplicate/unknown write/uncertain lineage needs resolution |
-| ACCEPTED | Current required stage independently accepted with current evidence |
-| PAUSED | No successor drafting while paused |
-| FINISHED | Every applicable piece accepted; no automatic additional work |
+| UNBOUND | Project/request unresolved; no creation. |
+| BACKLOG_READY | Complete scoped plans exist; earliest eligible pair can be prepared. |
+| PAIR_PREPARING | One preparation intent is running; exclude competitors. |
+| PAIR_INCOMPLETE | A write/link/readback is missing; finish this pair. |
+| AWAITING_USER | Correct drafts await a specific user approval. |
+| IN_PROGRESS | Authorized work is running; no duplicate/advance. |
+| AWAITING_DELIVERY | Work exists but accessible inputs are not proved. |
+| VERIFYING | The actual verifier is running; no replacement. |
+| BLOCKED | Required permission/capability/evidence is genuinely missing. |
+| RECONCILIATION_REQUIRED | Resolve changed records, duplicates or unknown writes. |
+| ACCEPTED | Current declared-stage work has independent accepted evidence. |
+| PAUSED | No successor drafting. |
+| FINISHED | All applicable pieces accepted; no extra work implied. |
 
-These are series semantics, not APIs or names to write into platform task state.
-Never modify native task status to simulate these transitions.
+These meanings are not API names or native status writes. Do not simulate transitions
+by changing task status. Expected BLOCKED/BLOCKING/nonzero/negative findings may
+satisfy a task whose original criteria allow them and whose evidence/other criteria
+pass. A native label alone does not settle the task.
+For implementation, merely describing a missing feature does not build it unless
+the approved specification explicitly accepts that finding/follow-up outcome.
 
-These states describe orchestration progress, not the value of a task's findings
-or output. An expected `BLOCKED`, `BLOCKING`, negative, or non-zero result can
-fulfill a task when its declared acceptance criteria expect or permit that result
-and the evidence and remaining criteria pass. This can apply to diagnostic,
-classification, test, or other tasks. Do not infer the orchestration `BLOCKED`
-state from a task's result or native status label alone; that state means an
-actual required authority, capability, or evidence is missing. For implementation
-work, reporting a blocker does not meet a requirement to remove it unless the
-specification explicitly accepts that outcome and its follow-up route.
+Unmet verification stays current. Use the actual authorized retry/replan route, not
+blind reopening/cancellation. Preserve identities/history and real generations.
+Owner closure/waiver/cancellation/reduced scope does not pass the original series.
+Record administrative outcome and obtain actual changed-scope permission before
+successor preparation. Show users plain-language state, not unexplained enum labels.
 
-An unsuccessful verification remains an unresolved obligation. Use only the real
-authorized retry/replan route; never blindly reopen/cancel terminal tasks. Record
-explicit generations/renewals where required, preserving old identities/history.
+## 4. Create/reuse the exact primary and verifier
 
-Unaccepted cancellation, waiver, owner closure, or scope reduction does not satisfy
-the old series. Record separate administrative outcome and obtain applicable
-explicit changed-scope instructions before any successor preparation.
+Read applicable canonical targets and any actually governing compatible router.
+No specific task function/platform/pair count is assumed.
+Pin original scope/contracts and starting/delivered baselines.
+Build complete plans with fixed outcomes, entire matrix, safety/repair permission,
+actual report destination, dependency and bounded discovery/resume rules.
+Do not guess future paths/digests.
 
-## 4. Primary and verifier creation
+Versioned primary creation binding: actual project, specification, piece, primary
+scope/draft-plan digest and generation. Search real tasks before creation;
+title-only matching is not duplicate proof. Ambiguity blocks another write.
 
-Use the canonical Router handoff protocol for actual Install/Apply tasks. Preserve
-its full immutable baseline, normalized key, complete payload, finalization,
-dependency/delivery, lifecycle, readback, and uncertainty rules.
+Per-target verifier duplicate binding:
 
-For primary creation, record a versioned unambiguous binding of project, series
-specification, piece, primary scope/draft-plan digest, and generation. Look up
-existing actual tasks before creation. Do not treat a title search alone as
-duplicate proof; ambiguous results block another write.
+```text
+[Project identity, exact target skill ID, primary namespace/ID,
+ finalized primary-plan digest, canonical verification scope]
+```
 
-For the verifier, use Router's authoritative binding:
+Persist encoding/version and full components, not just a hash. Preserve meaningful
+case/bytes. Normalize truly equivalent unordered sets through a documented mapping.
+Hash actual finalized representation, not status or reformatted copies.
+Shared multi-target verifiers keep each binding and full independent matrix.
+Series/piece/generation supplement this key; they do not replace it.
+Source availability, manifests and snapshots are checked separately.
+Do not silently change a stable key because source files changed.
+Search applicable legacy/normalized bindings. Material changed plan/scope needs actual
+renewal/linked history; unchanged obligations retain the key with resolved matrix/
+executable revision recorded separately.
 
-`[Project identity, exact target skill ID, primary namespace/ID,
-  finalized primary-plan digest, canonical verification scope]`.
+Normal sequential creation needs confirmed committed primary finalization and full
+authoritative readback before attachment. Active writers, draft titles, repeated
+unchanged reads and waiting do not prove finalization.
+Read exact primary revision before/after linkage and at execution/acceptance.
+Use real version preconditions; otherwise report bracketing/race limits.
+Read entire verifier at create/reuse, execution and acceptance.
+Missing/truncated/changed content blocks affected claims. Resolve permissible
+mechanical differences within scope; real protected changes need an exact proposal.
+The user should not manually compare digests or reconcile bookkeeping.
 
-Series/piece/generation can be supplemental locators, not replacements for this
-key. Later source availability or implementation drift does not silently change
-the stable duplicate key. A genuinely changed finalized primary scope requires
-explicit authorized reconciliation, not an unbound duplicate.
+A mandatory joint batch uses real alias/commit/readback and finalized dependencies
+instead; do not invent ordering/atomicity. Interfaces must preserve full plans and
+actual dependency references. Prefer genuine atomic idempotency. Otherwise use a
+supported coordinator, authoritative search/readback and truthful race limits.
+Do not promise global exactly-once writes without proof.
 
-Task creation interfaces must support real full plans and actual dependency
-references. Prefer atomic idempotency. When it is unavailable, serialize through
-the actual supported coordinator, search/re-read authoritatively, and report
-remaining race limitations. Do not promise global exactly-once creation.
+Respect required definition confirmation and separate resource/app review.
+Explain actual extra scope/batching before creating it; a two-card preference does
+not authorize removing a contract requirement. A supported independent review
+context is not automatically an extra native task.
 
-Respect companion confirmation requirements. If one piece entails a definition
-install, SKILL.md-only confirmation, and separate independent resource/application
-verification, identify the extra obligation before creating cards. Recommend a
-visible prerequisite/batching exception; user approval of a two-card limit does
-not authorize weakening another contract.
+## 5. Deliver files and the review decision
 
-## 5. Delivery and acceptance
+Re-read full executable plans/revisions at creation, reuse, execution, acceptance
+and next-pair preparation. Metadata hashes, titles, dependencies and terminal labels
+are not substitutes.
+Resolve pending methods against delivered files/wiring without redefining outcomes.
+Correct provisional methods only through actual permitted resolution/amendment.
+Keep original/resolved matrices, reason/authority and evidence impact.
+If no allowed route exists, propose the correction and block affected execution.
+Protected payloads must be rebound/read before use.
 
-At creation, reuse, execution, report acceptance, and successor preparation,
-recheck the actual full primary/verifier plan revisions and complete executable
-payload. Hashes in metadata, stable titles, dependencies, and terminal labels
-are insufficient.
+Determine actual dependency release semantics. Isolated copies may not contain
+merged work. Check accepted snapshot/reference access and readiness in the next
+environment. Do not auto-merge to manufacture delivery or assume a task starting
+means all required evidence transferred.
 
-Determine what the actual dependency releases on. Task work may run in an isolated
-copy; a Ready label may mean not yet merged/delivered. Require applicable delivered
-snapshot/reference access and verified readiness gates in the verifier/successor
-environment. Do not auto-merge to manufacture readiness.
+Acceptance covers every applicable original declared-stage requirement, tested
+implementation/config/environment, raw expected/actual results and final separate
+review after repairs. Missing evidence blocks dependent claims only.
+Preserve expected negative/nonzero results; do not repair correct refusal into zero
+or redefine criteria after unexpected failure. Finding tasks can finish while exposing
+a genuine later prerequisite.
 
-Acceptance requires every applicable item for the declared stage, original source
-and tested implementation/config/environment binding, current evidence, raw
-outcomes, and independent final verification after repairs. Subject to the target
-contract, missing evidence blocks dependent claims rather than all independent work.
-Evaluate raw outcomes against the declared task purpose: an expected negative or
-non-zero result is evidence, not automatic task failure or acceptance. A native
-task status label alone likewise cannot determine acceptance.
+Do not demand future runtime proof for source-only tasks. Do not use source-only
+acceptance as runtime proof. Assign deferred work to explicit later tasks/gates.
 
-For each acceptance item, record the declared expected/allowed outcome, actual
-outcome, supporting evidence, and whether the requirement is satisfied. Preserve
-raw non-zero codes and negative findings even when the task is accepted. Do not
-redefine expectations after an unexpected failure or repair valid rejection
-behavior merely to produce zero/PASS. A completed finding task can still expose
-a genuine blocker for a later task; carry that blocker forward without falsely
-blocking completion of the finding task.
+Use a real authorized fresh verifier/subagent context or host review.
+The review route records its actual decision, criteria and final accepted snapshot;
+the handoff retrieves it and makes it accessible to the next task.
+Supported equivalent host records suffice; no redundant receipt ceremony.
+Repair-author assertions are not separate review. Missing independence stays blocked.
+Do not ask the user to supply review receipts or repeat acceptance.
+Explain inaccessible records separately from a failed review.
+New verification cannot recreate old approval, consumed budgets or unknown ownership.
 
-This is a requirement-level acceptance record, not a ledger of implementation
-choices. Shared evidence may cover multiple criteria when their mappings remain
-clear and complete. The verifier assesses the approved outcomes independently;
-it does not approve or reconstruct every coding decision.
+## 6. Recover this work rather than create another copy
 
-Do not require future runtime proof for an expressly inert source stage, and do
-not let that source-stage acceptance satisfy a runtime prerequisite. Deferred
-obligations must have an explicit later owner/task/gate.
+Classify writes as not committed, confirmed committed or unknown.
+Timeout is not rollback. Reconcile primary/verifier/checkpoint through actual request
+identity/idempotency or uniquely verified authoritative bindings before retry.
+After primary creation, recover its real reference and finish verifier attachment.
+After verifier creation, recover the actual pair and checkpoint.
+Ambiguous matches/inaccessible authoritative lookup block another create.
 
-Independent review can use a genuinely available fresh verifier/subagent or host
-review route within exact authorized scope. If independence is unavailable, mark
-that acceptance blocked rather than relabeling self-review as independent.
-
-## 6. Recovery and bounded reconciliation
-
-Classify write outcomes as definitely not committed, confirmed committed, or
-unknown. A timeout is not rollback. Resolve unknown primary/verifier/checkpoint
-writes through trusted request IDs/idempotency or uniquely verified authoritative
-bindings before retrying.
-
-Crash after primary creation: recover its actual ref and finish the missing
-verifier attachment under authority. Crash after verifier creation but before
-checkpoint: reconcile actual full tasks and dependencies; do not create a new pair.
-Multiple matches or inaccessible authoritative lookup remain blocked.
-
-A cooperative retained lock, age, heartbeat, or missing callback does not prove
-work stopped or resources are available. Apply the target's exact bounded recovery
-requirements; do not unlink exclusion or renew budgets.
-
-Use finite bounded reads/reconciliation and a concrete next action, not unlimited
-polling. Callback attempts, periodic invocations, and new sessions cannot refill
-validation or diagnostic budgets.
+Age/heartbeat/retained lock/missing callback does not prove work stopped.
+Use target-specific bounded recovery, not unlinking exclusion or refilling allowance.
+Finite reads/reconciliation must lead to a concrete next step, not endless polling.
+Callbacks/new sessions/invocations cannot refill validation/diagnostic budgets.
+Finish other independent permitted work. When only access/approval can unblock the
+remaining item, give the exact limitation and smallest meaningful owner decision.
