@@ -1,0 +1,14 @@
+{
+  "name": "failure-gate-core",
+  "version": 1,
+  "canonicalPath": ".agents/skills/failure-gate-core/SKILL.md",
+  "sha256": "7e28718ca68a3f666a4895f1131c386e2fa66f8afbae5ef40ba2384de2636dbd",
+  "bytes": 24930,
+  "sourceReadback": "mechanical self-check; independent confirmation pending",
+  "projectInstallation": "not performed",
+  "workspacePublication": "not performed",
+  "runtimeValidation": "not run",
+  "nativeTaskCreation": "not performed",
+  "acceptanceItemsMirrored": 9,
+  "fixedConfirmationAdditions": 2
+}

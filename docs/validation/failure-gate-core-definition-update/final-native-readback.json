@@ -1,0 +1,35 @@
+{
+  "schema": "core-definition-final-native-readback/v1",
+  "primary": {
+    "artifactKinds": [],
+    "createdAt": "2026-10-12T03:33:55.994Z",
+    "dependsOn": [],
+    "displayState": "IN_PROGRESS",
+    "state": "IN_PROGRESS",
+    "taskRef": "#179",
+    "title": "Update Core Orchestration Definition",
+    "updatedAt": "2026-10-12T03:36:42.495Z",
+    "descriptionPath": "docs/validation/task-plans/failure-gate-core-definition-update/primary.md"
+  },
+  "confirmation": {
+    "artifactKinds": [],
+    "blockedBy": "PARENT",
+    "createdAt": "2026-10-12T03:33:55.994Z",
+    "dependsOn": [
+      "#179"
+    ],
+    "displayState": "PENDING",
+    "state": "PENDING",
+    "taskRef": "#180",
+    "title": "Confirm & Harden: failure-gate-core",
+    "updatedAt": "2026-10-12T03:36:39.940Z",
+    "descriptionPath": "docs/validation/task-plans/failure-gate-core-definition-update/confirmation.md"
+  },
+  "fullNativeDescriptionsCompared": true,
+  "actualDependencyCompared": true,
+  "firstNineCriteriaVerbatim": true,
+  "immutableRevisionAvailable": false,
+  "atomicExclusionAvailable": false,
+  "independentAcceptance": "NOT_SELF_CERTIFIED",
+  "runtime": "NOT_RUN"
+}

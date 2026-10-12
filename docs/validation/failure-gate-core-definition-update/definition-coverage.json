@@ -1,0 +1,295 @@
+{
+  "schema": "core-definition-obligation-map/v1",
+  "stage": "definition-only-author-comparison",
+  "specification": "docs/validation/failure-gate-core-definition-update/inputs/original/failure-gate-core-v1/AUTHORING-SPECIFICATION.md",
+  "specificationSha256": "79f67f1a09023816e692606e7d599c6aad2fc7fdc7dea586cb07c10e38cfec35",
+  "canonical": ".agents/skills/failure-gate-core/SKILL.md",
+  "positiveCandidate": "docs/validation/failure-gate-core-definition-update/snapshots/delivered-definition.md.txt",
+  "independentAcceptance": false,
+  "runtime": "NOT_RUN",
+  "rows": [
+    {
+      "id": "C01",
+      "requiredOutcome": "Transactional unique project-local IDs; committed IDs never reused; namespaces, tombstones, and prior committed identities preserved across restart/restore",
+      "sections": "3,8",
+      "requiredClauses": [
+        "Allocate local IDs transactionally inside the verified project namespace.",
+        "ID is permanently non-reusable after deletion, cancellation or restore.",
+        "Keep namespace history and tombstones.",
+        "Incomplete reconciliation blocks allocation. Do not reuse IDs."
+      ],
+      "definitionAssessment": "PRESENT_AUTHOR_CONTENT_COMPARISON_ONLY",
+      "runtimeAssessment": "NOT_RUN",
+      "nextGate": "02 source; 03 live allocation; 05 restart/restore"
+    },
+    {
+      "id": "C02",
+      "requiredOutcome": "One authoritative task record with exactly one active authorized registered tier; all others denied; terminal/suspended tasks cannot run",
+      "sections": "3",
+      "requiredClauses": [
+        "has exactly one active approved tier; all others are NOT ALLOWED.",
+        "New tiers deny by default. Suspended/terminal tasks deny every tier.",
+        "Do not keep competing editable allow/deny lists."
+      ],
+      "definitionAssessment": "PRESENT_AUTHOR_CONTENT_COMPARISON_ONLY",
+      "runtimeAssessment": "NOT_RUN",
+      "nextGate": "02 model; 04 installed behavior"
+    },
+    {
+      "id": "C03",
+      "requiredOutcome": "Exact task/plan/version/digest/tier-definition/parameter/policy/authorization bindings; run snapshots kept separate from authorization",
+      "sections": "3,4,5",
+      "requiredClauses": [
+        "durable plan contents/version/digest, registered tier/definition digest, parameters, policy/authorization versions, authentic decision reference",
+        "Each run separately records actual tested files/environment."
+      ],
+      "definitionAssessment": "PRESENT_AUTHOR_CONTENT_COMPARISON_ONLY",
+      "runtimeAssessment": "NOT_RUN",
+      "nextGate": "02 model; 04 decisions and runs"
+    },
+    {
+      "id": "C04",
+      "requiredOutcome": "Authentic supported approval or owner-approved deterministic policy; current bound decisions and atomic audit; no self-approval or status/flag substitutes",
+      "sections": "3,5",
+      "requiredClauses": [
+        "A trusted Replit approval event may supply the decision",
+        "Unknown/unmatched plans need actual approval.",
+        "Do not inherit authority for a different change, self-approve",
+        "Commit activation/amendment and audit atomically"
+      ],
+      "definitionAssessment": "PRESENT_AUTHOR_CONTENT_COMPARISON_ONLY",
+      "runtimeAssessment": "NOT_RUN",
+      "nextGate": "01 source discovery; 04 installed decision route"
+    },
+    {
+      "id": "C05",
+      "requiredOutcome": "Coverage-preserving registered checks and separate bounded pre-activation planning guards; no invented tier names, arbitrary dispatch, or all-tier sweeps",
+      "sections": "3,4",
+      "requiredClauses": [
+        "Never invent a tier or default.",
+        "No arbitrary dispatch or all-tier sweeps.",
+        "Run required plan guards before activation through a separately approved bounded draft capability.",
+        "Unknown scope or reduced coverage denies launch."
+      ],
+      "definitionAssessment": "PRESENT_AUTHOR_CONTENT_COMPARISON_ONLY",
+      "runtimeAssessment": "NOT_RUN",
+      "nextGate": "04"
+    },
+    {
+      "id": "C06",
+      "requiredOutcome": "Actual independently approved finite queue, input, step, startup, test/hook, teardown, termination, verification, capture, parent, and applicable attempt/resource bounds; retained consumption and no hidden renewal",
+      "sections": "4",
+      "requiredClauses": [
+        "Independently approved finite limits and original remaining allowance for input/ configuration reads, queue, startup, steps, tests AND hooks, teardown, cancellation, termination/verification, evidence capture, parent lifetime, attempts and resources.",
+        "Reserve consumption atomically across children/purposes.",
+        "Started failed/cancelled attempts consume allowance.",
+        "Restart, new wrapper/run ID or purpose cannot renew accounting/deadlines.",
+        "Use verified monotonic elapsed time with protected restart lineage."
+      ],
+      "definitionAssessment": "PRESENT_AUTHOR_CONTENT_COMPARISON_ONLY",
+      "runtimeAssessment": "NOT_RUN",
+      "nextGate": "02 source; 03 first proof; 04/05 installed routes"
+    },
+    {
+      "id": "C07",
+      "requiredOutcome": "Independent whole-entry supervisor and registration before user dispatch; bounded synchronous/async stalls and supervisor/owner loss",
+      "sections": "4,9",
+      "requiredClauses": [
+        "Require independent whole-entry supervision outside the workload event loop, registration before user commands and bounded preflight/capture.",
+        "owner/watchdog loss",
+        "async/sync/hook/setup stalls"
+      ],
+      "definitionAssessment": "PRESENT_AUTHOR_CONTENT_COMPARISON_ONLY",
+      "runtimeAssessment": "NOT_RUN",
+      "nextGate": "02 source; 03 actual first proof"
+    },
+    {
+      "id": "C08",
+      "requiredOutcome": "Exact owned-child tracking and safe bounded cancellation/termination; uncertainty retains exclusion; no unrelated listener killing or lease deletion",
+      "sections": "4,8",
+      "requiredClauses": [
+        "Track exact process incarnations and approved descendants",
+        "perform bounded exact owned-tree cleanup under the original grant, even if logging fails.",
+        "Retain exclusion and partial evidence while uncertain.",
+        "Never signal unrelated listeners, age-delete leases or insert healthy recovery flags."
+      ],
+      "definitionAssessment": "PRESENT_AUTHOR_CONTENT_COMPARISON_ONLY",
+      "runtimeAssessment": "NOT_RUN",
+      "nextGate": "02 source; 03/04/05 installed proof"
+    },
+    {
+      "id": "C09",
+      "requiredOutcome": "Validated configuration and bounded reads; stable actual tested-content/environment identity; complete native reports/raw exits/signals; missing/skipped/truncated/late-zero results never pass",
+      "sections": "4,5,9",
+      "requiredClauses": [
+        "Actual environment/configuration and supported port/resource reservations.",
+        "Record actual tested content/environment, not HEAD alone for a dirty tree.",
+        "Native reports account for every required step/discovery count and exit/signal.",
+        "Truncation, missing reports, unexpected zero discovery, required skips, cancellation, masked timeout, late zero after the execution deadline",
+        "unconfirmed capture/storage cannot become PASS."
+      ],
+      "definitionAssessment": "PRESENT_AUTHOR_CONTENT_COMPARISON_ONLY",
+      "runtimeAssessment": "NOT_RUN",
+      "nextGate": "03 capture; 04 installed adapters"
+    },
+    {
+      "id": "C10",
+      "requiredOutcome": "Atomic task/operation single-flight, safe queued-request revalidation, cross-task resource exclusion and child-aware release",
+      "sections": "4",
+      "requiredClauses": [
+        "Before launch and queued dispatch, the workflow verifies:",
+        "atomic task/operation single-flight with applicable cross-task leases.",
+        "never start a second top-level run.",
+        "Retain exclusion and partial evidence while uncertain.",
+        "installed single-flight/queue/resource races"
+      ],
+      "definitionAssessment": "PRESENT_AUTHOR_CONTENT_COMPARISON_ONLY",
+      "runtimeAssessment": "NOT_RUN",
+      "nextGate": "02 primitives; 03 foundation proof; 04 integrated proof"
+    },
+    {
+      "id": "C11",
+      "requiredOutcome": "Minimal durable decision/intent/start/finish/denial/uncertainty trail outside .local, one evidence index and bounded read-only lookup; logs distinguish intended from confirmed launches",
+      "sections": "5",
+      "requiredClauses": [
+        "Persist decision, intent, confirmed start, finish, denial and uncertainty outside `.local`",
+        "Separate attempted from confirmed launch",
+        "Provide bounded read-only task/run/overlap/incident and evidence-health lookup.",
+        "Atomically couple managed changes to audit."
+      ],
+      "definitionAssessment": "PRESENT_AUTHOR_CONTENT_COMPARISON_ONLY",
+      "runtimeAssessment": "NOT_RUN",
+      "nextGate": "03 bootstrap evidence; 04 telemetry; 05 mode readers"
+    },
+    {
+      "id": "C12",
+      "requiredOutcome": "Retain raw failures and owned repair obligations; no automatic ignores, provenance acceptance, flaky labels, or completion from a lucky retry; unresolved failures block validated completion",
+      "sections": "6",
+      "requiredClauses": [
+        "No ignored failures or ACCEPTABLE_WITH_IGNORED_FAILURES result.",
+        "Retain raw failures and owned repairs",
+        "Prior required failures need explicit resolution evidence; a lucky retry cannot erase them",
+        "Unresolved required failures block validated completion."
+      ],
+      "definitionAssessment": "PRESENT_AUTHOR_CONTENT_COMPARISON_ONLY",
+      "runtimeAssessment": "NOT_RUN",
+      "nextGate": "04/05"
+    },
+    {
+      "id": "C13",
+      "requiredOutcome": "Current selected-tier post-edit evidence and effective final-writer coordination; actual installed-path race; stale/direct/wrong-task/incomplete results reject local validated completion",
+      "sections": "6,9",
+      "requiredClauses": [
+        "The local checker evaluates complete current selected-tier post-edit evidence, exact bindings, owned repairs and actual inputs.",
+        "Coordinate final input verification, assessment and terminal write with effective writer/authorization isolation.",
+        "Prove an installed-path competing-writer race before ordinary activation.",
+        "final-writer race and stale/direct/wrong-task rejection"
+      ],
+      "definitionAssessment": "PRESENT_AUTHOR_CONTENT_COMPARISON_ONLY",
+      "runtimeAssessment": "NOT_RUN",
+      "nextGate": "05"
+    },
+    {
+      "id": "C14",
+      "requiredOutcome": "Explicit task-scoped owner-direction closure is separate from validation; preserve assessments/repairs, revoke local permission safely, and make all dependent readers distinguish the modes",
+      "sections": "7",
+      "requiredClauses": [
+        "completionMode: owner_direction",
+        "Normal accepted completion uses validated.",
+        "Keep assessments and repairs unchanged.",
+        "All readers and reports must distinguish the modes.",
+        "permission release, audit",
+        "If readers cannot distinguish modes, local closure remains blocked"
+      ],
+      "definitionAssessment": "PRESENT_AUTHOR_CONTENT_COMPARISON_ONLY",
+      "runtimeAssessment": "NOT_RUN",
+      "nextGate": "05"
+    },
+    {
+      "id": "C15",
+      "requiredOutcome": "Durable storage, safe restart, actual isolated host-format backup/restore, post-backup ID reconciliation and old-writer fencing; never restore production under this plan",
+      "sections": "8",
+      "requiredClauses": [
+        "Durably commit identities, decisions, runs, audit, consumption and terminal modes through appropriate transactional storage.",
+        "Restart cannot recreate IDs, forget consumption, revive terminal tasks or infer stopped work from age.",
+        "isolated real host-format backup/restore drill.",
+        "reconcile post-backup IDs against retained authoritative high-water/history; fence old writers;",
+        "Mocks or a production restore do not meet this drill."
+      ],
+      "definitionAssessment": "PRESENT_AUTHOR_CONTENT_COMPARISON_ONLY",
+      "runtimeAssessment": "NOT_RUN",
+      "nextGate": "02 source; 05 actual drill"
+    },
+    {
+      "id": "C16",
+      "requiredOutcome": "Separate exact bounded retained-error recovery and acknowledgement; no expiry/heartbeat-based unlock, history reset, terminal-ID reopening, or replacement while owned work is uncertain",
+      "sections": "8",
+      "requiredClauses": [
+        "Recovery of retained errors needs authentic separately scoped finite permission for the original incident/task/operation/version/owned incarnations and current limits.",
+        "require durable acknowledgement before releasing exclusion.",
+        "Missing is not false.",
+        "No blind signal/replay, age unlink, budget reset, fabricated false flag, deleted history or terminal-ID reopening."
+      ],
+      "definitionAssessment": "PRESENT_AUTHOR_CONTENT_COMPARISON_ONLY",
+      "runtimeAssessment": "NOT_RUN",
+      "nextGate": "02 source; 03/05 installed proof"
+    },
+    {
+      "id": "C17",
+      "requiredOutcome": "Preserve real independent callers, command coverage, reports and existing authority; they are not checked-task evidence; cooperative controls cannot attest arbitrary shell/editor/platform dispatch",
+      "sections": "1,4",
+      "requiredClauses": [
+        "Preserve genuinely independent local/platform/CI callers under their actual authority, commands, reports, coverage and safety policy without mandatory task metadata.",
+        "Direct/independent results cannot satisfy checked-task evidence.",
+        "Do not call unobserved callers safe.",
+        "A missing provider is not N/A while its dependent caller remains."
+      ],
+      "definitionAssessment": "PRESENT_AUTHOR_CONTENT_COMPARISON_ONLY",
+      "runtimeAssessment": "NOT_RUN",
+      "nextGate": "01 inventory; 04 compatibility; 05 writer coverage; 06 real callers"
+    },
+    {
+      "id": "C18",
+      "requiredOutcome": "Full task payloads, genuine primary finalization, independently checked dependencies/delivery, duplicate/uncertain-write reconciliation, and independent post-repair acceptance before advancement",
+      "sections": "9",
+      "requiredClauses": [
+        "Verify committed primary finalization, bounded complete persisted-plan readbacks, actual dependencies and accessible delivery",
+        "Audit first, publish gaps before scoped repair, invalidate affected evidence and obtain fresh independent post-repair acceptance.",
+        "Advance only after current independent acceptance for the pair's declared stage, accessible accepted delivery and genuine authority for the next stage.",
+        "Reconcile changed or uncertain writes, never blindly retry."
+      ],
+      "definitionAssessment": "PRESENT_AUTHOR_CONTENT_COMPARISON_ONLY",
+      "runtimeAssessment": "NOT_RUN",
+      "nextGate": "All six pairs"
+    },
+    {
+      "id": "C19",
+      "requiredOutcome": "One separately authorized ordinary-route cutover after actual full retained-scope proof; no competing ordinary authorities, automatic merge, or platform-completion dependency",
+      "sections": "1,2,9",
+      "requiredClauses": [
+        "Never run two ordinary authorities.",
+        "Require current independent pre-cutover acceptance and separate genuine transition approval.",
+        "Fence old authority, transition once",
+        "obtain fresh independent post-transition acceptance under approved smoke scope.",
+        "Project code/CLI must not invoke, proxy, import or depend on platform-managed completion."
+      ],
+      "definitionAssessment": "PRESENT_AUTHOR_CONTENT_COMPARISON_ONLY",
+      "runtimeAssessment": "NOT_RUN",
+      "nextGate": "06"
+    },
+    {
+      "id": "C20",
+      "requiredOutcome": "Explicitly authorized profile/version and source reconciliation; preserve historical eighteen-piece records and grants; changed governing inputs renew affected bindings, not unchanged evidence by rote",
+      "sections": "1,2,9",
+      "requiredClauses": [
+        "Adoption approved | The owner selected this exact governing contract/version.",
+        "Changes invalidate affected evidence, not unrelated facts. Preserve protected plans and history.",
+        "prior authority remains controlling.",
+        "Preserve the owner's explicitly approved staged payloads, order and pair count;"
+      ],
+      "definitionAssessment": "PRESENT_AUTHOR_CONTENT_COMPARISON_ONLY",
+      "runtimeAssessment": "NOT_RUN",
+      "nextGate": "01; final recheck at 06"
+    }
+  ]
+}

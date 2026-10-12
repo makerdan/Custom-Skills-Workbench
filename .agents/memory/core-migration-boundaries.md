@@ -23,6 +23,16 @@ authority stays controlling until genuine singular cutover and independent
 acceptance. No inherited grants, automatic task approval, hooks, merge or
 publication. This memory records scope, not approval or runtime authority.
 
+The owner selected the rewritten orchestration definition while retaining the
+six application pairs and every C01–C20 outcome. Generic host-dependent pair-count
+guidance is not permission to reduce this explicitly requested installation.
+
+**Why:** the owner selected the revised definition without reducing the application scope.
+
+**How to apply:** Keep definition delivery/confirmation separate from source
+reconciliation and runtime acceptance. Retrieve existing review decisions and
+settled owner resolutions before treating documentary pending labels as blockers.
+
 For this six-pair installation, the owner expressly requested all remaining
 ten tasks upfront and approved “Allow staging for Pairs 2–6 (recommended)”.
 Complete native plans and resolved dependencies still require tracked readback;

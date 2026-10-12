@@ -1,369 +1,439 @@
 ---
 name: failure-gate-core
 description: >-
-  Install, plan, operate, or audit Failure Gate Core v1: project-local Task IDs,
-  one approved validation tier, bounded checked execution, durable evidence,
-  current-snapshot completion, separate owner-directed closure, and safe recovery.
-  Use for explicit Core/core-only Failure Gate requests or an authorized new Core
-  installation. This standalone reduced contract excludes baseline ignores,
-  provenance/flakiness diagnostics, runtime reclaim, portable export/import,
-  automatic progression, pruning automation, and remote/distributed dispatch.
+  Install, plan, operate or audit Failure Gate Core v1. Give each task one approved
+  set of checks, run it within approved limits, keep reliable records and require
+  current evidence before successful completion. Tasks handle technical preparation,
+  records and reviews; users provide decisions, not original receipts. Keep safe
+  cleanup, separate owner-requested closure and recovery. Excludes ignored failures,
+  automatic retries/progression/pruning, pre-existing-process reclaim, portable
+  evidence export/import and remote/distributed dispatch.
 ---
 
 # Failure Gate Core v1
 
-## 1. Purpose, scope and authority
+## 1. What Core does and who does the work
 
-Core is a standalone cooperative project-local validation contract, not a partial
-installation of full Failure Gate v4. Its entire normative contract is this file.
-Do not import full-v4 references, advanced requirements or examples as dependencies.
-Use full v4 when its advanced capabilities are explicitly requested.
+Core controls participating project-local validation: the checks used to decide
+whether a task's work is correct. This file is its complete contract. It is a
+standalone system, not a partly installed Failure Gate v4. Do not import v4
+requirements, references or examples. Use v4 only when its extra features are requested.
 
-Separate definition installation, host implementation, adoption, task approval,
-bootstrap permission and ordinary cutover. Writing/loading this skill establishes
-none of the other five. Prefer Core for a proposed ordinary new installation;
-never silently replace an active contract or change a workspace default.
+**A task must work toward finishing its assigned result.** It must not stop at a
+list of missing records or ask the user to do technical preparation it can handle.
+The implementation task finishes its approved part. The verification task checks
+that part, fixes authorized problems and obtains the required separate review.
+Finishing one part does not mean the entire installation is ready.
 
-The runner and local completion checker govern participating project-local routes.
-They cannot force arbitrary shell/editor users, CI or Replit's Task Board to obey,
-authenticate an adversarial agent who can edit tooling, or prove unobserved callers.
-Project code/CLI must not invoke, proxy, depend on or import platform-managed
-completion. Genuine Agent-native owner-directed closure is separate (§7).
+The agent/workflow must discover the project, retrieve approvals and records,
+propose technical settings, arrange available authorized reviews, maintain progress,
+check delivery, diagnose failures and safely handle its authorized work.
+Never require the user to supply original receipts, logs, review results or other
+technical evidence. Search accessible authoritative systems first. If records
+cannot be retrieved, say exactly what is inaccessible and propose a supported way
+to verify the affected work. New verification is not a replacement for missing
+historical permission, original consumption or safety state.
 
-Excluded capabilities are not unmet Core installation requirements:
-- Catalog/baseline ignores, promotion and exception-based failure acceptance.
-- Automated flakiness/provenance classification, isolation retries, earlier-snapshot
-  comparison, and auxiliary diagnostic dispatch.
-- Reclaim/signaling of pre-existing or unrelated runtime processes.
-- Portable evidence export/import, distributed/remote execution or cross-clone control.
-- Automatic progression/hooks/polling, automatic merge/deploy and automated pruning.
+The user decides the desired result and meaningful changes to scope, risk, cost,
+access or permitted effects. Ask only for a specific decision, permission or account
+action the workflow cannot perform. Prepare the proposal yourself. Explain what
+approval permits and excludes; retrieve and reuse existing approval when it actually
+covers the action. Do not ask again for a settled decision without a material change.
+Never invent records, access, reviewers or authority.
 
-Do not use Core to silently waive a full-v4 obligation, accept old ignores, or supply
-an excluded capability. Migration/extension requires explicit scope and policy
-approval under prior governance, with affected bindings renewed. Never activate two
-ordinary authorities. Preserve historical task records, grants, failures and evidence;
-old grants are not new permission. No specific framework, runtime, store or companion
-skill is required. Host-required planning and regression protections still apply.
+Keep these outcomes separate:
 
-## 2. Discover and install without borrowing authority
+| Outcome | What it means |
+|---|---|
+| Definition delivered | The instruction file exists; no application control is proved. |
+| Implementation delivered | The approved part is built; say whether it has been run. |
+| Adoption approved | The owner selected this exact governing contract/version. |
+| Task approved | The exact task and its permitted checks have actual approval. |
+| First setup tests approved | A specific bounded bootstrap operation may run. |
+| Runtime ready | Applicable real installed controls have current runtime proof. |
+| Independently accepted | A genuine separate review accepts its declared stage and final snapshot. |
+| Normal-use switch approved | A separate cutover may replace the old authority. |
+| Native lifecycle | A host status records lifecycle, not local approval, delivery or acceptance. |
 
-For **operate/audit**, inspect and use only real verified interfaces; do not implement
-missing controls unasked. For **definition installation**, write only the authorized
-definition; do not apply its runtime contract. For **host implementation**, discover:
+Writing or loading this skill proves none of the other outcomes. Prefer Core for a
+proposed ordinary new installation, but never replace an active contract or change
+a workspace default silently. Project code cannot authenticate an adversarial agent
+who can edit it, force arbitrary editors/shell users/CI to cooperate or control
+Replit's Task Board. Do not call unobserved callers safe.
+Project code/CLI must not invoke, proxy, import or depend on platform-managed
+completion. Genuine Agent-native owner-requested closure is separate (§7).
+
+Core excludes baseline/ignored-failure catalogs, exception-based failure acceptance,
+automatic flakiness/provenance diagnosis and isolation retries, earlier-snapshot
+comparison and auxiliary diagnostic dispatch, reclaim of pre-existing/unrelated
+processes, portable evidence export/import, remote/distributed/cross-clone control,
+automatic progression/hooks/polling, automatic merge/deploy and pruning automation.
+These exclusions are not missing Core requirements. Extending/migrating requires
+explicit scope and policy approval under existing governance, with affected bindings
+renewed. Never run two ordinary authorities. Preserve tasks, grants, failures and
+history; old permission is not permission for a different operation. No specific
+framework, runtime, database or companion skill is mandatory. Retain applicable host
+planning and regression protections.
+
+## 2. Discover, prepare and install safely
+
+For operate/audit, use verified interfaces; do not implement controls unasked.
+For definition installation, deliver only the authorized definition.
+For host implementation, the agent discovers:
 
 - Project/root/namespace, canonical instructions and controlling contract/version.
-- Actual validation commands, complete command graphs, configuration, native reports,
-  plan/task format, existing callers, coverage and resource lifecycles.
-- Transactional ID/task/run/audit store, decision/policy source and allocator history.
-- Finite budget authority, independent supervisor, containment and capture transport.
-- Effective accepted-state writers/isolation, completion/closure readers and recovery.
+- Real validation commands, full command trees, configuration, reports, plan/task
+  format, callers, coverage and resource lifecycles.
+- Transactional ID/task/run/audit storage, decision/policy source and ID history.
+- Approved time/attempt/resource allowance, independent supervision, containment
+  and evidence capture.
+- Writers that can change accepted inputs, completion/closure readers and recovery.
 
-Keep canonical sources under `.agents` on hosts using it; never use `.local` mirrors
-as authority or deliverables. Pin current applicable sources and separate prior
-obligations, pre-install project observations and actual delivered implementation.
-Reuse supported discoveries rather than restart inventories. Source changes invalidate
-affected evidence, not every unrelated fact. Do not overwrite protected plans/history.
+Use canonical `.agents` sources on hosts using that layout, never `.local` mirrors
+as authority or deliverables. Pin applicable sources and distinguish requirements,
+starting project observations and delivered implementation. Reuse verified discovery;
+do not restart inventories unnecessarily. Changes invalidate affected evidence,
+not unrelated facts. Preserve protected plans and history.
 
-Record **ACTIVE**, **INACTIVE** or **UNKNOWN** governance from actual authority.
-ACTIVE uses its real checked routes. Verified INACTIVE retains verified existing
-host policy and equivalent finite supervision. UNKNOWN blocks dependent execution;
-it does not prove inactivity. Explicit checked requests never fall back.
+Record governance as ACTIVE, INACTIVE or UNKNOWN from actual authority. ACTIVE uses
+its checked routes. Verified INACTIVE retains verified host policy and equivalent
+finite supervision. UNKNOWN means "I cannot establish which rules currently govern";
+it blocks dependent execution, not independently permitted discovery. Unknown is not
+inactive. Explicit checked requests never fall back to unchecked execution.
 
-Use one tracked capability manifest/evidence index and one requirement-to-evidence
-matrix. Record each required capability as present, missing or unavailable, with
-actual interfaces, fixed outcomes, evidence and responsible next action. A filename,
-README, passing mock or native task status cannot prove an installed capability.
+Maintain one capability manifest/evidence index and one requirement-to-evidence
+matrix. For each requirement record its actual interface, fixed outcome, evidence,
+present/missing/inaccessible state, task/agent responsible and concrete next action.
+Retain the approved requirement IDs (C01–C20 where supplied) and fixed outcomes with
+verified/failed/blocked/justified-not-applicable assessments; no second task registry
+or per-choice ledger. Source text, counts and fingerprints are not behavior proof.
+A filename, README, passing mock or task status is not proof of an installed control.
+If an external integration is genuinely required, identify the real missing capability
+and access route; do not tell the user to design it or fabricate a provider.
 
-Stage implementation explicitly:
-1. **Discovery/inert source:** stage approved source/schema/test cases. If permission
-   is inert-only, no imports, syntax checks, guards, package commands, tests or store use.
-2. **Bootstrap proof:** obtain authentic exact bounded permission under prior
-   governance and an independently safe carrier before executing first proof.
-   Missing containment blocks even a hang test; mocks cannot authorize real dispatch.
-3. **Integrated acceptance:** independently verify real checked routes, writers,
+Identify reclaim-dependent aliases/startup hooks and retained callers. Remove such
+dependencies only within actual approved scope or block integration/cutover.
+A missing provider is not N/A while its dependent caller remains. Do not modify
+Port Authority or other skills by implication; prior authority remains controlling.
+
+Use these stages without demanding future-stage proof from an earlier stage:
+
+1. **Prepare files.** Author approved source/schema/test cases. An expressly
+   source-only scope permits no imports, syntax checks, guards, package commands,
+   tests or store use. Report "Files prepared; not run or tested."
+2. **Prove the first setup run.** Prepare an exact finite bootstrap proposal under
+   prior governance. Obtain actual approval and an independently safe carrier
+   before execution. A carrier is the existing outside control that bounds the
+   whole operation and stops its owned work. Do not run an uncontained hang test
+   to prove the carrier needed to contain it. Mocks never authorize real dispatch.
+3. **Check installed operation.** Independently prove real checked routes, writers,
    closure/readers, accounting and an authorized isolated actual restore.
-4. **Ordinary cutover:** require current independent pre-cutover acceptance and separate
-   genuine transition approval; fence old authority, transition once and obtain fresh
-   independent post-transition acceptance under specifically approved smoke scope.
+4. **Switch normal use.** Require current independent pre-cutover acceptance and
+   separate genuine transition approval. Fence old authority, transition once and
+   obtain fresh independent post-transition acceptance under approved smoke scope.
 
-An owner may approve a deterministic activation policy once for an exact scope/version
-and coverage-selection rule. Discover/reuse an applicable approved policy; if absent,
-prepare one for actual approval. Proposed policy is not active. Bootstrap permission
-does not activate ordinary tasks. Missing retained capability blocks its dependent
-claim; a correct denial proves denial behavior, not readiness of the missing route.
+An owner may approve a deterministic activation policy once for exact scope/version
+and coverage-selection rules. Discover/reuse a matching approved policy; otherwise
+prepare a specific proposal. A proposal is not active. Bootstrap approval is not
+ordinary task activation. Missing capability blocks its dependent claim only.
+A correct refusal proves refusal behavior, not readiness of the absent capability.
 
-Within approved scope, choose ordinary programming methods without coding diaries,
-per-choice approval or repetitive status narration. Renew authority only for material
-scope, coverage, acceptance, policy or safety changes. At a boundary, continue feasible
-nonconflicting authorized work and prepare the smallest exact missing integration,
-review, recovery or permission proposal; do not create/start follow-ups automatically.
+Use routine programming methods within approved boundaries without per-choice
+approval, coding diaries or repeated status messages. Renew authority only for
+material scope, coverage, acceptance, policy, safety or protected-plan changes.
+At a block, retrieve/resolve what is possible, continue nonconflicting authorized
+work and prepare the smallest exact integration, review, recovery or permission
+proposal. Do not create or start follow-ups automatically.
 
-## 3. IDs, plans and the single tier
+## 3. Task identity, plans and one set of checks
 
-Allocate local IDs transactionally within a verified project namespace. A committed
-ID is permanently non-reusable, including after deletion/cancellation/restore. Keep
-namespace history and tombstones. A Replit/native task number, plan title or planning
-label is not local authorization. Planning/bootstrap operations use their real
-separate scoped identity, never a fabricated active task to bypass admission.
+A validation tier is one registered set of checks. Each authoritative local task
+has exactly one active approved tier; all others are NOT ALLOWED. New tiers deny by
+default. Suspended/terminal tasks deny every tier. Do not keep competing editable
+allow/deny lists.
 
-One authoritative task record has one active registered tier. Derive ALLOWED for
-that tier and NOT ALLOWED for all others; newly added tiers default-deny. Suspended
-or terminal tasks deny every tier. Do not maintain parallel editable allow/deny lists.
+Allocate local IDs transactionally inside the verified project namespace. A committed
+ID is permanently non-reusable after deletion, cancellation or restore. Keep namespace
+history and tombstones. Native task numbers/titles are not local permission.
+Planning/bootstrap operations use their actual separately scoped identity, not a
+fabricated active task.
 
-The record binds exact project/local ID, durable plan contents/version/digest,
-registered tier/definition digest, permitted parameters, policy and authorization
-versions, authentic decision reference, state and owned repair obligations. Each run
-separately records actual tested contents/environment. Ordinary in-scope edits do
-not renew approval, but invalidate affected run evidence.
+The agent maintains the exact project/local ID, durable plan contents/version/digest,
+registered tier/definition digest, parameters, policy/authorization versions,
+authentic decision reference, state and owned repair obligations. Each run separately
+records actual tested files/environment. These bookkeeping details are not user homework.
+Routine in-scope edits do not renew approval but invalidate affected run evidence.
 
-Select the lightest registered tier whose actual complete coverage satisfies the task.
-If uncertain, use the verified selection policy or block; never invent a tier/default.
-Plan semantic fields must include local identity, single selected tier/why, exact
-checked route, applicable limits, no-escalation rule and repair obligations. Preserve
-host-required sections. If an ignore section is required, state:
-“None authorized; Core does not accept ignored failures.” Keep task-local observations
-separate from authorization; capture pre-edit observations only through an actually
-approved bounded planning route when host policy requires them.
+Select the lightest registered tier whose complete coverage meets the task. Use
+the verified selection policy if uncertain; otherwise explain the unresolved coverage.
+Unresolved coverage blocks activation/dispatch. No arbitrary dispatch or all-tier sweeps.
+Never invent a tier or default. Plans include local identity, selected tier/reason,
+exact checked route, limits, no-escalation rule and repair obligations. Preserve host
+sections. If an ignore section is required, write:
+"None authorized; Core does not accept ignored failures."
+Capture required pre-edit observations only through an approved bounded planning
+route; task-local observations are not approval.
 
-Before activation, run required plan guards through a separately approved bounded
-draft capability. Guards never satisfy task completion. Validate exact plan/root/
-namespace; reject traversal, escaping symlinks and another task's otherwise valid plan.
+Run required plan guards before activation through a separately approved bounded
+draft capability. They check the plan, not completion. Verify exact plan/root/
+namespace; reject traversal, escaping symlinks and another task's plan.
 
-A trusted Replit approval event may supply the decision without an approver roster:
-verify exactly what was approved and its local binding, not an invented actor ID.
+A trusted Replit approval event may supply the decision without an approver roster.
+Verify what was approved and its local binding; do not invent an actor ID.
 Other hosts may use actual authorized human decisions. A preapproved deterministic
-policy may issue a separately persisted decision for each matching plan. Unknown or
-unmatched plans require actual approval. Pin decision/policy contents and provenance;
-mutable agent-written approved flags, Active/Ready/Done, command approval, merge,
-environment variables or a supplied task number are insufficient.
+policy may persist a decision for each matching plan. Unknown/unmatched plans need
+actual approval. Pin decision/policy contents and provenance. Agent-written flags,
+Active/Ready/Done, command approval, merge, environment variables and supplied task
+numbers do not substitute for this approval.
 
-Atomically commit activation/amendment with its audit, recording derived tier status.
-Serialize against launches/runs. Plan/tier/definition/parameter/policy changes require
-fresh matching decisions; never carry old authority forward or self-approve a change.
-Keep the prior policy controlling until authorized transition; reject unknown commits
-pending reconciliation. Rejection cannot clear an independent suspension.
+Commit activation/amendment and audit atomically, deriving tier status and serializing
+against launches. Changed plan/tier/definition/parameters/policy require matching
+decisions. Do not inherit authority for a different change, self-approve or replace
+the controlling policy before an authorized transition. Unknown commits require
+reconciliation; rejection cannot clear an independent suspension.
 
-## 4. Checked execution and finite supervision
+## 4. Run checks within real limits and clean up safely
 
-Provide actual checked activation and selected-tier execution under the same local
-ID/approved plan. A Draft/Plan or platform Active state alone does not activate it.
-Run the checked tier after relevant edits; reruns use current authorization and real
-per-run limits. Do not call a direct command a checked run after it finishes.
+Provide actual checked activation/execution under the same local ID and approved
+plan. Draft/Plan/platform Active alone is insufficient. Run the selected checked
+tier after relevant edits using current approval and real per-run bounds.
+Do not relabel a finished direct command as a checked run.
 
-Before every cooperative launch and queued dispatch, verify:
-- Current identity, plan/decision/tier/policy versions, state, applicable decision
-  expiry/revocation and permitted parameters from the actual authoritative sources.
-- Actual registered argv/steps/config branches, aliases/pre/post hooks, test discovery,
-  nested scripts, workers and selectors; deny unknown scope or coverage reduction.
-- Required environment/configuration from verified sources, including supported port/
-  resource reservation where needed; no invented defaults, secrets in logs or shell
-  interpolation of untrusted strings.
-- Independent approved finite bounds and remaining original allowance for input/
-  configuration reads, queue, steps, startup, tests AND hooks, teardown, cancellation,
-  termination/verification, evidence capture, parent lifetime and applicable attempts/
-  resources. Verify installed runtime support and safe units/ranges/aggregates.
-- Healthy required journal/capture/supervision, atomic task/operation single-flight
-  and applicable cross-task resource leases; duplicate requests return/reject or queue
-  under a finite policy, never launch a second top-level run.
+Before launch and queued dispatch, the workflow verifies:
 
-Missing, zero, negative, disabled, nonfinite, overflowing or caller-enlarged limits
-deny dispatch. For Node timer milliseconds require integer 1..2147483647; other hosts
-use verified safe representations. Record effective values/source/version, not merely
-a timeout option's presence. Reserve consumption atomically across children and
-purposes. Started failed/cancelled attempts consume allowance; release unstarted
-reservations only after confirmed non-launch/reconciliation. Restart/new wrapper/run
-ID or purpose labels cannot renew original accounting/deadlines. Narrowed inherited
-limits stay narrowed. Required same-tier reruns remain distinct from excluded
-auxiliary diagnostics and are never permission to retry until lucky.
+- Current identity, versions, state, expiry/revocation and parameters against real
+  authoritative decision/tier/policy sources.
+- Full registered executable arguments, steps, configuration branches, aliases,
+  pre/post hooks, discovery, nested scripts, workers and selectors. Unknown scope
+  or reduced coverage denies launch.
+- Actual environment/configuration and supported port/resource reservations.
+  No invented defaults, secrets in logs or interpolation of untrusted shell strings.
+- Independently approved finite limits and original remaining allowance for input/
+  configuration reads, queue, startup, steps, tests AND hooks, teardown, cancellation,
+  termination/verification, evidence capture, parent lifetime, attempts and resources.
+  Verify installed support, safe units/ranges and aggregate reserves.
+- Healthy journal/capture/supervision and atomic task/operation single-flight with
+  applicable cross-task leases. Duplicates return/reject or use a finite queue;
+  never start a second top-level run.
 
-Use verified monotonic elapsed time with protected restart lineage. Reserve finite
-cleanup/capture time; insufficient remainder means no new work. Admission expiry
-does not orphan already authorized owned work and grants no new launch or reclaim.
+The agent proposes technical limits and reads consumption; the user does not calculate
+them. Distinguish no approval, invalid settings, exhausted allowance and inaccessible
+accounting. None permits launch or an automatic budget reset.
+Missing/zero/negative/disabled/nonfinite/overflowing/caller-enlarged limits deny.
+Node timer milliseconds must be integers 1..2147483647; other hosts need verified
+safe representations. Record effective values/source/version, not merely a timeout.
 
-Require independent whole-entry outer supervision outside the supervised event loop,
-registration before user dispatch and bounded preflight/capture. A test/hook timer,
-shell-client timeout or resource lease alone is insufficient. Track exact owned
-process incarnations and approved descendants; process names/ports/PIDs alone are
-not ownership. If permitted children can escape observable groups, require stronger
-verified containment or block that graph. Remote/watch work cannot masquerade as
-finite local validation; server fixtures require bounded readiness/use/owned teardown.
+Reserve consumption atomically across children/purposes. Started failed/cancelled
+attempts consume allowance. Release unstarted reservations only after confirmed
+non-launch/reconciliation. Restart, new wrapper/run ID or purpose cannot renew
+accounting/deadlines. Narrowed inherited bounds stay narrowed. Required same-tier
+reruns are not auxiliary diagnostics or permission to retry until lucky.
+Use verified monotonic elapsed time with protected restart lineage.
+Reserve cleanup/capture time; insufficient remainder means no new work.
+Admission expiry does not abandon owned cleanup or permit new launches/reclaim.
+
+Require independent whole-entry supervision outside the workload event loop,
+registration before user commands and bounded preflight/capture. A same-loop timer,
+shell-client timeout or lease alone is insufficient. Track exact process incarnations
+and approved descendants; names/ports/PIDs alone are not ownership. Require stronger
+verified containment for escaping groups or deny that graph. Remote/watch jobs
+cannot pretend to be finite local checks. Server fixtures need bounded startup/use/
+owned teardown.
 
 On deadline, cancellation, owner/watchdog loss or post-spawn journal failure, stop
-new dispatch and attempt bounded exact owned-tree cleanup under its original grant,
-even when journal writes fail. Newly observed owned descendants receive applicable
-termination; verify stopped/quarantined status. Keep slot/resource exclusion and
-partial evidence while lifecycle is uncertain. Timeout, heartbeat expiry, child exit
-or local quiescence alone never authorizes replacement. Do not signal unrelated
-listeners, unlink leases or insert healthy recovery flags to continue.
+new dispatch and perform bounded exact owned-tree cleanup under the original grant,
+even if logging fails. Handle newly observed owned descendants; verify stopped or
+quarantined state. Retain exclusion and partial evidence while uncertain. Timeout,
+heartbeat expiry, child exit or apparent local quiet does not permit replacement.
+Never signal unrelated listeners, age-delete leases or insert healthy recovery flags.
 
-Record actual tested-content/environment identity, not just HEAD of a dirty tree.
-Prevent mutation during validation or detect and reject it. Native reports must
-account for each required step/discovery count and actual exit/signal. Capture combined
-stdout/stderr with streaming/spooling byte bounds. Truncation, missing reports,
-unexpected zero-discovery, required skips, cancellation, masked timeout, late zero
-after the execution deadline, malformed truthy stop/storage acknowledgements or
-unconfirmed capture/storage cannot become PASS.
+Record actual tested content/environment, not HEAD alone for a dirty tree. Prevent
+mutation during checks or detect and reject it. Native reports account for every
+required step/discovery count and exit/signal. Stream/spool combined output within
+byte bounds. Truncation, missing reports, unexpected zero discovery, required skips,
+cancellation, masked timeout, late zero after the execution deadline, malformed/truthy
+stop/storage acknowledgements or unconfirmed capture/storage cannot become PASS.
 
 Preserve genuinely independent local/platform/CI callers under their actual authority,
-commands, reports, coverage and existing safety policy without mandatory task metadata.
-Their local finite launches still need verified equivalent bounds; unavailable
-required coverage/readiness is explicit, not an exemption. Do not trigger extra CI/
-platform checks, change dispatch or migrate independent callers unasked. Task-agent
-delegated/background work is not independent simply because it bypasses the runner.
-Independent/direct outcomes cannot satisfy checked task evidence.
+commands, reports, coverage and safety policy without mandatory task metadata. Their finite local
+launches still need verified equivalent bounds. Missing required coverage/readiness
+is explicit, not an exemption. Do not trigger extra CI/platform checks, migrate callers
+or change dispatch unasked. Delegated/background task-agent work is not independent
+merely because it bypasses the runner. Direct/independent results cannot satisfy
+checked-task evidence.
 
-## 5. Minimal durable evidence and investigation
+## 5. Keep and retrieve reliable records
 
-Maintain durable decision/intent/confirmed-start/finish/denial/uncertainty records
-outside `.local`, indexed from the manifest. Bind actual task/operation/run, purpose,
-plan/authorization/policy/tier versions, initiator/parent, transitive scope, snapshot/
-environment, effective limits/consumption, raw results, native artifacts and cleanup/
-capture acknowledgements. Distinguish attempted from confirmed launch and missing/
-corrupt/unavailable/unknown evidence. Atomically couple managed mutations to audit;
-required logging/storage failures block affected dispatch/acceptance.
+Persist decision, intent, confirmed start, finish, denial and uncertainty outside
+`.local`, indexed from the manifest. Bind task/operation/run, purpose, plan/approval/
+policy/tier versions, initiator/parent, full scope, snapshot/environment, effective
+limits/consumption, raw results, artifacts and cleanup/capture acknowledgements.
+Separate attempted from confirmed launch and missing/corrupt/inaccessible/unknown
+evidence. Atomically couple managed changes to audit. Required logging/storage
+failure blocks affected dispatch/acceptance, not unrelated permitted work.
 
-Provide bounded read-only lookup for task/run/overlap/retained incidents and basic
-state/evidence health needed for safe admission. On overlap/unauthorized-run questions,
-find indexed original records automatically; report actual launches, timing, supported
-causes and unobservable coverage. Do not run tests, clear leases, change policy or kill
-processes to investigate. Absence of events is not proof of no unmanaged execution.
+Provide bounded read-only task/run/overlap/incident and evidence-health lookup.
+Automatically retrieve original indexed records for investigations. Report launches,
+timing, supported causes and unseen coverage. Investigating does not authorize tests,
+lease clearing, policy changes or process kills. No events is not proof that no
+unmanaged work ran.
 
-Keep necessary supporting artifacts, access controls, secret-safe capture and permanent
-ID history. Core requires no broad evidence-management UI, portable export/import,
-rotating catalog or pruning engine. Exhausted storage blocks dependent recording, not
-permission to delete evidence/tombstones. Copied logs do not acquire independent or
-tamper-proof authority.
+Keep supporting artifacts, access controls, secret-safe capture and permanent ID
+history. No broad evidence UI, export/import, rotating catalog or pruning engine is
+required. Full storage blocks dependent recording; it does not authorize deletion.
+Copies of logs do not gain independent or tamper-proof authority.
 
-## 6. Failures and validated completion
+## 6. Fix failures and complete only against current evidence
 
-Core authorizes no ignored failures and no ACCEPTABLE_WITH_IGNORED_FAILURES result.
-Retain each raw failure and owned repair. Verify/fix owned obligations within task
-scope; skipping/deleting/renaming/filtering a test does not prove repair. Do not fix
-unrelated code automatically or label uncertain ownership as proven task causation.
+No ignored failures or ACCEPTABLE_WITH_IGNORED_FAILURES result. Retain raw failures
+and owned repairs; investigate/fix within scope. Do not delete/skip/rename/filter
+tests to claim repair, fix unrelated code automatically or guess failure ownership.
+Use authorized reads and applicable checked same-tier post-edit runs. Prior required
+failures need explicit resolution evidence; a lucky retry cannot erase them or prove
+they were pre-existing. No automatic three-retry rule, baseline promotion or auxiliary
+diagnostic dispatch. Unresolved required failures block validated completion.
 
-Investigate through authorized source/record reads and applicable checked same-tier
-runs after edits. Prior required-run failures need explicit resolution evidence or
-remain unresolved; a lucky retry cannot erase them or prove pre-existing provenance.
-No automatic three-retry rule, baseline promotion or auxiliary diagnostic dispatch.
-Unresolved required failures block validated completion even if considered historical.
+The local checker evaluates complete current selected-tier post-edit evidence,
+exact bindings, owned repairs and actual inputs. Coordinate final input verification,
+assessment and terminal write with effective writer/authorization isolation.
+Prove an installed-path competing-writer race before ordinary activation.
+An isolated lock primitive is not proof; uncontrolled accepted-state writers block
+the dependent completion claim.
 
-The actual local checker evaluates complete current selected-tier post-edit evidence,
-exact task/plan/decision/run bindings, owned repairs and actual applicable inputs.
-Coordinate final input verification, evidence assessment and terminal write with
-effective writer/authorization isolation so edits/transitions cannot intervene.
-Demonstrate an installed-path competing-writer race before ordinary activation;
-an isolated lock primitive is not proof. Uncontrolled accepted-state writers block
-the dependent validated-completion claim.
+Keep raw outcomes separate from assessment:
 
-Keep raw status separate from assessment:
-- **PASS:** complete applicable current required evidence succeeds; repairs fulfilled.
-- **FAIL:** a required product check/repair fails.
-- **BLOCKED:** required authority/capability/environment/evidence is unavailable.
-- **INCOMPLETE:** unfinished, stale, skipped, missing or untrustworthy execution/results.
-
-Agent summaries, direct passes, fixture success, prior snapshots, platform lifecycle
-or manually supplied PASS labels cannot authorize local validated completion. Required
-external acceptance that is unavailable remains blocked; never impersonate it.
-Atomically record validated terminal mode/evidence/audit and revoke active permission,
-after safe owned-run handling. Failure/cancellation can safely release permission
-without a passing test but retain history/repairs; never reopen terminal IDs.
-
-## 7. Owner-directed closure remains separate
-
-An authentic owner instruction to close one resolvable task is sufficient scoped
-direction; require neither passing validation nor a second review/activation merely
-for closure. Resolve ambiguous identity only when necessary. Retain actual decision
-contents/reference, task/project/version, reason (or “owner direction”), current
-assessment/not-run and unresolved checks/repairs. Never invent a message ID, actor
-roster, crypto identity or an automatic waiver from status/silence/frustration.
-
-Through a real local route, coordinate active/uncertain owned work safely and atomically
-bind owner direction, terminal permission release, audit and unambiguous
-`completionMode: owner_direction` (or linked equivalent). Normal accepted completion
-uses `validated`. If readers cannot distinguish modes, local closure remains blocked;
-do not write a bare completed flag. No passing-run snapshot or code-writer proof is
-required solely to disclaim validation, but actual lifecycle safety remains mandatory.
-
-Keep validation/repairs unchanged. Readers, reports and dependencies must not treat
-administrative closure as successful validation/delivery. Repeat the same decision
-idempotently; reconcile intervening material changes and unknown commits. Say:
-**“Closed by owner direction—not validation passed.”**
-
-A genuinely available Agent-native platform closure may proceed under explicit owner
-direction and actual platform permissions even if local closure is unavailable.
-Never proxy it through project code/CLI or invent an interface. Read back local and
-platform writes independently; report partial outcomes and actual cleanup/state.
-No cross-system transaction, merge/deploy, standing auto-close or follow-up task is
-implied. Owner closure does not accept a failed implementation or satisfy a runtime
-installation prerequisite.
-
-## 8. Persistence, isolated restore and exact recovery
-
-Commit identities, task decisions, runs, audit, consumption and terminal modes durably
-through appropriate transactional host storage. Restart cannot regenerate IDs,
-forget consumed authority, resurrect terminal tasks or infer stopped work from age.
-Resolve idempotent/unknown writes from authoritative records before repeating.
-
-Before readiness, obtain actual safe drill permission and prove real host-format
-backup/restore in isolation: preserve namespace/committed IDs/tombstones, reconcile
-IDs committed after the backup against retained authoritative high-water/history,
-fence old writers, retain consumption/uncertainty and prevent stale approvals from
-reactivating. Missing complete reconciliation blocks allocation; do not reuse IDs.
-A mocked restore or production restore does not meet this drill.
-
-Retained-error recovery needs authentic separately scoped finite permission tied to
-original incident/task/operation/version/owned incarnations and current constraints.
-Reconcile contenders and ambiguous claim/write outcomes before action; require actual
-durable acknowledgement before releasing authoritative exclusion. True, unfinalized
-or missing-field recovery-required leases remain excluded even after local quiescence.
-Only a compatible healthy finalized no-recovery-required disposition AND known
-quiescence permits ordinary documented recovery; a missing boolean/typed equivalent
-is not false. No blind signal/replay, age-based unlink, counter reset, false
-insertion, history deletion or terminal-ID reopening.
-
-## 9. Independent acceptance and truthful reports
-
-Before installation execution, freeze retained outcomes and intended evidence; resolve
-method details against actual delivery without weakening criteria. Preserve complete
-primary/verifier plans, actual finalized revisions/dependencies and snapshot-bound
-delivery. Audit first, publish gaps before scoped repair, invalidate affected evidence
-and obtain fresh independent post-repair acceptance. Installer/repair-author assertions
-or native Ready/Done are not independent acceptance. Missing review route blocks that
-claim; prepare an exact proposal, not recursive task creation.
-
-If host-task planning is actually authorized, reconcile matching project/primary/
-finalized-plan/scope records and uncertain writes before creating anything. Verify
-committed primary finalization, complete persisted primary/verifier readbacks, actual
-dependencies and delivered inputs through supported interfaces; recheck executable
-payloads at linkage, execution and report acceptance. Do not guess task IDs, infer
-commit from a timeout/status/title, replace a running verifier, reopen terminal work
-or silently renew protected plans. Definition installation and runtime application
-need their independently applicable scopes; an installation task cannot approve itself.
-
-Acceptance must cover:
-| Boundary | Required affirmative / negative proof |
+| Assessment | User explanation |
 |---|---|
-| IDs/storage | Real concurrent unique commits, audit rollback/idempotency, restart, tombstones and non-reuse |
-| Approval/tier | Actual trusted decision/coverage; forged, stale, wrong-project/plan/tier, suspended/terminal and expanded graphs deny |
-| Budgets/supervisor | Real finite settings/remaining lineage; async/sync/hook/setup stalls, owner/watchdog loss, late-zero/overflow and failed registration |
-| Coordination/children | Installed single-flight/queue/resource races and known owned-tree termination; uncertain work retains exclusion |
-| Inputs/reports | Actual contents/environment/native reports; malformed config/paths, mutation, skips/missing evidence and bad acknowledgements reject |
-| Completion/writers | Current checked results and fulfilled repairs; actual installed final-writer race, stale/direct/wrong-task evidence rejection |
-| Closure/readers | Authentic isolated owner direction, unchanged failed/not-run assessment, safe revoked permission and mode-aware prerequisites |
-| Recovery/restore | Actual isolated host-format restore, post-backup identities, old-writer fencing and acknowledged exact retained-error recovery |
-| Callers/cutover | Real required local callers under their own authority, preserved coverage, singular authorized transition and fresh acceptance |
+| PASS | All required current checks and repairs are satisfied. |
+| FAIL | A required check or repair did not meet its expected result. |
+| BLOCKED | A required permission, capability, environment or record is unavailable. |
+| INCOMPLETE | Work/results are unfinished, stale, skipped, missing or unreliable. |
 
-Use isolated controlled negative cases; raw nonzero/timeout may be the expected denial
-or injected outcome, not successful ordinary validation. Never trigger unauthorized
-tiers/remote jobs or signal live unrelated processes to prove denial. Each enabled
-control/required local caller needs two consecutive genuinely authorized real route
-runs within applicable limits; fixtures alone cannot establish readiness. Missing
-required permission, real proof or remaining allowance remains BLOCKED/NOT_RUN.
+An expected negative case can pass when its exact approved criterion expects refusal;
+say "The safety check passed: the unapproved action was refused." Preserve raw nonzero
+results. This never satisfies a requirement to implement the missing capability.
+Task completion depends on all applicable criteria, not one label or exit code.
 
-Report definition/source, implementation, isolated tests, actual runtime readiness
-and platform lifecycle separately. State real local task/tier/run IDs, tested inputs,
-raw outcomes, assessment, completion mode/decision, unresolved obligations, limitations
-and authority actually obtained. Say “Failure Gate Core v1 verified” only when every
-applicable retained outcome has current independent evidence; never claim full v4
-compliance. The number of installation tasks/pairs is host-dependent, not a Core
-minimum or maximum.
+Summaries, direct passes, fixtures, old snapshots, native lifecycle or manual PASS
+labels do not authorize local completion. Unavailable required independent acceptance
+remains blocked; never impersonate a reviewer. Atomically record validated terminal
+mode/evidence/audit and revoke active permission after safe owned-work handling.
+Failure/cancellation may release permission safely without passing, retaining repairs
+and history. Never reopen terminal IDs.
+
+## 7. Close on the owner's request without claiming success
+
+An authentic instruction to close one resolvable task is sufficient scoped direction;
+do not require passing checks or another activation/review solely to close it.
+Resolve ambiguous identity only if necessary. The workflow retains the decision
+contents/reference, task/project/version, reason, assessment/not-run and unfinished
+checks/repairs. Do not ask for original receipts or invent message IDs, actor rosters,
+crypto identities or a waiver from status, silence or frustration.
+
+Use a real local route to safely coordinate active/uncertain owned work and atomically
+bind direction, permission release, audit and completionMode: owner_direction
+(or an unambiguous linked equivalent). Normal accepted completion uses validated.
+If readers cannot distinguish modes, local closure remains blocked; no bare completed
+flag. No passing snapshot/writer proof is required merely to disclaim validation;
+actual lifecycle safety is still mandatory.
+
+Keep assessments and repairs unchanged. Dependencies must not count administrative
+closure as successful validation/delivery. All readers and reports must distinguish
+the modes. Repeat the same decision idempotently; reconcile
+material changes/unknown commits. Say:
+**"Closed because you requested it. This does not mean the checks passed.
+Unfinished work remains recorded."**
+
+Genuinely available Agent-native platform closure may proceed with explicit owner
+direction and actual platform permission even if local closure is unavailable.
+Never proxy it through project code/CLI or invent an interface. Read back both systems
+independently; report partial outcomes and actual cleanup/state. No cross-system
+transaction, merge/deploy, standing auto-close or follow-up task is implied.
+Closure does not accept failed work or meet a runtime installation prerequisite.
+
+## 8. Preserve state, test restore and recover exactly
+
+Durably commit identities, decisions, runs, audit, consumption and terminal modes
+through appropriate transactional storage. Restart cannot recreate IDs, forget
+consumption, revive terminal tasks or infer stopped work from age. Resolve unknown/
+idempotent writes from authoritative records before repeating them.
+
+Before readiness, prepare and obtain permission for an isolated real host-format
+backup/restore drill. Preserve namespace, committed IDs and tombstones; reconcile
+post-backup IDs against retained authoritative high-water/history; fence old writers;
+retain consumption/uncertainty and prevent stale approvals from reactivating.
+Incomplete reconciliation blocks allocation. Do not reuse IDs. Mocks or a production
+restore do not meet this drill. The agent handles technical preparation and proof.
+
+Recovery of retained errors needs authentic separately scoped finite permission for
+the original incident/task/operation/version/owned incarnations and current limits.
+Reconcile contenders and ambiguous claims/writes; require durable acknowledgement
+before releasing exclusion. True, unfinalized or missing-field recovery-required
+leases remain protected even after apparent quiet. Ordinary documented recovery needs
+a compatible healthy finalized no-recovery-required disposition AND known quiescence.
+Missing is not false. No blind signal/replay, age unlink, budget reset, fabricated
+false flag, deleted history or terminal-ID reopening.
+
+## 9. Independent review, handoff and clear completion reports
+
+Freeze retained outcomes/intended evidence before installation execution. Resolve
+methods against actual delivery without weakening criteria. Preserve full primary/
+verifier plans, actual finalized revisions/dependencies and snapshot-bound files.
+Audit first, publish gaps before scoped repair, invalidate affected evidence and
+obtain fresh independent post-repair acceptance. A repair author's readback, native
+Ready/Done or task start is not itself that review. Use a real authorized separate
+context/host review. If unavailable, prepare the exact review proposal, not recursively
+created tasks.
+
+The verification route owns its result and accessible acceptance record. The
+handoff/reconciler retrieves it and checks that later tasks receive the accepted
+files. Users do not reconfirm prior reviews or supply receipts. Where a verified host
+completion route actually binds the review decision, criteria and final snapshot,
+use its record; do not invent a redundant receipt ceremony. A status alone is not that
+record. Do not claim scheduler enforcement or automatic progression that is unproved.
+Advance only after current independent acceptance for the pair's declared stage,
+accessible accepted delivery and genuine authority for the next stage.
+
+If host-task planning is authorized, reconcile actual project/primary/finalized-plan/
+scope records and unknown writes before creation. Verify committed primary finalization,
+bounded complete persisted-plan readbacks, actual dependencies and accessible delivery
+through supported interfaces; recheck executable
+payloads at linkage, execution and acceptance. Do not guess IDs, infer commits from
+timeouts/titles/status, replace a running verifier, reopen terminal work or silently
+renew protected plans. Definition and runtime scopes remain separate; installation
+cannot approve itself. Source-only acceptance cannot discharge later runtime proof.
+Pin actual finalized contents/revisions before and after linkage and at acceptance.
+Disclose unavailable immutable host revisions or atomic exclusion; bracketing reads
+are not a race-free guarantee. Reconcile changed or uncertain writes, never blindly retry.
+
+Require applicable real proof for IDs/concurrent storage/audit/restart/tombstones;
+approval/coverage and forged/stale/wrong-project/plan/tier/suspended/terminal/expanded
+denials; finite budgets and async/sync/hook/setup stalls, owner/watchdog loss, late
+zero/overflow/registration failure; installed single-flight/queue/resource races and
+owned-tree stop/uncertainty; actual inputs/config/reports/skips/acknowledgements;
+current completion, owned repairs, final-writer race and stale/direct/wrong-task
+rejection; authentic administrative closure and mode-aware readers; isolated real
+restore, post-backup history, writer fencing and exact recovery; required local callers
+under their authority, preserved coverage and separately approved singular cutover.
+
+Use isolated controlled negatives. Nonzero/timeout may be the expected refusal or
+injected outcome, not ordinary validation success. Never trigger unauthorized tiers/
+remote jobs or signal unrelated live processes. Each enabled control/required local
+caller needs two consecutive authorized real-route runs within actual limits.
+Fixtures alone do not establish readiness. Missing permission, proof or remaining
+allowance stays BLOCKED/NOT_RUN.
+
+Start every user-facing progress/completion/block message with:
+**What is finished. What is missing. Who handles it. What happens next.
+What, if anything, the user must decide.**
+Use high-school-level English requiring no programming knowledge. Define unavoidable
+terms; put technical IDs/digests/versions/raw results in a separate concise evidence
+section. Keep definition, implementation, isolated tests, real runtime readiness and
+native lifecycle separate. State actual scope, checks, tested inputs, assessment,
+decision/completion mode, limits, unresolved work and authority obtained.
+Never turn inaccessible evidence into "failed" or "never approved."
+Say "Failure Gate Core v1 verified" only when all applicable retained outcomes have
+current independent evidence. Never claim full-v4 compliance. Task/pair count is
+host-dependent, not a Core minimum or maximum.
+Preserve the owner's explicitly approved staged payloads, order and pair count;
+generic host-dependent guidance cannot waive that actual installation scope.

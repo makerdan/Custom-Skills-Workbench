@@ -1,0 +1,28 @@
+{
+  "schema": "plain-language-orchestration-package/v1",
+  "skill": "failure-gate-core",
+  "scope": "Definition/resource rewrite only; no application activation or task changes",
+  "canonicalSource": ".agents/skills/failure-gate-core",
+  "originalSourceFiles": {
+    ".agents/skills/failure-gate-core/SKILL.md": {
+      "sha256": "7e28718ca68a3f666a4895f1131c386e2fa66f8afbae5ef40ba2384de2636dbd",
+      "bytes": 24930
+    }
+  },
+  "deliveredCanonicalFiles": {
+    ".agents/skills/failure-gate-core/SKILL.md": {
+      "sha256": "7cf4237510c1415b559b4f63e4edc82393302624606cf31e4a86dea1c02cd3cb",
+      "bytes": 26551
+    }
+  },
+  "unchangedExecutableAndTestFiles": [],
+  "applicationRuntimeChecks": "NOT_RUN",
+  "independentAcceptance": "NOT_CLAIMED",
+  "authoringChecks": {
+    "frontmatterIdentity": "CHECKED",
+    "entryPointBelow500Lines": 418,
+    "relativeReferenceLinks": [],
+    "originalReceiptOwnershipRule": "PRESENT",
+    "plainLanguageRule": "PRESENT"
+  }
+}
