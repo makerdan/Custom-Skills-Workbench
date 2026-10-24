@@ -1,0 +1,8 @@
+{
+  "scope": "Test-only follow-up: cover unlisted version-link creation and revocation through VersionShareControl in App.tsx. SkillsLibraryFlow.test.tsx currently verifies opening the control and its wording but uses generic no-op create/revoke mutations; there are no UI cases for their payloads or failure/retry paths. Do not change publication semantics or production code.",
+  "changes": ["artifacts/skills-workbench/src/components/SkillsLibraryFlow.test.tsx"],
+  "tier": "test-standard",
+  "coverage": "Application UI regression tests require test-standard, not documentation-only test-fast. docs/validation/unified-policy.json registers pnpm typecheck, pnpm test, and python3 -B scripts/failure_gate/tests.py. Ordinary execution readiness is false; admission must be resolved through the supported route before executing this future draft.",
+  "regression_guard": "**Self-satisfying** — Pure test-only work. Add unlisted-link lifecycle cases in artifacts/skills-workbench/src/components/SkillsLibraryFlow.test.tsx with observable share fixtures and create/revoke spies. Assert exact selected skillId/versionId, successful link visibility after refresh, failure feedback with retry, and that unlisted-link operations never invoke gallery publication.",
+  "baselines": []
+}

@@ -1,0 +1,8 @@
+{
+  "scope": "Test-only follow-up: cover new-skill upload recovery in SkillsLibraryFlow.test.tsx. The current flow uses a generic create-skill mock and has no test driving the create-skill form through ZIP selection, failed PUT or create mutation, and retry. Do not change production behavior or the scoped version-draft fix.",
+  "changes": ["artifacts/skills-workbench/src/components/SkillsLibraryFlow.test.tsx"],
+  "tier": "test-standard",
+  "coverage": "Application UI regression tests require test-standard, not documentation-only test-fast. docs/validation/unified-policy.json registers pnpm typecheck, pnpm test, and python3 -B scripts/failure_gate/tests.py. Ordinary execution readiness is false; admission must be resolved through the supported route before executing this future draft.",
+  "regression_guard": "**Self-satisfying** — Pure test-only work. Add a new-skill form case in artifacts/skills-workbench/src/components/SkillsLibraryFlow.test.tsx asserting that failed uploads cannot create a skill, error feedback and entered values remain available, and a successful retry sends the exact intended name, description, version label and ZIP filename once.",
+  "baselines": []
+}

@@ -226,6 +226,9 @@ function ZipPicker({ value, onChange, id = 'zip-file', disabled = false }: { val
   </label>;
 }
 
+type VersionDraft = { version: string; zip: File | null; error: string; busy: boolean };
+const emptyVersionDraft: VersionDraft = { version: '1.1.0', zip: null, error: '', busy: false };
+
 function SkillsPage() {
   const queryClient = useQueryClient();
   const [, navigate] = useLocation();
@@ -241,9 +244,13 @@ function SkillsPage() {
   const [description, setDescription] = useState('');
   const [version, setVersion] = useState('1.0.0');
   const [zip, setZip] = useState<File | null>(null);
-  const [newVersion, setNewVersion] = useState('1.1.0');
-  const [versionZip, setVersionZip] = useState<File | null>(null);
-  const [uploadingTo, setUploadingTo] = useState<string | null>(null);
+  const [versionDrafts, setVersionDrafts] = useState<Record<string, VersionDraft>>({});
+  const updateVersionDraft = (skillId: string, patch: Partial<VersionDraft>) => {
+    setVersionDrafts(current => ({
+      ...current,
+      [skillId]: { ...(current[skillId] ?? emptyVersionDraft), ...patch },
+    }));
+  };
   const [creating, setCreating] = useState(false);
   const [error, setError] = useState('');
   const [search, setSearch] = useState('');
@@ -281,15 +288,19 @@ function SkillsPage() {
     finally { setCreating(false); }
   };
   const handleVersion = async (e: FormEvent, skillId: string) => {
-    e.preventDefault(); setError('');
-    if (!versionZip) { setError('Choose a ZIP archive for this version.'); return; }
-    setUploadingTo(skillId);
+    e.preventDefault();
+    const draft = versionDrafts[skillId] ?? emptyVersionDraft;
+    if (draft.busy) return;
+    updateVersionDraft(skillId, { error: '' });
+    if (!draft.zip) { updateVersionDraft(skillId, { error: 'Choose a ZIP archive for this version.' }); return; }
+    updateVersionDraft(skillId, { busy: true });
     try {
-      const uploaded = await uploadZip(versionZip, requestUpload.mutateAsync);
-      await createVersion.mutateAsync({ skillId, data: { versionLabel: newVersion.trim(), fileName: uploaded.fileName, objectPath: uploaded.objectPath, files: uploaded.files } });
+      const uploaded = await uploadZip(draft.zip, requestUpload.mutateAsync);
+      await createVersion.mutateAsync({ skillId, data: { versionLabel: draft.version.trim(), fileName: uploaded.fileName, objectPath: uploaded.objectPath, files: uploaded.files } });
       await Promise.all([refreshSkills(), queryClient.invalidateQueries({ queryKey: getListSkillVersionsQueryKey(skillId) })]);
-      setVersionZip(null); setUploadingTo(null);
-    } catch (err) { setError(err instanceof Error ? err.message : 'We could not upload this version. Try again.'); setUploadingTo(null); }
+      updateVersionDraft(skillId, { zip: null });
+    } catch (err) { updateVersionDraft(skillId, { error: err instanceof Error ? err.message : 'We could not upload this version. Try again.' }); }
+    finally { updateVersionDraft(skillId, { busy: false }); }
   };
   const resetBrowsing = () => {
     setSearch('');
@@ -340,7 +351,10 @@ function SkillsPage() {
          </div>
          {visibleSkills.length === 0 ? <EmptyState testId="empty-skill-results" title="No skills match these controls." detail="Try a different search or publication filter, or reset the controls to see your full library." action={<button type="button" className="btn-subtle" onClick={resetBrowsing} data-testid="button-reset-empty-skill-results">Reset search and filters</button>}/> :
            <div className={display === 'grid' ? 'grid gap-3 md:grid-cols-2 2xl:grid-cols-3 items-start' : 'space-y-3'} data-testid="list-skills" data-view-mode={display}>
-             {visibleSkills.map(skill=><SkillCard key={skill.id} skill={skill} selected={selectedSkill===skill.id} onToggle={()=>setSelectedSkill(current => current===skill.id ? null : skill.id)} onStartConversation={()=>navigate(`/ask?skillId=${encodeURIComponent(skill.id)}`)} version={newVersion} setVersion={setNewVersion} zip={versionZip} setZip={setVersionZip} busy={uploadingTo===skill.id} onUpload={e=>handleVersion(e,skill.id)} error={error} onDetailsUpdated={refreshSkills}/>)}
+             {visibleSkills.map(skill => {
+               const draft = versionDrafts[skill.id] ?? emptyVersionDraft;
+               return <SkillCard key={skill.id} skill={skill} selected={selectedSkill===skill.id} onToggle={()=>setSelectedSkill(current => current===skill.id ? null : skill.id)} onStartConversation={()=>navigate(`/ask?skillId=${encodeURIComponent(skill.id)}`)} version={draft.version} setVersion={version=>updateVersionDraft(skill.id, { version })} zip={draft.zip} setZip={zip=>updateVersionDraft(skill.id, { zip })} busy={draft.busy} onUpload={e=>handleVersion(e,skill.id)} error={draft.error} onDetailsUpdated={refreshSkills}/>;
+             })}
            </div>}
        </section>}
   </>;

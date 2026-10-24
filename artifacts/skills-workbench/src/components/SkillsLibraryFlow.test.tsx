@@ -6,6 +6,12 @@ const mockApi = vi.hoisted(() => ({
   createConversation: vi.fn(),
   updateDetails: vi.fn(),
   updatePublication: vi.fn(),
+  createVersion: vi.fn(),
+  requestUpload: vi.fn(),
+}));
+
+vi.mock('@/lib/skillZip', () => ({
+  readZipTextFiles: vi.fn().mockResolvedValue([{ path: 'SKILL.md', content: '# Skill' }]),
 }));
 
 vi.mock('@workspace/replit-auth-web', () => ({
@@ -30,8 +36,8 @@ vi.mock('@workspace/api-client-react', async importOriginal => {
     }),
     useListSkillVersionShares: () => query({ shares: [] }),
     useCreateSkill: mutation,
-    useCreateSkillVersion: mutation,
-    useRequestUploadUrl: mutation,
+    useCreateSkillVersion: () => ({ mutateAsync: mockApi.createVersion, isPending: false }),
+    useRequestUploadUrl: () => ({ mutateAsync: mockApi.requestUpload, isPending: false }),
     useUpdateSkillDetails: () => ({ mutateAsync: mockApi.updateDetails, isPending: false }),
     useUpdateSkillPublication: () => ({ mutateAsync: mockApi.updatePublication, isPending: false }),
     useCreateOrRegenerateSkillVersionShare: mutation,
@@ -130,10 +136,17 @@ describe('Skills library user flows', () => {
     mockApi.createConversation.mockReset().mockResolvedValue({});
     mockApi.updateDetails.mockReset().mockResolvedValue({});
     mockApi.updatePublication.mockReset().mockResolvedValue({});
+    mockApi.createVersion.mockReset().mockResolvedValue({});
+    mockApi.requestUpload.mockReset().mockResolvedValue({
+      uploadURL: 'https://upload.example.test/archive',
+      objectPath: '/objects/archive',
+    });
+    vi.stubGlobal('fetch', vi.fn().mockResolvedValue({ ok: true }));
   });
 
   afterEach(() => {
     vi.restoreAllMocks();
+    vi.unstubAllGlobals();
     cleanup();
     window.history.replaceState({}, '', '/');
   });
@@ -203,6 +216,66 @@ describe('Skills library user flows', () => {
     fireEvent.click(within(card).getByRole('button', { name: 'Collapse Alpha Helper details' }));
     await waitFor(() => expect(expand.getAttribute('aria-expanded')).toBe('false'));
     expect(within(card).queryByRole('region', { name: 'Alpha Helper details' })).toBeNull();
+  });
+
+  it('keeps version ZIPs, labels, errors and retry submissions tied to their skill', async () => {
+    renderSkillsPage();
+    const open = (id: string) => fireEvent.click(
+      within(screen.getByTestId(`card-skill-${id}`)).getByRole('button', { name: /^Expand/ }),
+    );
+    const form = (id: string) => screen.getByTestId(`form-upload-version-${id}`);
+    const draft = (id: string, label: string, fileName: string) => {
+      fireEvent.change(screen.getByTestId(`input-version-label-${id}`), { target: { value: label } });
+      fireEvent.change(screen.getByTestId(`input-zip-file-zip-${id}`), {
+        target: { files: [new File(['zip'], fileName, { type: 'application/zip' })] },
+      });
+    };
+    const submission = (skillId: string, versionLabel: string, fileName: string) => ({
+      skillId,
+      data: {
+        versionLabel, fileName, objectPath: '/objects/archive',
+        files: [{ path: 'SKILL.md', content: '# Skill' }],
+      },
+    });
+
+    open('alpha');
+    draft('alpha', ' 3.0-alpha ', 'alpha-update.zip');
+    open('beta');
+    expect(screen.getByTestId('input-version-label-beta')).toHaveProperty('value', '1.1.0');
+    expect(within(form('beta')).queryByTestId('text-selected-zip')).toBeNull();
+    expect(within(form('beta')).queryByRole('alert')).toBeNull();
+    fireEvent.submit(form('beta'));
+    expect(mockApi.createVersion).not.toHaveBeenCalled();
+    expect(within(form('beta')).getByRole('alert').textContent).toContain('Choose a ZIP archive');
+
+    draft('beta', '4.0-beta', 'beta-update.zip');
+    fireEvent.submit(form('beta'));
+    await waitFor(() => expect(mockApi.createVersion).toHaveBeenCalledTimes(1));
+    expect(mockApi.createVersion).toHaveBeenLastCalledWith(submission('beta', '4.0-beta', 'beta-update.zip'));
+    await waitFor(() => expect(within(form('beta')).queryByTestId('text-selected-zip')).toBeNull());
+
+    open('alpha');
+    expect(screen.getByTestId('input-version-label-alpha')).toHaveProperty('value', ' 3.0-alpha ');
+    expect(within(form('alpha')).getByTestId('text-selected-zip').textContent).toBe('alpha-update.zip');
+    expect(within(form('alpha')).queryByRole('alert')).toBeNull();
+    mockApi.createVersion.mockRejectedValueOnce(new Error('Alpha upload failed. Try again.'));
+    fireEvent.submit(form('alpha'));
+    await waitFor(() => expect(within(form('alpha')).getByRole('alert').textContent).toContain('Alpha upload failed.'));
+    expect(mockApi.createVersion).toHaveBeenLastCalledWith(submission('alpha', '3.0-alpha', 'alpha-update.zip'));
+
+    open('beta');
+    expect(within(form('beta')).queryByRole('alert')).toBeNull();
+    expect(within(form('beta')).queryByTestId('text-selected-zip')).toBeNull();
+    fireEvent.click(screen.getByTestId('button-create-skill'));
+    expect(within(screen.getByTestId('form-create-skill')).queryByRole('alert')).toBeNull();
+    open('alpha');
+    expect(within(form('alpha')).getByRole('alert').textContent).toContain('Alpha upload failed.');
+    expect(within(form('alpha')).getByTestId('text-selected-zip').textContent).toBe('alpha-update.zip');
+    fireEvent.submit(form('alpha'));
+    await waitFor(() => expect(within(form('alpha')).queryByTestId('text-selected-zip')).toBeNull());
+    expect(mockApi.createVersion).toHaveBeenCalledTimes(3);
+    expect(mockApi.createVersion).toHaveBeenLastCalledWith(submission('alpha', '3.0-alpha', 'alpha-update.zip'));
+    expect(within(form('alpha')).queryByRole('alert')).toBeNull();
   });
 
   it('opens the new composer with this skill and its current version without submitting', async () => {
