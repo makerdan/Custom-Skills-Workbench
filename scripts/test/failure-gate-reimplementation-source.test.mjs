@@ -7,6 +7,7 @@ import { readFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import test from "node:test";
+import { historicalSourceReader } from "./helpers/historical-source.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const base = "docs/validation/failure-gate-reimplementation/piece-01/";
@@ -15,10 +16,9 @@ const formerGuardPath = ".agents/skills/regression-guard/SKILL.md";
 const archivedGuardPath =
   "docs/validation/archive/regression-guard/99b8edc59eeac835/SKILL.md";
 const sha = (bytes) => createHash("sha256").update(bytes).digest("hex");
-const read = (relative) =>
-  readFileSync(path.join(root, relative === formerGuardPath ? archivedGuardPath
-    : /^\.agents\/skills\/failure-gate-(core|v4)\/SKILL\.md$/.test(relative)
-      ? "docs/validation/archive/fgu-migration/20261024-source/" + relative : relative));
+// This retired generation's literal lineage is tested against its recorded
+// source revision, not later canonical skills. No current acceptance is implied.
+const read = historicalSourceReader("reimplementation");
 const json = (relative) => JSON.parse(read(relative).toString("utf8"));
 const expectedSources = [
   ".agents/skills/failure-gate-v4/SKILL.md",

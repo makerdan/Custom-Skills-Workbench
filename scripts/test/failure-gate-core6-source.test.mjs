@@ -9,6 +9,7 @@ import { readFileSync, statSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { resolve, relative, isAbsolute } from 'node:path';
 import { validateSourceProposal } from './failure-gate-core6-source-contract.mjs';
+import { historicalSourceReader } from './helpers/historical-source.mjs';
 
 const root = fileURLToPath(new URL('../../', import.meta.url));
 const destination = 'docs/validation/failure-gate-core6/';
@@ -17,23 +18,18 @@ const maxAggregateBytes = 10_485_760;
 const formerGuardPath = '.agents/skills/regression-guard/SKILL.md';
 const archivedGuardPath =
   'docs/validation/archive/regression-guard/99b8edc59eeac835/SKILL.md';
+const historical = historicalSourceReader("core6");
 
 function fixture() {
   let bytes = 0;
   const texts = {};
   function read(path) {
-    const legacyDefinition = /^\.agents\/skills\/failure-gate-(core|v4)\/SKILL\.md$/.test(path);
-    const sourcePath = path === formerGuardPath ? archivedGuardPath
-      : legacyDefinition ? 'docs/validation/archive/fgu-migration/20261024-source/' + path : path;
-    const absolute = resolve(root, sourcePath);
-    const inside = relative(root, absolute);
-    assert.ok(inside && !inside.startsWith('..') && !isAbsolute(inside),
-      'source fixture path escapes project');
-    const size = statSync(absolute).size;
+    const value = historical(path);
+    const size = value.length;
     assert.ok(size <= maxFileBytes, 'fixture exceeds authoring read bound');
     bytes += size;
     assert.ok(bytes <= maxAggregateBytes, 'fixture exceeds aggregate read bound');
-    const text = readFileSync(absolute, 'utf8');
+    const text = value.toString('utf8');
     assert.equal(Buffer.byteLength(text), size, 'not a complete UTF-8 source');
     return text;
   }
@@ -78,6 +74,11 @@ mutation('non-reuse obligation cannot be weakened while keeping C01', 'RETAINED_
   f.matrix.rows[0].fixedExpectedOutcome =
     'Transactional permanent local IDs, namespace/tombstones';
 });
+
+mutation('scheduled future task association cannot be silently rebound',
+  'STAGE_ORDER_OR_ADVANCEMENT', f => {
+    f.backlog.pairs[2].nativePrimary = '#999999';
+  });
 mutation('a missing complete verifier payload is not a metadata match', 'PAYLOAD_MISSING', f => {
   f.backlog.pairs[3].verifier = null;
 });

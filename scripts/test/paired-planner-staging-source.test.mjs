@@ -1,23 +1,17 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
+import { historicalSourceReader } from "./helpers/historical-source.mjs";
 
-const canonical = readFileSync(
-  new URL("../../.agents/skills/paired-task-orchestration/SKILL.md", import.meta.url),
-  "utf8",
-);
+// Exact historical text contract. Current semantics are guarded separately.
+const historical = historicalSourceReader("paired-staging");
+const canonical = historical(".agents/skills/paired-task-orchestration/SKILL.md").toString("utf8");
 
 // Contract text is compared across harmless wrapping, not internal coding methods.
 const normalize = (text) => text.replace(/\s+/g, " ").trim();
 const canonicalNormalized = normalize(canonical);
-const reference = (name) =>
-  readFileSync(
-    new URL(
-      `../../.agents/skills/paired-task-orchestration/references/${name}`,
-      import.meta.url,
-    ),
-    "utf8",
-  );
+const reference = (name) => historical(
+  `.agents/skills/paired-task-orchestration/references/${name}`).toString("utf8");
 
 const heading =
   "## Deliverable locations and temporary submission copies";

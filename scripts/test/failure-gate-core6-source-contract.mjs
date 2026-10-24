@@ -704,8 +704,8 @@ export function validateSourceProposal({ manifest, matrix, backlog, texts }) {
   }
   requireValue(backlog.pairs.length === 6 && backlog.pairs.every((p, i) =>
     p.pair === String(i + 1).padStart(2, '0') && p.stage === EXPECTED.stages[i] &&
-    p.nativeVerifier === (i === 0 ? '#168' : null) &&
-    p.nativePrimary === (i === 0 ? '#167' : null) &&
+    p.nativeVerifier === `#${168 + 2 * i}` &&
+    p.nativePrimary === `#${167 + 2 * i}` &&
     (i === 0 ? p.stageAcceptance === 'BLOCKED_CURRENT_BINDING_REVIEW' &&
         p.historicalStageAcceptance === 'VERIFIED_SOURCE_ONLY' :
       i === 1 ? p.stageAcceptance ===

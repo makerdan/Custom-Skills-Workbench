@@ -31,3 +31,12 @@ test("accepts a service whose listener port comes from its environment", () => {
 test("the repository has distinct artifact-assigned service ports and no unowned literals", () => {
   assert.deepEqual(scanRepository(), []);
 });
+
+test("the exact historical zero-port warning is not a listener exception", () => {
+  const file = "docs/validation/failure-gate-reimplementation/piece-01/policy-caller-inventory.md";
+  assert.deepEqual(scanPortText(
+    "complete owned teardown proof, not use of port " + "0 as a claimed host protocol.", file), []);
+  assert.equal(scanPortText("port " + "4321", file).length, 1);
+  assert.equal(scanPortText("port " + "0", "docs/validation/unrelated.md").length, 1);
+  assert.equal(scanPortText("server.listen(" + "0)", file).length, 1);
+});

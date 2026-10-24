@@ -2,9 +2,13 @@ import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
+import { historicalSourceReader } from "./helpers/historical-source.mjs";
 
 const repoFile = (path) => new URL(`../../${path}`, import.meta.url);
-const read = (path) => readFileSync(repoFile(path), "utf8");
+// "Current" below means the documentary generation under test, not today's
+// canonical definitions. Keep those historical bindings immutable.
+const historical = historicalSourceReader("paired-handoff");
+const read = (path) => historical(path).toString("utf8");
 const digest = (content) =>
   createHash("sha256").update(content, "utf8").digest("hex");
 

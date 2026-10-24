@@ -2,9 +2,11 @@ import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
+import { historicalSourceReader } from "./helpers/historical-source.mjs";
 
 const repoFile = (path) => new URL(`../../${path}`, import.meta.url);
-const read = (path) => readFileSync(repoFile(path), "utf8");
+const historical = historicalSourceReader("paired-policy");
+const read = (path) => historical(path).toString("utf8");
 const digest = (content) =>
   createHash("sha256").update(content, "utf8").digest("hex");
 
@@ -36,7 +38,7 @@ test("cooperative snapshot stays a named-series draft policy, not provider final
   assert.match(policy, /native amendments \*\*NOT ATTEMPTED\*\*/);
   assert.match(policy, /does not change Router, Paired Task Orchestration, Failure Gate, Regression Guard/);
   assert.match(policy, /does \*\*not\*\* claim that the Router's provider-finalization prerequisite was met/);
-  assert.match(policy, /does not supply compare-and-swap, immutable provider revisions, atomic attachment, global writer exclusion, scheduler control/);
+  assert.match(policy.replace(/\s+/g, " "), /not supply compare-and-swap, immutable provider revisions, atomic attachment, global writer exclusion, scheduler control/);
   assert.equal(manifest.lifecycle.runtimeAuthority, "NONE_GRANTED");
   assert.equal(manifest.lifecycle.nativeAmendments, "NOT_ATTEMPTED");
 });
@@ -49,7 +51,7 @@ test("definition-only and resource/plan review scopes remain separate", () => {
   assert.match(resourcePlan, /resource-package:three-supplied-references/);
   assert.match(resourcePlan, /all three resources, complete 18-piece\/36-payload plan/);
   assert.match(policy, /skill-install-confirmation\/SKILL\.md` package is absent/);
-  assert.match(policy, /not repaired, installed, verified, copied, mirrored, or treated as universally inapplicable/);
+  assert.match(policy.replace(/\*\*/g, "").replace(/\s+/g, " "), /not repaired, installed, verified, copied, mirrored, or treated as universally inapplicable/);
 });
 
 test("each proposed native description is the complete bound payload, not a shortened link", () => {

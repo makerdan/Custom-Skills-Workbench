@@ -163,7 +163,7 @@ def incarnation(pid):
         fields = text[text.rfind(")") + 2:].split()
         return {"pid": pid, "start": fields[19], "state": fields[0],
                 "parent": int(fields[1]), "group": int(fields[2])}
-    except FileNotFoundError:
+    except (FileNotFoundError, ProcessLookupError):
         return None
 
 

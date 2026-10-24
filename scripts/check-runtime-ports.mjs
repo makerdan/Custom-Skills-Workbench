@@ -170,6 +170,13 @@ function isAllowedOccurrence(filePath, line, kind, port, artifactPorts, content)
     if (kind === "documentation" && port === 0 && /ephemeral/i.test(line)) {
       return true;
     }
+    // An exact historical warning against treating a dynamic test bind as a
+    // host protocol is not a fixed listener/configuration declaration.
+    if (kind === "documentation" && port === 0 &&
+        filePath === "docs/validation/failure-gate-reimplementation/piece-01/policy-caller-inventory.md" &&
+        line.trim() === "complete owned teardown proof, not use of port " + "0 as a claimed host protocol.") {
+      return true;
+    }
   }
 
   return (
