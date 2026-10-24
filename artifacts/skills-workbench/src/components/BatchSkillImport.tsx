@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useLayoutEffect, useState } from "react";
 import type { ChangeEvent } from "react";
 import {
   useAnalyzeSkillDescription,
@@ -40,6 +40,7 @@ type BatchRow = {
 type BatchSkillImportProps = {
   onClose: () => void;
   onComplete: () => void;
+  onBusyChange?: (busy: boolean) => void;
 };
 
 const errorMessage = (error: unknown, fallback: string) =>
@@ -59,6 +60,7 @@ function progressForStep(step: number) {
 export default function BatchSkillImport({
   onClose,
   onComplete,
+  onBusyChange,
 }: BatchSkillImportProps) {
   const [rows, setRows] = useState<BatchRow[]>([]);
   const [submitting, setSubmitting] = useState(false);
@@ -272,6 +274,12 @@ export default function BatchSkillImport({
   const analysisActive =
     rows.some((row) => row.analyzing) || analysisBatchProgress !== null;
   const analysisBatchActive = analysisBatchProgress !== null;
+  const busy = submitting || analysisActive;
+
+  // Keep page-level controls in sync before the user can dismiss active work.
+  useLayoutEffect(() => {
+    onBusyChange?.(busy);
+  }, [busy, onBusyChange]);
 
   const submitQueued = () => {
     void processRows(queuedRows.map((row) => row.id));

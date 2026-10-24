@@ -235,6 +235,7 @@ function SkillsPage() {
   const requestUpload = useRequestUploadUrl();
   const [showCreate, setShowCreate] = useState(false);
   const [showBatchImport, setShowBatchImport] = useState(false);
+  const [batchImportBusy, setBatchImportBusy] = useState(false);
   const [selectedSkill, setSelectedSkill] = useState<string | null>(null);
   const [name, setName] = useState('');
   const [description, setDescription] = useState('');
@@ -297,8 +298,8 @@ function SkillsPage() {
     setDisplay('list');
   };
   return <>
-    <Topline section="Skill library" title="Your skills." description="Each upload is preserved as a distinct version, ready to ground your next implementation question." action={<div className="flex flex-wrap gap-2"><button className="btn-subtle" onClick={() => { setShowCreate(false); setShowBatchImport(v => !v); }} data-testid="button-toggle-bulk-import"><FileArchive size={15}/>{showBatchImport ? 'Close bulk import' : 'Bulk import ZIPs'}</button><button className="btn-primary" onClick={() => { setShowBatchImport(false); setShowCreate(v=>!v); }} data-testid="button-create-skill"><Plus size={16}/>{showCreate ? 'Close form' : 'New skill'}</button></div>}/>
-    {showBatchImport && <div className="mb-8"><BatchSkillImport onClose={() => setShowBatchImport(false)} onComplete={() => { void refreshSkills(); }}/></div>}
+    <Topline section="Skill library" title="Your skills." description="Each upload is preserved as a distinct version, ready to ground your next implementation question." action={<div className="flex flex-wrap gap-2"><button className="btn-subtle" disabled={batchImportBusy} onClick={() => { if (batchImportBusy) return; setShowCreate(false); setShowBatchImport(v => !v); }} data-testid="button-toggle-bulk-import"><FileArchive size={15}/>{showBatchImport ? 'Close bulk import' : 'Bulk import ZIPs'}</button><button className="btn-primary" disabled={batchImportBusy} onClick={() => { if (batchImportBusy) return; setShowBatchImport(false); setShowCreate(v=>!v); }} data-testid="button-create-skill"><Plus size={16}/>{showCreate ? 'Close form' : 'New skill'}</button></div>}/>
+    {showBatchImport && <div className="mb-8"><BatchSkillImport onBusyChange={setBatchImportBusy} onClose={() => { if (!batchImportBusy) setShowBatchImport(false); }} onComplete={() => { void refreshSkills(); }}/></div>}
     {showCreate && <form onSubmit={handleCreate} className="panel p-5 sm:p-7 mb-8 page-enter" data-testid="form-create-skill">
       <div className="flex justify-between gap-3 mb-5"><div><p className="eyebrow">A new source of truth</p><h2 className="display text-2xl mt-1">Create a skill</h2></div><button type="button" className="p-2 rounded-lg hover:bg-muted h-fit" onClick={()=>setShowCreate(false)} aria-label="Close" data-testid="button-close-create"><X size={17}/></button></div>
       <div className="grid md:grid-cols-2 gap-4"><label className="text-xs font-semibold">Skill name<input className="field mt-2 text-sm font-normal" value={name} onChange={e=>setName(e.target.value)} maxLength={120} required placeholder="e.g. API integration patterns" data-testid="input-skill-name"/></label>
@@ -310,7 +311,7 @@ function SkillsPage() {
       <div className="flex justify-end mt-5"><button disabled={creating || createSkill.isPending || requestUpload.isPending} className="btn-primary" data-testid="button-submit-create">{creating || createSkill.isPending || requestUpload.isPending ? 'Uploading and indexing…' : 'Create skill'} <ArrowRight size={15}/></button></div>
     </form>}
      {skillsQuery.isLoading ? <SkeletonLines count={3}/> : skillsQuery.isError ? <ErrorNotice retry={()=>skillsQuery.refetch()}/> : skills.length === 0 ?
-      <EmptyState testId="empty-skills" title="Your library starts here." detail="Upload a skill ZIP and make the guidance inside it available for future questions." action={<button className="btn-primary" onClick={()=>setShowCreate(true)} data-testid="button-create-first-skill"><Plus size={15}/> Create your first skill</button>}/> :
+      <EmptyState testId="empty-skills" title="Your library starts here." detail="Upload a skill ZIP and make the guidance inside it available for future questions." action={<button className="btn-primary" disabled={batchImportBusy} onClick={()=>{ if (!batchImportBusy) setShowCreate(true); }} data-testid="button-create-first-skill"><Plus size={15}/> Create your first skill</button>}/> :
        <section aria-label="Your skill library" data-testid="skills-library">
          <div className="panel p-4 sm:p-5 mb-4">
            <div className="grid gap-3 lg:grid-cols-[minmax(220px,1fr)_180px_180px_auto] lg:items-end">
