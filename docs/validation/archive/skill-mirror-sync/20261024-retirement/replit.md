@@ -1,0 +1,99 @@
+# [Project name]
+
+_Replace the heading above with the project's name, and this line with one sentence describing what this app does for users._
+
+## Run & Operate
+
+- `pnpm --filter @workspace/api-server run dev` — run the API Server on its artifact-assigned port 8080; its routed health path is `/api/healthz`
+- `pnpm --filter @workspace/skills-workbench run dev` — run the Skills Workbench on its artifact-assigned port 23687 at `/`
+- `pnpm --filter @workspace/mockup-sandbox run dev` — run the Canvas preview on its artifact-assigned port 8081 at `/__mockup`
+- `pnpm run typecheck` — full typecheck across all packages
+- `pnpm run build` — typecheck + build all packages
+- `pnpm run test` — run regression-guard checks and package tests
+- `bash scripts/failure_gate/run_pnpm.sh <pnpm arguments...>` — run pnpm mutations from the project root or a workspace subdirectory under the cooperative Gate writer lock; raw pnpm commands are not coordinated
+- `pnpm --filter @workspace/api-spec run codegen` — regenerate API hooks and Zod schemas from the OpenAPI spec
+- `pnpm --filter @workspace/db run push` — push DB schema changes (dev only)
+- Required env: `DATABASE_URL` — Postgres connection string
+
+## Task Planning
+
+- Before publishing a plan, emit the concise Planner Announcement specified by `.agents/skills/regression-guard/SKILL.md`. Do not require it before the first heading or before provisioner inputs.
+- Apply that canonical skill by examining actual scope, not title or document-wide keywords. The checker validates structure; the Planner/executor assesses material scope, the affected boundary, and whether the assertion would detect recurrence. Do not copy or redefine the contract here.
+- For the plan checker, add exactly one metadata comment: `<!-- regression-guard: required -->` when the human classification says the plan qualifies, or `<!-- regression-guard: not-applicable -->` when it is excluded. The marker communicates the Planner's decision; it does not prove classification, replace the canonical contract, or override a present declaration.
+- This project has no verified committed-follow-up and deferral-authorization route. Do not claim deferrals are accepted; provide normal coverage here or report the missing capability.
+- Put any required `## Regression Guard` section after `## Pre-existing failures to ignore` and `## Validation`, and before `## Relevant files`, as specified by the canonical skill.
+
+## Follow-up task guidance
+
+Before preparing or displaying follow-up suggestions, read
+`.agents/skills/follow-up-tasks/SKILL.md` and its applicable normative reference.
+Use this canonical project customization alongside current platform instructions.
+Do not edit `.local` runtime copies, claim to disable their loading, or override
+higher-priority rules or actual tool schemas. If a relevant conflict remains,
+report it before publication rather than using a fallback creation route.
+Determine Unified and Regression Guard adoption separately; prepare complete
+proposals without unnecessary ledger writes, then perform applicable execution
+admission before implementation. Preserve the dedicated follow-up route, parent/
+category linkage, batch and one-shot limits, standalone offer requirement and
+uncertain-outcome safeguards. No installation test may publish dummy tasks or
+consume the real follow-up opportunity.
+
+- Selected full-package fingerprint: `e8b956730577eddd0dc46d48f5c87b041e4047d5a47c83806ac8c34220e5aafe`. Snapshot: `docs/validation/follow-up-tasks-contracts/e8b956730577eddd0dc46d48f5c87b041e4047d5a47c83806ac8c34220e5aafe/`.
+- This source installation does not make committed-follow-up deferral available. The Task Planning limitation above remains binding: a proposed suggestion cannot satisfy recurrence ownership or deferral authorization.
+- Unified is selected for new-work planning, but its ordinary execution readiness remains disabled in its actual policy. Regression Guard is independently adopted by the planning instructions and checker. Historical Core/orchestration task requirements and records remain historical, not automatic authority for a new follow-up.
+- Content verification: `python3 -B scripts/follow_up_tasks/verify-package.py .agents/skills/follow-up-tasks`. The package's read-only policy tests are included through `scripts/test/follow-up-tasks-policy.test.mjs` under existing scripts test discovery. Use applicable finite supported validation; installation and text checks are not host publication validation.
+- Source-selection walkthrough, observed checks, preserved constraints and recovery: `docs/validation/follow-up-tasks-migration.md`. Do not create a dummy native task, seal a candidate, consume an offer or invoke a completion/approval/retraction tool to test this package.
+
+## Stack
+
+- pnpm workspaces, Node.js 24, TypeScript 5.9
+- API: Express 5
+- DB: PostgreSQL + Drizzle ORM
+- Validation: Zod (`zod/v4`), `drizzle-zod`
+- API codegen: Orval (from OpenAPI spec)
+- Build: esbuild (CJS bundle)
+
+## Where things live
+
+_Populate as you build — short repo map plus pointers to the source-of-truth file for DB schema, API contracts, theme files, etc._
+
+## Architecture decisions
+
+_Populate as you build — non-obvious choices a reader couldn't infer from the code (3-5 bullets)._
+
+## App Support Ops definition and instruction integration
+
+- Canonical package: `.agents/skills/app-support-ops/`, including its required `reference/integration-contract.md`, application prompt and evaluation scenarios. Selected full-package fingerprint: `8781ba01304581db0ec981ea5964762edf07b087ba82298513edf4e16d972b29`. Exact snapshot: `docs/validation/app-support-ops-contracts/8781ba01304581db0ec981ea5964762edf07b087ba82298513edf4e16d972b29/`.
+- The owner authorized definition/instruction migration only. Existing selected scope is Runtime Safety; Help, Admin Analytics and Combined are not newly selected. No product, telemetry, provider, contact, authorization-policy, database, restart or workload change is implied.
+- Runtime-only requests use canonical `.agents/skills/port-authority/SKILL.md` and only its applicable references. Runtime capability gaps do not block independent Help or Analytics. Do not require retired Heavy companions or automatically upgrade Port Authority, Unified or Regression Guard.
+- Preserve actual controls and historical task requirements. `docs/validation/app-support-runtime-safety-apply-handoff.md` is a historical delivery observation, not current Unified admission policy or fresh runtime acceptance. Its blocked original checks/grants are not retroactively waived or marked passed.
+- Current Unified ordinary readiness remains disabled as recorded in its own policy. This authorized definition maintenance creates no live task IDs, admission service, independent review requirement or application-tier PASS.
+- Use actual supported source retention; no forced Remix and no claim that a backup/remix was created. Preserve lease identity, uncertain recovery, sealed plans, results and live state. The archive below contains source only.
+- Package checks: `python3 -B scripts/app_support_ops/verify-package.py .agents/skills/app-support-ops`; migration regression checks: `python3 -B scripts/app_support_ops/tests_migration.py --check-protected`. The optional flag checks migration-time unchanged boundaries; normal regressions do not permanently freeze those other sources. Execute only through the applicable finite supported validation route. The existing scripts test discovery includes `scripts/test/app-support-ops-source.test.mjs`; no tier command, inheritance or budget was changed.
+- Source archive, reconciliation, per-mode state and actual check evidence: `docs/validation/app-support-ops-migration.md`. Definition delivery is not application enforcement or runtime activation.
+
+## Product
+
+_Describe the high-level user-facing capabilities of this app once they exist._
+
+## User preferences
+
+_Populate as you build — explicit user instructions worth remembering across sessions._
+
+## Gotchas
+
+_Populate as you build — sharp edges, "always run X before Y" rules._
+
+## Pointers
+
+- Unified migration is staged, not active ordinary admission. See `docs/validation/unified-migration-progress.md` and `docs/validation/unified-policy.json`. The owner approved retaining existing workloads/limits: static → test-fast (same documentation-only restriction), standard → test-standard; plus/heavy are unavailable.
+- Unified read-only preparation: `python3 -B scripts/failure_gate/cli.py unified-draft --plan <spec.json>`. Content status: `python3 -B scripts/failure_gate/cli.py unified-inspect`. Neither allocates identities or establishes approval.
+- The staged Unified adapter exposes `unified-admit --plan <spec.json> --retry-key <association>`, `unified-amend --task <local-id> --plan <spec.json> --revision <expected>`, `unified-run --task <local-id> --plan <sealed.json> --tier <bound-tier>`, and `unified-complete --task <local-id> --plan <sealed.json> --run <run-id>`. Ordinary readiness is false, so these mutating routes currently block before opening the coordinator. Never flip readiness merely because fixtures pass.
+- New Unified work must not inherit custom native approval/independent-review requirements from legacy documentation. Ordinary authorization remains the Agent's duty. Historical records keep their original contracts and handlers; their review requirements are not waived.
+- See the `pnpm-workspace` skill for workspace structure, TypeScript setup, and package details
+- The selected current Gate contract is `.agents/skills/failure-gate-unified/`; ordinary admission remains disabled pending host acceptance. Core/v4 definitions are archived under `docs/validation/archive/fgu-migration/20261024-source/.agents/skills/`. Retained v4 resources serve historical imports only, not a second current authority.
+- For validation overlap questions, automatically inspect the indexed local coordinator/file trail; do not start tests, clear leases, kill processes or infer approval from platform task status. Unmonitored callers remain unknown.
+- Do not use a platform task number as a local Failure Gate ID. Ordinary activation/completion, cutover, recovery and live reclaim remain blocked wherever the required actual authority or host proof is missing.
+- The former prospective Core/v4 series are superseded for NEW work by the owner-directed Unified transition. Their plans, records and original requirements remain historical, not inherited Unified approval or fabricated successful completion. No competing active Gate task was found to retire in the live task query.
+- For the historical `Custom-Skills-Workbench/failure-gate-v4/18-piece` series only, retain `docs/validation/failure-gate-v4-series-handoff-policy.md` as its owner-authorized cooperative snapshot handoff profile. That scoped approval does not automatically cover the fresh generation, alter generic skill policy or grant runtime authority.
+- For that series' resource assessment only, exclude retired subcriteria `B2-R1` and `B5-R1`, identified by the original anchors in `docs/validation/task-plans/remove-retired-review-requirements.md`. Do not recreate them as requirements, findings, blockers or owner actions. B2's current payload/key/dependency checks and B5's remaining baseline/source/formal-confirmation obligations still apply. Removal is not PASS, independent acceptance, a grant or advancement.

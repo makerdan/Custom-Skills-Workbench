@@ -23,6 +23,28 @@ _Replace the heading above with the project's name, and this line with one sente
 - This project has no verified committed-follow-up and deferral-authorization route. Do not claim deferrals are accepted; provide normal coverage here or report the missing capability.
 - Put any required `## Regression Guard` section after `## Pre-existing failures to ignore` and `## Validation`, and before `## Relevant files`, as specified by the canonical skill.
 
+## Canonical custom skill sources
+
+For a project-authored customization, read its established canonical package under
+`.agents/skills/` (or the project's explicitly documented canonical `.agents` layout).
+Follow its required references and existing adopted revision rules. Do not use
+runtime custom copies as substitute authority or edit platform-managed `.local`
+skills. Platform-provided system skills may legitimately exist only under `.local`.
+
+Explicit source selection does not override higher-priority instructions, suppress
+platform skill loading or prove future Agent compliance. Resolve consequential
+instruction conflicts before the affected action.
+
+Ordinary canonical skill use does not require `WORKSPACE_SKILLS_SOURCE`, a generated
+projection or a mirror status check. Use the optional `skill-mirror-sync` guidance
+only for actual source-selection uncertainty or an existing distribution pipeline.
+Do not add synchronization infrastructure or a universal validation gate.
+
+- Canonical source-selection package: `.agents/skills/skill-mirror-sync/`, title **Canonical Skill Sources**. Selected complete-package fingerprint: `8d4e967240f040797b112a5c26b791c49f5d651a5cbdaceea45a9f9d56fc147c`.
+- Read its `SKILL.md` when resolving conflicting sources; read `references/optional-pipeline.md` only for an actual adopted distribution pipeline. The scoped repository CLI/helper/test set was retired after rechecking consumers. Its former `workspace-skill:status` command is not installed; the optional reference documents it conditionally, not as an available current command.
+- Preserve protective ignore rules, generated projections, sidecars, stage/backup/transaction state and live or uncertain locks. No refresh, cleanup or platform parity assertion is implied. Historical installation records retain their original observations and requirements.
+- Source archive, inventory, scoped checks and source/config recovery: `docs/validation/skill-mirror-sync-migration.md`. The replacement's text-policy checks are integrated into existing scripts test discovery; shared test/typecheck commands and actual Gate policy are unchanged.
+
 ## Follow-up task guidance
 
 Before preparing or displaying follow-up suggestions, read

@@ -13,3 +13,4 @@
 - [Large input readback](large-input-readback.md) — verify completeness beyond truncation flags and split serialization-heavy callback IO.
 - [Gate queue budgets](gate-queue-budgets.md) — bound coordinator startup as well as mutation; nested journal checks must not extend the caller's wait.
 - [Historical source checks](historical-source-checks.md) — preserve immutable receipts without permanently freezing unrelated current companion sources.
+- [Supervisor observation limits](supervisor-observation-limits.md) — disappearing-process observation can block diagnostics; partial output is not a completed result.

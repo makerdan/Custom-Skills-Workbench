@@ -88,7 +88,16 @@ satisfied verification or turn report-only invocation into implementation.
 
 ## `skill-mirror-sync`
 
-> Apply the complete `skill-mirror-sync` contract while preserving the one-way chain workspace source → generated project projection → disposable runtime mirror and failing closed. Resolve only explicit `WORKSPACE_SKILLS_SOURCE` with non-empty `.workspace-revision`; reject missing/unreadable sources, invalid slugs, missing/extra/symlink/special files, malformed manifests, revision/fingerprint mismatches, and source changes during copy. Use SHA-256 over sorted relative paths and bytes, never timestamps, MD5, or body-only evidence. Refresh only through the supported ownership-aware lock/helper with provably abandoned-lock recovery, owned staging cleanup, complete staging validation, revision recheck, guarded rename/backup rollback, final cleanup, and pre-load validation. For status use exactly `pnpm workspace-skill:status -- --skill <skill-id>` and interpret exit 0/1/2/3 as pass/mismatch/unavailable-source/missing-mirror without writing or printing private contents. Classify workspace/platform versus repository ownership; hand-editing `.local/custom_skills` is never remediation.
+> Resolve uncertain or conflicting canonical skill sources using the established
+> `.agents` customization and actual project selection instructions. Leave platform-
+> managed runtime copies untouched; project guidance does not override platform
+> instructions or guarantee Agent selection. Do not require workspace-source
+> metadata for ordinary project-authored or system skills. Only when an actual
+> adopted workspace projection pipeline is involved, read the optional pipeline
+> reference and preserve its authority, fingerprint, ownership, transaction and
+> fail-closed loading controls. Assess real consumers before retaining or retiring
+> repository sync tooling; never automatically clean projections, locks, runtime
+> mirrors or historical state.
 
 ## `task-sorting`
 

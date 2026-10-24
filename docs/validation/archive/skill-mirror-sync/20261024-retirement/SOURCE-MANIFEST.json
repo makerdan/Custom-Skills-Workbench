@@ -1,0 +1,78 @@
+{
+  "schema": 1,
+  "outcome": "scoped-retirement-and-canonical-clarification",
+  "selectedPackage": "8d4e967240f040797b112a5c26b791c49f5d651a5cbdaceea45a9f9d56fc147c",
+  "sourceFiles": [
+    {
+      "path": ".agents/skills/skill-mirror-sync/SKILL.md",
+      "sha256": "fe85daf4e4cbcb5784d09cd5f5ad940054121c21685a954293ee8db58fc471dc"
+    },
+    {
+      "path": "scripts/src/workspace-skill-sync.mjs",
+      "sha256": "78658a73b866de1548fd0fa36b17c21fce1ae3b94c084aa4a0505d5dadf6c3e2"
+    },
+    {
+      "path": "scripts/workspace-skill-status.mjs",
+      "sha256": "d23d7e8267527fe8c6d5f43b4de98645e71383bf2e621955fbe3c44e7c763e8f"
+    },
+    {
+      "path": "scripts/test/workspace-skill-sync.test.mjs",
+      "sha256": "e0443bafc56da53dcfae5a0feb44338e8ec4686872f6bf8267ee6d07f465a14e"
+    },
+    {
+      "path": "package.json",
+      "sha256": "b35ac4af645b179e0fbb5d5c5c5312e08449651ea8b6bc77a5bfda6345355159"
+    },
+    {
+      "path": "replit.md",
+      "sha256": "e1d879aa397468c905dfef8ec1f1f851b7b64f42f07c31c9efcb55f753ec8500"
+    },
+    {
+      "path": ".agents/skills/skill-application-router/references/custom-skill-commands.md",
+      "sha256": "a99500968f8f6ef40bf2457fc58d3c4365b87bf1e87698d59fad7552b9166ea6"
+    }
+  ],
+  "unchanged": {
+    ".gitignore": "18081a0c3d9b0b0a40a675399c8bb70dbb8e7d18685f055d9bec05d7a6decfa9",
+    ".replitignore": "6705d5d17df0a44bab76b8e5c6754f31d7d20021f8c40eec20a88b8230dd4d06",
+    ".replit": "5b7e1b668f20ccbb1fb44189d3a4fe146d9ac5a84c05b7571fe5e6d8fbc40528",
+    "scripts/package.json": "4699bc7ea87558f3efbe3726180b41dd85311d3b47f4711e0663f565ee65a174",
+    "scripts/tsconfig.json": "636dea76ed898c62e56d6657ed97bb3edc85feb0ea8256b5198849d5c6cf462a",
+    "docs/validation/skill-mirror-sync-apply-handoff.md": "66e7399a9565e64d7bc5bbc0918bdcaabf9ee90ca161c9d6912a6ba9dc3f5a46",
+    "docs/validation/unified-policy.json": "e76262b73ee95a3ae020b9bfb6b9d3d0b156c742baddf0c8404343781f66ca22",
+    "docs/validation/failure-gate-policy.json": "d945a2970c8721c23b658ea1cee51e6b6a89395280405adbba687614808610ac",
+    "docs/validation/failure-baseline.json": "24663af6c6b5e489c9119b203552756babcd026b21dc17aae5ae9e7bf574f0d7",
+    ".agents/skills/skill-application-router/references/custom-skill-command-manifest.json": "4b143695c17095a9321e024b540ebb0459088cb6851507e83a9322ae72d3644c",
+    ".agents/skills/failure-gate-unified/SKILL.md": "c71feec63190ee1d729b1e3efa6290ddeb26467b0fd955143a1742ac2e4cf9a2",
+    ".agents/skills/failure-gate-unified/REVISION-NOTES.md": "e542e0f0ea149e11079fc2a65d3993797c7490fadc12df1611358191e4d268b3",
+    ".agents/skills/failure-gate-unified/README.md": "f63d9da4b4a57b0b2af84f60b31aa6c8bbcc249419d5b3d381ceccfe9eb6e5b3",
+    ".agents/skills/failure-gate-unified/PACKAGE-MANIFEST.json": "1a5d7775be0729f3b69c2b570066d39a58d7790b1a218c4210dee879cdf3046d",
+    ".agents/skills/failure-gate-unified/references/planning-and-publication.md": "4fcc07ee9d8ace731bd0ef095fde5475fe24c52093c684a43c014cbbc5fa43e5",
+    ".agents/skills/failure-gate-unified/references/gate-maintenance.md": "878a7d9571463248ab25a930b51cc380ad299c48d2e213f2b8eedb763019f8eb",
+    ".agents/skills/regression-guard/SKILL.md": "0382048c3369db9b169aa5d9c8ba1b65794c1e25f93f41491706fb061c617611",
+    ".agents/skills/regression-guard/PACKAGE-MANIFEST.json": "402724b9c1f4de9739d2b510dde2aa269a32d38fe21fe7ace8c7da410d5a9d95",
+    ".agents/skills/regression-guard/REVISION-NOTES.md": "f20dfb938a89468aebe29353bb01cc16fc382af7b4af1ccf8eac90eb49428037",
+    ".agents/skills/regression-guard/README.md": "ec05838101ed00f72b748e0eb37bf38076042de40e9c71f4d045c453f299af5c",
+    ".agents/skills/regression-guard/reference/enforcement-contract.md": "b98440311cf220d0536e7c234a78f4c5ca9a287bf2a5b99caed8ba44191d914d",
+    ".agents/skills/regression-guard/reference/delivery-handoff.md": "2df6f93305e3757989bff36be1ab1bc7cc9deb3229ad703cec83e3ef1a4c9910",
+    ".agents/skills/paired-task-orchestration/SKILL.md": "a286fd4a1078581768ef49243c6d894069d01f342f5ec84b7f2eeb4edcf992b4",
+    ".agents/skills/paired-task-orchestration/references/acceptance-and-confirmation.md": "c9368a99c2cf0962b57127d5850abe10a101ae4f5dd53ab827efebab20bb7b16",
+    ".agents/skills/paired-task-orchestration/references/host-hook-contract.md": "eccc5e47584f6c96420c62b4c4ec1a885bb84f8d1aa04df20e8b53b942e235b1",
+    ".agents/skills/paired-task-orchestration/references/series-state-and-handoff.md": "263d300356f3233047667b76f726e9d737ababfedbfcf8aa1655b501d74026fd",
+    ".agents/skills/paired-task-orchestration/references/skill-application-pairing.md": "b4c09af080e86f1e87fc680401a19b769edcf5dd49bd1bb6cf2244fd8201a1b0",
+    ".agents/skills/paired-task-orchestration/references/user-messages-and-responsibility.md": "5479dda378e72442b6bc4545aa66928dec0314f155396329cf1c2f5e91496351",
+    ".agents/skills/follow-up-tasks/SKILL.md": "514f3af715d7d9253d1efdbfb1226a056f73a1b4cc05e76540042da56a72550e",
+    ".agents/skills/follow-up-tasks/REVISION-NOTES.md": "c0391ec7d855a6e7d38bc34e0f33e9cbb0377969e63ca6f7927f33f66bfb98a7",
+    ".agents/skills/follow-up-tasks/README.md": "972cb16124fed78c682eb631c50165f5b16a11619c55c2df0a935a4a67a21780",
+    ".agents/skills/follow-up-tasks/PACKAGE-MANIFEST.json": "0fd9b0aacefcb25805ee70743a11be54562fee9c7caacfcf188d926022a0f10f",
+    ".agents/skills/follow-up-tasks/tests/policy.test.mjs": "86537d5f80cc5abfc4f348abfe5c08eccddba2c64c48c1d18b0dd01b9ddd1125",
+    ".agents/skills/follow-up-tasks/reference/installation-contract.md": "5d0d86ae14799c9e47a42d1ecadb6c9276c90df826587cded85ae7057b476d5d",
+    ".agents/skills/app-support-ops/SKILL.md": "6e2b4ff9d08005b2415a81deeb663f67efd87d117eb191246c4875cfea1639cd",
+    ".agents/skills/app-support-ops/application-prompt.txt": "187f402bbce9e3ed699e071b4bd208b2924a8247146a28a75a45ce460ff7439b",
+    ".agents/skills/app-support-ops/REVISION-NOTES.md": "983e82e9c6638d10038f561168557dcad54986ec567b8c986e57b24e6a5b2c5e",
+    ".agents/skills/app-support-ops/README.md": "fa3b737cbd07c221247283bb989000e7b2af84a0b109a5164dbb9053571f039c",
+    ".agents/skills/app-support-ops/PACKAGE-MANIFEST.json": "d8e622865d227a732d47efd7d9ab455f0e830d830db662a1dc6ad8f431933d2e",
+    ".agents/skills/app-support-ops/evals/evals.json": "58fe410b0d225e02b6d5bf7ee8f2852f8e7fa0b0a4b1e7cdfcaac78dd0b503d2",
+    ".agents/skills/app-support-ops/reference/integration-contract.md": "816413745514a4c004d02f2eca8b14204c7938f88f95de3db37c4ed800bae9d9"
+  }
+}
