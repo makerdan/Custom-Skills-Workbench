@@ -40,13 +40,17 @@ test("project instructions and actual router select optional canonical-source gu
   assert.ok(instructions.includes("Do not add synchronization infrastructure or a universal validation gate"));
   assert.ok(instructions.includes("`.agents/skills/skill-mirror-sync/`"));
   assert.ok(instructions.includes(pin));
-  const catalog = text(".agents/skills/skill-application-router/references/custom-skill-commands.md");
-  const section = catalog.split("## `skill-mirror-sync`\n")[1]?.split("\n## ")[0];
-  assert.ok(section);
-  assert.ok(section.includes("Only when an actual"));
-  assert.ok(section.includes("adopted workspace projection pipeline"));
-  assert.ok(section.includes("never automatically clean projections, locks"));
-  assert.ok(!section.includes("For status use exactly"));
+  // Router catalogs are retired. The current target, not a duplicated prompt,
+  // owns when optional projection guidance applies.
+  const router = text(".agents/skills/skill-application-router/SKILL.md").replace(/\s+/g, " ");
+  assert.ok(router.includes("Read the current target and all applicable required references"));
+  assert.ok(router.includes("Do not add a catalog freshness gate"));
+  const target = text(base + "SKILL.md").replace(/\s+/g, " ");
+  assert.ok(target.includes("Existing workspace-managed projection with an actual consumer"));
+  assert.ok(target.includes("optional pipeline contract"));
+  assert.ok(target.includes("Never automatically clean projections"));
+  assert.equal(existsSync(new URL(
+    ".agents/skills/skill-application-router/references/custom-skill-commands.md", root)), false);
 });
 
 test("retired repository tooling has no command registration and its exact source remains recoverable", () => {

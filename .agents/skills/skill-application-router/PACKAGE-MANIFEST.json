@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "skillIdentity": "skill-application-router",
+  "revisionLabel": "optional-thin-router",
+  "identityFiles": [
+    "SKILL.md",
+    "references/migration-boundaries.md",
+    "tests/policy.test.mjs"
+  ],
+  "safetyPackageSha256": "bd8513c3b168b5cc6eafc0c7fc904028702cb43a74a8d4700204e84e70c096ce",
+  "files": [
+    {
+      "path": "README.md",
+      "role": "explanatory",
+      "bytes": 1477,
+      "sha256": "e0989f648b69451695be73e11d027d9519ca8fcf72fdae4c9abc3ec999cb5b39"
+    },
+    {
+      "path": "SKILL.md",
+      "role": "normative",
+      "bytes": 5794,
+      "sha256": "08e0209cff28cff8f5dbef1761dfc71ec21dccf767706fd14d47ef051f66243f"
+    },
+    {
+      "path": "references/migration-boundaries.md",
+      "role": "normative",
+      "bytes": 3533,
+      "sha256": "e43c8007e24c2f3eee5e4fa3ea445b072ad5ee75941422b93656a11f81f76b0b"
+    },
+    {
+      "path": "tests/policy.test.mjs",
+      "role": "test",
+      "bytes": 2388,
+      "sha256": "184f5a759e7f7a1f7881a748a719ab01abe471df320616ea1ec2086fe2d5d616"
+    }
+  ]
+}

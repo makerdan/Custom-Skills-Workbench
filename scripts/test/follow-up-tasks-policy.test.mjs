@@ -26,12 +26,14 @@ test("Workbench selects canonical follow-up guidance without relaxing deferral",
   assert.ok(instructions.includes("claim to disable their loading"));
   assert.ok(instructions.includes("higher-priority rules or actual tool schemas"));
   assert.ok(instructions.includes(pin));
-  const catalog = text(".agents/skills/skill-application-router/references/custom-skill-commands.md");
-  const route = catalog.split("## `follow-up-tasks`\n")[1]?.split("\n## ")[0];
-  assert.ok(route);
-  assert.ok(route.includes("Never use general creation as a fallback"));
-  assert.ok(route.includes("without provisioning or sealing merely to display them"));
+  // The dedicated route is owned by the current follow-up contract, not by
+  // a retired router prompt. Preserve its substantive safeguards.
+  const route = text(packagePath + "SKILL.md").replace(/\s+/g, " ");
+  assert.ok(route.includes("not `bulkCreateProjectTasks` or `createProjectTask`"));
+  assert.ok(route.includes("Do not invoke a writing provisioner just to propose work"));
   assert.ok(route.includes("reference/installation-contract.md"));
+  const router = text(".agents/skills/skill-application-router/SKILL.md").replace(/\s+/g, " ");
+  assert.ok(router.includes("Actual target/project requirements still apply"));
 });
 
 test("complete canonical package and snapshot match the fixed external pin", () => {

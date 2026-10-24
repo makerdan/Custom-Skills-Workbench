@@ -45,6 +45,16 @@ Do not add synchronization infrastructure or a universal validation gate.
 - Preserve protective ignore rules, generated projections, sidecars, stage/backup/transaction state and live or uncertain locks. No refresh, cleanup or platform parity assertion is implied. Historical installation records retain their original observations and requirements.
 - Source archive, inventory, scoped checks and source/config recovery: `docs/validation/skill-mirror-sync-migration.md`. The replacement's text-policy checks are integrated into existing scripts test discovery; shared test/typecheck commands and actual Gate policy are unchanged.
 
+## Optional Skill Application Router — definition selection, not activation
+
+- Canonical definition: `.agents/skills/skill-application-router/`. Selected supplied contract: `bd8513c3b168b5cc6eafc0c7fc904028702cb43a74a8d4700204e84e70c096ce`. Read its current core and applicable references only when ambiguous operations or coordination actually call for routing. Clear named requests can go directly to the target.
+- Project-wide routing remains inactive. This owner-authorized definition/instruction migration does not activate a dispatcher, change task state, publish a workspace skill, refresh mirrors or override platform guidance. Platform/runtime selection and future Agent compliance are not established by these instructions.
+- Read actual canonical targets and their required references; distinguish Invoke, Install/update definition, Apply and Audit. Platform-provided system skills may legitimately exist only under `.local/skills/`; do not copy them into `.agents` or edit them.
+- No duplicated command catalog, automatic reviewer, mandatory Remix, catalog-freshness check or workspace-sync prerequisite governs ordinary routing. Actual target companions, adopted controls and authorized current-task bookkeeping still apply. Do not change Unified readiness, workloads, remote CI or review obligations through routing.
+- Existing approved reviews and real paired orchestration retain their own contracts. Four legacy protocol references remain byte-identical at their existing canonical-package paths solely for consumers bound to those older obligations: `references/installation-verification-plan.md`, `references/handoff-binding-and-recovery.md`, `references/delivery-reconciliation.md` and `references/router-task-handoff-acceptance.md`. They are not default routing instructions and must not create new reviewers. Unknown remaining review consumers defer their removal; source presence or historical MERGED status does not establish current approval.
+- Complete pre-migration authored router and instruction/test sources: `docs/validation/archive/skill-application-router/20261024-definition-migration/`. Historical source snapshots are data for their original bindings, not substitute canonical authority for new work. No old task, review, ID, seal or result was amended.
+- Inventory, exact candidate snapshot, non-publishing routing walkthrough, checks, limits and consistent source-only rollback: `docs/validation/skill-application-router-migration.md`. Ten supplied policy tests are included through the existing scripts test discovery; shared validation commands and budgets are unchanged.
+
 ## Follow-up task guidance
 
 Before preparing or displaying follow-up suggestions, read

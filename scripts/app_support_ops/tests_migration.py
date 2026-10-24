@@ -104,17 +104,22 @@ class DefinitionMigrationTests(unittest.TestCase):
                 self.assertEqual(sha(ROOT / name), expected)
 
     def test_routing_is_definition_first_and_mode_scoped(self):
-        catalog = (ROOT / ".agents/skills/skill-application-router/references/custom-skill-commands.md").read_text()
-        command = catalog.split("## `app-support-ops`\n", 1)[1].split("\n## ", 1)[0]
-        for required in ("Definition-only", "reference/integration-contract.md",
-                         "Bare runtime", ".agents/skills/port-authority/SKILL.md",
-                         "not independent Help or Analytics", "historical contracts"):
+        # Retired router catalogs are not target-policy authority. Read the
+        # actual selected package and keep mode/companion assertions intact.
+        command = " ".join((PACKAGE / "SKILL.md").read_text().split())
+        for required in ("Installing this skill does not select an application mode",
+                         "reference/integration-contract.md",
+                         "A bare port-conflict request",
+                         ".agents/skills/port-authority/SKILL.md",
+                         "not independent Help or Analytics"):
             self.assertIn(required, command)
         self.assertNotIn("Port-Authority-Heavy", command)
         self.assertNotIn("Apply the complete `app-support-ops` contract", command)
-        historical = ROOT / ".agents/skills/skill-application-router/references/custom-skill-command-manifest.json"
-        self.assertEqual(historical.read_bytes(),
-                         (ARCHIVE / historical.relative_to(ROOT)).read_bytes())
+        protocol = (PACKAGE / "reference/integration-contract.md").read_text()
+        self.assertIn("historical", protocol)
+        historical = Path(".agents/skills/skill-application-router/references/custom-skill-command-manifest.json")
+        retired = ROOT / "docs/validation/archive/skill-application-router/20261024-definition-migration" / historical
+        self.assertEqual(retired.read_bytes(), (ARCHIVE / historical).read_bytes())
 
     def test_scenario_rubric_preserves_nineteen_distinct_cases(self):
         cases = json.loads((PACKAGE / "evals/evals.json").read_text())["evals"]
