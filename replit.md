@@ -40,6 +40,17 @@ _Populate as you build — short repo map plus pointers to the source-of-truth f
 
 _Populate as you build — non-obvious choices a reader couldn't infer from the code (3-5 bullets)._
 
+## App Support Ops definition and instruction integration
+
+- Canonical package: `.agents/skills/app-support-ops/`, including its required `reference/integration-contract.md`, application prompt and evaluation scenarios. Selected full-package fingerprint: `8781ba01304581db0ec981ea5964762edf07b087ba82298513edf4e16d972b29`. Exact snapshot: `docs/validation/app-support-ops-contracts/8781ba01304581db0ec981ea5964762edf07b087ba82298513edf4e16d972b29/`.
+- The owner authorized definition/instruction migration only. Existing selected scope is Runtime Safety; Help, Admin Analytics and Combined are not newly selected. No product, telemetry, provider, contact, authorization-policy, database, restart or workload change is implied.
+- Runtime-only requests use canonical `.agents/skills/port-authority/SKILL.md` and only its applicable references. Runtime capability gaps do not block independent Help or Analytics. Do not require retired Heavy companions or automatically upgrade Port Authority, Unified or Regression Guard.
+- Preserve actual controls and historical task requirements. `docs/validation/app-support-runtime-safety-apply-handoff.md` is a historical delivery observation, not current Unified admission policy or fresh runtime acceptance. Its blocked original checks/grants are not retroactively waived or marked passed.
+- Current Unified ordinary readiness remains disabled as recorded in its own policy. This authorized definition maintenance creates no live task IDs, admission service, independent review requirement or application-tier PASS.
+- Use actual supported source retention; no forced Remix and no claim that a backup/remix was created. Preserve lease identity, uncertain recovery, sealed plans, results and live state. The archive below contains source only.
+- Package checks: `python3 -B scripts/app_support_ops/verify-package.py .agents/skills/app-support-ops`; migration regression checks: `python3 -B scripts/app_support_ops/tests_migration.py --check-protected`. The optional flag checks migration-time unchanged boundaries; normal regressions do not permanently freeze those other sources. Execute only through the applicable finite supported validation route. The existing scripts test discovery includes `scripts/test/app-support-ops-source.test.mjs`; no tier command, inheritance or budget was changed.
+- Source archive, reconciliation, per-mode state and actual check evidence: `docs/validation/app-support-ops-migration.md`. Definition delivery is not application enforcement or runtime activation.
+
 ## Product
 
 _Describe the high-level user-facing capabilities of this app once they exist._

@@ -1,0 +1,62 @@
+{
+  "schema": 1,
+  "selectedPackage": "8781ba01304581db0ec981ea5964762edf07b087ba82298513edf4e16d972b29",
+  "formerSkillSha256": "de57d054bcd39880e741975f29a9cf0f38c300912f35791511a6b471d4d73983",
+  "files": [
+    {
+      "path": ".agents/skills/app-support-ops/SKILL.md",
+      "sha256": "de57d054bcd39880e741975f29a9cf0f38c300912f35791511a6b471d4d73983",
+      "bytes": 14361
+    },
+    {
+      "path": ".agents/skills/app-support-ops/evals/evals.json",
+      "sha256": "2af729eca0d64dda30879e7eeef9d9bafd907a824730ae097b74f94b8b169204",
+      "bytes": 9009
+    },
+    {
+      "path": "replit.md",
+      "sha256": "17129b6b9e4a4521e7363fd588a6196e8366ee154da24899dfe858b35e45e0e5",
+      "bytes": 6582
+    },
+    {
+      "path": ".agents/skills/skill-application-router/references/custom-skill-commands.md",
+      "sha256": "b65b8d5ff288b289fc7ab0ca2d11cc9bd45ae7a0cc6d22045d73016208260bd2",
+      "bytes": 23452
+    },
+    {
+      "path": ".agents/skills/skill-application-router/references/custom-skill-command-manifest.json",
+      "sha256": "4b143695c17095a9321e024b540ebb0459088cb6851507e83a9322ae72d3644c",
+      "bytes": 2164
+    }
+  ],
+  "unchanged": {
+    ".replit": "5b7e1b668f20ccbb1fb44189d3a4fe146d9ac5a84c05b7571fe5e6d8fbc40528",
+    "package.json": "b35ac4af645b179e0fbb5d5c5c5312e08449651ea8b6bc77a5bfda6345355159",
+    "scripts/package.json": "4699bc7ea87558f3efbe3726180b41dd85311d3b47f4711e0663f565ee65a174",
+    "docs/validation/unified-policy.json": "e76262b73ee95a3ae020b9bfb6b9d3d0b156c742baddf0c8404343781f66ca22",
+    "docs/validation/failure-gate-policy.json": "d945a2970c8721c23b658ea1cee51e6b6a89395280405adbba687614808610ac",
+    "docs/validation/failure-baseline.json": "24663af6c6b5e489c9119b203552756babcd026b21dc17aae5ae9e7bf574f0d7",
+    "docs/validation/app-support-runtime-safety-apply-handoff.md": "caa710359b760f2907d0769283313b35c2832c71953e7c412cf9dd03983aa8ed",
+    "scripts/check-runtime-ports.mjs": "90e9da1246e79cc161ffffe75ce8d21458d5d784e1c607d54a5c3f57ea0d4897",
+    ".agents/skills/port-authority/SKILL.md": "d208f7b8f0aa9c3e2d681b9ce4b3ccda7f4259a2a67014b69ce9dddd26c5533f",
+    ".agents/skills/port-authority/reference/advanced-controls.md": "41ff3c12c3e82d476d885464d1cf7f8654b9f169d1a3a0d68d66dd55ecfb09cb",
+    ".agents/skills/port-authority/reference/runtime-contract.md": "1fa56e8ec713427b5f9bd3d80f4dc8b07d61120ade9bbb41b441ba708aaa8e73",
+    ".agents/skills/port-authority/reference/symptom-guidance.md": "5d5479363dd0c04c53fbc4b7b48e2c8df4e7548863cc32f531c89d2966d4d322",
+    ".agents/skills/port-authority/scripts/host-capabilities.mjs": "cde66e139ecbb541f168edf34adbf6583369fd14e6c0590b9f67716fc0514061",
+    ".agents/skills/port-authority/scripts/free-ports.mjs": "a1afa0b0234beb83de9eeaabf091166ca1d248c09b17656275291abc3167dcae",
+    ".agents/skills/port-authority/scripts/runtime-environment.mjs": "530e8a18d6dbd50ef764ee4b276319f0cfa4307e1c6889f43f1686af95bae9b6",
+    ".agents/skills/port-authority/scripts/validation-lock.mjs": "7d1ac732db42a85bfc6c5a747e24fa293dd398ed9ca4499cd549a751e99bdfe2",
+    ".agents/skills/port-authority/tests/core.test.mjs": "99e7d6f1bc41e5955c6c8bc128bc78eaf193a05f1dc8962d3f88ddf1246504ff",
+    ".agents/skills/port-authority/tests/hardening.test.mjs": "ce698d36a7b93256bc9cb235e337ea7ad3d58f901a2d664b85deb22c34b56bdf",
+    ".agents/skills/regression-guard/SKILL.md": "0382048c3369db9b169aa5d9c8ba1b65794c1e25f93f41491706fb061c617611",
+    ".agents/skills/regression-guard/PACKAGE-MANIFEST.json": "402724b9c1f4de9739d2b510dde2aa269a32d38fe21fe7ace8c7da410d5a9d95",
+    ".agents/skills/regression-guard/REVISION-NOTES.md": "f20dfb938a89468aebe29353bb01cc16fc382af7b4af1ccf8eac90eb49428037",
+    ".agents/skills/regression-guard/README.md": "ec05838101ed00f72b748e0eb37bf38076042de40e9c71f4d045c453f299af5c",
+    ".agents/skills/regression-guard/reference/enforcement-contract.md": "b98440311cf220d0536e7c234a78f4c5ca9a287bf2a5b99caed8ba44191d914d",
+    ".agents/skills/regression-guard/reference/delivery-handoff.md": "2df6f93305e3757989bff36be1ab1bc7cc9deb3229ad703cec83e3ef1a4c9910",
+    "artifacts/api-server/src/routes/health.ts": "0386ceddb4ff4bff220af72ca38a62191ad95a2f41fd619df3bb9ceffce03db2",
+    "artifacts/api-server/test/routes.test.ts": "d38ea88daa9a4be3ef7cabd77784b1156aa7205030f7b4f2a8886ac3bce6bdf5",
+    "artifacts/skills-workbench/vite.config.ts": "be796e15e159f9a40e3cdf30a8a660093354a0e327a0e3bd89f55f2a4f124bd9",
+    "artifacts/mockup-sandbox/vite.config.ts": "9f4c336d4cb10b99e276456b63599c2b2e0be2c5c417d8cad271bf9d8b2f8832"
+  }
+}

@@ -20,10 +20,16 @@ the modes merely because the repository could support them.
 
 ## 1. Discover the repository and capabilities first
 
-Before proposing or changing code, inspect the repository's structure,
-instructions, routes or commands, build and deployment boundaries, and tests.
-Identify evidence for each capability below; do not infer it from a familiar
-framework or filename.
+First select the requested mode and operation: definition installation,
+planning/audit, or application implementation. Installing this skill does not
+select an application mode or authorize product changes. For an existing
+integration, preserve its actual owner-selected modes; do not infer Combined.
+
+Before proposing or changing code, inspect relevant repository instructions,
+routes/commands, deployment boundaries and tests. Apply the capability matrix
+only to the selected mode and its real dependencies. Mark other rows not
+applicable rather than auditing unrelated systems. Do not infer capability from
+a familiar framework, filename, installed library or task completion label.
 
 | Area | Discover |
 |---|---|
@@ -53,13 +59,23 @@ Choose the mode from the request:
 - **Combined:** perform each explicitly requested mode as a separate workstream,
   sharing discovery and validation but not silently adding another mode.
 
-Use the host project's native approach and conventions. Read an installed
-specialist skill only when its subject is in scope: for runtime work read
-`.agents/skills/Port-Authority/SKILL.md` and, only when its stated heavy-project
-gate applies, `.agents/skills/Port-Authority-Heavy/SKILL.md`; for a server-side
-AI help surface read `.agents/skills/poe-setup/SKILL.md` only if it is the
-relevant provider guidance. Do not copy a specialist's product, provider, or
-framework assumptions into this skill or the host project.
+Use the host project's native approach and conventions. Read only relevant
+canonical specialist sources under `.agents`, never runtime mirrors or retired
+definitions. For runtime work, use `.agents/skills/port-authority/SKILL.md`
+and its applicable references; locate the actual canonical path if the project
+uses a different layout. Port Authority owns process/port/lease safety; App Support
+Ops owns the requested support feature, capability gates and coordinated handoff.
+These are complementary responsibilities, not competing choices to ask the user
+to arbitrate. A bare port-conflict request uses the runtime specialist without
+adding Help or Analytics. Missing applicable runtime guidance blocks only the
+dependent runtime work, not independent Help or Analytics. Do not install an
+extra gate or require a separate companion installation merely to use other modes.
+When adopted, Failure Gate Unified governs admission and validation, and
+Regression Guard governs recurrence-prevention declarations and delivery.
+Neither is required merely to use App Support Ops. For server-side AI help,
+read `.agents/skills/poe-setup/SKILL.md` only if relevant to the actual provider.
+Do not copy a specialist's product, provider, or framework assumptions into this
+skill or the host project.
 
 ## 2. Shared boundaries
 
@@ -81,6 +97,14 @@ framework assumptions into this skill or the host project.
   mock that hides whether the real authorization, environment, or process
   boundary is enforced.
 
+### Planning, authorization and validation integration
+
+Read [the integration contract](reference/integration-contract.md) before planning
+application implementation, changing validation wiring, or migrating an existing
+integration. It preserves workload discovery, exact scope authorization, supported
+amendments and historical records. This reference is normative; unavailable guidance
+blocks only work depending on it. Definition-only delivery is not application admission.
+
 ## 3. Help mode
 
 Design a maintainable support system for the interfaces the repository actually
@@ -95,7 +119,11 @@ Cover, where applicable:
 1. **First-time guidance:** orient a new user to the main task, essential
    controls, and next step without blocking repeat users. Persist dismissal or
    completion through the existing user/settings mechanism, with a reset or
-   revisit path.
+   revisit path. Scope persisted state to the actual user/profile and content
+   revision as appropriate; switching accounts must not inherit another user's
+   completion. Storage absence, denial, corruption or write failure must not
+   hide guidance or crash navigation. Test the actual failure and revisit path;
+   do not invent a database solely to persist dismissal.
 2. **Feature and workflow examples:** explain concrete tasks in the product's
    vocabulary, prerequisites, expected result, recovery path, and limitations.
    Prefer short contextual help plus a deeper article or command reference.
@@ -111,10 +139,11 @@ Cover, where applicable:
    invent an email, webhook, or external destination. If none is configured,
    state the configuration gap and provide a local/non-delivery fallback only
    when the host supports one.
-5. **Interaction:** for an overlay or floating help surface, support draggable,
-   minimize, and close behavior without trapping content or losing the user's
-   place. Otherwise use the native equivalent (such as command help or a page)
-   and do not introduce pointer-only chrome.
+5. **Interaction:** preserve the selected native Help surface and the user's
+   place. For requested floating/minimizable/draggable interactions, provide
+   accessible non-pointer alternatives and safe close/focus behavior. Do not add
+   dragging or extra chrome merely because the interface supports it. Pages,
+   command help and API guidance need only their actual interaction contracts.
 6. **Device and input adaptation:** make guidance usable on small screens,
    touch, keyboard, assistive technology, and non-pointer inputs. Avoid
    hover-only instructions; preserve focus; provide intentional keyboard
@@ -130,7 +159,12 @@ project.
 
 ## 4. Admin Analytics mode
 
-Establish the requested analytics and the actor allowed to see them. Keep the
+Establish the requested analytics and the actor allowed to see them. Existing
+record aggregates do not require new telemetry, page-view events or visitor IDs.
+Add collection only when explicitly in scope and governed by actual privacy policy.
+Distinguish route/authorization tests from query/persistence evidence: an injected
+aggregate loader does not establish the real query's date bounds or isolation.
+Record that gap rather than inventing a successful database test. Keep the
 capability check server- or service-authoritative for every read, export,
 aggregation, and mutation. A client admin flag, hidden route, or exposed
 administrator identifier is not a security control.
@@ -170,14 +204,23 @@ semantics when both interfaces exist.
 
 ## 5. Runtime Safety mode
 
-Apply the runtime specialist's full audit when relevant, then adapt it to the
-host project. For network services, the minimum contract is:
+Apply the runtime specialist's relevant contract to the requested controls, then
+adapt it to the host project. Basic hygiene, demonstrated-conflict serialization
+and advanced recovery retain their distinct prerequisites. Do not activate
+optional controls merely to satisfy an audit, assume a missing specialist
+capability exists, or reclassify an unresolved conflict as repaired. Independently
+permitted non-runtime work may continue. For selected network runtime work, apply
+the following relevant feature-side requirements without duplicating or weakening
+Port Authority's ownership, production, recovery or acceptance rules:
 
 1. **Environment-owned ports:** every service reads its listen port from
    environment/platform service configuration. Repository-wide, scan server
    entry points, client dev servers, test URLs, scripts, workflow commands, and
    executable/configuration documentation for hardcoded ports. Ignore examples
-   only when the scanner explicitly distinguishes them.
+   only when the scanner explicitly distinguishes them. An authoritative
+   platform service-port assignment is not an unauthorized runtime literal;
+   distinguish configuration, executable callers, fixtures and examples using
+   narrow evidence, not blanket test/documentation exclusions.
 2. **Regression fixture:** test the scan with a synthetic failing fixture
    containing a representative hardcoded bind or URL and reject it; also test a
    valid environment-driven fixture. Do not weaken the production scan.
@@ -186,15 +229,26 @@ host project. For network services, the minimum contract is:
    readiness, collision handling, cleanup, and artifact-base/service routing
    explicit. Never choose a convenient fixed port without proving it is the
    canonical path.
-4. **Safe cleanup:** use native process/workflow control or a dedicated utility
-   that discovers the exact holder, exempts its own tree, terminates gracefully
-   before escalation, cleans supervising wrappers, confirms the port is free,
-   and logs forced takeover. Guard against recursion and production execution;
-   never rely on process names alone or kill indiscriminately.
-5. **Repeatable validation:** exercise relevant validation twice without manual
-   port clearing or killing. Preserve lock/reentrancy, stale-holder, timeout,
-   and failed-child cleanup behavior where tests or generated/shared resources
-   are serialized.
+4. **Safe lifecycle and cleanup:** use Port Authority's applicable managed-
+   service, owned-child or advanced reclaim contract. These are distinct scopes,
+   not interchangeable cleanup permissions. Preserve exact ownership, finite
+   termination, observed quiescence, protected unrelated work and uncertain
+   lease retention. Never infer takeover authority from a port, process name,
+   task approval or local flag. A read-only inventory must never become cleanup.
+5. **Repeatable validation:** follow the applicable Port Authority acceptance
+   contract for newly activated runtime controls, including its two consecutive
+   authorized host runs without manual cleanup. Exercise actual affected callers;
+   isolated fixture passes or correct production denials do not prove activation.
+   Do not apply a blanket twice-run rule to definition installation or independent
+   Help/Analytics work. Preserve the host's required workload coverage and actual
+   lock/reentry, timeout, owned-child cleanup and uncertain-state protections.
+
+Cleanup requirements do not grant takeover permission. Under Port Authority,
+ordinary port inventory remains read-only; owned-child cleanup and an exact
+authorized managed-service lifecycle are distinct from pre-existing-process
+reclaim. Apply the advanced reclaim contract only when explicitly scoped and
+supported. Exercise cleanup assertions with isolated owned fixtures; do not
+disrupt live services or erase uncertain leases to make tests pass.
 
 Without network services, mark port/process checks not applicable but use the
 host's safe lifecycle for local workers/commands. For a single-service project,
@@ -243,6 +297,13 @@ Before completion, report:
 5. tests and negative-path coverage, including unavailable-capability tests;
 6. configuration gaps or user decisions required; and
 7. relevant specialist handoff and why it applied.
+
+Include the requirement-to-check-to-runner mapping, assigned tier when applicable,
+workload changes and approval basis, observed run evidence, and unresolved
+dependencies. Keep definition installation, gate maintenance, plan admission,
+guard delivery, assigned-tier validation, runtime activation and deployment
+distinct. App Support Ops adds no platform Start interceptor, independent
+reviewer requirement or authority over native task completion.
 
 Never claim an operation is protected, private, accessible, or production-safe
 unless the corresponding boundary was actually verified.
