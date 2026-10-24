@@ -1,0 +1,225 @@
+"""New-contract lifecycle tests use the existing isolated Gate fixture only."""
+import json
+import shutil
+import sys
+import io
+import hashlib
+import tempfile
+import unittest
+from concurrent.futures import ThreadPoolExecutor
+from contextlib import redirect_stdout
+from pathlib import Path
+from unittest.mock import patch
+
+from common import Blocked, atomic_json, read_json
+import tests as legacy_fixtures
+from unified import BASELINE, POLICY, UnifiedGate, prepare
+from unified_contract import PACKAGE, SNAPSHOT
+from unified_baselines import classify, failures
+ROOT = legacy_fixtures.ROOT
+
+
+class UnifiedTests(unittest.TestCase):
+    def setUp(self):
+        self.fixture = legacy_fixtures.GateTests()
+        self.fixture.setUp()
+        self.root = self.fixture.root
+        for relative in (PACKAGE, SNAPSHOT):
+            shutil.copytree(ROOT / relative, self.root / relative)
+        policy = read_json(ROOT / POLICY)
+        policy["ordinaryReady"] = True
+        policy["limits"].update(step_seconds=3, run_seconds=60, installation_seconds=90,
+                                cleanup_seconds=2, capture_seconds=1)
+        # Only disposable fixture workloads differ. Production mappings are unchanged.
+        for name in ("test-fast", "test-standard"):
+            policy["tiers"][name]["steps"] = [
+                {"name": "fixture", "argv": [sys.executable, "-c", "print('bounded fixture')"],
+                 "parser": "exit"}]
+        atomic_json(self.root / POLICY, policy)
+        atomic_json(self.root / BASELINE, {"schema": 1, "records": []})
+        self.gate = UnifiedGate(self.root)
+        self.spec = {
+            "scope": "Exercise a bounded disposable lifecycle without real task approval.",
+            "changes": ["a.md"], "tier": "test-fast",
+            "coverage": "The fixture checks exact plan binding and permanent reservation reuse.",
+            "regression_guard": "**Covers:** wrong-tier dispatch and stale local plans\n"
+                "**Test location:** scripts/failure_gate/tests_unified.py\n"
+                "**What it checks:** Reject changed tier or plan before workload starts.",
+            "baselines": [],
+        }
+
+    def tearDown(self):
+        self.gate.close()
+        self.fixture.tearDown()
+
+    def test_read_only_draft_and_retry_identity(self):
+        before = self.gate.store.db.execute("SELECT count(*) FROM tasks").fetchone()[0]
+        self.assertEqual(prepare(self.root, self.spec)["status"], "UNADMITTED_NATIVE_DRAFT")
+        self.assertEqual(before, self.gate.store.db.execute("SELECT count(*) FROM tasks").fetchone()[0])
+        first = self.gate.provision(self.spec, "local-retry")
+        self.assertEqual(first, self.gate.provision(self.spec, "local-retry"))
+        self.assertEqual(before + 1, self.gate.store.db.execute("SELECT count(*) FROM tasks").fetchone()[0])
+
+    def test_interrupted_publication_retains_reservation(self):
+        with patch("unified.atomic_json", side_effect=OSError("fixture interruption")):
+            with self.assertRaises(OSError):
+                self.gate.provision(self.spec, "resume")
+        row = self.gate.store.db.execute("SELECT * FROM tasks WHERE mode='unified'").fetchone()
+        self.assertEqual(row["status"], "reserved")
+        resumed = self.gate.provision(self.spec, "resume")
+        self.assertEqual(resumed["task_id"], row["public_id"])
+
+    def test_concurrent_retry_claims_reuse_exactly_one_identity(self):
+        def provision(_):
+            gate = UnifiedGate(self.root)
+            try:
+                return gate.provision(self.spec, "concurrent")["task_id"]
+            finally:
+                gate.close()
+        with ThreadPoolExecutor(max_workers=3) as pool:
+            ids = list(pool.map(provision, range(6)))
+        self.assertEqual(len(set(ids)), 1)
+
+    def test_wrong_tier_stale_amendment_and_failed_candidate_preservation(self):
+        first = self.gate.provision(self.spec, "amend")
+        old = (self.root / first["plan"]).read_bytes()
+        with self.assertRaisesRegex(Blocked, "wrong tier"):
+            self.gate.required_run(first["task_id"], first["plan"], "test-standard")
+        with self.assertRaises(Blocked):
+            self.gate.amend(first["task_id"], {**self.spec, "tier": "test-heavy"}, 1)
+        self.assertEqual(old, (self.root / first["plan"]).read_bytes())
+        self.gate.amend(first["task_id"], {**self.spec, "scope": "Amended fixture scope still tests the same local boundary."}, 1)
+        (self.root / "old.json").write_bytes(old)
+        with self.assertRaisesRegex(Blocked, "stale local"):
+            self.gate.check_authorization(first["task_id"], "old.json")
+        self.assertEqual(2, self.gate.store.db.execute(
+            "SELECT count(*) FROM decisions WHERE kind='unified_seal'").fetchone()[0])
+
+    def test_historical_identity_not_rebound(self):
+        old = self.gate.store.task(self.fixture.task)
+        with self.assertRaisesRegex(Blocked, "historical contract"):
+            self.gate.check_authorization(self.fixture.task, "plan.json")
+        self.assertEqual(old, self.gate.store.task(self.fixture.task))
+
+    def test_bound_runner_and_stale_result_nonpass(self):
+        admitted = self.gate.provision(self.spec, "run")
+        result = self.gate.required_run(admitted["task_id"], admitted["plan"], "test-fast")
+        self.assertEqual(result["assessment"], "PASSED", result)
+        (self.root / "a.md").write_text("changed after validation")
+        with self.assertRaisesRegex(Blocked, "stale evidence"):
+            self.gate.complete(admitted["task_id"], admitted["plan"], result["run_id"])
+
+    def test_bound_completion_has_no_native_evidence_dependency(self):
+        admitted = self.gate.provision(self.spec, "complete")
+        result = self.gate.required_run(admitted["task_id"], admitted["plan"], "test-fast")
+        completed = self.gate.complete(admitted["task_id"], admitted["plan"], result["run_id"])
+        self.assertEqual(completed["assessment"], "PASS")
+        self.assertEqual(completed["nativeAuthorizationObserved"], "NOT_OBSERVED")
+
+    def test_capability_denial_does_not_create_store(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / POLICY).parent.mkdir(parents=True)
+            shutil.copyfile(ROOT / POLICY, root / POLICY)
+            with self.assertRaises(Blocked):
+                UnifiedGate(root, initialize=True)
+            self.assertFalse((root / ".failure-gate").exists())
+
+    def test_production_policy_preserves_owner_selected_workloads_and_limits(self):
+        legacy = read_json(ROOT / "docs/validation/failure-gate-policy.json")
+        current = read_json(ROOT / POLICY)
+        self.assertEqual(legacy["limits"], current["limits"])
+        self.assertEqual(legacy["tiers"]["static"]["steps"], current["tiers"]["test-fast"]["steps"])
+        self.assertEqual(legacy["tiers"]["standard"]["steps"], current["tiers"]["test-standard"]["steps"])
+        self.assertFalse(current["ordinaryReady"])
+        self.assertFalse(current["tiers"]["test-heavy"]["available"])
+        self.assertFalse(current["tiers"]["test-standard-plus"]["available"])
+
+    def test_changed_context_blocks_existing_instance_and_cli_uses_local_guard(self):
+        import cli
+        spec = self.root / "candidate.json"
+        atomic_json(spec, self.spec)
+        args = ["gate", "unified-admit", "--plan", "candidate.json", "--retry-key", "cli-retry"]
+        with patch.object(cli, "ROOT", self.root), patch.object(sys, "argv", args), redirect_stdout(io.StringIO()):
+            self.assertEqual(cli.main(), 0)
+        admitted = self.gate.provision(self.spec, "existing")
+        target = self.root / PACKAGE / "references/gate-maintenance.md"
+        target.write_text(target.read_text() + "\n")
+        with self.assertRaisesRegex(Blocked, "contract drift"):
+            self.gate.required_run(admitted["task_id"], admitted["plan"], "test-fast")
+
+    def test_nonempty_baseline_fails_explicitly_without_consuming_id(self):
+        before = self.gate.store.db.execute("SELECT count(*) FROM tasks").fetchone()[0]
+        atomic_json(self.root / BASELINE, {"schema": 1, "records": [{"suite": "fixture"}]})
+        with self.assertRaisesRegex(Blocked, "invalid or duplicate baseline"):
+            self.gate.provision(self.spec, "baseline")
+        self.assertEqual(before, self.gate.store.db.execute("SELECT count(*) FROM tasks").fetchone()[0])
+
+    def baseline_fixture(self, disposition):
+        record = {"id": "known", "suite": "fixture", "test": "command", "active": True,
+                  "signature": hashlib.sha256(b"known fixture\n").hexdigest()}
+        atomic_json(self.root / BASELINE, {"schema": 1, "records": [record]})
+        policy = read_json(self.root / POLICY)
+        policy["tiers"]["test-fast"]["steps"][0]["argv"] = [
+            sys.executable, "-c", "print('known fixture');raise SystemExit(1)"]
+        atomic_json(self.root / POLICY, policy)
+        self.gate.close()
+        self.gate = UnifiedGate(self.root)
+        return {**self.spec, "baselines": [{"id": "known", "disposition": disposition}]}
+
+    def test_exact_active_ignored_baseline_preserves_raw_failure(self):
+        spec = self.baseline_fixture("Ignored baseline")
+        admitted = self.gate.provision(spec, "ignored")
+        result = self.gate.required_run(admitted["task_id"], admitted["plan"])
+        self.assertEqual(result["assessment"], "PASSED")
+        self.assertTrue(result["raw_failure"])
+        self.assertEqual(result["steps"][0]["outcome"]["raw_exit"], 1)
+        self.assertEqual(self.gate.complete(admitted["task_id"], admitted["plan"],
+                                           result["run_id"])["assessment"], "PASS")
+
+    def test_owned_baseline_failure_never_becomes_an_ignore(self):
+        spec = self.baseline_fixture("Owned baseline repair")
+        admitted = self.gate.provision(spec, "owned")
+        result = self.gate.required_run(admitted["task_id"], admitted["plan"])
+        self.assertEqual(result["assessment"], "FAILED")
+        with self.assertRaises(Blocked):
+            self.gate.complete(admitted["task_id"], admitted["plan"], result["run_id"])
+
+    def test_mismatch_inactive_and_unrecognized_failure_reports_are_nonpass(self):
+        step = {"name": "fixture", "parser": "exit"}
+        catalog = {"schema": 1, "records": [
+            {"id": "known", "suite": "fixture", "test": "command", "active": False,
+             "signature": hashlib.sha256(b"known fixture\n").hexdigest()}]}
+        declarations = [{"id": "known", "disposition": "Ignored baseline"}]
+        for text in ("known fixture\n", "different failure\n"):
+            self.assertEqual(classify(step, text, catalog, declarations)["disposition"],
+                             "POTENTIAL_REGRESSION")
+        self.assertIsNone(failures({"name": "tests", "parser": "node-native"}, "incomplete"))
+        report = ("======================================================================\n"
+                  "FAIL: test_example (Fixture)\n----------------------------------------------------------------------\n"
+                  "AssertionError: exact detail\n\n"
+                  "----------------------------------------------------------------------\n"
+                  "Ran 1 test in 0.001s\n\nFAILED (failures=1)\n")
+        parsed = failures({"name": "gate-tests", "parser": "gate"}, report)
+        self.assertEqual(len(parsed), 1)
+        self.assertEqual(parsed[0][:2], ("gate-tests", "test_example (Fixture)"))
+        self.assertIsNone(failures({"name": "gate-tests", "parser": "gate"},
+                                   report.replace("failures=1", "failures=2")))
+
+    def test_unified_timeout_retains_nonpass(self):
+        policy = read_json(self.root / POLICY)
+        policy["limits"]["step_seconds"] = 1
+        policy["tiers"]["test-fast"]["steps"][0]["argv"] = [
+            sys.executable, "-c", "import time;time.sleep(10)"]
+        atomic_json(self.root / POLICY, policy)
+        self.gate.close()
+        self.gate = UnifiedGate(self.root)
+        admitted = self.gate.provision(self.spec, "timeout")
+        result = self.gate.required_run(admitted["task_id"], admitted["plan"])
+        self.assertEqual(result["assessment"], "FAILED")
+        with self.assertRaises(Blocked):
+            self.gate.complete(admitted["task_id"], admitted["plan"], result["run_id"])
+
+
+if __name__ == "__main__":
+    unittest.main()

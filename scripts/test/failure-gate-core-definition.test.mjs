@@ -26,6 +26,9 @@ const digest = text => createHash('sha256').update(text).digest('hex');
 function fixture() {
   let aggregate = 0;
   function read(path) {
+    if (path === '.agents/skills/failure-gate-core/SKILL.md') {
+      path = 'docs/validation/archive/fgu-migration/20261024-source/' + path;
+    }
     const absolute = realpathSync(resolve(root, path));
     const inside = relative(root, absolute);
     requireValue(inside && !inside.startsWith('..') && !isAbsolute(inside), 'SOURCE_PATH');

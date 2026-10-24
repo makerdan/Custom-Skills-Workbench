@@ -16,7 +16,9 @@ const archivedGuardPath =
   "docs/validation/archive/regression-guard/99b8edc59eeac835/SKILL.md";
 const sha = (bytes) => createHash("sha256").update(bytes).digest("hex");
 const read = (relative) =>
-  readFileSync(path.join(root, relative === formerGuardPath ? archivedGuardPath : relative));
+  readFileSync(path.join(root, relative === formerGuardPath ? archivedGuardPath
+    : /^\.agents\/skills\/failure-gate-(core|v4)\/SKILL\.md$/.test(relative)
+      ? "docs/validation/archive/fgu-migration/20261024-source/" + relative : relative));
 const json = (relative) => JSON.parse(read(relative).toString("utf8"));
 const expectedSources = [
   ".agents/skills/failure-gate-v4/SKILL.md",

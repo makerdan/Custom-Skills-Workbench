@@ -1,5 +1,18 @@
 # Failure Gate local implementation
 
+## Current transition notice
+
+The owner selected the modular Unified contract for new work. Its current
+mapping, staged lifecycle routes, maintenance evidence and readiness limitations
+are in `unified-migration-progress.md`, `unified-policy.json` and `replit.md`.
+Ordinary admission remains disabled. The original text below is preserved as
+the historical v4 implementation report, not current Unified instructions or a
+requirement to obtain another independent reviewer. Existing historical records
+retain their own contracts; no stored approval, task, baseline or result was
+rewritten. Exact pre-transition source is in `archive/fgu-migration/20261024-source/`.
+
+## Historical v4 implementation report
+
 **Requested operation:** apply the canonical Failure Gate v4 contract.
 **Project:** Skills Workbench, this workspace only.
 **Status:** Partial implementation; ordinary governance STAGED, not ACTIVE.

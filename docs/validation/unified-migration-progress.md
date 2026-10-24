@@ -74,9 +74,11 @@ Unified lifecycle correctness. The full 77-case run remains a failed historical
 run; the later filtered repair result is not relabelled as a full-suite PASS.
 Temporary raw logs may disappear; no raw logs were committed.
 
-## Workload decision before registration
+## Workload decision and registration
 
-Proposed mapping, NOT registered or approved by this document:
+The owner selected “Preserve existing workloads and limits (recommended)” in
+the conversation. The following mapping is now registered in
+`docs/validation/unified-policy.json`, with ordinaryReady=false:
 
 | Unified tier | Existing workload to preserve | Coverage / availability |
 |---|---|---|
@@ -85,25 +87,79 @@ Proposed mapping, NOT registered or approved by this document:
 | test-standard-plus | None currently registered | Unavailable, not an empty passing tier |
 | test-heavy | None currently registered | Unavailable, not an empty passing tier |
 
-Retain existing policy maxima; do not silently broaden scope, skip checks,
-add workloads or raise budgets. Ask the owner to select this mapping or request
-a different workload design before registering the new tier policy.
+All existing policy maxima are retained byte-for-value. Scope restrictions are
+retained, not inferred from the new tier names. No further workload approval is
+being requested for this unchanged mapping.
+
+## Staged lifecycle adapter delivery
+
+`scripts/failure_gate/unified.py` reuses the existing Store, permanent allocator
+numbering, journal, shared writer lock, Gate execution engine and watchdog.
+It does not create a parallel ledger or inherit legacy interactive approval,
+bootstrap, activation or completion methods. New ordinary readiness is checked
+before opening the coordinator; production readiness remains false.
+
+Implemented paths:
+- Read-only complete unadmitted draft preparation, including baseline and
+  intended-tier sections and first-action admission instructions.
+- Transactional retry association and reservation, followed by plan publication
+  and sealing. An interrupted publication consumes its reservation and resumes
+  the same identity.
+- Seal history in decisions, guarded amendments with expected revision, and
+  rejection of historical identities rather than automatic rebinding.
+- Per-record contract snapshot and plan digest, current policy/workload and
+  baseline agreement, wrong-tier rejection and shared-resource exclusion.
+- Supervised bound execution with additional affected-path before/after identity
+  (the legacy broad snapshot did not cover arbitrary root documentation files).
+- Completion tied to the current seal, exact tier/policy, complete step evidence,
+  unchanged logs and current source/affected paths. No custom native evidence.
+
+Public CLI routes are listed in replit.md. `tests_unified.py` exercises the actual
+exported adapter and CLI admission using isolated fixture policies/coordinators.
+It never enables the production readiness policy.
+
+New baseline catalog structure is `docs/validation/failure-baseline.json`.
+It has no invented entries. Nonempty records/declarations currently fail closed
+with an explicit unsupported-classification diagnostic; they are NOT ignored,
+owned or passed by default. This is a remaining implementation limitation.
+
+### Additional bounded lifecycle checks
+
+Same existing supervisor and 60/90-second outer maintenance limits as above:
+
+| Run directory | Actual result |
+|---|---|
+| `/tmp/fgu-lifecycle-vq6wp19k` | 29 tests (imported legacy TestCase also discovered); 1 error/1 failure from fixture budget below inherited runner cleanup margin |
+| `/tmp/fgu-lifecycle-9c_7dlkp` | 7 tests, 2 errors: inherited legacy binding dependency exposed |
+| `/tmp/fgu-lifecycle-cpmalykt` | 7 tests, 1 failure: arbitrary root affected file absent from inherited snapshot |
+| `/tmp/fgu-lifecycle-vafile12` | 8 tests passed after standalone adapter binding, explicit affected-target identity and concurrent retry coverage |
+| `/tmp/fgu-lifecycle-final-yabxp14e` | 11 tests passed, exit 0, healthy cleanup and complete capture |
+
+Final 11 cover read-only drafts; retry identity; interrupted publication;
+concurrent same-key reservations; wrong tier; failed amendment preservation;
+stale amended context and seal history; old identity preservation; real fixture
+dispatch and stale-result rejection; completion without native evidence;
+readiness denial before coordinator creation; unchanged production workloads and
+limits; CLI admission and core-reference drift; and explicit nonempty-baseline
+denial without identity consumption.
+
+The first fixture used too little time for the existing runner's cleanup reserve;
+its correction changed fixture limits only. Production limits were never raised.
+The final result is lifecycle maintenance acceptance in disposable fixtures,
+NOT application-tier PASS, ordinary-host acceptance or normal-restart acceptance.
 
 ## Remaining migration work
 
 This migration is **INCOMPLETE**, not runtime-ready.
 
-- Register owner-selected tier mapping and implement the baseline-catalog
-  structure, preserving actual known failures and existing evidence.
-- Adapt the existing transactional allocator for retry-safe new-contract
-  provisioning, seal/guard and scoped amendments; preserve historical policies.
-- Integrate per-record modular snapshots and stale-context checks across all
-  supported CLI/exported runner/completion paths. Current content inspection is
-  not that integration and grants no dispatch permission.
-- Implement complete reviewable unadmitted drafts and subsequent execution
-  admission, without custom native-host evidence or an independent reviewer.
-- Run bounded lifecycle/runner acceptance for new-contract paths and retire old
-  default instructions only once callers and compatibility are accounted for.
+- Implement nonempty baseline exact-match ignored/owned classification and
+  corresponding runner evidence. Current blocking is explicit, not a substitute
+  for that capability.
+- Expand acceptance to timeout/cancellation and baseline-owned/ignored cases on
+  the Unified path. Existing legacy supervisor tests do not prove every new path.
+- Finish retirement of old default definitions only after compatibility callers
+  and remaining acceptance are complete. They remain preserved, not a second
+  activated default. No legacy record has been rebound.
 - Observe ordinary-task environment and normal-restart acceptance without rebooting
   the live host. Neither has been observed; fixture restarts are not substitutes.
 

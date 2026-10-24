@@ -16,7 +16,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("operation", choices=("install", "allocate", "guard", "review-plan", "activate",
         "run", "complete", "write", "owner-close", "health", "events", "export", "inspect",
-        "reclaim", "cutover", "unified-inspect"))
+        "reclaim", "cutover", "unified-inspect", "unified-draft", "unified-admit",
+        "unified-amend", "unified-run", "unified-complete"))
     parser.add_argument("--task")
     parser.add_argument("--plan")
     parser.add_argument("--tier")
@@ -24,16 +25,39 @@ def main():
     parser.add_argument("--edits")
     parser.add_argument("--output")
     parser.add_argument("--report-file")
+    parser.add_argument("--retry-key")
+    parser.add_argument("--revision", type=int)
     arguments = parser.parse_args()
     gate = None
     try:
         if arguments.operation == "unified-inspect":
             if any((arguments.task, arguments.plan, arguments.tier, arguments.run,
-                    arguments.edits, arguments.output, arguments.report_file)):
+                    arguments.edits, arguments.output, arguments.report_file,
+                    arguments.retry_key, arguments.revision)):
                 raise Blocked("unified-inspect accepts no context overrides")
             from unified_contract import inspect_unified
             print(encoded(inspect_unified(ROOT)))
             return 0
+        if arguments.operation.startswith("unified-"):
+            from common import inside, read_json
+            from unified import UnifiedGate, prepare
+            if arguments.operation == "unified-draft":
+                print(encoded(prepare(ROOT, read_json(inside(ROOT, arguments.plan)))))
+                return 0
+            gate = UnifiedGate(ROOT)
+            if arguments.operation == "unified-admit":
+                result = gate.provision(read_json(inside(ROOT, arguments.plan)), arguments.retry_key)
+            elif arguments.operation == "unified-amend":
+                result = gate.amend(arguments.task, read_json(inside(ROOT, arguments.plan)),
+                                    arguments.revision)
+            elif arguments.operation == "unified-run":
+                result = gate.required_run(arguments.task, arguments.plan, arguments.tier)
+            else:
+                result = gate.complete(arguments.task, arguments.plan, arguments.run)
+            print(encoded(result))
+            return 0 if result.get("assessment") not in ("FAILED", "INCOMPLETE") else 1
+        if arguments.operation in ("install", "allocate", "cutover"):
+            raise Blocked("legacy new-task authority retired; use Unified routes; historical records unchanged")
         if arguments.operation == "inspect":
             if any((arguments.plan, arguments.tier, arguments.run,
                     arguments.edits, arguments.output)):

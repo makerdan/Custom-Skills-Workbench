@@ -22,7 +22,9 @@ function fixture() {
   let bytes = 0;
   const texts = {};
   function read(path) {
-    const sourcePath = path === formerGuardPath ? archivedGuardPath : path;
+    const legacyDefinition = /^\.agents\/skills\/failure-gate-(core|v4)\/SKILL\.md$/.test(path);
+    const sourcePath = path === formerGuardPath ? archivedGuardPath
+      : legacyDefinition ? 'docs/validation/archive/fgu-migration/20261024-source/' + path : path;
     const absolute = resolve(root, sourcePath);
     const inside = relative(root, absolute);
     assert.ok(inside && !inside.startsWith('..') && !isAbsolute(inside),
