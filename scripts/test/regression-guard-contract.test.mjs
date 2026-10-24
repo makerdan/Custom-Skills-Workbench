@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { cpSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import test from "node:test";
@@ -25,6 +25,7 @@ function withPackageFixture(run) {
   const fixtureRoot = path.join(temporary, "project");
   const fixturePackage = path.join(fixtureRoot, ".agents", "skills", "regression-guard");
   try {
+    mkdirSync(path.dirname(fixturePackage), { recursive: true });
     cpSync(installedPackage, fixturePackage, { recursive: true });
     run(fixtureRoot, fixturePackage);
   } finally {

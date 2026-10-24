@@ -816,7 +816,7 @@ class RegressionGuardSnapshotTests(unittest.TestCase):
             self.root / ".agents/skills/regression-guard/reference/enforcement-contract.md"
         )
         reference.write_text(reference.read_text() + "\n")
-        with self.assertRaisesRegex(Blocked, "Regression Guard contract pin mismatch"):
+        with self.assertRaisesRegex(Blocked, "Regression Guard package file binding is invalid"):
             execution_definition(self.root)
 
 
@@ -840,6 +840,10 @@ class GateTests(unittest.TestCase):
     def setUp(self):
         self.temporary = tempfile.TemporaryDirectory()
         self.root = Path(self.temporary.name)
+        shutil.copytree(
+            ROOT / ".agents/skills/regression-guard",
+            self.root / ".agents/skills/regression-guard",
+        )
         (self.root / "docs/validation").mkdir(parents=True)
         for name in ("failure-gate-policy.json", "failure-gate-installation-approval.json"):
             shutil.copyfile(ROOT / "docs/validation" / name, self.root / "docs/validation" / name)

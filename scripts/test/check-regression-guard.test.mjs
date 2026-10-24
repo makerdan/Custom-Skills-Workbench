@@ -242,16 +242,17 @@ test("TASK_PLAN_FILE rejects empty, non-Markdown, missing, and directory paths",
   });
 });
 
-test("scoped fix-stub reads and edits only TASK_PLAN_FILE", () => {
+test("scoped validation checks only TASK_PLAN_FILE without editing either plan", () => {
   withTempDir((directory) => {
     const active = path.join(directory, "active.md");
     const unrelated = path.join(directory, "unrelated.md");
     writeFileSync(active, withoutGuard(plan("", "<!-- regression-guard: required -->")));
     writeFileSync(unrelated, withoutGuard(plan("", "<!-- regression-guard: required -->")));
+    const activeBefore = readFileSync(active, "utf8");
     const unrelatedBefore = readFileSync(unrelated, "utf8");
 
-    assertPassed(invoke(directory, ["--fix-stub"], { TASK_PLAN_FILE: "active.md" }));
-    assert.match(readFileSync(active, "utf8"), /## Regression Guard/);
+    assertFailed(invoke(directory, [], { TASK_PLAN_FILE: "active.md" }), /missing ## Regression Guard/);
+    assert.equal(readFileSync(active, "utf8"), activeBefore);
     assert.equal(readFileSync(unrelated, "utf8"), unrelatedBefore);
   });
 });

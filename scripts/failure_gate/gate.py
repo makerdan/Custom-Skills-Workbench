@@ -296,7 +296,8 @@ def execution_definition(root):
                         continue
                     entries[relative] = hashlib.sha256(read_bytes(inside(root, relative))).hexdigest()
     for name in ("package.json", "pnpm-lock.yaml", "pnpm-workspace.yaml",
-                 "tsconfig.json", "tsconfig.base.json", "scripts/check-regression-guard.mjs"):
+                 "tsconfig.json", "tsconfig.base.json", "scripts/check-regression-guard.mjs",
+                 "scripts/regression-guard-contract.mjs"):
         if (root / name).is_file():
             entries[name] = hashlib.sha256(read_bytes(inside(root, name))).hexdigest()
     guard_contract, guard_files = regression_guard_contract(root)
