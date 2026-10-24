@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "selectedPackage": "e8b956730577eddd0dc46d48f5c87b041e4047d5a47c83806ac8c34220e5aafe",
+  "previousCanonicalPackage": "ABSENT",
+  "sourceFiles": [
+    {
+      "path": "replit.md",
+      "sha256": "9d02868979b6ea977c7c8786d5227fec70ab243b85ced2ce83350cce9ccdac43"
+    },
+    {
+      "path": ".agents/skills/skill-application-router/references/custom-skill-commands.md",
+      "sha256": "95cd34d308dc87936ebaa702ed4a4140ab5163a052b0151d17a58a2bc61def62"
+    }
+  ],
+  "unchanged": {
+    ".replit": "5b7e1b668f20ccbb1fb44189d3a4fe146d9ac5a84c05b7571fe5e6d8fbc40528",
+    "package.json": "b35ac4af645b179e0fbb5d5c5c5312e08449651ea8b6bc77a5bfda6345355159",
+    "scripts/package.json": "4699bc7ea87558f3efbe3726180b41dd85311d3b47f4711e0663f565ee65a174",
+    "scripts/check-regression-guard.mjs": "5615a060226dff6d9a6a6b61026f35dee4f2ab68af4dea894dd660b6e2b4cf57",
+    "scripts/test/check-regression-guard.test.mjs": "bc8435db6046bc8629f9f5e514d8a8687502df5d7ddaceec5fd9b1c8a19da724",
+    "docs/validation/unified-policy.json": "e76262b73ee95a3ae020b9bfb6b9d3d0b156c742baddf0c8404343781f66ca22",
+    "docs/validation/failure-gate-policy.json": "d945a2970c8721c23b658ea1cee51e6b6a89395280405adbba687614808610ac",
+    "docs/validation/failure-baseline.json": "24663af6c6b5e489c9119b203552756babcd026b21dc17aae5ae9e7bf574f0d7",
+    ".agents/skills/failure-gate-unified/SKILL.md": "c71feec63190ee1d729b1e3efa6290ddeb26467b0fd955143a1742ac2e4cf9a2",
+    ".agents/skills/failure-gate-unified/REVISION-NOTES.md": "e542e0f0ea149e11079fc2a65d3993797c7490fadc12df1611358191e4d268b3",
+    ".agents/skills/failure-gate-unified/README.md": "f63d9da4b4a57b0b2af84f60b31aa6c8bbcc249419d5b3d381ceccfe9eb6e5b3",
+    ".agents/skills/failure-gate-unified/PACKAGE-MANIFEST.json": "1a5d7775be0729f3b69c2b570066d39a58d7790b1a218c4210dee879cdf3046d",
+    ".agents/skills/failure-gate-unified/references/planning-and-publication.md": "4fcc07ee9d8ace731bd0ef095fde5475fe24c52093c684a43c014cbbc5fa43e5",
+    ".agents/skills/failure-gate-unified/references/gate-maintenance.md": "878a7d9571463248ab25a930b51cc380ad299c48d2e213f2b8eedb763019f8eb",
+    ".agents/skills/regression-guard/SKILL.md": "0382048c3369db9b169aa5d9c8ba1b65794c1e25f93f41491706fb061c617611",
+    ".agents/skills/regression-guard/PACKAGE-MANIFEST.json": "402724b9c1f4de9739d2b510dde2aa269a32d38fe21fe7ace8c7da410d5a9d95",
+    ".agents/skills/regression-guard/REVISION-NOTES.md": "f20dfb938a89468aebe29353bb01cc16fc382af7b4af1ccf8eac90eb49428037",
+    ".agents/skills/regression-guard/README.md": "ec05838101ed00f72b748e0eb37bf38076042de40e9c71f4d045c453f299af5c",
+    ".agents/skills/regression-guard/reference/enforcement-contract.md": "b98440311cf220d0536e7c234a78f4c5ca9a287bf2a5b99caed8ba44191d914d",
+    ".agents/skills/regression-guard/reference/delivery-handoff.md": "2df6f93305e3757989bff36be1ab1bc7cc9deb3229ad703cec83e3ef1a4c9910",
+    ".agents/skills/paired-task-orchestration/SKILL.md": "a286fd4a1078581768ef49243c6d894069d01f342f5ec84b7f2eeb4edcf992b4",
+    ".agents/skills/paired-task-orchestration/references/acceptance-and-confirmation.md": "c9368a99c2cf0962b57127d5850abe10a101ae4f5dd53ab827efebab20bb7b16",
+    ".agents/skills/paired-task-orchestration/references/host-hook-contract.md": "eccc5e47584f6c96420c62b4c4ec1a885bb84f8d1aa04df20e8b53b942e235b1",
+    ".agents/skills/paired-task-orchestration/references/series-state-and-handoff.md": "263d300356f3233047667b76f726e9d737ababfedbfcf8aa1655b501d74026fd",
+    ".agents/skills/paired-task-orchestration/references/skill-application-pairing.md": "b4c09af080e86f1e87fc680401a19b769edcf5dd49bd1bb6cf2244fd8201a1b0",
+    ".agents/skills/paired-task-orchestration/references/user-messages-and-responsibility.md": "5479dda378e72442b6bc4545aa66928dec0314f155396329cf1c2f5e91496351"
+  }
+}

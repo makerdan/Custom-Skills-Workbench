@@ -23,6 +23,27 @@ _Replace the heading above with the project's name, and this line with one sente
 - This project has no verified committed-follow-up and deferral-authorization route. Do not claim deferrals are accepted; provide normal coverage here or report the missing capability.
 - Put any required `## Regression Guard` section after `## Pre-existing failures to ignore` and `## Validation`, and before `## Relevant files`, as specified by the canonical skill.
 
+## Follow-up task guidance
+
+Before preparing or displaying follow-up suggestions, read
+`.agents/skills/follow-up-tasks/SKILL.md` and its applicable normative reference.
+Use this canonical project customization alongside current platform instructions.
+Do not edit `.local` runtime copies, claim to disable their loading, or override
+higher-priority rules or actual tool schemas. If a relevant conflict remains,
+report it before publication rather than using a fallback creation route.
+Determine Unified and Regression Guard adoption separately; prepare complete
+proposals without unnecessary ledger writes, then perform applicable execution
+admission before implementation. Preserve the dedicated follow-up route, parent/
+category linkage, batch and one-shot limits, standalone offer requirement and
+uncertain-outcome safeguards. No installation test may publish dummy tasks or
+consume the real follow-up opportunity.
+
+- Selected full-package fingerprint: `e8b956730577eddd0dc46d48f5c87b041e4047d5a47c83806ac8c34220e5aafe`. Snapshot: `docs/validation/follow-up-tasks-contracts/e8b956730577eddd0dc46d48f5c87b041e4047d5a47c83806ac8c34220e5aafe/`.
+- This source installation does not make committed-follow-up deferral available. The Task Planning limitation above remains binding: a proposed suggestion cannot satisfy recurrence ownership or deferral authorization.
+- Unified is selected for new-work planning, but its ordinary execution readiness remains disabled in its actual policy. Regression Guard is independently adopted by the planning instructions and checker. Historical Core/orchestration task requirements and records remain historical, not automatic authority for a new follow-up.
+- Content verification: `python3 -B scripts/follow_up_tasks/verify-package.py .agents/skills/follow-up-tasks`. The package's read-only policy tests are included through `scripts/test/follow-up-tasks-policy.test.mjs` under existing scripts test discovery. Use applicable finite supported validation; installation and text checks are not host publication validation.
+- Source-selection walkthrough, observed checks, preserved constraints and recovery: `docs/validation/follow-up-tasks-migration.md`. Do not create a dummy native task, seal a candidate, consume an offer or invoke a completion/approval/retraction tool to test this package.
+
 ## Stack
 
 - pnpm workspaces, Node.js 24, TypeScript 5.9
