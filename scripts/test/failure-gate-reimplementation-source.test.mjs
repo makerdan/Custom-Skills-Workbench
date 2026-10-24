@@ -11,8 +11,12 @@ import test from "node:test";
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const base = "docs/validation/failure-gate-reimplementation/piece-01/";
 const reconciliation = `${base}canonical-orchestration-reconciliation/`;
+const formerGuardPath = ".agents/skills/regression-guard/SKILL.md";
+const archivedGuardPath =
+  "docs/validation/archive/regression-guard/99b8edc59eeac835/SKILL.md";
 const sha = (bytes) => createHash("sha256").update(bytes).digest("hex");
-const read = (relative) => readFileSync(path.join(root, relative));
+const read = (relative) =>
+  readFileSync(path.join(root, relative === formerGuardPath ? archivedGuardPath : relative));
 const json = (relative) => JSON.parse(read(relative).toString("utf8"));
 const expectedSources = [
   ".agents/skills/failure-gate-v4/SKILL.md",

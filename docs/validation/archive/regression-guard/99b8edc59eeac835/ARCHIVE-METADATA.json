@@ -1,0 +1,9 @@
+{
+  "kind": "HISTORICAL_SINGLE_FILE_REGRESSION_GUARD_ARCHIVE",
+  "source": ".agents/skills/regression-guard/SKILL.md",
+  "sha256": "99b8edc59eeac835656b1098402d18b53525163fd763e18f832c6ebda2f91285",
+  "bytes": 20467,
+  "archivedTo": "docs/validation/archive/regression-guard/99b8edc59eeac835/SKILL.md",
+  "reason": "Preserved before authorized complete-package replacement; historical source only, not active instructions.",
+  "replacementNormativeContractSha256": "1e19c766f4eb453d7a123df93a10ea43925dc520a10f6fa078b9143d1d2bf4a3"
+}

@@ -107,7 +107,7 @@ test("accepts the canonical N/A reason categories and rejects vague reasons", ()
 
     writeFileSync(file, plan(`**N/A**
 **Why N/A:** It is hard to test.`));
-    assertFailed(invoke(directory, [], { TASK_PLAN_FILE: file }), /valid reason/);
+    assertFailed(invoke(directory, [], { TASK_PLAN_FILE: file }), /supported exception category/);
   });
 });
 
@@ -139,44 +139,47 @@ test("uses explicit exclusion metadata and never classifies from title keywords"
       withoutGuard(plan("", "")).replace("# Test task", "# Fix a broken workflow"),
     );
     assertFailed(invoke(directory, [], { TASK_PLAN_FILE: file }), /missing Planner applicability metadata/);
+
+    writeFileSync(file, plan("**Covers:** TODO", "<!-- regression-guard: not-applicable -->"));
+    assertFailed(invoke(directory, [], { TASK_PLAN_FILE: file }), /placeholder/i);
   });
 });
 
-test("--fix-stub inserts only for explicitly qualifying plans and strict rejects the stub", () => {
+test("validation is read-only and rejects retired mutation modes", () => {
   withTempDir((directory) => {
     const file = path.join(directory, "plan.md");
     writeFileSync(file, plan("", "<!-- regression-guard: required -->").replace(
       "## Regression Guard\n",
       "",
     ));
-    assertPassed(invoke(directory, ["--fix-stub"], { TASK_PLAN_FILE: file }));
-    const updated = readFileSync(file, "utf8");
-    assert.match(updated, /## Regression Guard/);
-    assert.match(updated, /TODO:/);
-    assertFailed(invoke(directory, [], { TASK_PLAN_FILE: file }), /placeholder/i);
-
-    const excluded = path.join(directory, "excluded.md");
-    writeFileSync(
-      excluded,
-      withoutGuard(plan("", "<!-- regression-guard: not-applicable -->")),
+    const before = readFileSync(file, "utf8");
+    assertFailed(
+      invoke(directory, [], { TASK_PLAN_FILE: file }),
+      /missing ## Regression Guard section/,
     );
-    const before = readFileSync(excluded, "utf8");
-    assertPassed(invoke(directory, ["--fix-stub"], { TASK_PLAN_FILE: excluded }));
-    assert.equal(readFileSync(excluded, "utf8"), before);
+    assert.equal(readFileSync(file, "utf8"), before);
+
+    for (const retiredMode of ["--fix-stub", "--stubs-only"]) {
+      assertFailed(invoke(directory, [retiredMode], { TASK_PLAN_FILE: file }), /usage:/);
+      assert.equal(readFileSync(file, "utf8"), before);
+    }
   });
 });
 
-test("--stubs-only ignores missing sections but rejects placeholders in existing ones", () => {
+test("deferrals are rejected until a real committed-follow-up route is supported", () => {
   withTempDir((directory) => {
     const file = path.join(directory, "plan.md");
-    writeFileSync(file, withoutGuard(plan("", "")));
-    assertPassed(invoke(directory, ["--stubs-only"], { TASK_PLAN_FILE: file }));
-
-    writeFileSync(file, plan("**Covers:** a described scenario with incomplete fields"));
-    assertPassed(invoke(directory, ["--stubs-only"], { TASK_PLAN_FILE: file }));
-
-    writeFileSync(file, plan("**Covers:** TODO"));
-    assertFailed(invoke(directory, ["--stubs-only"], { TASK_PLAN_FILE: file }), /placeholder/i);
+    writeFileSync(
+      file,
+      plan(validTemplate.replace(
+        "artifacts/api-server/test/routes.test.ts",
+        "Deferred to task #123 (accepted) — add the route regression case.",
+      )),
+    );
+    assertFailed(
+      invoke(directory, [], { TASK_PLAN_FILE: file }),
+      /deferral unsupported: this project has no verified committed-follow-up and authorization route/,
+    );
   });
 });
 
@@ -275,11 +278,12 @@ This task changes an existing behavior.
   });
 });
 
-test("root validation commands run the fix-stub pass before strict checking", () => {
+test("root validation commands run only read-only Regression Guard checks", () => {
   const packageJson = JSON.parse(
     readFileSync(path.join(repoRoot, "package.json"), "utf8"),
   );
-  assert.match(packageJson.scripts["regression-guard"], /--fix-stub.*&&.*check-regression-guard\.mjs/);
+  assert.equal(packageJson.scripts["regression-guard"], "node scripts/check-regression-guard.mjs");
+  assert.doesNotMatch(packageJson.scripts["regression-guard"], /fix-stub|stubs-only/);
   for (const command of ["test", "typecheck"]) {
     assert.match(packageJson.scripts[command], /pnpm run regression-guard/);
   }
@@ -287,19 +291,17 @@ test("root validation commands run the fix-stub pass before strict checking", ()
   assert.match(packageJson.scripts.test, /@workspace\/scripts run test/);
 });
 
-test("workspace plan writes use the Failure Gate writer and standalone temp plans still work", () => {
+test("plan validation contains no writer path and standalone temp plans still work", () => {
   const guardSource = readFileSync(
     path.join(repoRoot, "scripts", "check-regression-guard.mjs"),
     "utf8",
   );
-  const writerSource = readFileSync(
-    path.join(repoRoot, "scripts", "failure_gate", "run_writer.py"),
-    "utf8",
-  );
-  assert.match(guardSource, /--write-stdin/);
-  assert.match(guardSource, /writeFileSync\(file, updatedContents\)/);
-  assert.match(writerSource, /writer_lock\(root \/ "\.failure-gate", timeout\)/);
-  assert.match(writerSource, /stale writer input/);
+  assert.doesNotMatch(guardSource, /run_writer\.py|writeFileSync|--write-stdin/);
+  withTempDir((directory) => {
+    const file = path.join(directory, "plan.md");
+    writeFileSync(file, plan(validTemplate));
+    assertPassed(invoke(directory, [], { TASK_PLAN_FILE: file }));
+  });
 });
 
 test("generated and build-output package writers share the Failure Gate lock", () => {

@@ -17,9 +17,10 @@ _Replace the heading above with the project's name, and this line with one sente
 
 ## Task Planning
 
-- Before the first heading of every plan, emit the exact Planner Announcement from `.agents/skills/regression-guard/SKILL.md`.
-- Apply that canonical skill by substance, not title keywords; use its exclusions, declaration format, section order, N/A reasons, and follow-up conditions. Do not copy or redefine the contract here.
-- For the plan checker, add exactly one metadata comment: `<!-- regression-guard: required -->` when the human classification says the plan qualifies, or `<!-- regression-guard: not-applicable -->` when it is excluded. This marker only communicates the Planner's decision to the checker; it does not classify plans or replace the canonical contract.
+- Before publishing a plan, emit the concise Planner Announcement specified by `.agents/skills/regression-guard/SKILL.md`. Do not require it before the first heading or before provisioner inputs.
+- Apply that canonical skill by examining actual scope, not title or document-wide keywords. The checker validates structure; the Planner/executor assesses material scope, the affected boundary, and whether the assertion would detect recurrence. Do not copy or redefine the contract here.
+- For the plan checker, add exactly one metadata comment: `<!-- regression-guard: required -->` when the human classification says the plan qualifies, or `<!-- regression-guard: not-applicable -->` when it is excluded. The marker communicates the Planner's decision; it does not prove classification, replace the canonical contract, or override a present declaration.
+- This project has no verified committed-follow-up and deferral-authorization route. Do not claim deferrals are accepted; provide normal coverage here or report the missing capability.
 - Put any required `## Regression Guard` section after `## Pre-existing failures to ignore` and `## Validation`, and before `## Relevant files`, as specified by the canonical skill.
 
 ## Stack

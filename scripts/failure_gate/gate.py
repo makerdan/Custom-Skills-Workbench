@@ -24,6 +24,14 @@ ESBUILD_INSTALL_SCRIPT = "node install.js"
 ESBUILD_INSTALLER_SHA256 = (
     "612294e278914443bdcf81cb17f54afec34dbdd2ebd999a6ee187912320cc315")
 ESBUILD_PLATFORM_PACKAGE = "@esbuild/linux-x64"
+REGRESSION_GUARD_CONTRACT_SHA256 = (
+    "1e19c766f4eb453d7a123df93a10ea43925dc520a10f6fa078b9143d1d2bf4a3")
+REGRESSION_GUARD_PACKAGE = ".agents/skills/regression-guard"
+REGRESSION_GUARD_NORMATIVE_FILES = (
+    "SKILL.md",
+    "reference/delivery-handoff.md",
+    "reference/enforcement-contract.md",
+)
 
 
 def _built_dependency_allowlist(root):
@@ -226,6 +234,50 @@ def tooling(root):
     return digest(entries)
 
 
+def regression_guard_contract(root):
+    """Bind the selected Guard revision independently of its adjacent manifest."""
+    package = f"{REGRESSION_GUARD_PACKAGE}/"
+    manifest_path = f"{package}PACKAGE-MANIFEST.json"
+    manifest = read_json(inside(root, manifest_path))
+    normative = sorted(REGRESSION_GUARD_NORMATIVE_FILES)
+    if (not isinstance(manifest, dict) or manifest.get("schemaVersion") != 1 or
+            manifest.get("skill") != "regression-guard" or
+            manifest.get("normativeFiles") != normative):
+        raise Blocked("Regression Guard package manifest does not match the selected contract")
+
+    entries = {
+        manifest_path: hashlib.sha256(
+            read_bytes(inside(root, manifest_path, must_exist=True), 128 * 1024)
+        ).hexdigest()
+    }
+    fingerprint_input = []
+    content_rows = manifest.get("files")
+    if not isinstance(content_rows, list):
+        raise Blocked("Regression Guard package manifest has no file bindings")
+    for relative in normative:
+        project_path = f"{package}{relative}"
+        content = read_bytes(inside(root, project_path), 128 * 1024)
+        file_hash = hashlib.sha256(content).hexdigest()
+        entries[project_path] = file_hash
+        fingerprint_input.append(f"{relative}\0{file_hash}\n")
+        matches = [row for row in content_rows
+                   if isinstance(row, dict) and row.get("path") == relative]
+        if len(matches) != 1 or matches[0].get("role") != "normative" or (
+                matches[0].get("bytes") != len(content) or
+                matches[0].get("sha256") != file_hash):
+            raise Blocked("Regression Guard package file binding is invalid")
+
+    actual = hashlib.sha256("".join(fingerprint_input).encode("utf-8")).hexdigest()
+    if (actual != REGRESSION_GUARD_CONTRACT_SHA256 or
+            manifest.get("normativeContractSha256") != REGRESSION_GUARD_CONTRACT_SHA256 or
+            manifest.get("canonicalSkillSha256") != entries[
+                f"{package}SKILL.md"]):
+        raise Blocked(
+            f"Regression Guard contract pin mismatch: expected "
+            f"{REGRESSION_GUARD_CONTRACT_SHA256}, found {actual}")
+    return actual, entries
+
+
 def execution_definition(root):
     """Conservative graph pinning; modified hooks/discovery need renewed review."""
     root = Path(root)
@@ -247,7 +299,10 @@ def execution_definition(root):
                  "tsconfig.json", "tsconfig.base.json", "scripts/check-regression-guard.mjs"):
         if (root / name).is_file():
             entries[name] = hashlib.sha256(read_bytes(inside(root, name))).hexdigest()
+    guard_contract, guard_files = regression_guard_contract(root)
+    entries.update(guard_files)
     return {"digest": digest(entries), "files": entries,
+            "regression_guard_contract_sha256": guard_contract,
             "scope": "pinned local command/hook/discovery definitions; not arbitrary child launch attestation"}
 
 

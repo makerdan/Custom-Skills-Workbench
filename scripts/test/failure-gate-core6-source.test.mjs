@@ -14,12 +14,16 @@ const root = fileURLToPath(new URL('../../', import.meta.url));
 const destination = 'docs/validation/failure-gate-core6/';
 const maxFileBytes = 1_048_576;
 const maxAggregateBytes = 10_485_760;
+const formerGuardPath = '.agents/skills/regression-guard/SKILL.md';
+const archivedGuardPath =
+  'docs/validation/archive/regression-guard/99b8edc59eeac835/SKILL.md';
 
 function fixture() {
   let bytes = 0;
   const texts = {};
   function read(path) {
-    const absolute = resolve(root, path);
+    const sourcePath = path === formerGuardPath ? archivedGuardPath : path;
+    const absolute = resolve(root, sourcePath);
     const inside = relative(root, absolute);
     assert.ok(inside && !inside.startsWith('..') && !isAbsolute(inside),
       'source fixture path escapes project');

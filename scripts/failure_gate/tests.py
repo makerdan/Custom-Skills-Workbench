@@ -787,6 +787,39 @@ class PostMergeTests(unittest.TestCase):
         self.assertTrue(self.recorded_calls()[0]["locked"])
 
 
+class RegressionGuardSnapshotTests(unittest.TestCase):
+    def setUp(self):
+        self.temporary = tempfile.TemporaryDirectory()
+        self.root = Path(self.temporary.name)
+        shutil.copytree(
+            ROOT / ".agents/skills/regression-guard",
+            self.root / ".agents/skills/regression-guard",
+        )
+
+    def tearDown(self):
+        self.temporary.cleanup()
+
+    def test_full_normative_guard_contract_is_pinned_and_reference_drift_blocks(self):
+        binding = execution_definition(self.root)
+        self.assertEqual(
+            binding["regression_guard_contract_sha256"],
+            "1e19c766f4eb453d7a123df93a10ea43925dc520a10f6fa078b9143d1d2bf4a3",
+        )
+        for relative in (
+            ".agents/skills/regression-guard/SKILL.md",
+            ".agents/skills/regression-guard/reference/delivery-handoff.md",
+            ".agents/skills/regression-guard/reference/enforcement-contract.md",
+        ):
+            self.assertIn(relative, binding["files"])
+
+        reference = (
+            self.root / ".agents/skills/regression-guard/reference/enforcement-contract.md"
+        )
+        reference.write_text(reference.read_text() + "\n")
+        with self.assertRaisesRegex(Blocked, "Regression Guard contract pin mismatch"):
+            execution_definition(self.root)
+
+
 class GateTests(unittest.TestCase):
     def setUp(self):
         self.temporary = tempfile.TemporaryDirectory()

@@ -1,15 +1,15 @@
 #!/usr/bin/env node
 
 import { execFileSync } from "node:child_process";
-import { createHash } from "node:crypto";
-import { readFileSync, statSync, writeFileSync } from "node:fs";
+import { lstatSync, readFileSync } from "node:fs";
 import path from "node:path";
 import process from "node:process";
 import { fileURLToPath } from "node:url";
+import { verifyRegressionGuardContract } from "./regression-guard-contract.mjs";
 
 const SCRIPT_NAME = "check-regression-guard";
 const PROJECT_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const WRITER = path.join(PROJECT_ROOT, "scripts", "failure_gate", "run_writer.py");
+const MAX_PLAN_BYTES = 1024 * 1024;
 const REGRESSION_HEADING = /^## Regression Guard\s*$/gm;
 const TASK_STRUCTURE_HEADINGS = [
   /^## What & Why\s*$/m,
@@ -20,45 +20,16 @@ const TASK_STRUCTURE_HEADINGS = [
   /^## Validation\s*$/m,
   /^## Regression Guard\s*$/m,
 ];
-const MODES = new Set(["--fix-stub", "--stubs-only"]);
-const FIX_STUB = `## Regression Guard
-**Covers:** TODO: describe the scenario, boundary, invariant, lifecycle, reliability property, or contract.
-**Test location:** TODO: name the test file that will catch a recurrence.
-**What it checks:** TODO: state the specific assertion that fails if the regression returns.
-`;
 
 function fail(message) {
   console.error(`${SCRIPT_NAME}: ${message}`);
   process.exitCode = 1;
 }
 
-function writePlan(file, previousContents, updatedContents) {
-  const relative = path.relative(PROJECT_ROOT, file);
-  const isWorkspaceFile =
-    relative !== "" && !relative.startsWith(`..${path.sep}`) &&
-    relative !== ".." && !path.isAbsolute(relative);
-  if (!isWorkspaceFile) {
-    // A caller may intentionally validate an external plan. It cannot affect
-    // this workspace's accepted snapshot, so preserve the standalone behavior.
-    writeFileSync(file, updatedContents);
-    return;
-  }
-
-  const expectedDigest = createHash("sha256")
-    .update(Buffer.from(previousContents, "utf8"))
-    .digest("hex");
-  execFileSync(
-    "python3",
-    ["-B", WRITER, "--write-stdin", relative, expectedDigest],
-    { cwd: PROJECT_ROOT, input: updatedContents, encoding: "utf8" },
-  );
-}
-
 function parseMode(args) {
-  if (args.length > 1 || (args.length === 1 && !MODES.has(args[0]))) {
-    throw new Error("usage: node scripts/check-regression-guard.mjs [--fix-stub|--stubs-only]");
+  if (args.length > 0) {
+    throw new Error("usage: node scripts/check-regression-guard.mjs");
   }
-  return args[0] ?? "strict";
 }
 
 function findPlanFiles() {
@@ -74,12 +45,15 @@ function findPlanFiles() {
     const resolvedPath = path.resolve(process.cwd(), namedPath);
     let info;
     try {
-      info = statSync(resolvedPath);
+      info = lstatSync(resolvedPath);
     } catch {
       throw new Error(`TASK_PLAN_FILE does not exist: ${namedPath}`);
     }
-    if (!info.isFile()) {
+    if (info.isSymbolicLink() || !info.isFile()) {
       throw new Error(`TASK_PLAN_FILE is not a file: ${namedPath}`);
+    }
+    if (info.size > MAX_PLAN_BYTES) {
+      throw new Error(`TASK_PLAN_FILE exceeds the ${MAX_PLAN_BYTES}-byte read limit.`);
     }
     return [resolvedPath];
   }
@@ -104,6 +78,10 @@ function findPlanFiles() {
     .map((file) => path.resolve(process.cwd(), file))
     .filter((file) => {
       try {
+        const info = lstatSync(file);
+        if (info.isSymbolicLink() || !info.isFile() || info.size > MAX_PLAN_BYTES) {
+          return false;
+        }
         const contents = readFileSync(file, "utf8");
         const structuralHeadings = TASK_STRUCTURE_HEADINGS.filter((heading) =>
           heading.test(contents),
@@ -177,8 +155,10 @@ function isTestLocation(location) {
   );
 }
 
-function isAcceptedDeferral(location) {
-  return /^Deferred to task #\d+ \(accepted\) — .{8,}$/i.test(location);
+function isDeferralCandidate(location) {
+  return /\b(?:deferred?\s+to|deferral:|follow[- ]?up\s+(?:task|plan)|accepted\s+follow[- ]?up)\b/i.test(
+    location,
+  );
 }
 
 function getRelevantPaths(contents) {
@@ -201,7 +181,7 @@ function checkLayer(testLocation, contents, errors) {
     "artifacts/mockup-sandbox",
   ].filter((root) => relevantPaths.some((file) => file.startsWith(`${root}/`)));
 
-  if (affectedArtifacts.length === 0 || isAcceptedDeferral(testLocation)) return;
+  if (affectedArtifacts.length === 0) return;
   if (
     /(^|\/)(e2e|cypress|playwright)(\/|$)/i.test(testLocation)
   ) {
@@ -273,7 +253,7 @@ function validateSection(contents, section) {
     }
     if (!hasValidNaReason(whyNa.value)) {
       errors.push(
-        "**Why N/A:** must explain one valid reason: real-timing race, unmockable external API behavior, visual regression without screenshot infrastructure, or feature removal.",
+        "**Why N/A:** must name a supported exception category and give concrete detail; the Planner must assess applicability and alternatives.",
       );
     }
     return [...errors, ...sectionOrderErrors(contents, section)];
@@ -292,13 +272,14 @@ function validateSection(contents, section) {
     }
     if (fields.testLocation.count === 1 && fields.testLocation.value) {
       const location = fields.testLocation.value.replace(/^`|`$/g, "");
-      if (
-        !isAcceptedDeferral(location) &&
-        (!isTestLocation(location) || path.isAbsolute(location) || location.includes(".."))
-      ) {
-        errors.push("**Test location:** must name a relative test file or a properly documented accepted deferral.");
+      if (isDeferralCandidate(location)) {
+        errors.push(
+          "deferral unsupported: this project has no verified committed-follow-up and authorization route.",
+        );
+      } else if (!isTestLocation(location) || path.isAbsolute(location) || location.includes("..")) {
+        errors.push("**Test location:** must name a relative test file in an applicable test directory.");
       }
-      checkLayer(location, contents, errors);
+      if (!isDeferralCandidate(location)) checkLayer(location, contents, errors);
     }
     if (fields.covers.count !== 1 || fields.testLocation.count !== 1 || fields.whatItChecks.count !== 1) {
       return errors;
@@ -329,7 +310,7 @@ function hasValidNaReason(reason) {
   ].some(Boolean);
 }
 
-function validatePlan(file, mode) {
+function validatePlan(file) {
   let contents;
   try {
     contents = readFileSync(file, "utf8");
@@ -340,33 +321,6 @@ function validatePlan(file, mode) {
   const sections = findGuardSections(contents);
   const metadata = getMetadata(contents);
 
-  if (mode === "--fix-stub") {
-    if (
-      metadata.value === "required" &&
-      sections.length === 0
-    ) {
-      const insertion = contents.indexOf("## Relevant files");
-      const updated =
-        insertion >= 0
-          ? `${contents.slice(0, insertion).replace(/\s*$/, "\n\n")}${FIX_STUB}\n${contents.slice(insertion)}`
-          : `${contents.replace(/\s*$/, "")}\n\n${FIX_STUB}\n`;
-      try {
-        writePlan(file, contents, updated);
-      } catch (error) {
-        return [`could not safely write plan: ${error.message}`];
-      }
-      console.log(`${path.relative(process.cwd(), file)}: inserted Regression Guard stub.`);
-    }
-    return [];
-  }
-
-  if (mode === "--stubs-only") {
-    if (sections.some((section) => containsPlaceholder(section.body))) {
-      return ["unfilled placeholder found in ## Regression Guard."];
-    }
-    return [];
-  }
-
   const errors = [];
   if (metadata.error) errors.push(metadata.error);
   if (sections.length > 1) {
@@ -376,7 +330,7 @@ function validatePlan(file, mode) {
   if (sections.length === 0) {
     if (metadata.value === "not-applicable") return errors;
     if (metadata.value === "required") {
-      errors.push("missing ## Regression Guard section; run --fix-stub and fill in the declaration.");
+      errors.push("missing ## Regression Guard section; prepare a complete declaration before publication.");
     } else if (!metadata.error) {
       errors.push(
         "missing Planner applicability metadata; choose required or not-applicable using the human classification.",
@@ -395,9 +349,16 @@ function validatePlan(file, mode) {
 }
 
 function main() {
-  let mode;
   try {
-    mode = parseMode(process.argv.slice(2));
+    parseMode(process.argv.slice(2));
+  } catch (error) {
+    fail(error.message);
+    return;
+  }
+
+  let contract;
+  try {
+    contract = verifyRegressionGuardContract(PROJECT_ROOT);
   } catch (error) {
     fail(error.message);
     return;
@@ -413,7 +374,7 @@ function main() {
 
   let violations = 0;
   for (const file of planFiles) {
-    const errors = validatePlan(file, mode);
+    const errors = validatePlan(file);
     if (errors.length > 0) {
       violations += errors.length;
       for (const error of errors) {
@@ -422,16 +383,14 @@ function main() {
     }
   }
 
-  if (mode === "--fix-stub") {
-    console.log(`Regression Guard fix-stub pass complete (${planFiles.length} plan(s) checked).`);
-    return;
-  }
   if (violations > 0) {
     console.error(`Regression Guard check failed with ${violations} violation(s).`);
     process.exitCode = 1;
     return;
   }
-  console.log(`Regression Guard check passed (${planFiles.length} plan(s) checked).`);
+  console.log(
+    `Regression Guard check passed (${planFiles.length} plan(s) checked; contract ${contract.normativeContractSha256}).`,
+  );
 }
 
 main();
