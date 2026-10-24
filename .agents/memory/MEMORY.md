@@ -11,3 +11,4 @@
 - [Core migration boundaries](core-migration-boundaries.md) — standalone Core, retained controls, separate definition confirmation and singular authorized cutover.
 - [Failure Gate Core task routing](failure-gate-core-task-routing.md) — requests for the next Core task use the paired-task-orchestration plan, not competing plans.
 - [Large input readback](large-input-readback.md) — verify completeness beyond truncation flags and split serialization-heavy callback IO.
+- [Gate queue budgets](gate-queue-budgets.md) — bound coordinator startup as well as mutation; nested journal checks must not extend the caller's wait.

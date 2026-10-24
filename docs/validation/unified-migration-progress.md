@@ -1,4 +1,4 @@
-# Unified migration — preparation complete, transition not activated
+# Unified migration — source transition delivered, ordinary activation blocked
 
 ## Authority and current state
 
@@ -34,9 +34,11 @@ Selected full normative contract:
   core plus both references and their snapshot. `cli.py unified-inspect` is
   read-only, accepts no context overrides, and explicitly reports staged content
   rather than admission.
-- Legacy definitions and handlers have NOT been retired: replacement lifecycle
-  callers are not yet ready. The Unified package is a staged candidate, not a
-  second active runtime authority.
+- The old Core/v4 SKILL.md definitions are retired from active discovery after
+  exact archival. Historical source-test readers resolve those definitions to
+  the archive. Imported legacy resources and handlers remain available; the
+  legacy CLI refuses new allocation/installation/cutover. Unified is the selected
+  new contract, not a second activated runtime authority.
 - Repaired two truncated/stray duplicate fragments in the existing Gate test
   suite, SQLite-row handling in the completion reader, and a fixture that bound
   tooling before copying its writer setup.
@@ -69,9 +71,9 @@ The successful preparation tests cover exact core/reference identity, each
 normative file's tampering, a manifest's inability to choose its own revision,
 read-only inspection without creating a coordinator, exact archived bytes and
 Gate-suite parseability. Existing affected fixtures cover truthful completion
-readback, stale evidence and fixture tooling binding. They do not establish
-Unified lifecycle correctness. The full 77-case run remains a failed historical
-run; the later filtered repair result is not relabelled as a full-suite PASS.
+  readback, stale evidence and fixture tooling binding. They do not establish
+  Unified lifecycle correctness. The earlier failed 77-case run is retained as
+  failed history; a subsequent genuine full-suite PASS is recorded below.
 Temporary raw logs may disappear; no raw logs were committed.
 
 ## Workload decision and registration
@@ -113,15 +115,32 @@ Implemented paths:
   (the legacy broad snapshot did not cover arbitrary root documentation files).
 - Completion tied to the current seal, exact tier/policy, complete step evidence,
   unchanged logs and current source/affected paths. No custom native evidence.
+- Provisioning, amendment and constructor journal checks share the execution
+  writer lock under the policy queue budget. They cannot enter the preflight-to-
+  dispatch gap or fall back to a longer nested constructor wait.
+- Sealed plans have their own admitted rendering with task ID, revision, bound
+  command and amendment requirement. The original unadmitted draft is preserved.
+- The existing registered Gate test command now includes the new lifecycle and
+  package-preservation suites, without changing its command or production limits.
 
 Public CLI routes are listed in replit.md. `tests_unified.py` exercises the actual
 exported adapter and CLI admission using isolated fixture policies/coordinators.
 It never enables the production readiness policy.
 
 New baseline catalog structure is `docs/validation/failure-baseline.json`.
-It has no invented entries. Nonempty records/declarations currently fail closed
-with an explicit unsupported-classification diagnostic; they are NOT ignored,
-owned or passed by default. This is a remaining implementation limitation.
+It has no invented entries. Exact catalog/declaration validation and evidence
+classification are implemented in `unified_baselines.py`. Active explicitly
+ignored records must match suite, test and complete diagnostic signature;
+owned repairs never become ignores. Raw failure evidence and repair rows remain.
+Successful current full-workload evidence records a separate repair disposition,
+not deletion or rewriting of earlier failures.
+
+Supported signatures cover named exit-command checks and complete recognizable
+Python unittest failure reports. Inactive, ambiguous, mismatched, malformed and
+unrecognized reports remain non-PASS. Node per-test failure extraction is not yet
+supported for ignore classification; a failed Node workload cannot be passed by
+summarizing or ignoring an entire suite. No new baseline entries were inferred
+from a retry.
 
 ### Additional bounded lifecycle checks
 
@@ -141,25 +160,61 @@ stale amended context and seal history; old identity preservation; real fixture
 dispatch and stale-result rejection; completion without native evidence;
 readiness denial before coordinator creation; unchanged production workloads and
 limits; CLI admission and core-reference drift; and explicit nonempty-baseline
-denial without identity consumption.
+malformation denial without identity consumption.
 
 The first fixture used too little time for the existing runner's cleanup reserve;
 its correction changed fixture limits only. Production limits were never raised.
 The final result is lifecycle maintenance acceptance in disposable fixtures,
 NOT application-tier PASS, ordinary-host acceptance or normal-restart acceptance.
 
+### Final integration and compatibility observations
+
+These later checks used the same supported supervisor with explicit 90-second
+step / 120-second run and installation caps, 2 MiB capture and a 150-second outer
+timeout. These are finite maintenance-carrier bounds, not changes to production
+tier limits. Capture completed and workers released healthily in each case.
+
+| Run directory | Command / observed result |
+|---|---|
+| `/tmp/fgu-baseline-maintenance-w2ixm48d` | 15 lifecycle tests, 2 fixture errors from binding a method before replacing the fixture instance |
+| `/tmp/fgu-baseline-final-4mttu1kd` | 15 lifecycle tests, 1 baseline evidence error from tuple/list JSON roundtrip comparison |
+| `/tmp/fgu-final-maintenance-vkc1iq4m` | Explicit unittest loader for `tests_unified` and `tests_unified_contract`: 21 passed |
+| `/tmp/fgu-compatibility-94oa22ci` | `python3 -B scripts/failure_gate/tests.py`: all original 77 passed. Then `node --test scripts/test/failure-gate-core-definition.test.mjs scripts/test/failure-gate-core6-source.test.mjs scripts/test/failure-gate-reimplementation-source.test.mjs`: 132 tests, 101 passed / 31 failed |
+| `/tmp/fgu-core-compatibility-3m_idx_d` | Core source check after correcting fixed-row lookup: 30 failed on stale `STAGE_ORDER_OR_ADVANCEMENT` expectations; not relabelled as accepted |
+| `/tmp/fgu-integrated-maintenance-d9m83qdq` | Existing Gate command with new suites: 99 ran; 98 passed / 1 queue-contention fixture error. This surfaced constructor journal checking using the old default wait rather than the requested outer queue budget |
+| `/tmp/fgu-final-affected-vw9mo9ah` | After the queue-budget fix, explicit loader for all affected Unified/package suites: 22 passed, including the contention regression |
+
+The final affected check verifies the repaired queue path as well as the other
+21 cases. The unaffected original 77-case evidence remains valid. No claim is
+made that the failed 99-case invocation itself passed, or that the historical
+Node checks passed.
+
+Historical source-check failures are not missing Unified native approval. The
+Core checker had read fixed rows from the manifest instead of the actual matrix;
+correcting its read exposed stale stage-order assertions. Its stored backlog,
+matrix, review records and grants were not rewritten. Reimplementation
+preservation assertions also expect old companion-skill hashes that already
+differ from current source; those unrelated skills and original recorded hashes
+were not rewritten to make historical checks green.
+
+Final read-only live coordinator observation remained: schema 1, governance
+STAGED, allocation live, exactly one task / high-water 1, four finished and two
+recovered runs, all recovery_required=0. No live IDs, approvals or results were
+allocated, rebound, completed or relabelled by this maintenance.
+
 ## Remaining migration work
 
 This migration is **INCOMPLETE**, not runtime-ready.
 
-- Implement nonempty baseline exact-match ignored/owned classification and
-  corresponding runner evidence. Current blocking is explicit, not a substitute
-  for that capability.
-- Expand acceptance to timeout/cancellation and baseline-owned/ignored cases on
-  the Unified path. Existing legacy supervisor tests do not prove every new path.
-- Finish retirement of old default definitions only after compatibility callers
-  and remaining acceptance are complete. They remain preserved, not a second
-  activated default. No legacy record has been rebound.
+- Ordinary host/task-environment and normal-restart acceptance is NOT OBSERVED.
+  The source readiness flag remains false; no reviewer, receipt or new approval
+  service is a substitute. Do not enable it merely because fixture checks passed.
+- Historical source compatibility is not globally green: preserve the failing
+  observations above. Do not launch the superseded Core series, waive its old
+  review obligations, alter companion skills or rewrite original records simply
+  to make historical assertions pass.
+- A Node failure requiring baseline-ignore treatment needs unambiguous exact
+  per-test evidence support; current unsupported failures correctly remain blocked.
 - Observe ordinary-task environment and normal-restart acceptance without rebooting
   the live host. Neither has been observed; fixture restarts are not substitutes.
 

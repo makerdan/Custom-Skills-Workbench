@@ -41,6 +41,6 @@ def inspect_unified(root):
         "content": current,
         "nativeAuthorizationObserved": "NOT_OBSERVED",
         "ordinaryAdmission": "BLOCKED",
-        "reason": "Unified provisioner, amendment and bound runner integration not accepted",
+        "reason": "Ordinary-task environment and normal-restart acceptance not observed",
         "legacy": "Retained handlers and records; no automatic rebinding",
     }

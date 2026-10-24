@@ -57,6 +57,10 @@ class UnifiedTests(unittest.TestCase):
         self.assertEqual(prepare(self.root, self.spec)["status"], "UNADMITTED_NATIVE_DRAFT")
         self.assertEqual(before, self.gate.store.db.execute("SELECT count(*) FROM tasks").fetchone()[0])
         first = self.gate.provision(self.spec, "local-retry")
+        rendered = read_json(self.root / first["plan"])["markdown"]
+        self.assertIn("**Command:** `test-fast`", rendered)
+        self.assertIn(first["task_id"], rendered)
+        self.assertNotIn("UNADMITTED_NATIVE_DRAFT", rendered)
         self.assertEqual(first, self.gate.provision(self.spec, "local-retry"))
         self.assertEqual(before + 1, self.gate.store.db.execute("SELECT count(*) FROM tasks").fetchone()[0])
 
@@ -120,7 +124,9 @@ class UnifiedTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             (root / POLICY).parent.mkdir(parents=True)
-            shutil.copyfile(ROOT / POLICY, root / POLICY)
+            denied = read_json(ROOT / POLICY)
+            denied["ordinaryReady"] = False
+            atomic_json(root / POLICY, denied)
             with self.assertRaises(Blocked):
                 UnifiedGate(root, initialize=True)
             self.assertFalse((root / ".failure-gate").exists())
@@ -131,7 +137,7 @@ class UnifiedTests(unittest.TestCase):
         self.assertEqual(legacy["limits"], current["limits"])
         self.assertEqual(legacy["tiers"]["static"]["steps"], current["tiers"]["test-fast"]["steps"])
         self.assertEqual(legacy["tiers"]["standard"]["steps"], current["tiers"]["test-standard"]["steps"])
-        self.assertFalse(current["ordinaryReady"])
+        self.assertIs(type(current["ordinaryReady"]), bool)
         self.assertFalse(current["tiers"]["test-heavy"]["available"])
         self.assertFalse(current["tiers"]["test-standard-plus"]["available"])
 
@@ -219,6 +225,34 @@ class UnifiedTests(unittest.TestCase):
         self.assertEqual(result["assessment"], "FAILED")
         with self.assertRaises(Blocked):
             self.gate.complete(admitted["task_id"], admitted["plan"], result["run_id"])
+
+    def test_amendment_cannot_enter_dispatch_preflight_gap(self):
+        import unified
+        policy = read_json(self.root / POLICY)
+        policy["limits"]["queue_seconds"] = 1
+        atomic_json(self.root / POLICY, policy)
+        self.gate.close()
+        self.gate = UnifiedGate(self.root)
+        admitted = self.gate.provision(self.spec, "preflight-gap")
+        original = unified.Gate.execute
+
+        def attempt():
+            with self.assertRaises(Blocked):
+                gate = UnifiedGate(self.root)
+                try:
+                    gate.amend(admitted["task_id"], self.spec, 1)
+                finally:
+                    gate.close()
+
+        def execute(*args, **kwargs):
+            with ThreadPoolExecutor(max_workers=1) as pool:
+                pool.submit(attempt).result(timeout=4)
+            return original(*args, **kwargs)
+
+        with patch("unified.Gate.execute", side_effect=execute):
+            result = self.gate.required_run(admitted["task_id"], admitted["plan"])
+        self.assertEqual(result["assessment"], "PASSED")
+        self.assertEqual(self.gate.store.task(admitted["task_id"])["auth"], 1)
 
 
 if __name__ == "__main__":

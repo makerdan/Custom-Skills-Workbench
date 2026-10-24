@@ -2130,7 +2130,14 @@ class SupervisorTests(unittest.TestCase):
 
 
 if __name__ == "__main__":
+    # Unified uses these original disposable fixtures. Reuse this module rather
+    # than importing a second copy, and retain the existing registered command.
+    sys.modules["tests"] = sys.modules[__name__]
+    import tests_unified
+    import tests_unified_contract
     suite = unittest.defaultTestLoader.loadTestsFromModule(sys.modules[__name__])
+    for module in (tests_unified, tests_unified_contract):
+        suite.addTests(unittest.defaultTestLoader.loadTestsFromModule(module))
     result = unittest.TextTestRunner(verbosity=2).run(suite)
     print(json.dumps({"failure_gate_suite": "PASSED" if result.wasSuccessful() else "FAILED",
                       "tests": result.testsRun, "isolated_fixtures": True}))

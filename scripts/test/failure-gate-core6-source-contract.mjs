@@ -638,7 +638,7 @@ export function validateSourceProposal({ manifest, matrix, backlog, texts }) {
       'Independent host completion-review owner' &&
     row.pair02Source.currentReviewNextAction?.includes('actual #170 decision') &&
     row.pair02Source.runtime === 'NOT_RUN'), 'PAIR02_CURRENT_MATRIX');
-  const pair02FixedRows = manifest.pair02Foundation.fixedRows;
+  const pair02FixedRows = matrix.pair02Foundation.fixedRows;
   requireValue(pair02FixedRows.length === 6 && pair02FixedRows.every(row =>
     row.independent ===
       'BLOCKED_STALE_FINAL_BINDING_AND_REVIEW_RESULT_UNAVAILABLE' &&

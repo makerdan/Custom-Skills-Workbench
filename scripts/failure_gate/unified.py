@@ -107,7 +107,8 @@ class UnifiedGate:
         verify_package(self.root, PACKAGE, SELECTED)
         verify_package(self.root, SNAPSHOT, SELECTED)
         self.state = self.root / ".failure-gate"
-        self.store = Store(self.state, initialize=initialize)
+        with writer_lock(self.state, self.policy["limits"]["queue_seconds"]):
+            self.store = Store(self.state, initialize=initialize)
 
     def close(self):
         self.store.close()
@@ -126,6 +127,10 @@ class UnifiedGate:
             raise Blocked("retained run uncertainty; no amendment or dispatch")
 
     def provision(self, spec, retry_key):
+        with writer_lock(self.state, self.policy["limits"]["queue_seconds"]):
+            return self._provision(spec, retry_key)
+
+    def _provision(self, spec, retry_key):
         self.bindings()
         draft = prepare(self.root, spec)
         if not isinstance(retry_key, str) or not 1 <= len(retry_key) <= 200:
@@ -156,6 +161,7 @@ class UnifiedGate:
                 task_id = f"FG-{number:08d}"
                 saved = {"retry_key": retry_key, "draft": draft, "revision": 1,
                          "namespace": self.store.meta("namespace"), "contract_snapshot": SNAPSHOT}
+                saved["markdown"] = self.admitted_markdown(task_id, saved)
                 self.store.db.execute(
                     "UPDATE tasks SET public_id=?,mode='unified',status='reserved',plan=? WHERE id=?",
                     (task_id, encoded(saved), number))
@@ -211,6 +217,10 @@ class UnifiedGate:
         return row
 
     def amend(self, task_id, spec, expected_revision):
+        with writer_lock(self.state, self.policy["limits"]["queue_seconds"]):
+            return self._amend(task_id, spec, expected_revision)
+
+    def _amend(self, task_id, spec, expected_revision):
         self.bindings()
         draft = prepare(self.root, spec)  # rejected candidates never alter the seal
         with self.store.transaction():
@@ -220,12 +230,25 @@ class UnifiedGate:
                 raise Blocked("stale amendment or historical record")
             saved = json.loads(row["plan"])
             saved.update(draft=draft, revision=expected_revision + 1)
+            saved["markdown"] = self.admitted_markdown(task_id, saved)
             self.store.db.execute(
                 "UPDATE tasks SET status='reserved',plan=? WHERE public_id=?",
                 (encoded(saved), task_id))
             self.store.event("unified_amendment_reserved", task_id,
                              payload={"previous_revision": expected_revision})
         return self._seal(task_id, saved)
+
+    @staticmethod
+    def admitted_markdown(task_id, saved):
+        text = saved["draft"]["markdown"]
+        text = text.replace("UNADMITTED_NATIVE_DRAFT",
+                            f"Task: {task_id}\nRevision: {saved['revision']}", 1)
+        text = text.replace("**Intended command (not bound):**", "**Command:**", 1)
+        return text.replace(
+            "**First action:** execution admission through unified-admit, then sealed-context "
+            "validation through unified-run. Do not switch tiers without a supported amendment.",
+            "**Do not switch tiers:** This ID is strictly bound to this tier. Other tiers "
+            "block execution; changes require a supported amendment. Dispatch with unified-run.", 1)
 
     def required_run(self, task_id, relative, requested=None):
         with writer_lock(self.state, self.policy["limits"]["queue_seconds"]):
