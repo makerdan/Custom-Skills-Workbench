@@ -16,7 +16,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("operation", choices=("install", "allocate", "guard", "review-plan", "activate",
         "run", "complete", "write", "owner-close", "health", "events", "export", "inspect",
-        "reclaim", "cutover"))
+        "reclaim", "cutover", "unified-inspect"))
     parser.add_argument("--task")
     parser.add_argument("--plan")
     parser.add_argument("--tier")
@@ -27,6 +27,13 @@ def main():
     arguments = parser.parse_args()
     gate = None
     try:
+        if arguments.operation == "unified-inspect":
+            if any((arguments.task, arguments.plan, arguments.tier, arguments.run,
+                    arguments.edits, arguments.output, arguments.report_file)):
+                raise Blocked("unified-inspect accepts no context overrides")
+            from unified_contract import inspect_unified
+            print(encoded(inspect_unified(ROOT)))
+            return 0
         if arguments.operation == "inspect":
             if any((arguments.plan, arguments.tier, arguments.run,
                     arguments.edits, arguments.output)):

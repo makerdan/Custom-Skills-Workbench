@@ -824,22 +824,6 @@ class GateTests(unittest.TestCase):
     def setUp(self):
         self.temporary = tempfile.TemporaryDirectory()
         self.root = Path(self.temporary.name)
-        (self.root / "docs/validation").mkdir(parents=True)
-        for name in ("failure-gate-policy.json", "failure-gate-installation-approval.json"):
-            shutil.copyfile(ROOT / "docs/validation" / name, self.root / "docs/validation" / name)
-        (self.root / "pnpm-workspace.yaml").write_text(
-            "onlyBuiltDependencies:\n  - esbuild\n")
-        (self.root / "node_modules/.pnpm").mkdir(parents=True)
-        (self.root / "node_modules/.pnpm/lock.yaml").write_text("fixture only\n")
-        (self.root / "node_modules/.modules.yaml").write_text("fixture only\n")
-        esbuild = self.root / "node_modules/.pnpm/esbuild@fixture/node_modules/esbuild"
-        (esbuild / "bin").mkdir(parents=True)
-        (esbuild / "lib").mkdir()
-        self.esbuild_package = esbuild
-        (esbuild / "package.json").write_text(json.dumps({
-    def setUp(self):
-        self.temporary = tempfile.TemporaryDirectory()
-        self.root = Path(self.temporary.name)
         shutil.copytree(
             ROOT / ".agents/skills/regression-guard",
             self.root / ".agents/skills/regression-guard",
@@ -1263,6 +1247,12 @@ class GateTests(unittest.TestCase):
         for name in ("run_writer.py", "common.py", "run_pnpm.sh"):
             shutil.copyfile(ROOT / "scripts/failure_gate" / name,
                             writer_directory / name)
+        # Fixture-only binding after fixture setup, before exercising stale evidence.
+        with self.gate.store.transaction():
+            self.gate.store.set_meta("installation", encoded({
+                "policy_digest": digest(self.gate.policy),
+                "tooling_digest": tooling(self.root)}))
+            self.gate.store.event("fixture_binding_after_writer_setup")
         self.fixture_activate()
         validation_snapshot = snapshot(self.root)
         payload = {"assessment": "PASSED", "snapshot": validation_snapshot}
@@ -1300,9 +1290,6 @@ class GateTests(unittest.TestCase):
             self.gate.complete(self.task, "plan.json", "fixture")
         self.assertEqual(self.gate.store.task(self.task)["status"], "active")
         self.assertIsNone(self.gate.store.meta("writer_coverage"))
-        }
-        payload.update(overrides)
-        return payload
 
     def fixture_record_review(self, task_id, plan=None, relative="plan.json",
                               kind="plan_review", **overrides):

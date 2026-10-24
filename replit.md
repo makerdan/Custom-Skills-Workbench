@@ -54,6 +54,7 @@ _Populate as you build — sharp edges, "always run X before Y" rules._
 
 ## Pointers
 
+- Unified migration is in preparation, not active admission. See `docs/validation/unified-migration-progress.md` for the selected full contract, preserved legacy state, maintenance results and pending tier decision. Do not treat the installed package as runtime acceptance.
 - See the `pnpm-workspace` skill for workspace structure, TypeScript setup, and package details
 - Failure Gate local tooling is STAGED, not ordinary-task authority. See `docs/validation/failure-gate-implementation.md`, its policy/actual approval record, and `docs/validation/failure-gate-evidence-index.md`.
 - For validation overlap questions, automatically inspect the indexed local coordinator/file trail; do not start tests, clear leases, kill processes or infer approval from platform task status. Unmonitored callers remain unknown.

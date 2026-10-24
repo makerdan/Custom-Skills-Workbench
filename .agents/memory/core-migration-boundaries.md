@@ -3,6 +3,22 @@ name: Core migration boundaries
 description: Owner-specified scope and separation rules for replacing this project's legacy Failure Gate with standalone Core.
 ---
 
+## Superseding prospective direction
+
+The owner now authorizes a gate-only Core/v4-to-Unified transition in this original
+project, without a separate reviewer, new approval service, live maintenance IDs
+or rewriting historical contracts. The Core-only direction below is historical
+for its existing records, not a reason to start another competing migration.
+
+**Why:** the owner explicitly selected the attached modular Unified migration.
+
+**How to apply:** preserve legacy records and grants; use direct owner-authorized
+maintenance for the transition. Do not confuse this direction with completed
+activation or waive historical requirements. Determine actual current state
+from project records.
+
+## Historical Core installation scope
+
 The owner directs replacement of this project's legacy Failure Gate with the
 standalone Core contract and the supplied six-pair implementation, retaining
 C01–C20. Full-v4 references may remain historical evidence but cannot be Core

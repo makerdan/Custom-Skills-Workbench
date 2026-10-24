@@ -1,0 +1,295 @@
+{
+  "status": "HISTORICAL_SOURCE_ONLY",
+  "files": [
+    {
+      "path": ".agents/skills/failure-gate-core/SKILL.md",
+      "bytes": 28256,
+      "sha256": "ac545015b1f54686c9dd2ac9776d5f38b3ba31dc1d3c378f453f11fbf29b8322"
+    },
+    {
+      "path": ".agents/skills/failure-gate-v4/README.md",
+      "bytes": 22948,
+      "sha256": "840121477f13cb44746f1853e9e62b6b5bf151982c1ffd5a81b5abde52e81608"
+    },
+    {
+      "path": ".agents/skills/failure-gate-v4/RELEASE-NOTES.md",
+      "bytes": 3835,
+      "sha256": "19c56e2f391989673e0aac05ac137d8a48141f7898464f3e3e88158c206fabbb"
+    },
+    {
+      "path": ".agents/skills/failure-gate-v4/SKILL.md",
+      "bytes": 33591,
+      "sha256": "01cb480f8a68437d4006b52bb5a8d93c50e645993cc7a830e3ba7343f9e41d7e"
+    },
+    {
+      "path": ".agents/skills/failure-gate-v4/SOURCE-MANIFEST.json",
+      "bytes": 12257,
+      "sha256": "3859660438d2bda784b8ff6fdb13ebac36fc26a98d659e450af62895f855f1d1"
+    },
+    {
+      "path": ".agents/skills/failure-gate-v4/SOURCE-VERIFICATION.json",
+      "bytes": 5442,
+      "sha256": "3f9c80c6fcd006055890a522deaedccf957af7794041a53f86273c2b4678fc66"
+    },
+    {
+      "path": ".agents/skills/failure-gate-v4/reference/acceptance.md",
+      "bytes": 50531,
+      "sha256": "a1a225cc650d711b9b359151cd608016a5aa334d1daac80a359a7611b532b91b"
+    },
+    {
+      "path": ".agents/skills/failure-gate-v4/reference/adapters/posix-writer-lock/README.md",
+      "bytes": 7987,
+      "sha256": "3d635b1ae2307beb79e2369a616ac7b2a9d28bedec6daf80655fd1d4aa9a39d2"
+    },
+    {
+      "path": ".agents/skills/failure-gate-v4/reference/adapters/posix-writer-lock/tests/test_writer_lock.py",
+      "bytes": 6398,
+      "sha256": "777035d2a9ceae4c976734125869686b9d713f0dec008dba18692e119a8eedb8"
+    },
+    {
+      "path": ".agents/skills/failure-gate-v4/reference/adapters/posix-writer-lock/writer_lock.py",
+      "bytes": 6101,
+      "sha256": "791a20ee9909127f2d03b577a6573cc382317cf8a58a898f146a89db5befe503"
+    },
+    {
+      "path": ".agents/skills/failure-gate-v4/reference/authorized-continuation.md",
+      "bytes": 8365,
+      "sha256": "a937781de51c00071ce94fdd92c804476c0841c05ecdb5657d588fe2398a0e4b"
+    },
+    {
+      "path": ".agents/skills/failure-gate-v4/reference/evidence-and-recovery.md",
+      "bytes": 14678,
+      "sha256": "91a06ce5ed37eb161c45c440f26cdf42256ddf2265e64f17c47e7ccc03c49075"
+    },
+    {
+      "path": ".agents/skills/failure-gate-v4/reference/execution-monitoring.md",
+      "bytes": 17740,
+      "sha256": "9759842ae03a7f5cb5206a0e3f583c99a6cb7dcd4ff5e44570c6188c47d2f563"
+    },
+    {
+      "path": ".agents/skills/failure-gate-v4/reference/implementation-autonomy-examples.md",
+      "bytes": 2698,
+      "sha256": "0988107994ac055910a5707f878bd4ddabe5761d75501209bef4ec5c28755865"
+    },
+    {
+      "path": ".agents/skills/failure-gate-v4/reference/implementation-autonomy.md",
+      "bytes": 3325,
+      "sha256": "bec680505840b5dfa9a80cae1fd8c5e22985cb041a981fc5f70b66bdabf162e3"
+    },
+    {
+      "path": ".agents/skills/failure-gate-v4/reference/implementation.md",
+      "bytes": 57677,
+      "sha256": "b9d139c767d2dd474f4abae311cde111e29087fec8090007d5d8cb6f5a06b43d"
+    },
+    {
+      "path": ".agents/skills/failure-gate-v4/reference/owner-directed-closure.md",
+      "bytes": 9031,
+      "sha256": "9dff9d6e28e10b70224755d63a0f1aeb44be9f789c47a5700bab86dc46d3b4e4"
+    },
+    {
+      "path": ".agents/skills/failure-gate-v4/reference/runtime-reclaim.md",
+      "bytes": 23857,
+      "sha256": "bceea11fe66e7d4ef0433ee8306f87f3ec5cdc1520215fdf59393afcbbedb51f"
+    },
+    {
+      "path": ".agents/skills/failure-gate-v4/reference/staging-and-lifecycle.md",
+      "bytes": 12335,
+      "sha256": "a9ab52d787e44c7aa4e199c8662882521d8ccf0ef8a6de0706c7853b5fa69800"
+    },
+    {
+      "path": ".agents/skills/failure-gate-v4/reference/task-plan-template.md",
+      "bytes": 1356,
+      "sha256": "655df610db8ae2763bbab46449473168a8df1fe8dad41ee00308230036226842"
+    },
+    {
+      "path": ".agents/skills/failure-gate-v4/reference/validation-budgets.md",
+      "bytes": 21279,
+      "sha256": "62c19d7ef9cbedf9505ba45b3d45460fa909126db30a83fbeb43fa2ae7a09866"
+    },
+    {
+      "path": ".agents/skills/failure-gate-v4/scripts/run-authoring-tests.py",
+      "bytes": 2636,
+      "sha256": "41a46efbba39b87ca72d1ba69af617aed223430de508479be3a709ebd50040d7"
+    },
+    {
+      "path": ".agents/skills/failure-gate-v4/tests/authoring_supervision.py",
+      "bytes": 11418,
+      "sha256": "c759dee01e36b2ea0acee65d80b7e2a0d2b0977725f52d09dc6ccf2d672a7698"
+    },
+    {
+      "path": ".agents/skills/failure-gate-v4/tests/test_activation_policy_guidance.py",
+      "bytes": 4531,
+      "sha256": "de8f609fe222255d68c471c86d3735d983fabc4ca54583f9aadd7858f72a6e44"
+    },
+    {
+      "path": ".agents/skills/failure-gate-v4/tests/test_audit_regressions.py",
+      "bytes": 9759,
+      "sha256": "f27ec34c92cbac232df86d31dc909784e8c2ed27bacc91a733df050a9fec0df9"
+    },
+    {
+      "path": ".agents/skills/failure-gate-v4/tests/test_authorized_continuation.py",
+      "bytes": 6692,
+      "sha256": "b527434f87f37a36f1fcbea9f0946ac8f5c1d6a1ddab3b3b0712d6b21dfb24d0"
+    },
+    {
+      "path": ".agents/skills/failure-gate-v4/tests/test_implementation_autonomy_guidance.py",
+      "bytes": 4128,
+      "sha256": "b3bd85cb778552cc26c0dfa3e6ab175b641adb036b251d41bcec7363c6d26d7f"
+    },
+    {
+      "path": ".agents/skills/failure-gate-v4/tests/test_runtime_reclaim_contract.py",
+      "bytes": 30166,
+      "sha256": "4c4d5d589b662642e8eef20347af34514a0cb6fb657b0eb81e61fcd7626b2bbd"
+    },
+    {
+      "path": ".agents/skills/failure-gate-v4/tests/test_staging_lifecycle.py",
+      "bytes": 24668,
+      "sha256": "ac1e3a013980d051e99ee182b5ae2200497af19d415d76c64961365742020381"
+    },
+    {
+      "path": ".agents/skills/failure-gate-v4/tests/test_validation_budgets.py",
+      "bytes": 28973,
+      "sha256": "75823a4f3b274a58b7312b77409c722df5a89136be71f98fc026b36f068c26e2"
+    },
+    {
+      "path": "docs/validation/failure-gate-implementation.md",
+      "bytes": 8514,
+      "sha256": "23ecde91fcfb9feee6df2d81648397abf4d4c336e77200de93fdd72ee5ed49d4"
+    },
+    {
+      "path": "docs/validation/failure-gate-policy.json",
+      "bytes": 2035,
+      "sha256": "d945a2970c8721c23b658ea1cee51e6b6a89395280405adbba687614808610ac"
+    },
+    {
+      "path": "package.json",
+      "bytes": 1038,
+      "sha256": "b35ac4af645b179e0fbb5d5c5c5312e08449651ea8b6bc77a5bfda6345355159"
+    },
+    {
+      "path": "replit.md",
+      "bytes": 5228,
+      "sha256": "3e53038b45545ea3d0c375234d01b69c366921dd922c19009e9913a238dcc3c2"
+    },
+    {
+      "path": "scripts/failure_gate/acceptance.py",
+      "bytes": 2602,
+      "sha256": "e36f0c5c481d153cc630c459aeb6d2bd0b92a9375c7cf36af45e8eaec1d99d4a"
+    },
+    {
+      "path": "scripts/failure_gate/bootstrap.py",
+      "bytes": 17819,
+      "sha256": "d925b5d117ab60e4b7af546dd9feb27d3c47170d578682221bec44eb01e8d601"
+    },
+    {
+      "path": "scripts/failure_gate/cli.py",
+      "bytes": 3940,
+      "sha256": "e39d601908afa7c09abf7c99a80025305b9339512a3c1253486ac4544d0e3219"
+    },
+    {
+      "path": "scripts/failure_gate/common.py",
+      "bytes": 5882,
+      "sha256": "3b4c4ede196382f1dc07f935388a9a14a8ddc75fa32fc3e0f2e52d579e89ec9c"
+    },
+    {
+      "path": "scripts/failure_gate/core6/README.md",
+      "bytes": 7470,
+      "sha256": "bc6f1e4492b8957e2663630c751c8d84bb133a7f1c7e8e31d13850cae720cea4"
+    },
+    {
+      "path": "scripts/failure_gate/core6/__init__.py",
+      "bytes": 80,
+      "sha256": "0064658ae1510fc4110377fcf14222d5ef05362215182297a0813fce7ecb481c"
+    },
+    {
+      "path": "scripts/failure_gate/core6/capture.py",
+      "bytes": 1939,
+      "sha256": "a29d7c35e1df6cad043008e120f44ca1ebaa526e4d4f4bb59ea70d856beae774"
+    },
+    {
+      "path": "scripts/failure_gate/core6/migration.py",
+      "bytes": 19843,
+      "sha256": "17c38ba0bd09d96804041f4166c0ced960ef3dacc67d6af3827a748277224c0d"
+    },
+    {
+      "path": "scripts/failure_gate/core6/model.py",
+      "bytes": 8864,
+      "sha256": "a860972409e327b28450278b789f2786fef97a24d22a2aa21033ce01c02a83ef"
+    },
+    {
+      "path": "scripts/failure_gate/core6/provider.py",
+      "bytes": 5710,
+      "sha256": "f71ebf5cb21bfe7f77a415b370cd5eb8bc76823752f5ce088efd332e52e358e2"
+    },
+    {
+      "path": "scripts/failure_gate/core6/schema.sql",
+      "bytes": 8894,
+      "sha256": "de2a4da259f76e1257f6bab16e21038c3940da1c52ce5b4360840e5e7ccd3d60"
+    },
+    {
+      "path": "scripts/failure_gate/core6/store.py",
+      "bytes": 25594,
+      "sha256": "7a574172ac374bb8b59a92022854a3eb13c9c0cfb06deead225389168fefe829"
+    },
+    {
+      "path": "scripts/failure_gate/core6/tests_foundation.py",
+      "bytes": 40067,
+      "sha256": "11159c56c6ad8f34c38364affc7ed84acab8cc9464ea1f5f9673202dd194adac"
+    },
+    {
+      "path": "scripts/failure_gate/gate.py",
+      "bytes": 47410,
+      "sha256": "812f4913769c847ed282464bfd2ad9cdea29cd6a65b5f9cd26dd64f4cc095c61"
+    },
+    {
+      "path": "scripts/failure_gate/handoff.py",
+      "bytes": 65256,
+      "sha256": "d45f8119d8cc48cfe70d08bcd6ad597c804322b501120bb216b2fd126ca2406d"
+    },
+    {
+      "path": "scripts/failure_gate/register-test-bounds.mjs",
+      "bytes": 552,
+      "sha256": "894094258b8f416dc673f964a04a7d10e13d69e30720d805c076c2fd35b34143"
+    },
+    {
+      "path": "scripts/failure_gate/run_codegen.py",
+      "bytes": 6653,
+      "sha256": "6f08c909a2b7d4d005f07f242ab3c21680e85d0a93fd17325ed5b9b4fdfd5943"
+    },
+    {
+      "path": "scripts/failure_gate/run_pnpm.sh",
+      "bytes": 533,
+      "sha256": "3724b131c4943d2b1ff330a764eeaf56cde9ba7613313f85da6b939801d46a3d"
+    },
+    {
+      "path": "scripts/failure_gate/run_writer.py",
+      "bytes": 6069,
+      "sha256": "a70acaf3d3754c13ca02e356192f4ea4ed255ba789e6946d13c97660a051dd9c"
+    },
+    {
+      "path": "scripts/failure_gate/store.py",
+      "bytes": 8885,
+      "sha256": "5439028213dea6d8350efe8f3a5e279c382bb18ab50357c279e5d9ce75dd1d9a"
+    },
+    {
+      "path": "scripts/failure_gate/supervisor.py",
+      "bytes": 9156,
+      "sha256": "b92f99fbc5a93ae921e5b620412a12f408bbb9480742fb3ae911ff5da665bf28"
+    },
+    {
+      "path": "scripts/failure_gate/test-bounds.mjs",
+      "bytes": 2540,
+      "sha256": "010356b7c90eb0eca08a188650507c0e01301b14a8aa117a31ea7048bf5550c2"
+    },
+    {
+      "path": "scripts/failure_gate/tests.py",
+      "bytes": 110139,
+      "sha256": "74014fc41b56aec087383ecf7d805422df014112809e79aeccbef12ef4e1c959"
+    },
+    {
+      "path": "scripts/failure_gate/watchdog.py",
+      "bytes": 9887,
+      "sha256": "1c4ce0dcf6fe6ad8d07f733582eb18b0eb5007c428164c2ace01f18ce118e974"
+    }
+  ]
+}

@@ -548,7 +548,7 @@ def _check_runs(task_id, task, plan, activation_status, runs, overflow, events, 
                                         "runner_evidence", "MISSING",
                                         ".failure-gate/coordinator.sqlite3 runs.payload",
                                         reader="run-evidence-parser", result="required_run_missing")
-    run = matching[-1]
+    run = dict(matching[-1])
     if not UUID.fullmatch(str(run["id"])):
         return run, _row(
             "decision_runner", "MISMATCH",
@@ -1119,7 +1119,7 @@ def inspect_handoff(root, task_id, report_file=None, state=None, fixture=False):
         run, decision_runner_row, evidence_row = _check_runs(
             task_id, task, plan or {}, activation_status, run_rows, run_overflow,
             parsed_events, root, state, policy,
-            activation.get("digest") if activation is not None else None)
+            activation["digest"] if activation is not None else None)
         if decision_overflow:
             decision_runner_row["status"] = "UNAVAILABLE"
             decision_runner_row["reader"]["result"] = "decision_record_or_payload_byte_limit_exceeded"

@@ -1,0 +1,120 @@
+# Unified migration — preparation complete, transition not activated
+
+## Authority and current state
+
+The owner authorized a gate-only Core/v4-to-Unified migration in the attached
+`Pasted-I-authorize-a-gate-only-migration-in-Custom-Skills-Work_1792871312274.txt`.
+This is direct gate maintenance, not an ordinary admitted task. No independent
+review was selected or created. Historical task obligations are not waived.
+
+Read-only SQLite observation during this maintenance found schema 1, governance
+STAGED, one draft task, allocator high-water 1, four finished and two recovered
+runs, all with recovery_required=0. No Gate workload process was observed.
+This was a bounded mode=ro/query_only connection, not an import of the initializer.
+No live ledger writes were performed.
+
+The task query was complete for PROPOSED/PENDING/IN_PROGRESS and initially found
+only the unrelated Private Text Notes task. A later platform update marked it
+cancelled. No competing active Gate task or prospective Gate task was found to
+retire. Historical merged series were not fabricated as successfully completed
+or changed. Installed Core definitions and merge labels do not establish activation.
+
+## Installed and archived source
+
+Selected full normative contract:
+`cc3b6bf33682701a17e89288bc1afe64d6440ac7856d0b5d6eb1ba5a2dfff15c`.
+
+- Complete supplied package: `.agents/skills/failure-gate-unified/`.
+- Exact complete package snapshot: `docs/validation/unified-contracts/cc3b6bf33682701a17e89288bc1afe64d6440ac7856d0b5d6eb1ba5a2dfff15c/`.
+- Before-change archive: `docs/validation/archive/fgu-migration/20261024-source/`.
+  Its SOURCE-MANIFEST.json identifies 58 preserved files, including both legacy
+  skill packages, Gate scripts, policy, package commands and project guidance.
+  It contains source only, not private state, credentials or raw logs.
+- `scripts/failure_gate/unified_contract.py` independently pins and verifies the
+  core plus both references and their snapshot. `cli.py unified-inspect` is
+  read-only, accepts no context overrides, and explicitly reports staged content
+  rather than admission.
+- Legacy definitions and handlers have NOT been retired: replacement lifecycle
+  callers are not yet ready. The Unified package is a staged candidate, not a
+  second active runtime authority.
+- Repaired two truncated/stray duplicate fragments in the existing Gate test
+  suite, SQLite-row handling in the completion reader, and a fixture that bound
+  tooling before copying its writer setup.
+
+## Actual checks and outcomes
+
+The archive was safely inspected/extracted into `/tmp/fgu-kit-review-mhp02it4`:
+53 entries, 824,763 expanded bytes, CRC checks successful, no traversal,
+symlink, encryption or normalized duplicate entries.
+
+The kit's content-only fingerprint helper matched the selected digest. It
+reported CONTENT_VERIFIED_ONLY, not task approval or runtime acceptance.
+
+All workload commands below used the existing `supervisor.run` carrier with
+60-second step, 90-second run and installation bounds, 1 MiB capture, and existing
+finite cleanup limits. An outer 130-second shell timeout bounded the carrier.
+Every observed run registered, stopped, completed capture and released healthily.
+All identities were disposable fixtures; no live ID was allocated.
+
+| Check | Observed outcome |
+|---|---|
+| `python3 -B scripts/failure_gate/tests_unified_contract.py` first run | 6 tests, 1 syntax error; exit 1; `/tmp/fgu-maintenance-iz_vn3z0` |
+| Same after first syntax repair | 6 tests, 1 remaining syntax error; exit 1; `/tmp/fgu-maintenance-bd95lglm` |
+| Same after both syntax repairs | 6 tests, all passed; exit 0; `/tmp/fgu-maintenance-o_i8aeze` |
+| `python3 -B scripts/failure_gate/tests.py StoreTests RegressionGuardSnapshotTests GateTests` | Legacy main ignored filters and ran all 77 tests; 9 errors; exit 1; `/tmp/fgu-legacy-maintenance-_zxbu6r3` |
+| Explicit unittest loader: HandoffInspectorTests plus GateTests.test_guarded_interactive_install_rejects_stale_completion_evidence | 12 tests, 6 remaining row-conversion errors; exit 1; `/tmp/fgu-repair-maintenance-65cy19jb` |
+| Same filtered loader after final repair | 12 tests, all passed; exit 0; `/tmp/fgu-repair-confirm-upclzksj` |
+
+The successful preparation tests cover exact core/reference identity, each
+normative file's tampering, a manifest's inability to choose its own revision,
+read-only inspection without creating a coordinator, exact archived bytes and
+Gate-suite parseability. Existing affected fixtures cover truthful completion
+readback, stale evidence and fixture tooling binding. They do not establish
+Unified lifecycle correctness. The full 77-case run remains a failed historical
+run; the later filtered repair result is not relabelled as a full-suite PASS.
+Temporary raw logs may disappear; no raw logs were committed.
+
+## Workload decision before registration
+
+Proposed mapping, NOT registered or approved by this document:
+
+| Unified tier | Existing workload to preserve | Coverage / availability |
+|---|---|---|
+| test-fast | Existing static: `pnpm typecheck` | Non-governing documentation only; preserve exclusion of governing docs/source |
+| test-standard | Existing standard: `pnpm typecheck`, `pnpm test`, `python3 -B scripts/failure_gate/tests.py` | Application/tests/material contract work |
+| test-standard-plus | None currently registered | Unavailable, not an empty passing tier |
+| test-heavy | None currently registered | Unavailable, not an empty passing tier |
+
+Retain existing policy maxima; do not silently broaden scope, skip checks,
+add workloads or raise budgets. Ask the owner to select this mapping or request
+a different workload design before registering the new tier policy.
+
+## Remaining migration work
+
+This migration is **INCOMPLETE**, not runtime-ready.
+
+- Register owner-selected tier mapping and implement the baseline-catalog
+  structure, preserving actual known failures and existing evidence.
+- Adapt the existing transactional allocator for retry-safe new-contract
+  provisioning, seal/guard and scoped amendments; preserve historical policies.
+- Integrate per-record modular snapshots and stale-context checks across all
+  supported CLI/exported runner/completion paths. Current content inspection is
+  not that integration and grants no dispatch permission.
+- Implement complete reviewable unadmitted drafts and subsequent execution
+  admission, without custom native-host evidence or an independent reviewer.
+- Run bounded lifecycle/runner acceptance for new-contract paths and retire old
+  default instructions only once callers and compatibility are accounted for.
+- Observe ordinary-task environment and normal-restart acceptance without rebooting
+  the live host. Neither has been observed; fixture restarts are not substitutes.
+
+No application behavior/data, database, deployment, remote CI policy, mirrors,
+shared library or live ledger records were changed. No tier workload or budget
+was changed. Regression Guard and writer/containment controls remain in place.
+
+## Recovery
+
+Use the source archive and normal supported source/config recovery as a coherent
+set. The pre-migration test suite contains documented syntax defects; do not
+mistake byte restoration for a working suite. Never restore/rewind the live
+coordinator, delete IDs, erase reservations, rewrite seals or relabel historical
+results. No source rollback or state restore was performed.
