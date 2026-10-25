@@ -4,13 +4,17 @@ from pathlib import Path
 
 from common import Blocked, inside, read_bytes, read_json
 
-SELECTED = "1c473ac807c45b104d7ca36fd94163ae3d0d4d4e97dbb5dd71bc8a81b98a6736"
-PREVIOUS = "cc3b6bf33682701a17e89288bc1afe64d6440ac7856d0b5d6eb1ba5a2dfff15c"
+SELECTED = "5ea3dd706f5b8ab94ab7d9a2ce95365ed678d8acccb7f64cc7b78e178bd0323b"
+PREVIOUS = "1c473ac807c45b104d7ca36fd94163ae3d0d4d4e97dbb5dd71bc8a81b98a6736"
+HISTORICAL = "cc3b6bf33682701a17e89288bc1afe64d6440ac7856d0b5d6eb1ba5a2dfff15c"
 FILES = ("SKILL.md", "references/gate-maintenance.md",
          "references/planning-and-publication.md")
 PACKAGE = ".agents/skills/failure-gate-unified"
 SNAPSHOT = f"docs/validation/unified-contracts/{SELECTED}"
-RETAINED = {PREVIOUS: f"docs/validation/unified-contracts/{PREVIOUS}"}
+RETAINED = {
+    PREVIOUS: f"docs/validation/unified-contracts/{PREVIOUS}",
+    HISTORICAL: f"docs/validation/unified-contracts/{HISTORICAL}",
+}
 
 
 def contract_snapshot(contract):

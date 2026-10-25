@@ -7,7 +7,19 @@ import unittest
 from pathlib import Path
 
 from common import Blocked, atomic_json, read_json
-from unified_contract import FILES, PACKAGE, SELECTED, SNAPSHOT, inspect_unified, verify_package
+from unified_contract import (
+    FILES,
+    HISTORICAL,
+    PACKAGE,
+    PREVIOUS,
+    RETAINED,
+    SELECTED,
+    SNAPSHOT,
+    contract_snapshot,
+    inspect_unified,
+    verify_package,
+)
+from unified import policy_for
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -20,6 +32,47 @@ class UnifiedPreparationTests(unittest.TestCase):
         ready = read_json(ROOT / "docs/validation/unified-policy.json")["ordinaryReady"]
         self.assertEqual(value["ordinaryAdmission"],
                          "AVAILABLE" if ready and value["environment"]["ready"] else "BLOCKED")
+
+    def test_current_and_both_historical_contracts_keep_distinct_policy_bindings(self):
+        current = read_json(ROOT / "docs/validation/unified-policy.json")
+        self.assertEqual(current["contract"], SELECTED)
+        self.assertNotEqual(SELECTED, PREVIOUS)
+        self.assertNotEqual(PREVIOUS, HISTORICAL)
+        for contract, relative in RETAINED.items():
+            with self.subTest(contract=contract):
+                self.assertEqual(contract_snapshot(contract), relative)
+                self.assertEqual(verify_package(ROOT, relative, contract)["digest"], contract)
+                policy = policy_for(ROOT, contract)
+                self.assertEqual(policy["contract"], contract)
+                self.assertEqual(policy, read_json(ROOT / relative / "EXECUTION-POLICY.json"))
+
+    def test_previous_workspace_and_acceptance_sources_are_sha256_retained(self):
+        archive = ROOT / "docs/validation/archive/fgu-bounded-recovery"
+        record = read_json(archive / "PREVIOUS-STATE.json")
+        for relative, metadata in record["archivedPriorFiles"].items():
+            with self.subTest(path=relative):
+                data = (archive / "previous" / relative).read_bytes()
+                self.assertEqual(
+                    hashlib.sha256(data).hexdigest(),
+                    metadata["sha256"],
+                )
+
+    def test_bounded_recovery_and_separate_maintenance_status_rules_remain_present(self):
+        source = " ".join(
+            (ROOT / PACKAGE / "references/gate-maintenance.md").read_text().split()
+        )
+        for required in (
+            "**Establish where the failure occurs first.**",
+            "Unrelated development services may remain running",
+            "Do not require whole-workspace shutdown merely to establish task-executor idleness.",
+            "Conduct a bounded search of accessible recovery sources and relevant task/delivery",
+            "If no complete candidate is accessible, stop repeating the restoration request.",
+            "Future operation after acknowledged state loss is not restoration.",
+            '"Implementation delivered; acceptance deferred; activation disabled"',
+            "Administrative archival is not a successful validation result",
+        ):
+            with self.subTest(required=required):
+                self.assertIn(" ".join(required.split()), source)
 
     def test_each_normative_file_tamper_is_rejected(self):
         for name in FILES:

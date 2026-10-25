@@ -1,0 +1,95 @@
+{
+  "schema": 1,
+  "contract": "5ea3dd706f5b8ab94ab7d9a2ce95365ed678d8acccb7f64cc7b78e178bd0323b",
+  "ordinaryReady": true,
+  "readiness": "Environment-scoped maintenance evidence plus current runner/dependency availability; see docs/validation/unified-portable-execution-update.md. No task-worker/workspace-restart/restore PASS is implied.",
+  "environment": {
+    "commands": [
+      "node",
+      "pnpm",
+      "python3"
+    ],
+    "requiredFiles": [
+      "scripts/failure_gate/cli.py",
+      "scripts/failure_gate/unified.py",
+      "scripts/failure_gate/supervisor.py",
+      "scripts/failure_gate/watchdog.py",
+      "scripts/failure_gate/writer_broker.py",
+      "lib/api-zod/dist/index.d.ts",
+      "lib/db/dist/index.d.ts",
+      "lib/integrations-openai-ai-server/dist/index.d.ts"
+    ],
+    "requiredBoundaries": [
+      "process_restart"
+    ]
+  },
+  "tiers": {
+    "test-fast": {
+      "coverage": "Non-governing documentation-only changes",
+      "available": true,
+      "steps": [
+        {
+          "name": "typecheck",
+          "argv": [
+            "pnpm",
+            "typecheck"
+          ],
+          "parser": "exit"
+        }
+      ]
+    },
+    "test-standard": {
+      "coverage": "Application, tests, validation infrastructure and material contract changes",
+      "available": true,
+      "steps": [
+        {
+          "name": "typecheck",
+          "argv": [
+            "pnpm",
+            "typecheck"
+          ],
+          "parser": "exit"
+        },
+        {
+          "name": "tests",
+          "argv": [
+            "pnpm",
+            "test"
+          ],
+          "parser": "node-native"
+        },
+        {
+          "name": "gate-tests",
+          "argv": [
+            "python3",
+            "-B",
+            "scripts/failure_gate/tests.py"
+          ],
+          "parser": "gate"
+        }
+      ]
+    },
+    "test-standard-plus": {
+      "available": false,
+      "reason": "No existing registered workload"
+    },
+    "test-heavy": {
+      "available": false,
+      "reason": "No existing registered workload"
+    }
+  },
+  "limits": {
+    "queue_seconds": 30,
+    "step_seconds": 480,
+    "startup_seconds": 15,
+    "test_ms": 30000,
+    "hook_ms": 15000,
+    "owner_stall_seconds": 15,
+    "registration_seconds": 2,
+    "cleanup_seconds": 20,
+    "capture_seconds": 10,
+    "run_seconds": 1200,
+    "installation_seconds": 2700,
+    "max_bytes": 8388608
+  }
+}

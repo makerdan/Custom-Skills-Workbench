@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "contract": "1c473ac807c45b104d7ca36fd94163ae3d0d4d4e97dbb5dd71bc8a81b98a6736",
+  "contract": "5ea3dd706f5b8ab94ab7d9a2ce95365ed678d8acccb7f64cc7b78e178bd0323b",
   "environment": "Current isolated task checkout; disposable lifecycle fixtures plus read-only current-checkout process observations. Not a new main-workspace or restart/restore acceptance.",
-  "runtimeDigest": "81076760039b2240e42d9548962a5806abfca8ef7dca4c59fe6096587cacd337",
+  "runtimeDigest": "ec54b5d3591257cf9eb24e0ba8830c58c3d1051223f27e607aa2e71bc6316fc5",
   "requirementsDigest": "79f58b5749146f094e15b483a5d2dbdb0dae4ec64f44c42cd1b257440f0547ed",
   "checks": {
     "provisioner": "PASSED",
@@ -118,5 +118,36 @@
       "rawMaintenanceLogSha256": "3355a1572a286a8042c90f9029104428a9ea0d767b42a7b5f89207e978fe93b0"
     }
   },
-  "limits": "No workspace restart, restore, live task admission or live ledger mutation performed. Historical evidence below its own key remains historical, not renewed acceptance. Current observations apply only to this checkout/runtime; copied evidence does not establish a different execution environment. Raw logs under generated-artifacts/guard-admission-maintenance may expire."
+  "limits": "No workspace restart, restore, live task admission or live ledger mutation performed. Historical evidence below its own key remains historical, not renewed acceptance. Current observations apply only to this checkout/runtime; copied evidence does not establish a different execution environment. Raw logs under generated-artifacts/guard-admission-maintenance may expire.",
+  "previousDefinitionContract": "1c473ac807c45b104d7ca36fd94163ae3d0d4d4e97dbb5dd71bc8a81b98a6736",
+  "definitionUpdate": {
+    "revision": "bounded-recovery-and-maintenance-acceptance",
+    "contract": "5ea3dd706f5b8ab94ab7d9a2ce95365ed678d8acccb7f64cc7b78e178bd0323b",
+    "scope": "Normative maintenance reference and source revision mapping only; runner, workloads, baseline, environment requirements and existing lifecycle observations retained without relabeling.",
+    "activation": "Existing readiness state preserved; no gate activation or task operation performed.",
+    "focusedMaintenance": {
+      "command": "python3 -B -m unittest discover -s scripts/failure_gate -p tests_unified*.py -v (bounded by the existing supervisor)",
+      "postFix": {
+        "tests": 41,
+        "passed": 41,
+        "result": "PASS",
+        "rawExit": 0,
+        "captureComplete": true,
+        "registered": true,
+        "healthyRelease": true,
+        "stopped": true,
+        "elapsedSeconds": 24.20028892099799,
+        "rawLogBytes": 6600,
+        "rawLogSha256": "9974ddcfb581fb6522c55661844f54cc7ea03e6f2ba04e9e2296d3e5d5157cb5"
+      },
+      "initialRun": {
+        "tests": 41,
+        "failedAssertions": 2,
+        "result": "FAIL",
+        "cause": "Whitespace-sensitive text-presence assertions did not tolerate supplied reference line wrapping; full normative wording was present. Assertions normalized whitespace with required wording unchanged.",
+        "rawLogBytes": 28225,
+        "rawLogSha256": "72a5e3f4fd627d81183faaa1bb1c346ab73b5eb34a4765b5ebaff674f741b96f"
+      }
+    }
+  }
 }

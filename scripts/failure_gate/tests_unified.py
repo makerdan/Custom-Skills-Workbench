@@ -16,7 +16,9 @@ from common import Blocked, atomic_json, read_json, digest, encoded
 from store import Store
 import tests as legacy_fixtures
 from unified import BASELINE, POLICY, UnifiedGate, prepare
-from unified_contract import PACKAGE, SNAPSHOT, SELECTED, PREVIOUS, RETAINED
+from unified_contract import (
+    PACKAGE, SNAPSHOT, SELECTED, PREVIOUS, HISTORICAL, RETAINED,
+)
 from unified_readiness import EVIDENCE, CHECKS, runtime_digest
 from unified_baselines import classify, failures
 ROOT = legacy_fixtures.ROOT
@@ -325,11 +327,11 @@ class UnifiedTests(unittest.TestCase):
         # Only disposable workload definitions differ, never live history.
         old_policy["tiers"] = current_policy["tiers"]
         old_policy["limits"] = current_policy["limits"]
-        old_snapshot = self.root / RETAINED[PREVIOUS]
+        old_snapshot = self.root / RETAINED[HISTORICAL]
         atomic_json(old_snapshot / "EXECUTION-POLICY.json", old_policy)
         atomic_json(self.root / POLICY, old_policy)
         shutil.rmtree(self.root / PACKAGE)
-        shutil.copytree(ROOT / RETAINED[PREVIOUS], self.root / PACKAGE)
+        shutil.copytree(ROOT / RETAINED[HISTORICAL], self.root / PACKAGE)
         for name in ("unified.py", "unified_contract.py"):
             shutil.copyfile(archive / "scripts/failure_gate" / name,
                             self.root / "scripts/failure_gate" / name)
@@ -354,7 +356,7 @@ class UnifiedTests(unittest.TestCase):
         fixture_evidence(self.root)
         self.gate = UnifiedGate(self.root, task_id=old["task_id"])
         self.gate.check_authorization(old["task_id"], old["plan"], "test-fast")
-        self.assertEqual(self.gate.policy["contract"], PREVIOUS)
+        self.assertEqual(self.gate.policy["contract"], HISTORICAL)
         self.assertEqual((self.root / old["plan"]).read_bytes(), sealed)
         self.assertEqual(self.gate.provision(self.spec, "old-association"), old)
         fresh = self.gate.provision(self.spec, "new-association")

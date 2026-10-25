@@ -80,27 +80,44 @@ consume the real follow-up opportunity.
 
 ### Current Unified revision and execution environments
 
-The owner adopted the complete **host-portable-execution-and-status-handoff**
-package at `.agents/skills/failure-gate-unified/`, normative fingerprint
-`1c473ac807c45b104d7ca36fd94163ae3d0d4d4e97dbb5dd71bc8a81b98a6736`.
-New admissions use it. The prior full package, policy and source mappings are
-retained outside active skill discovery; old seals keep their original revision
-and policy unless changed by a supported owner-authorized amendment.
+The owner adopted **bounded-recovery-and-maintenance-acceptance** at
+`.agents/skills/failure-gate-unified/`, normative fingerprint
+`5ea3dd706f5b8ab94ab7d9a2ce95365ed678d8acccb7f64cc7b78e178bd0323b`.
+The previous complete contracts, their policy snapshots and dispatch mappings
+remain at their exact revision paths. New admissions use the selected revision;
+existing seals keep the contract and policy they recorded.
 
 Current availability checks and applicable maintenance evidence are both required
 for new execution. See `docs/validation/unified-portable-execution-update.md`
-and `docs/validation/unified-portable-readiness.json`. Main's observations are
-not proof that any already-running task worker received these files, dependencies
-or checks. Inspect that destination and use supported synchronization if available;
-otherwise use only an owner-authorized, single-executor handoff under the canonical
-rules. No task is automatically moved, resumed or cancelled by this update.
+and `docs/validation/unified-portable-readiness.json`. Diagnose a gate failure in
+the actual execution environment first; main/workspace results do not establish an
+isolated task's source, dependency, runner or task-executor state. A blocked or
+waiting task status alone does not prove its executor idle. Determine whether that
+executor can still modify the task's resources before any supported handoff; do not
+stop or restart unrelated development services if they do not interfere, or require
+whole-workspace shutdown simply to establish executor idleness.
 
-Workspace restart/resume and restore are not claimed passed. The superseded
-generic restart prerequisite does not govern new admissions, but explicit
-owner-selected historical requirements and safety prerequisites remain binding
-for their dependent operations. Earlier task-specific exceptions remain historical,
-scoped exceptions—not general readiness evidence or new inherited waivers.
-Local completion and native status reconciliation remain separate supported actions.
+For missing authoritative state, make one bounded search of accessible sources and
+relevant task/delivery records. Never initialize from a seed or partial snapshot,
+reconstruct history, or repeat checkpoint recovery without new relevant evidence.
+If no complete candidate is accessible, stop and describe the missing state and
+smallest applicable decision: defer affected work, identify a valid complete source,
+or separately authorize future operation with explicitly incomplete history.
+Source definition maintenance does not authorize a storage design, recovery,
+activation, task relocation or execution.
+
+Report maintenance delivery, acceptance, capability activation and native task-board
+status separately. A delivered change, maintenance-check result, archive or native
+merge is not itself an acceptance PASS or a status change. A board state does not
+prove a worker received these files. Use supported synchronization or an
+owner-authorized single-executor handoff only for a separately approved execution;
+no task is automatically moved, resumed or cancelled by this definition update.
+
+Workspace restart/resume and restore remain **UNVERIFIED**; no such check is waived
+or reported passed here. Explicit owner-selected historical requirements remain
+binding for their dependent operations, and earlier task-specific exceptions are
+not inherited. Preserve local completion and native status reconciliation as
+separate supported actions.
 
 The owner separately authorized main execution of existing native task #199:
 `docs/validation/auth-return-main-preparation.md` and
@@ -168,7 +185,7 @@ _Populate as you build — sharp edges, "always run X before Y" rules._
 
 ## Pointers
 
-- Unified admission depends on current environment checks and matching maintenance evidence; see `docs/validation/unified-portable-execution-update.md`, `docs/validation/unified-policy.json` and `unified-inspect`. Earlier migration/readiness documents remain historical. Workloads/limits remain: static → test-fast (documentation-only), standard → test-standard; plus/heavy unavailable.
+- Unified admission depends on current environment checks and matching maintenance evidence; see `docs/validation/unified-bounded-recovery-update.md`, `docs/validation/unified-portable-execution-update.md`, `docs/validation/unified-policy.json` and `unified-inspect`. Earlier acceptance records remain historical. Workloads/limits remain: static → test-fast (documentation-only), standard → test-standard; plus/heavy unavailable.
 - Unified read-only preparation: `python3 -B scripts/failure_gate/cli.py unified-draft --plan <spec.json>`. Content status: `python3 -B scripts/failure_gate/cli.py unified-inspect`. Neither allocates identities or establishes approval.
 - The Unified adapter exposes `unified-admit --plan <spec.json> --retry-key <association>`, `unified-amend --task <local-id> --plan <spec.json> --revision <expected>`, `unified-run --task <local-id> --plan <sealed.json> --tier <bound-tier>`, and `unified-complete --task <local-id> --plan <sealed.json> --run <run-id>`. Use these normal routes for application work; never infer readiness from fixtures alone.
 - New Unified work must not inherit custom native approval/independent-review requirements from legacy documentation. Ordinary authorization remains the Agent's duty. Historical records keep their original contracts and handlers; their review requirements are not waived.
