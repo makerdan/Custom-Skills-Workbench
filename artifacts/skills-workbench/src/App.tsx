@@ -348,7 +348,7 @@ function SkillsPage() {
       <div className="flex justify-end mt-5"><button disabled={creating || createSkill.isPending || requestUpload.isPending} className="btn-primary" data-testid="button-submit-create">{creating || createSkill.isPending || requestUpload.isPending ? 'Uploading and indexing…' : 'Create skill'} <ArrowRight size={15}/></button></div>
     </form>}
      {skillsQuery.isLoading ? <SkeletonLines count={3}/> : skillsQuery.isError ? <ErrorNotice retry={()=>skillsQuery.refetch()}/> : skills.length === 0 ?
-      <EmptyState testId="empty-skills" title="Your library starts here." detail="Upload a skill ZIP and make the guidance inside it available for future questions." action={<button className="btn-primary" disabled={batchImportBusy} onClick={()=>{ if (!batchImportBusy) setShowCreate(true); }} data-testid="button-create-first-skill"><Plus size={15}/> Create your first skill</button>}/> :
+     <EmptyState testId="empty-skills" title="Your library starts here." detail="Upload a skill ZIP and make the guidance inside it available for future questions." action={<button className="btn-primary" disabled={batchImportBusy} onClick={()=>{ if (!batchImportBusy) { setShowBatchImport(false); setShowCreate(true); } }} data-testid="button-create-first-skill"><Plus size={15}/> Create your first skill</button>}/> :
        <section aria-label="Your skill library" data-testid="skills-library">
          <div className="panel p-4 sm:p-5 mb-4">
            <div className="grid gap-3 lg:grid-cols-[minmax(220px,1fr)_180px_180px_auto] lg:items-end">

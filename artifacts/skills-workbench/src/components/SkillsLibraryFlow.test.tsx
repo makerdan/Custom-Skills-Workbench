@@ -211,6 +211,27 @@ describe('Skills library user flows', () => {
     expect(screen.getByTestId('list-skills').getAttribute('data-view-mode')).toBe('list');
   });
 
+  it('R1 keeps empty-library creation modes exclusive when switching from idle bulk import', () => {
+    mockApi.skills = [];
+    renderSkillsPage();
+
+    fireEvent.click(screen.getByTestId('button-toggle-bulk-import'));
+    expect(screen.getByTestId('panel-batch-skill-import')).toBeTruthy();
+    expect(screen.queryByTestId('form-create-skill')).toBeNull();
+
+    fireEvent.click(screen.getByTestId('button-create-first-skill'));
+    expect(screen.getByTestId('form-create-skill')).toBeTruthy();
+    expect(screen.queryByTestId('panel-batch-skill-import')).toBeNull();
+
+    fireEvent.click(screen.getByTestId('button-toggle-bulk-import'));
+    expect(screen.getByTestId('panel-batch-skill-import')).toBeTruthy();
+    expect(screen.queryByTestId('form-create-skill')).toBeNull();
+
+    fireEvent.click(screen.getByTestId('button-create-skill'));
+    expect(screen.getByTestId('form-create-skill')).toBeTruthy();
+    expect(screen.queryByTestId('panel-batch-skill-import')).toBeNull();
+  });
+
   it('opens and closes the matching skill details with accurate expanded state', async () => {
     renderSkillsPage();
     const card = screen.getByTestId('card-skill-alpha');
