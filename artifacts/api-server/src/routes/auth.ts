@@ -51,15 +51,23 @@ function setOidcCookie(res: Response, name: string, value: string) {
   });
 }
 
-function getSafeReturnTo(value: unknown): string {
+export function getSafeReturnTo(value: unknown, origin: string): string {
   if (
     typeof value !== 'string' ||
     !value.startsWith('/') ||
-    value.startsWith('//')
+    /^\/[\\/]/.test(value) ||
+    /[\u0000-\u001f\u007f-\u009f]/u.test(value)
   ) {
     return '/';
   }
-  return value;
+  try {
+    const base = new URL('/', origin);
+    // Browsers treat backslashes as slashes and strip some raw controls.
+    // Check both the reference form above and the browser-equivalent result.
+    return new URL(value, base).origin === base.origin ? value : '/';
+  } catch {
+    return '/';
+  }
 }
 
 function isRecord(value: unknown): value is Record<string, unknown> {
@@ -132,9 +140,10 @@ router.get('/auth/user', (req: Request, res: Response) => {
 
 router.get('/login', async (req: Request, res: Response) => {
   const config = await getOidcConfig();
-  const callbackUrl = `${getOrigin(req)}/api/callback`;
+  const origin = getOrigin(req);
+  const callbackUrl = `${origin}/api/callback`;
 
-  const returnTo = getSafeReturnTo(req.query.returnTo);
+  const returnTo = getSafeReturnTo(req.query.returnTo, origin);
 
   const state = oidc.randomState();
   const nonce = oidc.randomNonce();
@@ -163,7 +172,8 @@ router.get('/login', async (req: Request, res: Response) => {
 // parameters not expressed in the schema.
 router.get('/callback', async (req: Request, res: Response) => {
   const config = await getOidcConfig();
-  const callbackUrl = `${getOrigin(req)}/api/callback`;
+  const origin = getOrigin(req);
+  const callbackUrl = `${origin}/api/callback`;
 
   const codeVerifier = req.cookies?.code_verifier;
   const nonce = req.cookies?.nonce;
@@ -191,7 +201,7 @@ router.get('/callback', async (req: Request, res: Response) => {
     return;
   }
 
-  const returnTo = getSafeReturnTo(req.cookies?.return_to);
+  const returnTo = getSafeReturnTo(req.cookies?.return_to, origin);
 
   res.clearCookie('code_verifier', { path: '/' });
   res.clearCookie('nonce', { path: '/' });
@@ -228,7 +238,7 @@ router.get('/callback', async (req: Request, res: Response) => {
 router.get('/logout', async (req: Request, res: Response) => {
   const config = await getOidcConfig();
   const origin = getOrigin(req);
-  const returnTo = getSafeReturnTo(req.query.returnTo);
+  const returnTo = getSafeReturnTo(req.query.returnTo, origin);
   const postLogoutRedirectUrl = new URL(returnTo, `${origin}/`).href;
 
   const sid = getSessionId(req);

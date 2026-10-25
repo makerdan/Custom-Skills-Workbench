@@ -9,12 +9,11 @@ const apiDir = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 // external dependencies through this package's pnpm node_modules links.
 const outputDir = await mkdtemp(path.join(apiDir, ".api-server-test-"));
 const bundledTest = path.join(outputDir, "routes.test.mjs");
+const bundledAuthTest = path.join(outputDir, "auth-return.test.mjs");
 
 try {
-  await build({
+  const common = {
     absWorkingDir: apiDir,
-    entryPoints: ["test/routes.test.ts"],
-    outfile: bundledTest,
     bundle: true,
     platform: "node",
     format: "esm",
@@ -33,9 +32,35 @@ try {
       ),
     },
     logLevel: "silent",
+  };
+  await build({
+    ...common,
+    entryPoints: ["test/routes.test.ts"],
+    outfile: bundledTest,
+  });
+  // Only this separate test bundle replaces issuer/session boundaries. Existing
+  // API regressions keep their original dependencies and run in another worker.
+  await build({
+    ...common,
+    entryPoints: ["test/auth-return.test.ts"],
+    outfile: bundledAuthTest,
+    alias: {
+      ...common.alias,
+      "openid-client": path.join(apiDir, "test/support/mock-oidc.ts"),
+    },
+    plugins: [{
+      name: "offline-auth-session-boundary",
+      setup(builder) {
+        builder.onResolve({ filter: /^\.\.\/lib\/auth$/ }, args => {
+          if (args.importer === path.join(apiDir, "src/routes/auth.ts")) {
+            return { path: path.join(apiDir, "test/support/mock-auth.ts") };
+          }
+        });
+      },
+    }],
   });
 
-  const result = spawnSync(process.execPath, ["--test", bundledTest], {
+  const result = spawnSync(process.execPath, ["--test", bundledTest, bundledAuthTest], {
     cwd: apiDir,
     stdio: "inherit",
   });

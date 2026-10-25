@@ -78,6 +78,16 @@ consume the real follow-up opportunity.
 
 ## Stack
 
+The owner separately authorized main execution of existing native task #199:
+`docs/validation/auth-return-main-preparation.md` and
+`docs/validation/task-plans/auth-return-main.json`. Bind its complete scope and
+independent task-only restart waiver to its actual local identity by normal
+admission. Workspace restart/resume remains UNVERIFIED and expressly waived
+only for this scope—not passed or inherited from #197/#198. The owner separately
+authorized proceeding from main's records despite inaccessible isolated records;
+preserve that isolated environment and stop affected work on concrete conflicts.
+All other admission and validation protections remain unchanged.
+
 The owner separately authorized main execution of existing native task #197:
 `docs/validation/pool-errors-main-preparation.md` and
 `docs/validation/task-plans/pool-errors-main.json`. Normal sealing must bind its
