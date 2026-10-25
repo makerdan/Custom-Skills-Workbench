@@ -30,6 +30,7 @@ vi.mock('@workspace/api-client-react', async importOriginal => ({
 }));
 
 import App from '../App';
+import { ApiError } from '../../../../lib/api-client-react/src/custom-fetch';
 
 function deferred<T>() {
   let resolve!: (value: T) => void;
@@ -176,5 +177,33 @@ describe('batch import visibility through page controls', () => {
     fireEvent.click(screen.getByTestId('button-create-skill'));
     expect(screen.queryByTestId('panel-batch-skill-import')).toBeNull();
     expect(screen.getByTestId('form-create-skill')).toBeTruthy();
+  });
+
+  it('R1/R2 batch preflight displays strict rejection before any grant, transfer or persistence', async () => {
+    const message = '__MACOSX/.DS_Store cannot be included: .ds_store is not an accepted file type. Remove macOS metadata and rebuild the ZIP.';
+    mocks.readZip.mockRejectedValueOnce(new Error(message));
+    const panel = openBatch();
+    expect(panel.textContent).toContain('valid UTF-8 text without NUL bytes');
+    fireEvent.click(screen.getByTestId('button-submit-batch-import'));
+    expect((await screen.findByTestId(/^status-row-error-/)).textContent).toContain(message);
+    await expectIdle();
+    expect(mocks.requestUpload).not.toHaveBeenCalled();
+    expect(fetch).not.toHaveBeenCalled();
+    expect(mocks.createSkill).not.toHaveBeenCalled();
+    expect(screen.getByTestId(/^input-batch-version-/)).toHaveProperty('value', '1.0.0');
+  });
+
+  it('R2 batch API rejections use actionable prose, not transport boilerplate', async () => {
+    const message = 'notes.md cannot be included: its text contains NUL bytes. Remove it and rebuild the ZIP.';
+    mocks.createSkill.mockRejectedValueOnce(new ApiError(
+      new Response(null, { status: 400 }), { error: message },
+      { method: 'POST', url: '/api/skills' },
+    ));
+    openBatch();
+    fireEvent.click(screen.getByTestId('button-submit-batch-import'));
+    const alert = await screen.findByTestId(/^status-row-error-/);
+    expect(alert.textContent).toContain(message);
+    expect(alert.textContent).not.toContain('HTTP');
+    await expectIdle();
   });
 });

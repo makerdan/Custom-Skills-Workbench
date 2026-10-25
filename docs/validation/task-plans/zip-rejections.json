@@ -1,0 +1,33 @@
+{
+  "scope": "Explain Skill ZIP Rejections: implement the complete assigned native task scope and upload review contract. Preserve strict text-only server policy, actual-byte parsing, ownership, immutable finalization, staging retention, limits and credential checks. Align browser unsupported-entry and macOS handling; distinguish extension, invalid UTF-8 and NUL failures using bounded safe archive-relative diagnostics without content or secret exposure. Make supported formats discoverable, present upload API error prose accessibly without transport boilerplate, retain version draft/filename/label after rejection and permit corrected selection and one successful save. No binary allowlist expansion, archive rewriting, cloud mutations, transport redesign, progress redesign or production deployment. The original offending file remains unknown. Deliver generated archive fixtures and isolated API/storage and UI harness coverage, plus a revision-bound R1-R3 handoff; separate verification is not selected.",
+  "changes": [
+    "lib/skill-content-policy/src/index.ts",
+    "lib/skill-content-policy/package.json",
+    "lib/skill-content-policy/tsconfig.json",
+    "tsconfig.json",
+    "pnpm-lock.yaml",
+    "artifacts/api-server/package.json",
+    "artifacts/api-server/tsconfig.json",
+    "artifacts/skills-workbench/package.json",
+    "artifacts/skills-workbench/src/lib/skillZip.ts",
+    "artifacts/skills-workbench/src/lib/skillZip.test.mjs",
+    "artifacts/skills-workbench/src/lib/uploadError.ts",
+    "artifacts/skills-workbench/src/components/UploadGuidance.tsx",
+    "artifacts/skills-workbench/src/App.tsx",
+    "artifacts/skills-workbench/src/components/BatchSkillImport.tsx",
+    "artifacts/skills-workbench/src/components/SkillsLibraryFlow.test.tsx",
+    "artifacts/skills-workbench/src/components/BatchSkillImport.test.tsx",
+    "artifacts/api-server/src/lib/skillArchive.ts",
+    "artifacts/api-server/src/routes/skills.ts",
+    "artifacts/api-server/test/upload-integrity.test.ts",
+    "artifacts/api-server/test/routes.test.ts",
+    "test-fixtures/skill-archive-validation.json",
+    "docs/validation/zip-rejections-handoff.md",
+    ".agents/memory/MEMORY.md",
+    ".agents/memory/skill-archive-paths.md"
+  ],
+  "tier": "test-standard",
+  "coverage": "Cross-boundary content-policy and upload recovery repair requires existing browser parser tests, Vitest form harness and API actual-byte/persistence fixtures, plus typechecking and bounded Gate tests. Use unchanged docs/validation/unified-policy.json test-standard through sealed-context unified-run. Do not switch tiers.",
+  "regression_guard": "**Covers:** R1 unsupported/macOS entries silently omitted locally; R2 unnamed or conflated extension, UTF-8 and NUL diagnostics; R3 lost version drafts, unsafe diagnostics, upload-before-preflight or invalid persistence.\n**Test location:** artifacts/skills-workbench/src/lib/skillZip.test.mjs and test-fixtures/skill-archive-validation.json; artifacts/api-server/test/upload-integrity.test.ts and test/routes.test.ts; artifacts/skills-workbench/src/components/SkillsLibraryFlow.test.tsx and BatchSkillImport.test.tsx.\n**What it checks:** R1 shared invalid-entry fixtures fail browser and independent direct API finalization. R2 distinct bounded file-specific reason/action, no content/credential/storage leaks, valid UTF-8 acceptance. R3 no upload grant/PUT before preflight, React text-only accessible errors, retained fields after local and API rejection, corrected ZIP saves exactly once, rejected API bytes create no version or approved downloadable object. Retain existing ownership, bounds, integrity, collision and immutable-byte tests. Record actual cases/results against R1-R3 and admitted revision; no deferred guard.",
+  "baselines": []
+}

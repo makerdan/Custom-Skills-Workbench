@@ -50,7 +50,16 @@
           "content": "text\u0000binary"
         }
       ],
-      "serverErrorIncludes": "not supported text"
+      "serverErrorIncludes": "SKILL.md cannot be included: its text contains NUL bytes"
     }
+  ],
+  "contentRejections": [
+    { "path": "assets/logo.png", "content": "This is text, not necessarily binary.", "reason": ".png is not an accepted file type" },
+    { "path": "LICENSE", "content": "Text without extension", "reason": "no accepted file extension" },
+    { "path": "__MACOSX/.DS_Store", "content": "metadata", "reason": ".ds_store is not an accepted file type" },
+    { "path": "__MACOSX/._SKILL.md", "bytes": [0, 1, 2], "reason": "text contains NUL bytes" },
+    { "path": "references/broken.md", "bytes": [195, 40], "reason": "text is not valid UTF-8" },
+    { "path": "references/nul.txt", "bytes": [116, 0, 120], "reason": "text contains NUL bytes" },
+    { "path": "assets/<img src=x onerror=alert(1)>.png", "content": "PRIVATE_PAYLOAD", "reason": ".png is not an accepted file type" }
   ]
 }

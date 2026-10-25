@@ -11,6 +11,7 @@
     "typecheck": "pnpm --filter @workspace/api-zod run build && python3 -B ../../scripts/failure_gate/run_writer.py -- tsc -p tsconfig.json --noEmit"
   },
   "dependencies": {
+    "@workspace/skill-content-policy": "workspace:*",
     "@google-cloud/storage": "^8.2.0",
     "@workspace/api-zod": "workspace:*",
     "@workspace/db": "workspace:*",

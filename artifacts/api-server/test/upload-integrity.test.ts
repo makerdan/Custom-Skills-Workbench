@@ -3,17 +3,19 @@ import { createHash } from "node:crypto";
 import { Readable } from "node:stream";
 import { deflateRawSync } from "node:zlib";
 import { test } from "node:test";
+import { readFileSync } from "node:fs";
+import pathModule from "node:path";
 import { ObjectStorageService } from "../src/lib/objectStorage";
 import { createStorageRouter } from "../src/routes/storage";
 import { createSkillsRouter } from "../src/routes/skills";
 import { archiveCrc, MAX_ZIP_BYTES, parseSkillArchive, UPLOAD_RETENTION_MS } from "../src/lib/skillArchive";
 import { cleanupAbandonedSkillUploads } from "../src/lib/skillUploadCleanup";
 
-export function zipFixture(files: Array<{ path: string; content: string }>, method = 0): Buffer {
+export function zipFixture(files: Array<{ path: string; content: string | Uint8Array }>, method = 0): Buffer {
   const locals: Buffer[] = [], central: Buffer[] = [];
   let offset = 0;
   for (const file of files) {
-    const name = Buffer.from(file.path), content = Buffer.from(file.content);
+    const name = Buffer.from(file.path), content = typeof file.content === "string" ? Buffer.from(file.content) : Buffer.from(file.content);
     const packed = method === 8 ? deflateRawSync(content) : content;
     const crc = archiveCrc(content);
     const header = Buffer.alloc(30);
@@ -102,6 +104,9 @@ export function registerUploadIntegrityTests(fixture: any) {
   const body = { name: "Integrity", versionLabel: "v1", fileName: "skill.zip", objectPath: path, files };
   const stageName = `private/uploads/${scope}/${id}`;
   const approvedName = stageName.replace("/uploads/", "/approved/");
+  const contentRejections = JSON.parse(readFileSync(
+    pathModule.resolve(process.cwd(), "../../test-fixtures/skill-archive-validation.json"), "utf8",
+  )).contentRejections as Array<{ path: string; content?: string; bytes?: number[]; reason: string }>;
 
   for (const operation of ["initial", "version"]) {
     const setup = () => {
@@ -112,6 +117,51 @@ export function registerUploadIntegrityTests(fixture: any) {
       const url = operation === "initial" ? "/api/skills" : `/api/skills/${skillId}/versions`;
       return { db, objects, storage, url };
     };
+    for (const scenario of contentRejections) {
+      test(`${operation}: R1/R2/R3 direct actual-byte rejection identifies ${scenario.path}, persists nothing, corrected ZIP saves once`, async () => {
+        const { db, objects, storage, url } = setup();
+        objects.put(stageName, zipFixture([...files, {
+          path: scenario.path, content: scenario.bytes ? new Uint8Array(scenario.bytes) : scenario.content ?? "",
+        }]));
+        await withServer({ id: ownerId }, [createSkillsRouter(db, storage), createStorageRouter(storage, db)], async (base: string) => {
+          const result = await request(base, url, { method: "POST", body });
+          assert.equal(result.status, 400);
+          const diagnostic = (await result.json()).error;
+          assert.ok(diagnostic.includes(scenario.path));
+          assert.ok(diagnostic.includes(scenario.reason));
+          assert.match(diagnostic, /rebuild the ZIP/);
+          assert.doesNotMatch(diagnostic, /PRIVATE_PAYLOAD|test-bucket|private\/uploads|stack|malware/);
+          assert.equal(db.versions.length, 0);
+          assert.equal(objects.saves.length, 0);
+          assert.equal(objects.objects.has(approvedName), false);
+          assert.equal((await request(base, `/api/storage/objects/approved/${scope}/${id}`)).status, 404);
+          objects.put(stageName, zipFixture(files));
+          assert.equal((await request(base, url, { method: "POST", body })).status, 201);
+          assert.equal((await request(base, url, { method: "POST", body })).status, 201);
+          assert.equal(db.versions.length, 1);
+          assert.equal(objects.saves.filter(s => s === approvedName).length, 1);
+        });
+      });
+    }
+    test(`${operation}: R2/R3 manifest diagnostics distinguish extension and NUL before storage`, async () => {
+      const { db, objects, storage, url } = setup();
+      await withServer({ id: ownerId }, [createSkillsRouter(db, storage)], async (base: string) => {
+        for (const scenario of contentRejections.filter(s => !s.bytes || s.bytes.includes(0))) {
+          const result = await request(base, url, { method: "POST", body: {
+            ...body, files: [...files, {
+              path: scenario.path,
+              content: scenario.bytes ? String.fromCharCode(...scenario.bytes) : scenario.content,
+            }],
+          } });
+          assert.equal(result.status, 400);
+          const diagnostic = (await result.json()).error;
+          assert.ok(diagnostic.includes(scenario.path));
+          assert.ok(diagnostic.includes(scenario.reason));
+          assert.equal(db.versions.length, 0);
+          assert.equal(objects.saves.length, 0);
+        }
+      });
+    });
     test(`${operation}: verified ZIP bytes freeze, concurrent retries converge, staging overwrite cannot replace saved/shared bytes`, async () => {
       const { db, objects, storage, url } = setup();
       await withServer({ id: ownerId }, [createSkillsRouter(db, storage), createStorageRouter(storage, db)], async (base: string) => {
@@ -197,6 +247,20 @@ export function registerUploadIntegrityTests(fixture: any) {
       assert.equal(objects.objects.has(approvedName), false);
     });
   }
+
+  test("R2 actual-byte diagnostics are bounded and redact credential-shaped filenames", async () => {
+    const token = `ghp_${"t".repeat(24)}`;
+    const path = `${token}-${"x".repeat(350)}\u202e.png`;
+    await assert.rejects(parseSkillArchive(zipFixture([...files, { path, content: "PRIVATE_PAYLOAD" }])), (error: Error) => {
+      assert.ok(error.message.length < 500);
+      assert.match(error.message, /\[redacted\]/);
+      assert.ok(!error.message.includes(token));
+      assert.doesNotMatch(error.message, /PRIVATE_PAYLOAD|\u202e/);
+      return true;
+    });
+    const unicode = [{ path: "SKILL.md", content: "# Café 日本語" }, { path: "__MACOSX/notes.MD", content: "Text" }];
+    assert.deepEqual(await parseSkillArchive(zipFixture(unicode, 8)), unicode);
+  });
 
   test("actual transfer boundaries, false declarations, transfer retries, expiry, ownership and staging quarantine", async () => {
     const db = new MemoryDatabase(), objects = new MemoryObjects(), storage = objects.service();

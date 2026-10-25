@@ -1170,7 +1170,7 @@ const unsafeSkillUploadCases: Array<{
       ...validSkillFiles,
       { path: "payload.exe", content: "not a supported text file" },
     ],
-    errorPattern: /not supported text/i,
+    errorPattern: /payload\.exe cannot be included: .exe is not an accepted file type/i,
   },
   {
     name: "a traversal path",
@@ -1730,7 +1730,7 @@ test("skill description analysis rejects missing SKILL.md and embedded NUL bytes
     {
       name: "an embedded NUL byte",
       files: [{ path: "SKILL.md", content: "text\u0000binary" }],
-      errorPattern: /not supported text/i,
+      errorPattern: /SKILL\.md cannot be included: its text contains NUL bytes/i,
     },
   ];
 

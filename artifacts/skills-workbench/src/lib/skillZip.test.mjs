@@ -5,6 +5,7 @@ import {
   readZipTextFiles,
   suggestSkillMetadataFromFilename,
 } from "./skillZip.ts";
+import { SKILL_TEXT_EXTENSIONS, displayArchivePath } from "@workspace/skill-content-policy";
 
 const encoder = new TextEncoder();
 const sharedValidationCases = JSON.parse(
@@ -35,7 +36,7 @@ function createZip(entries) {
 
   for (const entry of entries) {
     const name = encoder.encode(entry.name);
-    const data = encoder.encode(entry.content ?? "");
+    const data = entry.bytes ? new Uint8Array(entry.bytes) : encoder.encode(entry.content ?? "");
     const flags = entry.flags ?? 0;
     const method = entry.method ?? 0;
     const checksum =
@@ -112,7 +113,6 @@ test("reads a valid SKILL.md archive and supported text files", async () => {
     createZip([
       skillFile(),
       { name: "references/setup.md", content: "Install the required packages." },
-      { name: "assets/logo.png", content: "ignored non-text content" },
     ]),
   );
 
@@ -126,6 +126,7 @@ test("reads a valid SKILL.md archive and supported text files", async () => {
 });
 
 test("accepts every supported file extension in the shared API validation matrix", async () => {
+  assert.deepEqual([...SKILL_TEXT_EXTENSIONS].sort(), [...sharedValidationCases.supportedExtensions].sort());
   const entries = [
     skillFile(),
     ...sharedValidationCases.supportedExtensions.map((extension) => ({
@@ -139,6 +140,47 @@ test("accepts every supported file extension in the shared API validation matrix
     files.map(({ path }) => path),
     entries.map(({ name }) => name),
   );
+});
+
+test("R1/R2 rejects every shared content-policy fixture with safe path, reason and corrective action", async (t) => {
+  for (const scenario of sharedValidationCases.contentRejections) {
+    await t.test(scenario.path, async () => {
+      await assert.rejects(readZipTextFiles(createZip([
+        skillFile(), { name: scenario.path, content: scenario.content, bytes: scenario.bytes },
+      ])), error => {
+        assert.ok(error.message.includes(scenario.path));
+        assert.ok(error.message.includes(scenario.reason));
+        assert.match(error.message, /rebuild the ZIP/);
+        assert.doesNotMatch(error.message, /PRIVATE_PAYLOAD|malware|HTTP/);
+        return true;
+      });
+    });
+  }
+});
+
+test("R2 bounds and redacts diagnostic paths without changing file identity", async () => {
+  const token = `sk-proj-${"s".repeat(28)}`;
+  const name = `assets/${token}-${"a".repeat(300)}\u202e.png`;
+  await assert.rejects(readZipTextFiles(createZip([skillFile(), { name }])), error => {
+    assert.ok(error.message.length < 500);
+    assert.ok(error.message.includes("[redacted]"));
+    assert.doesNotMatch(error.message, new RegExp(token));
+    assert.doesNotMatch(error.message, /\u202e/);
+    return true;
+  });
+  assert.ok(displayArchivePath(name).length <= 160);
+});
+
+test("accepts UTF-8 text, uppercase supported extensions and supported text under macOS directories without silently omitting it", async () => {
+  const files = await readZipTextFiles(createZip([
+    skillFile("# Café 日本語"), { name: "__MACOSX/notes.MD", content: "Plain UTF-8 text" },
+  ]));
+  assert.equal(files.length, 2);
+  assert.equal(files[1].path, "__MACOSX/notes.MD");
+});
+
+test("keeps malformed ZIP and unreadable filename failures generic", async () => {
+  await assert.rejects(readZipTextFiles(new File(["not a zip"], "bad.zip")), /valid ZIP archive/);
 });
 
 test("rejects the shared invalid archive cases used by API validation", async (t) => {

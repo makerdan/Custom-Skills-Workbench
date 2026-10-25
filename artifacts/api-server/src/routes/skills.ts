@@ -48,14 +48,13 @@ import {
 } from "../lib/objectStorage";
 import { toSkillDto, toSkillVersionDto } from "./skillDtos";
 import { parseSkillArchive, sameFiles, UploadValidationError } from "../lib/skillArchive";
+import { skillFileTypeError, skillTextError } from "@workspace/skill-content-policy";
 
 const MAX_EXTRACTED_TEXT_BYTES = 2_500_000;
 const MAX_ANALYSIS_CONTEXT_CHARS = 32_000;
 const MAX_TEXT_FILE_BYTES = 200_000;
 const OBJECT_PATH_PATTERN =
   /^\/objects\/uploads\/(?:[a-f0-9]{64}\/)?[a-f0-9-]{36}$/i;
-const TEXT_FILE_EXTENSION =
-  /\.(md|mdx|txt|rst|json|ya?ml|toml|ini|cfg|py|js|jsx|ts|tsx|html|css|sh|sql|xml|go|rs|java|rb|php|c|h|cpp|vue|svelte)$/i;
 
 function validateSkillFiles(files: SkillTextFile[]): string | null {
   if (files.length < 1 || files.length > 60) {
@@ -78,9 +77,9 @@ function validateSkillFiles(files: SkillTextFile[]): string | null {
     ) {
       return "The archive contains an unsafe file path.";
     }
-    if (!TEXT_FILE_EXTENSION.test(path) || file.content.includes("\0")) {
-      return "The archive contains a file that is not supported text.";
-    }
+    const typeError = skillFileTypeError(path);
+    if (typeError) return typeError;
+    if (file.content.includes("\0")) return skillTextError(path, "nul");
     if (likelyContainsCredential(file.content)) {
       return "Remove passwords, API keys, tokens, or private keys from the ZIP before uploading.";
     }

@@ -7,6 +7,7 @@ const mockApi = vi.hoisted(() => ({
   updateDetails: vi.fn(),
   updatePublication: vi.fn(),
   createVersion: vi.fn(),
+  createSkill: vi.fn(),
   requestUpload: vi.fn(),
   deleteSkill: vi.fn(),
 }));
@@ -36,7 +37,7 @@ vi.mock('@workspace/api-client-react', async importOriginal => {
       versions: mockApi.skills.find(skill => skill.id === skillId)?.versions ?? [],
     }),
     useListSkillVersionShares: () => query({ shares: [] }),
-    useCreateSkill: mutation,
+    useCreateSkill: () => ({ mutateAsync: mockApi.createSkill, isPending: false }),
     useCreateSkillVersion: () => ({ mutateAsync: mockApi.createVersion, isPending: false }),
     useRequestUploadUrl: () => ({ mutateAsync: mockApi.requestUpload, isPending: false }),
     useUpdateSkillDetails: () => ({ mutateAsync: mockApi.updateDetails, isPending: false }),
@@ -60,6 +61,8 @@ vi.mock('@workspace/api-client-react', async importOriginal => {
 });
 
 import App from '../App';
+import { readZipTextFiles } from '@/lib/skillZip';
+import { ApiError } from '../../../../lib/api-client-react/src/custom-fetch';
 
 function makeVersion(id: string, versionLabel: string, uploadedAt: string) {
   return {
@@ -142,6 +145,8 @@ describe('Skills library user flows', () => {
     });
     mockApi.updatePublication.mockReset().mockResolvedValue({});
     mockApi.createVersion.mockReset().mockResolvedValue({});
+    mockApi.createSkill.mockReset().mockResolvedValue({});
+    vi.mocked(readZipTextFiles).mockReset().mockResolvedValue([{ path: 'SKILL.md', content: '# Skill' }]);
     mockApi.requestUpload.mockReset().mockResolvedValue({
       uploadURL: 'https://upload.example.test/archive',
       objectPath: '/objects/archive',
@@ -341,6 +346,75 @@ describe('Skills library user flows', () => {
     expect(mockApi.createVersion).toHaveBeenCalledTimes(3);
     expect(mockApi.createVersion).toHaveBeenLastCalledWith(submission('alpha', '3.0-alpha', 'alpha-update.zip'));
     expect(within(form('alpha')).queryByRole('alert')).toBeNull();
+  });
+
+  it.each(['initial', 'version'])('R1/R3 %s preflight rejection retains draft, requests no grant/PUT, safely announces error, corrected selection saves once', async operation => {
+    const message = 'assets/<img src=x onerror=alert(1)>.png cannot be included: .png is not an accepted file type. Remove it and rebuild the ZIP.';
+    vi.mocked(readZipTextFiles).mockRejectedValueOnce(new Error(message));
+    renderSkillsPage();
+    if (operation === 'initial') {
+      fireEvent.click(screen.getByTestId('button-create-skill'));
+      fireEvent.change(screen.getByTestId('input-skill-name'), { target: { value: 'Kept skill' } });
+      fireEvent.change(screen.getByTestId('input-skill-description'), { target: { value: 'Kept description' } });
+    } else {
+      fireEvent.click(screen.getByTestId('button-expand-skill-alpha'));
+    }
+    const form = screen.getByTestId(operation === 'initial' ? 'form-create-skill' : 'form-upload-version-alpha');
+    const label = screen.getByTestId(operation === 'initial' ? 'input-skill-version' : 'input-version-label-alpha');
+    const input = screen.getByTestId(operation === 'initial' ? 'input-zip-file-zip-file' : 'input-zip-file-zip-alpha');
+    fireEvent.change(label, { target: { value: '3.7-kept' } });
+    fireEvent.change(input, { target: { files: [new File(['invalid'], 'rejected.zip')] } });
+    fireEvent.submit(form);
+    const alert = await within(form).findByRole('alert');
+    expect(alert.textContent).toBe(message);
+    expect(alert.querySelector('img')).toBeNull();
+    expect(label).toHaveProperty('value', '3.7-kept');
+    expect(within(form).getByTestId('text-selected-zip').textContent).toBe('rejected.zip');
+    expect(mockApi.requestUpload).not.toHaveBeenCalled();
+    expect(fetch).not.toHaveBeenCalled();
+    expect(mockApi.createSkill).not.toHaveBeenCalled();
+    expect(mockApi.createVersion).not.toHaveBeenCalled();
+    expect(form.textContent).toContain('valid UTF-8 text without NUL bytes');
+    expect(form.textContent).toContain('.svelte');
+    if (operation === 'initial') {
+      expect(screen.getByTestId('input-skill-name')).toHaveProperty('value', 'Kept skill');
+      expect(screen.getByTestId('input-skill-description')).toHaveProperty('value', 'Kept description');
+    }
+    fireEvent.change(input, { target: { files: [new File(['corrected'], 'corrected.zip')] } });
+    await waitFor(() => expect(within(form).getByRole('button', { name: operation === 'initial' ? /Create skill/ : /Add version/ })).toHaveProperty('disabled', false));
+    fireEvent.submit(form);
+    const mutation = operation === 'initial' ? mockApi.createSkill : mockApi.createVersion;
+    await waitFor(() => expect(mutation).toHaveBeenCalledOnce());
+    expect(mutation.mock.calls[0][0].data.versionLabel).toBe('3.7-kept');
+    expect(mutation.mock.calls[0][0].data.fileName).toBe('corrected.zip');
+    expect(mockApi.requestUpload).toHaveBeenCalledOnce();
+    expect(fetch).toHaveBeenCalledOnce();
+    await waitFor(() => expect(screen.queryByTestId('status-upload-error')).toBeNull());
+  });
+
+  it('R2/R3 version finalization shows API prose without HTTP boilerplate, keeps draft, then accepts a corrected ZIP', async () => {
+    const message = 'references/broken.md cannot be included: its text is not valid UTF-8. Save valid UTF-8 text without NUL bytes and rebuild the ZIP.';
+    mockApi.createVersion.mockRejectedValueOnce(new ApiError(
+      new Response(null, { status: 400, statusText: 'Bad Request' }),
+      { error: message }, { method: 'POST', url: '/api/skills/alpha/versions' },
+    ));
+    renderSkillsPage();
+    fireEvent.click(screen.getByTestId('button-expand-skill-alpha'));
+    const form = screen.getByTestId('form-upload-version-alpha');
+    fireEvent.change(screen.getByTestId('input-version-label-alpha'), { target: { value: '4.0' } });
+    const input = screen.getByTestId('input-zip-file-zip-alpha');
+    fireEvent.change(input, { target: { files: [new File(['bad'], 'bad.zip')] } });
+    fireEvent.submit(form);
+    expect((await within(form).findByRole('alert')).textContent).toBe(message);
+    expect(within(form).getByTestId('text-selected-zip').textContent).toBe('bad.zip');
+    expect(screen.getByTestId('input-version-label-alpha')).toHaveProperty('value', '4.0');
+    fireEvent.change(input, { target: { files: [new File(['good'], 'fixed.zip')] } });
+    await waitFor(() => expect(within(form).getByRole('button', { name: /Add version/ })).toHaveProperty('disabled', false));
+    fireEvent.submit(form);
+    await waitFor(() => expect(within(form).queryByTestId('text-selected-zip')).toBeNull());
+    expect(mockApi.createVersion).toHaveBeenCalledTimes(2);
+    expect(mockApi.createVersion.mock.calls[1][0].data).toMatchObject({ fileName: 'fixed.zip', versionLabel: '4.0' });
+    expect(within(form).queryByRole('alert')).toBeNull();
   });
 
   it('opens the new composer with this skill and its current version without submitting', async () => {

@@ -21,6 +21,8 @@ import {
   suggestSkillMetadataFromFilename,
 } from "@/lib/skillZip";
 import { runIndependentBatch, runRetryableBatch } from "@/lib/skillBatch";
+import { uploadErrorMessage } from "@/lib/uploadError";
+import UploadGuidance from "./UploadGuidance";
 
 type RowStatus = "queued" | "uploading" | "saved" | "failed";
 type BatchRow = {
@@ -249,7 +251,7 @@ export default function BatchSkillImport({
             status,
             error:
               status === "failed"
-                ? errorMessage(error, "This archive could not be imported.")
+                ? uploadErrorMessage(error, "This archive could not be imported.")
                 : undefined,
           });
         },
@@ -347,6 +349,7 @@ export default function BatchSkillImport({
             Select multiple archives to review them before importing
           </span>
         </label>
+        <UploadGuidance/>
 
         {selectionError && (
           <p

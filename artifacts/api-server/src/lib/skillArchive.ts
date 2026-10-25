@@ -1,13 +1,13 @@
 import { inflateRaw } from "node:zlib";
 import { promisify } from "node:util";
 import type { SkillTextFile } from "@workspace/db";
+import { skillFileTypeError, skillTextError } from "@workspace/skill-content-policy";
 
 export const MAX_ZIP_BYTES = 20 * 1024 * 1024;
 export const UPLOAD_RETENTION_MS = 30 * 24 * 60 * 60 * 1000;
 export class UploadValidationError extends Error {}
 const inflate = promisify(inflateRaw);
 const decoder = new TextDecoder("utf-8", { fatal: true });
-const extensions = /\.(md|mdx|txt|rst|json|ya?ml|toml|ini|cfg|py|js|jsx|ts|tsx|html|css|sh|sql|xml|go|rs|java|rb|php|c|h|cpp|vue|svelte)$/i;
 const crcTable = Array.from({ length: 256 }, (_, n) => {
   for (let i = 0; i < 8; i++) n = n & 1 ? 0xedb88320 ^ (n >>> 1) : n >>> 1;
   return n >>> 0;
@@ -93,15 +93,18 @@ export async function parseSkillArchive(bytes: Buffer): Promise<SkillTextFile[]>
         if (packedSize || unpackedSize) invalid();
         continue;
       }
-      if (!extensions.test(path)) invalid("The archive contains a file that is not supported text.");
+      const typeError = skillFileTypeError(path);
+      if (typeError) invalid(typeError);
       if (files.length >= 60) invalid("The archive must contain between 1 and 60 supported text files.");
       if (unpackedSize > 200_000) invalid("An archive file expands beyond the 200 KB per-file limit.");
       if (total + unpackedSize > 2_500_000) invalid("The extracted skill text is too large. Keep it under 2.5 MB.");
       const packed = bytes.subarray(data, last);
       const output = method === 0 ? packed : await inflate(packed, { maxOutputLength: 200_000 });
       if (output.length !== unpackedSize || archiveCrc(output) !== crc) invalid("The ZIP failed its integrity check.");
-      const content = decoder.decode(output);
-      if (content.includes("\0")) invalid("The archive contains a file that is not supported text.");
+      let content: string;
+      try { content = decoder.decode(output); }
+      catch { invalid(skillTextError(path, "utf8")); }
+      if (content.includes("\0")) invalid(skillTextError(path, "nul"));
       total += output.length;
       files.push({ path, content });
     }

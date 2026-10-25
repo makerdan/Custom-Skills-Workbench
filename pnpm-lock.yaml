@@ -183,6 +183,9 @@ importers:
       '@workspace/integrations-openai-ai-server':
         specifier: workspace:*
         version: link:../../lib/integrations-openai-ai-server
+      '@workspace/skill-content-policy':
+        specifier: workspace:*
+        version: link:../../lib/skill-content-policy
       cookie-parser:
         specifier: ^1.4.7
         version: 1.4.7
@@ -544,6 +547,9 @@ importers:
       '@workspace/replit-auth-web':
         specifier: workspace:*
         version: link:../../lib/replit-auth-web
+      '@workspace/skill-content-policy':
+        specifier: workspace:*
+        version: link:../../lib/skill-content-policy
       class-variance-authority:
         specifier: 'catalog:'
         version: 0.7.1
@@ -691,6 +697,8 @@ importers:
       '@types/react':
         specifier: 'catalog:'
         version: 19.3.0
+
+  lib/skill-content-policy: {}
 
   scripts:
     devDependencies:

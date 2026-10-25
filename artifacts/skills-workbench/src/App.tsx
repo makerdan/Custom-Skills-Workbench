@@ -4,6 +4,8 @@ import { QueryClient, QueryClientProvider, useQueryClient } from '@tanstack/reac
 import { Link, Route, Switch, useLocation, useRoute, Router as WouterRouter } from 'wouter';
 import { useAuth } from '@workspace/replit-auth-web';
 import { readZipTextFiles } from '@/lib/skillZip';
+import { uploadErrorMessage } from '@/lib/uploadError';
+import UploadGuidance from '@/components/UploadGuidance';
 import {
   useCreateConversation, useContinueConversation, useBranchConversation,
   useDeleteConversation, useDuplicateConversation, useGetConversation,
@@ -219,12 +221,12 @@ function ConversationOverviewRows({ conversations }: { conversations: Conversati
 }
 
 function ZipPicker({ value, onChange, id = 'zip-file', disabled = false }: { value: File | null; onChange: (f: File | null) => void; id?: string; disabled?: boolean }) {
-  return <label htmlFor={id} className={`block rounded-xl border border-dashed border-[hsl(var(--input))] bg-[hsl(var(--background)/.5)] p-5 text-center cursor-pointer transition-colors hover:border-primary/60 hover:bg-accent/20 ${disabled ? 'opacity-55 pointer-events-none' : ''}`} data-testid={`dropzone-zip-${id}`}>
+  return <><label htmlFor={id} className={`block rounded-xl border border-dashed border-[hsl(var(--input))] bg-[hsl(var(--background)/.5)] p-5 text-center cursor-pointer transition-colors hover:border-primary/60 hover:bg-accent/20 ${disabled ? 'opacity-55 pointer-events-none' : ''}`} data-testid={`dropzone-zip-${id}`}>
     <input id={id} type="file" accept=".zip,application/zip" className="sr-only" onChange={e => { onChange(e.currentTarget.files?.[0] || null); e.currentTarget.value = ''; }} disabled={disabled} data-testid={`input-zip-file-${id}`}/>
     <span className="mx-auto grid place-items-center w-10 h-10 rounded-xl bg-accent/60 text-primary"><Upload size={18}/></span>
     {value ? <><span className="block text-sm font-semibold mt-3" data-testid="text-selected-zip">{value.name}</span><span className="block text-xs text-muted-foreground mt-1">{(value.size / 1024 / 1024).toFixed(2)} MB · click to replace</span></> :
       <><span className="block text-sm font-semibold mt-3">Choose a ZIP archive</span><span className="block text-xs text-muted-foreground mt-1">Markdown, docs and source files are indexed · up to 20 MB</span><span className="block text-[10px] text-muted-foreground mt-2">Remove credentials before upload. Common secrets are rejected.</span></>}
-  </label>;
+  </label><UploadGuidance/></>;
 }
 
 type VersionDraft = { version: string; zip: File | null; error: string; busy: boolean };
@@ -308,7 +310,7 @@ function SkillsPage() {
       const uploaded = await uploadZip(zip, requestUpload.mutateAsync);
       await createSkill.mutateAsync({ data: { name: name.trim(), description: description.trim() || undefined, versionLabel: version.trim(), fileName: uploaded.fileName, objectPath: uploaded.objectPath, files: uploaded.files } });
       await refreshSkills(); setName(''); setDescription(''); setVersion('1.0.0'); setZip(null); setShowCreate(false);
-    } catch (err) { setError(err instanceof Error ? err.message : 'We could not create this skill. Try again.'); }
+    } catch (err) { setError(uploadErrorMessage(err, 'We could not create this skill. Try again.')); }
     finally { setCreating(false); }
   };
   const handleVersion = async (e: FormEvent, skillId: string) => {
@@ -323,7 +325,7 @@ function SkillsPage() {
       await createVersion.mutateAsync({ skillId, data: { versionLabel: draft.version.trim(), fileName: uploaded.fileName, objectPath: uploaded.objectPath, files: uploaded.files } });
       await Promise.all([refreshSkills(), queryClient.invalidateQueries({ queryKey: getListSkillVersionsQueryKey(skillId) })]);
       updateVersionDraft(skillId, { zip: null });
-    } catch (err) { updateVersionDraft(skillId, { error: err instanceof Error ? err.message : 'We could not upload this version. Try again.' }); }
+    } catch (err) { updateVersionDraft(skillId, { error: uploadErrorMessage(err, 'We could not upload this version. Try again.') }); }
     finally { updateVersionDraft(skillId, { busy: false }); }
   };
   const resetBrowsing = () => {

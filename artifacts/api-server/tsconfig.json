@@ -10,6 +10,9 @@
   "include": ["src"],
   "references": [
     {
+      "path": "../../lib/skill-content-policy"
+    },
+    {
       "path": "../../lib/db"
     },
     {

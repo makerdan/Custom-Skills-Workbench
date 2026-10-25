@@ -1,12 +1,11 @@
 import type { SkillFileInput } from "@workspace/api-client-react";
+import { displayArchivePath, skillFileTypeError, skillTextError } from "@workspace/skill-content-policy";
 
 const MAX_ARCHIVE_BYTES = 20 * 1024 * 1024;
 const MAX_ENTRIES = 256;
 const MAX_TEXT_FILES = 60;
 const MAX_FILE_BYTES = 200_000;
 const MAX_TOTAL_TEXT_BYTES = 2_500_000;
-const TEXT_FILE_EXTENSION =
-  /\.(md|mdx|txt|rst|json|ya?ml|toml|ini|cfg|py|js|jsx|ts|tsx|html|css|sh|sql|xml|go|rs|java|rb|php|c|h|cpp|vue|svelte)$/i;
 const decoder = new TextDecoder("utf-8", { fatal: true });
 const CRC_TABLE = (() => {
   const table = new Uint32Array(256);
@@ -169,13 +168,15 @@ function readBoundedStream(
 }
 
 function assertSafePath(path: string): string {
-  const normalized = path.replaceAll("\\", "/");
+  const normalized = path;
+  const relative = path.endsWith("/") ? path.slice(0, -1) : path;
   if (
     !normalized ||
     normalized.startsWith("/") ||
     /^[a-z]:/i.test(normalized) ||
     normalized.includes("\0") ||
-    normalized.split("/").some((part) => part === "..") ||
+    /[\\:\u0000-\u001f\u007f]/.test(normalized) ||
+    relative.split("/").some((part) => !part || part === "." || part === "..") ||
     normalized.includes("\ufffd")
   ) {
     throw new Error("The ZIP contains an unsafe or unreadable file path.");
@@ -309,7 +310,9 @@ export async function readZipTextFiles(file: File): Promise<SkillFileInput[]> {
     }
 
     const centralNameBytes = bytes.slice(offset + 46, offset + 46 + nameLength);
-    const rawPath = decoder.decode(centralNameBytes);
+    let rawPath: string;
+    try { rawPath = decoder.decode(centralNameBytes); }
+    catch { throw new Error("The ZIP contains an unsafe or unreadable file path."); }
     const path = assertSafePath(rawPath);
     const unixMode = externalAttributes >>> 16;
     if ((unixMode & 0xf000) === 0xa000) {
@@ -317,13 +320,20 @@ export async function readZipTextFiles(file: File): Promise<SkillFileInput[]> {
     }
 
     offset = entryEnd;
-    if (path.endsWith("/") || path.startsWith("__MACOSX/")) continue;
-    if (!TEXT_FILE_EXTENSION.test(path)) continue;
+    const normalizedKey = (path.endsWith("/") ? path.slice(0, -1) : path).normalize("NFC").toLowerCase();
+    if (uniquePaths.has(normalizedKey)) {
+      throw new Error("The ZIP contains duplicate text-file paths.");
+    }
+    uniquePaths.add(normalizedKey);
+    if (path.endsWith("/")) continue;
+    const typeError = skillFileTypeError(path);
+    if (typeError) throw new Error(typeError);
+    const displayPath = displayArchivePath(path);
     if (flags & 0x0001) {
       throw new Error("Password-protected ZIP entries are not supported.");
     }
     if (uncompressedSize > MAX_FILE_BYTES) {
-      throw new Error(`${path} expands beyond the 200 KB per-file limit.`);
+      throw new Error(`${displayPath} expands beyond the 200 KB per-file limit.`);
     }
     if (files.length >= MAX_TEXT_FILES) {
       throw new Error("The ZIP contains more than 60 supported text files.");
@@ -336,7 +346,7 @@ export async function readZipTextFiles(file: File): Promise<SkillFileInput[]> {
       localHeaderOffset + 30 > centralDirectoryOffset ||
       view.getUint32(localHeaderOffset, true) !== 0x04034b50
     ) {
-      throw new Error(`The ZIP entry for ${path} is incomplete.`);
+      throw new Error(`The ZIP entry for ${displayPath} is incomplete.`);
     }
     const localFlags = view.getUint16(localHeaderOffset + 6, true);
     const localMethod = view.getUint16(localHeaderOffset + 8, true);
@@ -355,7 +365,7 @@ export async function readZipTextFiles(file: File): Promise<SkillFileInput[]> {
       localDataEnd > centralDirectoryOffset ||
       localName.some((byte, index) => byte !== centralNameBytes[index])
     ) {
-      throw new Error(`The ZIP entry for ${path} is inconsistent.`);
+      throw new Error(`The ZIP entry for ${displayPath} is inconsistent.`);
     }
 
     const packed = bytes.slice(localDataStart, localDataEnd);
@@ -364,12 +374,14 @@ export async function readZipTextFiles(file: File): Promise<SkillFileInput[]> {
       contentBytes.byteLength !== uncompressedSize ||
       (crc32(contentBytes) >>> 0) !== expectedCrc
     ) {
-      throw new Error(`The ZIP entry for ${path} failed its integrity check.`);
+      throw new Error(`The ZIP entry for ${displayPath} failed its integrity check.`);
     }
 
-    const content = decoder.decode(contentBytes);
+    let content: string;
+    try { content = decoder.decode(contentBytes); }
+    catch { throw new Error(skillTextError(path, "utf8")); }
     if (content.includes("\0")) {
-      throw new Error(`${path} does not appear to be a text file.`);
+      throw new Error(skillTextError(path, "nul"));
     }
     if (looksLikeCredential(content)) {
       throw new Error(
@@ -377,11 +389,6 @@ export async function readZipTextFiles(file: File): Promise<SkillFileInput[]> {
       );
     }
 
-    const normalizedKey = path.normalize("NFC").toLowerCase();
-    if (uniquePaths.has(normalizedKey)) {
-      throw new Error("The ZIP contains duplicate text-file paths.");
-    }
-    uniquePaths.add(normalizedKey);
     totalTextBytes += contentBytes.byteLength;
     files.push({ path, content });
   }
