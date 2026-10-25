@@ -142,6 +142,24 @@ test("accepts every supported file extension in the shared API validation matrix
   );
 });
 
+test("preserves module source and filename casing while rejecting unsafe module text", async () => {
+  const content = "export const greeting = 'Hello, 世界';\nexport default () => greeting;\n";
+  const files = await readZipTextFiles(createZip([
+    skillFile(),
+    { name: "scripts/setup.mjs", content },
+    { name: "scripts/OTHER.MJS", content },
+  ]));
+  assert.deepEqual(files.slice(1), [
+    { path: "scripts/setup.mjs", content },
+    { path: "scripts/OTHER.MJS", content },
+  ]);
+  for (const bytes of [[0x65, 0, 0x78], [0xc3, 0x28]]) {
+    await assert.rejects(readZipTextFiles(createZip([
+      skillFile(), { name: "scripts/unsafe.mjs", bytes },
+    ])), /unsafe\.mjs cannot be included: its text (contains NUL bytes|is not valid UTF-8)/);
+  }
+});
+
 test("R1/R2 rejects every shared content-policy fixture with safe path, reason and corrective action", async (t) => {
   for (const scenario of sharedValidationCases.contentRejections) {
     await t.test(scenario.path, async () => {

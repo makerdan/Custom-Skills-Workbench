@@ -1378,6 +1378,42 @@ test("accepts every supported extension in the shared browser validation matrix"
   );
 });
 
+test("accepts and persists JavaScript module filenames and exact source content", async () => {
+  const database = new MemoryDatabase();
+  const content = "export const message = 'Hello, 世界';\nexport default message;\n";
+  const modules = [
+    { path: "scripts/setup.mjs", content },
+    { path: "scripts/OTHER.MJS", content },
+  ];
+  const files = [...validSkillFiles, ...modules];
+  const storage = makeSkillUploadStorage(undefined, files);
+
+  await withServer(
+    { id: ownerId },
+    [createSkillsRouter(database as never, storage.service as never)],
+    async (base) => {
+      const response = await request(base, "/api/skills", {
+        method: "POST",
+        body: {
+          name: "JavaScript module skill",
+          versionLabel: "1.0",
+          fileName: "module-skill.zip",
+          objectPath: makeUploadObjectPath(
+            ownerId,
+            "70000000-0000-4000-8000-000000000007",
+          ),
+          files,
+        },
+      });
+      assert.equal(response.status, 201);
+    },
+  );
+  assert.deepEqual(
+    (database.versions[0]?.files as SkillFileFixture[]).slice(validSkillFiles.length),
+    modules,
+  );
+});
+
 test("unauthenticated requests cannot list skills, versions, questions, upload URLs, or private ZIP objects", async () => {
   const database = new MemoryDatabase();
   const storage = makeStorage(ownerId);

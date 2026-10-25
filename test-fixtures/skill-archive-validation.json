@@ -12,6 +12,7 @@
     ".cfg",
     ".py",
     ".js",
+    ".mjs",
     ".jsx",
     ".ts",
     ".tsx",
@@ -32,6 +33,14 @@
     ".svelte"
   ],
   "invalidArchives": [
+    {
+      "name": "a module containing NUL bytes",
+      "files": [
+        { "path": "SKILL.md", "content": "# Safe skill\n" },
+        { "path": "scripts/module.mjs", "content": "export default '\u0000';" }
+      ],
+      "serverErrorIncludes": "scripts/module.mjs cannot be included: its text contains NUL bytes"
+    },
     {
       "name": "a missing SKILL.md file",
       "files": [

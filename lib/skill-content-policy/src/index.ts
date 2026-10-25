@@ -1,7 +1,7 @@
 /** Browser-safe policy shared by preflight, actual-byte parsing and manifests. */
 export const SKILL_TEXT_EXTENSIONS = [
   ".md", ".mdx", ".txt", ".rst", ".json", ".yaml", ".yml", ".toml", ".ini",
-  ".cfg", ".py", ".js", ".jsx", ".ts", ".tsx", ".html", ".css", ".sh",
+  ".cfg", ".py", ".js", ".mjs", ".jsx", ".ts", ".tsx", ".html", ".css", ".sh",
   ".sql", ".xml", ".go", ".rs", ".java", ".rb", ".php", ".c", ".h",
   ".cpp", ".vue", ".svelte",
 ] as const;
