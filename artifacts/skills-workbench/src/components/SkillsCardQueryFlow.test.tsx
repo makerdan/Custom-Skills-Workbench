@@ -69,3 +69,65 @@ it('R1-R3 uses generated hooks and real query refetch/remount to persist both fi
   expect(requests.filter(value => value === '/api/skills')).toHaveLength(0);
   expect(requests.filter(value => value === 'GET /api/skills').length).toBeGreaterThan(1);
 });
+
+it('R1 cancels empty and skill-prefilled setup without validation or creation, while Start still creates', async () => {
+  const skillId = '30000000-0000-4000-8000-000000000003';
+  const versionId = '40000000-0000-4000-8000-000000000004';
+  const conversationId = '50000000-0000-4000-8000-000000000005';
+  const skill = {
+    id: skillId, name: 'Setup skill', description: '', isPublic: false,
+    category: null, language: null, framework: null, useCase: null, tags: [],
+    creatorLabel: null, publishedAt: null, currentVersionId: versionId,
+    versions: [{ id: versionId, versionLabel: '1.0', fileName: 'setup.zip', fileCount: 1, filePaths: ['SKILL.md'], uploadedAt: '2026-01-01T00:00:00Z' }],
+    createdAt: '2026-01-01T00:00:00Z',
+  };
+  const requests: string[] = [];
+  const json = (value: unknown) => new Response(JSON.stringify(value), { headers: { 'content-type': 'application/json' } });
+  vi.stubGlobal('fetch', vi.fn(async (url: string, init?: RequestInit) => {
+    const method = init?.method ?? 'GET';
+    requests.push(`${method} ${url}`);
+    if (url === '/api/skills' && method === 'GET') return json({ skills: [skill] });
+    if (url === `/api/skills/${skillId}/versions` && method === 'GET') return json({ versions: skill.versions });
+    if (url === '/api/conversations' && method === 'POST') return json({
+      id: conversationId, title: 'A valid setup question', skillName: skill.name, versionLabel: '1.0',
+      skillVersionId: versionId, projectName: null, turns: [], turnCount: 0, contextStartSequence: 0,
+      createdAt: '2026-01-01T00:00:00Z', updatedAt: '2026-01-01T00:00:00Z',
+    });
+    if (url === '/api/conversations' && method === 'GET') return json({ conversations: [] });
+    if (url === '/api/workbench/summary') return json({ skillCount: 1, versionCount: 1 });
+    throw new Error(`Unexpected request ${method} ${url}`);
+  }));
+
+  window.history.replaceState({}, '', '/ask');
+  let view = render(<App/>);
+  const emptyCancel = await screen.findByTestId('button-cancel-conversation-setup');
+  expect(emptyCancel).toHaveProperty('type', 'button');
+  const invalid = vi.fn();
+  screen.getByTestId('form-ask-question').addEventListener('invalid', invalid, true);
+  fireEvent.click(emptyCancel);
+  await screen.findByTestId(`card-skill-${skillId}`);
+  expect(window.location.pathname).toBe('/skills');
+  expect(invalid).not.toHaveBeenCalled();
+  expect(requests.filter(request => request === 'POST /api/conversations')).toHaveLength(0);
+  view.unmount();
+
+  window.history.replaceState({}, '', `/ask?skillId=${skillId}`);
+  view = render(<App/>);
+  await waitFor(() => expect(screen.getByTestId('select-skill')).toHaveProperty('value', skillId));
+  await waitFor(() => expect(screen.getByTestId('select-skill-version')).toHaveProperty('value', versionId));
+  fireEvent.change(screen.getByTestId('input-project-name'), { target: { value: 'Project' } });
+  fireEvent.change(screen.getByTestId('input-question'), { target: { value: 'A valid setup question' } });
+  fireEvent.click(screen.getByTestId('button-cancel-conversation-setup'));
+  await screen.findByTestId(`card-skill-${skillId}`);
+  expect(window.location.pathname).toBe('/skills');
+  expect(requests.filter(request => request === 'POST /api/conversations')).toHaveLength(0);
+  view.unmount();
+
+  window.history.replaceState({}, '', `/ask?skillId=${skillId}`);
+  render(<App/>);
+  await waitFor(() => expect(screen.getByTestId('select-skill-version')).toHaveProperty('value', versionId));
+  fireEvent.change(screen.getByTestId('input-question'), { target: { value: 'A valid setup question' } });
+  fireEvent.click(screen.getByTestId('button-submit-question'));
+  await waitFor(() => expect(requests.filter(request => request === 'POST /api/conversations')).toHaveLength(1));
+  await waitFor(() => expect(window.location.pathname).toBe(`/ask/${conversationId}`));
+});
