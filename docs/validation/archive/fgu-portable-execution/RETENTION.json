@@ -1,0 +1,16 @@
+{
+  "priorLocalFiles": {
+    "docs/validation/unified-policy.json": "ccb4d47790b531ce228d80c9e4f4afe0803945037c7f95fa9046b91340e54b9a",
+    "replit.md": "17413653faee20dc7d0232cbfff0bd54d300af24097ae0df9eaa0a3eda3f604a",
+    "scripts/failure_gate/cli.py": "043f400f655a433936fbec476af31bcb3c3d2773abafb4c509a37729a439e992",
+    "scripts/failure_gate/tests_unified.py": "3ede2253f43cebf986b133cb3062c12e6f93cb68c196c94e833007b0eab492f3",
+    "scripts/failure_gate/tests_unified_contract.py": "866fc500bfa366de06b92aa2d074c8faa862aab3c23ad5cd13c7c65eb113aeb1",
+    "scripts/failure_gate/unified.py": "fae0a12f48ec2b413c22377590727a730eef41c0d7c050a40d7e77aa7b5bdcfb",
+    "scripts/failure_gate/unified_contract.py": "7a8d8b746aa48f2005924a37a77b9058c28bab3e205be8f803906b4011478acb"
+  },
+  "protectedOtherCanonicalSkillsDigest": "4b86a30e6fb8527be50bf304577bb75a3fffe42f6f67c312937a0043a8a14f73",
+  "priorContract": "cc3b6bf33682701a17e89288bc1afe64d6440ac7856d0b5d6eb1ba5a2dfff15c",
+  "newContract": "1c473ac807c45b104d7ca36fd94163ae3d0d4d4e97dbb5dd71bc8a81b98a6736",
+  "priorPackage": "docs/validation/unified-contracts/cc3b6bf33682701a17e89288bc1afe64d6440ac7856d0b5d6eb1ba5a2dfff15c",
+  "coordinatorBeforeDigest": "afbe3887b794cc82fa80c7e7dc53b43b638d23dcbac5fcb4769be6bd8e5463c5"
+}

@@ -11,12 +11,27 @@ from contextlib import redirect_stdout
 from pathlib import Path
 from unittest.mock import patch
 
-from common import Blocked, atomic_json, read_json
+from common import Blocked, atomic_json, read_json, digest
+from store import Store
 import tests as legacy_fixtures
 from unified import BASELINE, POLICY, UnifiedGate, prepare
-from unified_contract import PACKAGE, SNAPSHOT
+from unified_contract import PACKAGE, SNAPSHOT, SELECTED, PREVIOUS, RETAINED
+from unified_readiness import EVIDENCE, CHECKS, runtime_digest
 from unified_baselines import classify, failures
 ROOT = legacy_fixtures.ROOT
+
+
+def fixture_evidence(root):
+    policy = read_json(root / POLICY)
+    atomic_json(root / EVIDENCE, {
+        "schema": 1, "contract": SELECTED,
+        "environment": "DISPOSABLE FIXTURE — not actual host acceptance",
+        "runtimeDigest": runtime_digest(root),
+        "requirementsDigest": digest(policy["environment"]),
+        "checks": dict.fromkeys(CHECKS, "PASSED"),
+        "lifecycle": {"process_restart": "PASSED", "task_worker": "UNVERIFIED",
+                      "workspace_restart": "UNVERIFIED", "restore": "UNVERIFIED"},
+    })
 
 
 class UnifiedTests(unittest.TestCase):
@@ -24,10 +39,17 @@ class UnifiedTests(unittest.TestCase):
         self.fixture = legacy_fixtures.GateTests()
         self.fixture.setUp()
         self.root = self.fixture.root
-        for relative in (PACKAGE, SNAPSHOT):
+        shutil.copytree(ROOT / "scripts/failure_gate", self.root / "scripts/failure_gate",
+                        ignore=shutil.ignore_patterns("__pycache__"))
+        for relative in (PACKAGE, SNAPSHOT, *RETAINED.values()):
             shutil.copytree(ROOT / relative, self.root / relative)
         policy = read_json(ROOT / POLICY)
         policy["ordinaryReady"] = True
+        policy["environment"] = {
+            "commands": [sys.executable],
+            "requiredFiles": ["scripts/failure_gate/unified.py"],
+            "requiredBoundaries": ["process_restart"],
+        }
         policy["limits"].update(step_seconds=3, run_seconds=60, installation_seconds=90,
                                 cleanup_seconds=2, capture_seconds=1)
         # Only disposable fixture workloads differ. Production mappings are unchanged.
@@ -37,6 +59,7 @@ class UnifiedTests(unittest.TestCase):
                  "parser": "exit"}]
         atomic_json(self.root / POLICY, policy)
         atomic_json(self.root / BASELINE, {"schema": 1, "records": []})
+        fixture_evidence(self.root)
         self.gate = UnifiedGate(self.root)
         self.spec = {
             "scope": "Exercise a bounded disposable lifecycle without real task approval.",
@@ -63,6 +86,118 @@ class UnifiedTests(unittest.TestCase):
         self.assertNotIn("UNADMITTED_NATIVE_DRAFT", rendered)
         self.assertEqual(first, self.gate.provision(self.spec, "local-retry"))
         self.assertEqual(before + 1, self.gate.store.db.execute("SELECT count(*) FROM tasks").fetchone()[0])
+
+    def test_true_boolean_without_current_environment_evidence_cannot_admit(self):
+        self.gate.close()
+        (self.root / EVIDENCE).unlink()
+        with self.assertRaises(Blocked):
+            UnifiedGate(self.root)
+        # Read-only drafts remain possible; no admission or identity is created.
+        self.assertEqual(prepare(self.root, self.spec)["status"], "UNADMITTED_NATIVE_DRAFT")
+        observed = Store(self.root / ".failure-gate", read_only=True)
+        try:
+            self.assertEqual(observed.db.execute(
+                "SELECT count(*) FROM tasks WHERE mode='unified'").fetchone()[0], 0)
+        finally:
+            observed.close()
+
+    def test_environment_claim_rejects_missing_output_and_stale_runner(self):
+        policy = read_json(self.root / POLICY)
+        policy["environment"]["requiredFiles"].append("missing-dependency.d.ts")
+        atomic_json(self.root / POLICY, policy)
+        fixture_evidence(self.root)
+        self.gate.close()
+        with self.assertRaisesRegex(Blocked, "missing project file"):
+            UnifiedGate(self.root)
+        policy["environment"]["requiredFiles"].pop()
+        atomic_json(self.root / POLICY, policy)
+        fixture_evidence(self.root)
+        runtime = self.root / "scripts/failure_gate/cli.py"
+        runtime.write_bytes(runtime.read_bytes() + b"\n# fixture runtime changed\n")
+        with self.assertRaisesRegex(Blocked, "stale or mismatched"):
+            UnifiedGate(self.root)
+
+    def test_unavailable_optional_boundary_does_not_waive_explicit_requirement(self):
+        # Process-only evidence is not a workspace restart or restore PASS.
+        self.assertEqual(read_json(self.root / EVIDENCE)["lifecycle"]["workspace_restart"],
+                         "UNVERIFIED")
+        admitted = self.gate.provision(self.spec, "optional-boundary")
+        self.gate.check_authorization(admitted["task_id"], admitted["plan"])
+        policy = read_json(self.root / POLICY)
+        policy["environment"]["requiredBoundaries"].append("workspace_restart")
+        atomic_json(self.root / POLICY, policy)
+        fixture_evidence(self.root)
+        self.gate.close()
+        with self.assertRaisesRegex(Blocked, "required lifecycle safety"):
+            UnifiedGate(self.root)
+
+    def test_fresh_process_preserves_identity_plan_and_continues_bound_run(self):
+        import subprocess
+        admitted = self.gate.provision(self.spec, "fresh-process")
+        original = (self.root / admitted["plan"]).read_bytes()
+        self.gate.close()
+        code = (
+            "import sys,json;from pathlib import Path;"
+            "sys.path.insert(0,'scripts/failure_gate');from unified import UnifiedGate;"
+            f"g=UnifiedGate(Path.cwd(),task_id={admitted['task_id']!r});"
+            f"r=g.required_run({admitted['task_id']!r},{admitted['plan']!r},'test-fast');"
+            f"print(json.dumps(g.complete({admitted['task_id']!r},{admitted['plan']!r},r['run_id'])));"
+            "g.close()")
+        result = subprocess.run([sys.executable, "-B", "-c", code], cwd=self.root,
+                                capture_output=True, text=True, timeout=12)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(json.loads(result.stdout)["assessment"], "PASS")
+        self.assertEqual((self.root / admitted["plan"]).read_bytes(), original)
+
+    def test_prior_actual_runner_seal_survives_prospective_pin_update(self):
+        import subprocess
+        archive = ROOT / "docs/validation/archive/fgu-portable-execution/previous"
+        self.gate.close()
+        current_policy = read_json(self.root / POLICY)
+        old_policy = read_json(archive / POLICY)
+        # Only disposable workload definitions differ, never live history.
+        old_policy["tiers"] = current_policy["tiers"]
+        old_policy["limits"] = current_policy["limits"]
+        old_snapshot = self.root / RETAINED[PREVIOUS]
+        atomic_json(old_snapshot / "EXECUTION-POLICY.json", old_policy)
+        atomic_json(self.root / POLICY, old_policy)
+        shutil.rmtree(self.root / PACKAGE)
+        shutil.copytree(ROOT / RETAINED[PREVIOUS], self.root / PACKAGE)
+        for name in ("unified.py", "unified_contract.py"):
+            shutil.copyfile(archive / "scripts/failure_gate" / name,
+                            self.root / "scripts/failure_gate" / name)
+        atomic_json(self.root / "old-spec.json", self.spec)
+        code = (
+            "import sys,json;from pathlib import Path;"
+            "sys.path.insert(0,'scripts/failure_gate');"
+            "from unified import UnifiedGate;from common import read_json;"
+            "g=UnifiedGate(Path.cwd());"
+            "print(json.dumps(g.provision(read_json(Path('old-spec.json')),'old-association')));g.close()")
+        result = subprocess.run([sys.executable, "-B", "-c", code], cwd=self.root,
+                                capture_output=True, text=True, timeout=8)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        old = json.loads(result.stdout)
+        sealed = (self.root / old["plan"]).read_bytes()
+        for name in ("unified.py", "unified_contract.py"):
+            shutil.copyfile(ROOT / "scripts/failure_gate" / name,
+                            self.root / "scripts/failure_gate" / name)
+        shutil.rmtree(self.root / PACKAGE)
+        shutil.copytree(ROOT / PACKAGE, self.root / PACKAGE)
+        atomic_json(self.root / POLICY, current_policy)
+        fixture_evidence(self.root)
+        self.gate = UnifiedGate(self.root, task_id=old["task_id"])
+        self.gate.check_authorization(old["task_id"], old["plan"], "test-fast")
+        self.assertEqual(self.gate.policy["contract"], PREVIOUS)
+        self.assertEqual((self.root / old["plan"]).read_bytes(), sealed)
+        self.assertEqual(self.gate.provision(self.spec, "old-association"), old)
+        fresh = self.gate.provision(self.spec, "new-association")
+        self.assertEqual(read_json(self.root / fresh["plan"])["draft"]["contract"], SELECTED)
+        self.assertEqual((self.root / old["plan"]).read_bytes(), sealed)
+        with self.assertRaisesRegex(Blocked, "wrong tier"):
+            self.gate.check_authorization(old["task_id"], old["plan"], "test-standard")
+        result = self.gate.required_run(old["task_id"], old["plan"], "test-fast")
+        self.assertEqual(result["assessment"], "PASSED")
+        self.assertEqual(self.gate.complete(old["task_id"], old["plan"], result["run_id"])["assessment"], "PASS")
 
     def test_interrupted_publication_retains_reservation(self):
         with patch("unified.atomic_json", side_effect=OSError("fixture interruption")):

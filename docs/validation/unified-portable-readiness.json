@@ -1,0 +1,85 @@
+{
+  "schema": 1,
+  "contract": "1c473ac807c45b104d7ca36fd94163ae3d0d4d4e97dbb5dd71bc8a81b98a6736",
+  "environment": "Main workspace only; task-worker copies not inspected",
+  "runtimeDigest": "52ab354aaca671f55232fdc233fcbffbef3d3ca96b41c392be38e4efe94ec1a1",
+  "requirementsDigest": "79f58b5749146f094e15b483a5d2dbdb0dae4ec64f44c42cd1b257440f0547ed",
+  "checks": {
+    "provisioner": "PASSED",
+    "guarded_plans": "PASSED",
+    "bound_runner": "PASSED",
+    "durable_records": "PASSED",
+    "safe_continuation": "PASSED"
+  },
+  "lifecycle": {
+    "process_restart": "PASSED",
+    "task_worker": "UNVERIFIED",
+    "workspace_restart": "UNVERIFIED",
+    "restore": "UNVERIFIED"
+  },
+  "evidence": {
+    "maintenance": {
+      "command": "python3 -B -m unittest discover -s scripts/failure_gate -p tests_unified*.py -v",
+      "tests": 32,
+      "result": "PASS",
+      "scope": "Disposable gate fixtures, not application-tier or workspace-lifecycle acceptance",
+      "outcome": {
+        "bytes": 4933,
+        "capture_complete": true,
+        "elapsed": 7.72263854600169,
+        "event": "result",
+        "gap": null,
+        "healthy_release": true,
+        "pass": true,
+        "raw_exit": 0,
+        "reason": "finished",
+        "registered": true,
+        "schema": 1,
+        "signals": [],
+        "stopped": true
+      },
+      "temporaryDirectory": "/tmp/fgu-portable-maintenance-m9ed1he6",
+      "rawLogSha256": "3355a1572a286a8042c90f9029104428a9ea0d767b42a7b5f89207e978fe93b0",
+      "earlierFailedFixtureSetup": "/tmp/fgu-portable-maintenance-3os0t92y"
+    },
+    "mainReadOnlyFreshProcesses": {
+      "freshProcesses": 2,
+      "observationsIdentical": true,
+      "observation": {
+        "namespace": "d63a3d51-4dea-4a99-9e6a-d01410b7e017",
+        "logicalDigest": "37ece8121e6a4df9cf2e7201ee369d545a78c54a5918d885607ab8ef839dea93",
+        "tableCounts": {
+          "meta": 17,
+          "tasks": 4,
+          "decisions": 14,
+          "runs": 12,
+          "events": 223,
+          "repairs": 2
+        },
+        "historicalSealsChecked": [
+          "FG-00000002",
+          "FG-00000003",
+          "FG-00000004"
+        ],
+        "draft": "PASS_WITHOUT_ADMISSION",
+        "integrity": "ok",
+        "journal": "matched",
+        "uncertainRuns": 0
+      },
+      "versions": {
+        "python3": "Python 3.13.11",
+        "node": "v24.22.1",
+        "pnpm": "10.26.1"
+      }
+    },
+    "package": {
+      "runtimeDigest": "52ab354aaca671f55232fdc233fcbffbef3d3ca96b41c392be38e4efe94ec1a1",
+      "requirementsDigest": "79f58b5749146f094e15b483a5d2dbdb0dae4ec64f44c42cd1b257440f0547ed",
+      "contract": "1c473ac807c45b104d7ca36fd94163ae3d0d4d4e97dbb5dd71bc8a81b98a6736",
+      "zipPayloadFilesVerified": 6,
+      "otherCanonicalSkillsUnchanged": true,
+      "rawMaintenanceLogSha256": "3355a1572a286a8042c90f9029104428a9ea0d767b42a7b5f89207e978fe93b0"
+    }
+  },
+  "limits": "No workspace restart, restore, task execution or native status mutation performed. Temporary raw logs may expire; this record retains observed outcomes. Copied evidence does not establish observations in a different host environment."
+}

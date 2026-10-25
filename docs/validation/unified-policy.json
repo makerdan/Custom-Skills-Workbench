@@ -1,8 +1,22 @@
 {
   "schema": 1,
-  "contract": "cc3b6bf33682701a17e89288bc1afe64d6440ac7856d0b5d6eb1ba5a2dfff15c",
+  "contract": "1c473ac807c45b104d7ca36fd94163ae3d0d4d4e97dbb5dd71bc8a81b98a6736",
   "ordinaryReady": true,
-  "readiness": "Owner-authorized readiness repair: real workspace draft, package, baseline, coordinator integrity and normal process-restart checks passed; see docs/validation/unified-readiness-repair.md.",
+  "readiness": "Environment-scoped maintenance evidence plus current runner/dependency availability; see docs/validation/unified-portable-execution-update.md. No task-worker/workspace-restart/restore PASS is implied.",
+  "environment": {
+    "commands": ["node", "pnpm", "python3"],
+    "requiredFiles": [
+      "scripts/failure_gate/cli.py",
+      "scripts/failure_gate/unified.py",
+      "scripts/failure_gate/supervisor.py",
+      "scripts/failure_gate/watchdog.py",
+      "scripts/failure_gate/writer_broker.py",
+      "lib/api-zod/dist/index.d.ts",
+      "lib/db/dist/index.d.ts",
+      "lib/integrations-openai-ai-server/dist/index.d.ts"
+    ],
+    "requiredBoundaries": ["process_restart"]
+  },
   "tiers": {
     "test-fast": {
       "coverage": "Non-governing documentation-only changes",

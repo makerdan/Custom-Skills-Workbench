@@ -44,7 +44,8 @@ def main():
             if arguments.operation == "unified-draft":
                 print(encoded(prepare(ROOT, read_json(inside(ROOT, arguments.plan)))))
                 return 0
-            gate = UnifiedGate(ROOT)
+            gate = UnifiedGate(ROOT, task_id=arguments.task if arguments.operation in (
+                "unified-run", "unified-complete", "unified-amend") else None)
             if arguments.operation == "unified-admit":
                 result = gate.provision(read_json(inside(ROOT, arguments.plan)), arguments.retry_key)
             elif arguments.operation == "unified-amend":

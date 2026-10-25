@@ -12,7 +12,8 @@ from common import Blocked, atomic_json, digest, encoded, inside, read_bytes, re
 from gate import Gate, snapshot
 from store import Store
 from supervisor import validate_limits
-from unified_contract import SELECTED, PACKAGE, SNAPSHOT, verify_package
+from unified_contract import SELECTED, PACKAGE, SNAPSHOT, contract_snapshot, verify_package
+from unified_readiness import require_environment
 from unified_baselines import classify, validate_catalog
 
 POLICY = "docs/validation/unified-policy.json"
@@ -20,9 +21,10 @@ BASELINE = "docs/validation/failure-baseline.json"
 TIERS = {"test-fast", "test-standard", "test-standard-plus", "test-heavy"}
 
 
-def policy_for(root):
-    policy = read_json(inside(root, POLICY))
-    if policy.get("schema") != 1 or policy.get("contract") != SELECTED:
+def policy_for(root, contract=SELECTED):
+    location = POLICY if contract == SELECTED else f"{contract_snapshot(contract)}/EXECUTION-POLICY.json"
+    policy = read_json(inside(root, location))
+    if policy.get("schema") != 1 or policy.get("contract") != contract:
         raise Blocked("unsupported Unified policy")
     if set(policy.get("tiers", {})) != TIERS:
         raise Blocked("four explicit tier registrations required")
@@ -97,16 +99,30 @@ def prepare(root, spec):
 
 class UnifiedGate:
     """Reuse one ledger, allocator numbering, writer lock and bounded supervisor."""
-    def __init__(self, root, initialize=False):
+    def __init__(self, root, initialize=False, task_id=None):
         self.root = Path(root).resolve()
-        self.policy = policy_for(self.root)
+        self.state = self.root / ".failure-gate"
+        contract = SELECTED
+        if task_id is not None:
+            # Read a real local binding, not a caller-selected historical policy.
+            with writer_lock(self.state):
+                previous = Store(self.state, read_only=True)
+                try:
+                    row = previous.task(task_id)
+                    if row["mode"] != "unified":
+                        raise Blocked("historical non-Unified record: use retained handler")
+                    contract = json.loads(row["plan"])["draft"]["contract"]
+                finally:
+                    previous.close()
+        self.policy = policy_for(self.root, contract)
         # Fail before opening/initializing a coordinator. Fixture roots carry
         # fixture policies; production policy is never flipped by this adapter.
         if self.policy.get("ordinaryReady") is not True:
             raise Blocked(self.policy.get("readiness", "ordinary admission unavailable"))
         verify_package(self.root, PACKAGE, SELECTED)
-        verify_package(self.root, SNAPSHOT, SELECTED)
-        self.state = self.root / ".failure-gate"
+        verify_package(self.root, contract_snapshot(contract), contract)
+        if contract == SELECTED:
+            require_environment(self.root, self.policy)
         with writer_lock(self.state, self.policy["limits"]["queue_seconds"]):
             self.store = Store(self.state, initialize=initialize)
 
@@ -116,10 +132,13 @@ class UnifiedGate:
     def bindings(self):
         # Reused execution machinery calls this before each step. Do not inherit
         # legacy interactive review/bootstrap or its installation approval record.
-        if policy_for(self.root) != self.policy or self.policy.get("ordinaryReady") is not True:
+        contract = self.policy["contract"]
+        if policy_for(self.root, contract) != self.policy or self.policy.get("ordinaryReady") is not True:
             raise Blocked("Unified workload/readiness context changed")
-        verify_package(self.root, PACKAGE, self.policy["contract"])
-        return verify_package(self.root, SNAPSHOT, self.policy["contract"])
+        verify_package(self.root, PACKAGE, SELECTED)
+        if contract == SELECTED:
+            require_environment(self.root, self.policy)
+        return verify_package(self.root, contract_snapshot(contract), contract)
 
     def _quiescent(self):
         if self.store.db.execute(
@@ -131,8 +150,6 @@ class UnifiedGate:
             return self._provision(spec, retry_key)
 
     def _provision(self, spec, retry_key):
-        self.bindings()
-        draft = prepare(self.root, spec)
         if not isinstance(retry_key, str) or not 1 <= len(retry_key) <= 200:
             raise Blocked("bounded retry association required, not approval proof")
         with self.store.transaction():
@@ -148,15 +165,22 @@ class UnifiedGate:
             if existing:
                 row = existing[0]
                 saved = json.loads(row["plan"])
-                if saved["draft"] != draft:
+                if saved["draft"]["spec"] != spec:
                     raise Blocked("retry content changed; use supported amendment")
+                self.policy = policy_for(self.root, saved["draft"]["contract"])
+                self.bindings()
                 if row["status"] != "reserved":
                     if row["status"] != "active":
                         raise Blocked("terminal identity cannot be reused")
+                    self.check_authorization(row["public_id"],
+                                             f".local/tasks/{row['public_id']}.unified.json")
                     return {"task_id": row["public_id"], "revision": row["auth"],
                             "plan": f".local/tasks/{row['public_id']}.unified.json"}
                 task_id = row["public_id"]
             else:
+                self.policy = policy_for(self.root)
+                self.bindings()
+                draft = prepare(self.root, spec)
                 number = self.store.db.execute("INSERT INTO tasks DEFAULT VALUES").lastrowid
                 task_id = f"FG-{number:08d}"
                 saved = {"retry_key": retry_key, "draft": draft, "revision": 1,
@@ -197,7 +221,6 @@ class UnifiedGate:
 
     def check_authorization(self, task_id, relative, requested=None):
         # Method name inherited by the runner; this is local validity, not native approval.
-        self.bindings()
         row = self.store.task(task_id)
         if row["mode"] != "unified":
             raise Blocked("historical contract: use retained handler; no automatic rebinding")
@@ -207,6 +230,10 @@ class UnifiedGate:
         recorded = json.loads(row["plan"])
         if plan != recorded or digest(plan) != row["plan_digest"]:
             raise Blocked("stale local plan context")
+        if recorded["contract_snapshot"] != contract_snapshot(recorded["draft"]["contract"]):
+            raise Blocked("wrong historical contract snapshot")
+        self.policy = policy_for(self.root, recorded["draft"]["contract"])
+        self.bindings()
         verify_package(self.root, recorded["contract_snapshot"], recorded["draft"]["contract"])
         if (row["policy_digest"] != digest(self.policy) or
                 row["tier_digest"] != digest(self.policy["tiers"][row["tier"]]) or
@@ -221,6 +248,7 @@ class UnifiedGate:
             return self._amend(task_id, spec, expected_revision)
 
     def _amend(self, task_id, spec, expected_revision):
+        self.policy = policy_for(self.root)
         self.bindings()
         draft = prepare(self.root, spec)  # rejected candidates never alter the seal
         with self.store.transaction():
@@ -229,7 +257,8 @@ class UnifiedGate:
             if row["mode"] != "unified" or row["status"] != "active" or row["auth"] != expected_revision:
                 raise Blocked("stale amendment or historical record")
             saved = json.loads(row["plan"])
-            saved.update(draft=draft, revision=expected_revision + 1)
+            saved.update(draft=draft, revision=expected_revision + 1,
+                         contract_snapshot=SNAPSHOT)
             saved["markdown"] = self.admitted_markdown(task_id, saved)
             self.store.db.execute(
                 "UPDATE tasks SET status='reserved',plan=? WHERE public_id=?",
