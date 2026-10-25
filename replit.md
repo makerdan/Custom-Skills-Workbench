@@ -78,6 +78,14 @@ consume the real follow-up opportunity.
 
 ## Stack
 
+The owner separately authorized main execution of existing native task #197:
+`docs/validation/pool-errors-main-preparation.md` and
+`docs/validation/task-plans/pool-errors-main.json`. Normal sealing must bind its
+actual local identity to that exact scope and its independent task-only waiver.
+Workspace restart/resume remains UNVERIFIED and owner-waived only for #197,
+not passed, inherited from #198 or extended to other work. All other admission
+and validation controls remain unchanged.
+
 For the owner-authorized main execution of existing native task #198 only, read
 `docs/validation/storage-download-main-handoff.md`. Its exact approved scope and
 workspace-restart/resume waiver are in `docs/validation/task-plans/storage-download-main.json`

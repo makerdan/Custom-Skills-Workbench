@@ -1,0 +1,14 @@
+{
+  "scope": "Execute existing native task #197, Keep API Alive on Pool Errors, in Custom Skills Workbench main, with its isolated executor explicitly confirmed idle by the owner. Preserve its complete approved scope: install one PostgreSQL Pool background-error listener during actual API initialization before requests and upload cleanup use the database; use application logging without an application-artifact import from the shared database package; contain idle errors without interfering with normal pool client disposal or ordinary query-error propagation. Log no credentials, connection strings, parameters or user content. No automatic write retries, global exception handlers, migrations, provider replacement or production failure injection. Exercise actual API bootstrap wiring with a controllable pool boundary without database connectivity, checking one sanitized event, subsequent health, normal query rejection and idempotent repeated initialization. Approved native-plan SHA-256: 56a53c48241ea210da7b01011694432e87a34c4441550b21989e38fdfa1759d7. Separate owner exception: normal workspace restart/resume observation is UNVERIFIED and expressly OWNER-WAIVED ONLY for Custom Skills Workbench native #197 and this exact approved scope, bound to the actual local Gate identity by normal provisioning and sealing. This is not a restart PASS, not inherited from #198, not authority for other tasks or historical obligations, and not a waiver of any other check. Native #197 is association metadata, never a local Gate ID or sufficient authority. Preserve #198 and all unrelated work.",
+  "changes": [
+    "artifacts/api-server/src/app.ts",
+    "artifacts/api-server/src/lib/poolErrors.ts",
+    "artifacts/api-server/test/pool-errors.test.ts",
+    "artifacts/api-server/test/support/mock-db.ts",
+    "artifacts/api-server/test/routes.test.ts"
+  ],
+  "tier": "test-standard",
+  "coverage": "Material API availability and background database-error repair. Run the unchanged registered pnpm typecheck, pnpm test including actual-bootstrap API regressions, and bounded gate tests through unified-run with this sealed identity and tier.",
+  "regression_guard": "**Covers:** an idle PostgreSQL connection emits a background Pool error after API initialization and terminates the process, leaks sensitive error/client data, or repeated initialization accumulates handlers.\n**Test location:** artifacts/api-server/test/pool-errors.test.ts, registered through the existing API routes.test.ts entry point and listener harness.\n**What it checks:** actual API bootstrap installs the handler at the controllable pool boundary, an idle error neither throws nor prevents subsequent health, exactly one sanitized log is emitted, ordinary query rejection reaches its caller unchanged, and repeated initialization leaves one listener. No real database connectivity is required.",
+  "baselines": []
+}

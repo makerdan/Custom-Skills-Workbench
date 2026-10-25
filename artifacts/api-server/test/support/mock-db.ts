@@ -1,3 +1,5 @@
+import { EventEmitter } from "node:events";
+export { sessionsTable, usersTable } from "../../../../lib/db/src/schema/auth.ts";
 import { questionsTable } from "../../../../lib/db/src/schema/questions.ts";
 import {
   conversationTurnsTable,
@@ -21,3 +23,5 @@ export type { SkillTextFile };
 // The routes are built with the same table definitions, but tests provide
 // request-specific fake database instances to their router factories.
 export const db = {};
+// Actual app bootstrap can register its pool handler without a real connection.
+export const pool = new EventEmitter();
