@@ -442,6 +442,110 @@ describe('Skills library user flows', () => {
     expect([...persisted.values()][0].data).toEqual(mockApi.createVersion.mock.calls[0][0].data);
   });
 
+  it('R2 keeps overlapping committed version retries isolated between skills', async () => {
+    const persisted = new Map<string, { id: string; skillId: string; data: any }>();
+    const loseResponses = new Map<string, () => void>();
+    mockApi.requestUpload.mockImplementation(async ({ data }) => ({
+      uploadURL: `https://upload.example.test/${data.name}`,
+      objectPath: `/objects/${data.name}`,
+    }));
+    vi.mocked(readZipTextFiles).mockImplementation(async file => [
+      { path: 'SKILL.md', content: await file.text() },
+    ]);
+    mockApi.createVersion.mockImplementation(({ skillId, data }) => {
+      const saved = persisted.get(data.objectPath);
+      if (saved) return Promise.resolve(saved);
+
+      const committed = {
+        id: `version-${skillId}`,
+        skillId,
+        data: structuredClone(data),
+      };
+      persisted.set(data.objectPath, committed);
+      return new Promise((_, reject) => {
+        loseResponses.set(skillId, () => reject(new Error(`${skillId} version response was lost`)));
+        if (loseResponses.size === 2) {
+          for (const loseResponse of loseResponses.values()) loseResponse();
+        }
+      });
+    });
+
+    renderSkillsPage();
+    const open = (id: string) => fireEvent.click(
+      within(screen.getByTestId(`card-skill-${id}`)).getByRole('button', { name: /^Expand/ }),
+    );
+    const form = (id: string) => screen.getByTestId(`form-upload-version-${id}`);
+    const draft = (id: string, label: string, file: File) => {
+      fireEvent.change(screen.getByTestId(`input-version-label-${id}`), { target: { value: label } });
+      fireEvent.change(screen.getByTestId(`input-zip-file-zip-${id}`), {
+        target: { files: [file] },
+      });
+    };
+    const alphaZip = new File(['alpha archive bytes'], 'alpha-retry.zip', { type: 'application/zip' });
+    const betaZip = new File(['beta archive bytes'], 'beta-retry.zip', { type: 'application/zip' });
+
+    open('alpha');
+    draft('alpha', ' 3.0-alpha ', alphaZip);
+    fireEvent.submit(form('alpha'));
+    open('beta');
+    draft('beta', ' 4.0-beta ', betaZip);
+    fireEvent.submit(form('beta'));
+
+    await waitFor(() => expect(mockApi.createVersion).toHaveBeenCalledTimes(2));
+    open('alpha');
+    expect((await within(form('alpha')).findByRole('alert')).textContent).toContain('alpha version response was lost');
+    expect(within(form('alpha')).getByTestId('text-selected-zip').textContent).toBe('alpha-retry.zip');
+    open('beta');
+    expect((await within(form('beta')).findByRole('alert')).textContent).toContain('beta version response was lost');
+    expect(within(form('beta')).getByTestId('text-selected-zip').textContent).toBe('beta-retry.zip');
+
+    open('alpha');
+    fireEvent.submit(form('alpha'));
+    await waitFor(() => expect(within(form('alpha')).queryByTestId('text-selected-zip')).toBeNull());
+    expect(mockApi.createVersion.mock.calls.filter(([input]) => input.skillId === 'alpha')).toHaveLength(2);
+    expect(mockApi.createVersion.mock.calls.filter(([input]) => input.skillId === 'beta')).toHaveLength(1);
+    expect(mockApi.createVersion.mock.calls.find(([input]) => input.skillId === 'alpha')?.[0])
+      .toEqual(mockApi.createVersion.mock.calls.filter(([input]) => input.skillId === 'alpha')[1][0]);
+
+    open('beta');
+    expect(screen.getByTestId('input-version-label-beta')).toHaveProperty('value', ' 4.0-beta ');
+    expect(within(form('beta')).getByTestId('text-selected-zip').textContent).toBe('beta-retry.zip');
+    expect(within(form('beta')).getByRole('alert').textContent).toContain('beta version response was lost');
+    fireEvent.submit(form('beta'));
+    await waitFor(() => expect(within(form('beta')).queryByTestId('text-selected-zip')).toBeNull());
+
+    const alphaCalls = mockApi.createVersion.mock.calls
+      .map(([input]) => input)
+      .filter(input => input.skillId === 'alpha');
+    const betaCalls = mockApi.createVersion.mock.calls
+      .map(([input]) => input)
+      .filter(input => input.skillId === 'beta');
+    expect(alphaCalls).toHaveLength(2);
+    expect(betaCalls).toHaveLength(2);
+    expect(alphaCalls[1]).toEqual(alphaCalls[0]);
+    expect(betaCalls[1]).toEqual(betaCalls[0]);
+    expect(alphaCalls[0].data).toMatchObject({
+      versionLabel: '3.0-alpha',
+      fileName: 'alpha-retry.zip',
+      objectPath: '/objects/alpha-retry.zip',
+      files: [{ path: 'SKILL.md', content: 'alpha archive bytes' }],
+    });
+    expect(betaCalls[0].data).toMatchObject({
+      versionLabel: '4.0-beta',
+      fileName: 'beta-retry.zip',
+      objectPath: '/objects/beta-retry.zip',
+      files: [{ path: 'SKILL.md', content: 'beta archive bytes' }],
+    });
+    expect([...persisted.values()].map(({ skillId }) => skillId).sort()).toEqual(['alpha', 'beta']);
+    expect([...persisted.values()].find(({ skillId }) => skillId === 'alpha')?.data).toEqual(alphaCalls[0].data);
+    expect([...persisted.values()].find(({ skillId }) => skillId === 'beta')?.data).toEqual(betaCalls[0].data);
+    expect(mockApi.requestUpload).toHaveBeenCalledTimes(2);
+    expect(fetch).toHaveBeenCalledTimes(2);
+    expect(vi.mocked(fetch).mock.calls.find(([url]) => url === 'https://upload.example.test/alpha-retry.zip')?.[1]?.body).toBe(alphaZip);
+    expect(vi.mocked(fetch).mock.calls.find(([url]) => url === 'https://upload.example.test/beta-retry.zip')?.[1]?.body).toBe(betaZip);
+    expect(persisted.size).toBe(2);
+  });
+
   it('requires a separate attempt instead of reusing an uncertain create identity for changed details', async () => {
     const persisted = new Map<string, any>();
     let grant = 0;
