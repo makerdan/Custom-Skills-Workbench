@@ -16,3 +16,4 @@
 - [Historical source checks](historical-source-checks.md) — preserve immutable receipts without permanently freezing unrelated current companion sources.
 - [Supervisor observation limits](supervisor-observation-limits.md) — disappearing-process observation can block diagnostics; partial output is not a completed result.
 - [Nested writer checks](nested-writer-checks.md) — preserve one cooperative writer lock when nested validation wrappers cannot inherit it; queue expiry is not a compiler failure.
+- [Task environment readiness](task-environment-readiness.md) — reconcile stale task checkouts with main; process-restart probes do not establish canonical workspace-restart acceptance.
