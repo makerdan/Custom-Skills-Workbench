@@ -55,6 +55,30 @@ const MAX_ANALYSIS_CONTEXT_CHARS = 32_000;
 const MAX_TEXT_FILE_BYTES = 200_000;
 const OBJECT_PATH_PATTERN =
   /^\/objects\/uploads\/(?:[a-f0-9]{64}\/)?[a-f0-9-]{36}$/i;
+const VERSION_LABEL_UNIQUE_CONSTRAINT = "skill_versions_skill_label_idx";
+
+class VersionLabelConflictError extends Error {}
+
+function isVersionLabelUniqueViolation(error: unknown): boolean {
+  const visited = new Set<object>();
+  let current = error;
+  while (current && typeof current === "object" && !visited.has(current)) {
+    visited.add(current);
+    const candidate = current as {
+      code?: unknown;
+      constraint?: unknown;
+      cause?: unknown;
+    };
+    if (
+      candidate.code === "23505" &&
+      candidate.constraint === VERSION_LABEL_UNIQUE_CONSTRAINT
+    ) {
+      return true;
+    }
+    current = candidate.cause;
+  }
+  return false;
+}
 
 function validateSkillFiles(files: SkillTextFile[]): string | null {
   if (files.length < 1 || files.length > 60) {
@@ -632,9 +656,18 @@ export function createSkillsRouter(
           id: skillId, ownerId, name: input.name!.trim(), description: input.description?.trim() || null,
         });
       }
-      const [version] = await tx.insert(skillVersionsTable).values({
-        id, skillId, versionLabel: input.versionLabel.trim(), fileName: input.fileName, objectPath, files,
-      }).returning();
+      let insertedVersions;
+      try {
+        insertedVersions = await tx.insert(skillVersionsTable).values({
+          id, skillId, versionLabel: input.versionLabel.trim(), fileName: input.fileName, objectPath, files,
+        }).returning();
+      } catch (error) {
+        if (isVersionLabelUniqueViolation(error)) {
+          throw new VersionLabelConflictError();
+        }
+        throw error;
+      }
+      const [version] = insertedVersions;
       const [skill] = await tx.update(skillsTable)
         .set({ currentVersionId: version.id, updatedAt: new Date() })
         .where(eq(skillsTable.id, skillId)).returning();
@@ -1005,6 +1038,12 @@ export function createSkillsRouter(
       res.status(400).json({ error: error.message });
       return;
     }
+    if (error instanceof VersionLabelConflictError) {
+      res.status(409).json({
+        error: "That version label is already in use for this skill. Choose a different label and try again.",
+      });
+      return;
+    }
     if (error instanceof ObjectOwnershipError) {
       req.log.warn(
         {
@@ -1020,8 +1059,8 @@ export function createSkillsRouter(
       return;
     }
     req.log.error({ failure: "upload_finalization" }, "Failed to save skill version");
-      res.status(503).json({
-      error: "The version could not be saved. Retry the same upload; check that its label is unique.",
+    res.status(503).json({
+      error: "The version could not be saved. If this was a temporary service problem, retry the same upload.",
     });
   }
   });

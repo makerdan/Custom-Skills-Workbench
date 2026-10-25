@@ -248,6 +248,190 @@ export function registerUploadIntegrityTests(fixture: any) {
     });
   }
 
+  const existingFiles = [{ path: "SKILL.md", content: "# Existing\nSaved version." }];
+  const existingUploadPath = `/objects/uploads/${scope}/${firstVersionId}`;
+  const existingApprovedName = `private/approved/${scope}/${firstVersionId}`;
+  const seedVersion = () => ({
+    id: firstVersionId,
+    skillId,
+    versionLabel: "v1",
+    fileName: "existing.zip",
+    objectPath: existingUploadPath.replace("/uploads/", "/approved/"),
+    files: existingFiles,
+    shareToken: null,
+    shareCreatedAt: null,
+    uploadedAt: new Date("2026-01-01T00:00:00.000Z"),
+  });
+  const seedLabelConflict = () => {
+    const db = new MemoryDatabase();
+    db.skills.push(makeSkill(skillId, ownerId, firstVersionId));
+    db.versions.push(seedVersion());
+    const objects = new MemoryObjects();
+    objects.put(existingApprovedName, zipFixture(existingFiles));
+    return { db, objects, storage: objects.service() };
+  };
+  const versionRequest = (
+    uploadId: string,
+    versionLabel: string,
+    uploadFiles: typeof files,
+  ) => {
+    const objectPath = `/objects/uploads/${scope}/${uploadId}`;
+    const requestBody = {
+      versionLabel,
+      fileName: "skill.zip",
+      objectPath,
+      files: uploadFiles,
+    };
+    return { objectPath, requestBody };
+  };
+  const stageVersion = (
+    objects: MemoryObjects,
+    objectPath: string,
+    uploadFiles: typeof files,
+  ) => {
+    const [, , , fileScope, uploadId] = objectPath.split("/");
+    objects.put(`private/uploads/${fileScope}/${uploadId}`, zipFixture(uploadFiles));
+  };
+
+  test("R1/R2 sequential duplicate version labels return 409, preserve the winner, and recover after correction", async () => {
+    const { db, objects, storage } = seedLabelConflict();
+    const candidateFiles = [{ path: "SKILL.md", content: "# Candidate\nNew contents." }];
+    const distinctUploadId = "b2222222-2222-4222-b222-222222222222";
+    const duplicate = versionRequest(distinctUploadId, "v1", candidateFiles);
+    stageVersion(objects, duplicate.objectPath, candidateFiles);
+    const originalBytes = Buffer.from(objects.objects.get(existingApprovedName).bytes);
+
+    await withServer(
+      { id: ownerId },
+      [createSkillsRouter(db, storage), createStorageRouter(storage, db)],
+      async (base: string) => {
+        const conflict = await request(base, `/api/skills/${skillId}/versions`, {
+          method: "POST",
+          body: duplicate.requestBody,
+        });
+        assert.equal(conflict.status, 409);
+        assert.match((await conflict.json()).error, /choose a different label/i);
+        assert.equal(db.versions.length, 1);
+        assert.equal(db.versions[0].id, firstVersionId);
+        assert.deepEqual(db.versions[0].files, existingFiles);
+        assert.equal(db.skills[0].currentVersionId, firstVersionId);
+        assert.deepEqual(
+          Buffer.from(objects.objects.get(existingApprovedName).bytes),
+          originalBytes,
+        );
+
+        const corrected = versionRequest(distinctUploadId, "v2", candidateFiles);
+        const saved = await request(base, `/api/skills/${skillId}/versions`, {
+          method: "POST",
+          body: corrected.requestBody,
+        });
+        assert.equal(saved.status, 201);
+        const savedVersion = await saved.json();
+        assert.equal(savedVersion.id, distinctUploadId);
+        assert.equal(savedVersion.versionLabel, "v2");
+        assert.equal(db.versions.length, 2);
+        assert.equal(db.skills[0].currentVersionId, distinctUploadId);
+
+        const replay = await request(base, `/api/skills/${skillId}/versions`, {
+          method: "POST",
+          body: corrected.requestBody,
+        });
+        assert.equal(replay.status, 201);
+        assert.deepEqual(await replay.json(), savedVersion);
+        assert.equal(db.versions.length, 2);
+        assert.equal(db.skills[0].currentVersionId, distinctUploadId);
+      },
+    );
+  });
+
+  test("R1/R2 competing distinct uploads with one version label produce one winner and one conflict", async () => {
+    const { db, objects, storage } = seedLabelConflict();
+    const contenders = [
+      {
+        uploadId: "c3333333-3333-4333-b333-333333333333",
+        files: [{ path: "SKILL.md", content: "# Candidate A\nFirst upload." }],
+      },
+      {
+        uploadId: "d4444444-4444-4444-b444-444444444444",
+        files: [{ path: "SKILL.md", content: "# Candidate B\nSecond upload." }],
+      },
+    ].map((candidate) => ({
+      ...candidate,
+      ...versionRequest(candidate.uploadId, "v2", candidate.files),
+    }));
+    for (const contender of contenders) {
+      stageVersion(objects, contender.objectPath, contender.files);
+    }
+
+    await withServer(
+      { id: ownerId },
+      [createSkillsRouter(db, storage)],
+      async (base: string) => {
+        const responses = await Promise.all(
+          contenders.map((contender) =>
+            request(base, `/api/skills/${skillId}/versions`, {
+              method: "POST",
+              body: contender.requestBody,
+            }),
+          ),
+        );
+        assert.deepEqual(
+          responses.map((response) => response.status).sort(),
+          [201, 409],
+        );
+        const winnerIndex = responses.findIndex((response) => response.status === 201);
+        const winner = await responses[winnerIndex].json();
+        const winningInput = contenders[winnerIndex];
+        assert.equal(winner.id, winningInput.uploadId);
+        assert.equal(db.versions.length, 2);
+        assert.equal(
+          db.versions.filter((version: { versionLabel: string }) => version.versionLabel === "v2").length,
+          1,
+        );
+        assert.deepEqual(
+          db.versions.find((version: { id: string }) => version.id === winner.id).files,
+          winningInput.files,
+        );
+        assert.equal(db.skills[0].currentVersionId, winner.id);
+        assert.equal(db.versions[0].id, firstVersionId);
+        assert.deepEqual(db.versions[0].files, existingFiles);
+      },
+    );
+  });
+
+  test("R2 a wrapped non-label uniqueness violation remains a service error", async () => {
+    const { db, objects, storage } = seedLabelConflict();
+    const candidateFiles = [{ path: "SKILL.md", content: "# Candidate\nNew contents." }];
+    const candidate = versionRequest(
+      "e5555555-5555-4555-b555-555555555555",
+      "v2",
+      candidateFiles,
+    );
+    stageVersion(objects, candidate.objectPath, candidateFiles);
+    db.versionInsertError = new Error("Failed query", {
+      cause: Object.assign(
+        new Error("duplicate key value violates unique constraint"),
+        { code: "23505", constraint: "skill_versions_pkey" },
+      ),
+    });
+
+    await withServer(
+      { id: ownerId },
+      [createSkillsRouter(db, storage)],
+      async (base: string) => {
+        const response = await request(base, `/api/skills/${skillId}/versions`, {
+          method: "POST",
+          body: candidate.requestBody,
+        });
+        assert.equal(response.status, 503);
+        assert.match((await response.json()).error, /Retry the same upload/i);
+        assert.equal(db.versions.length, 1);
+        assert.equal(db.versions[0].id, firstVersionId);
+        assert.equal(db.skills[0].currentVersionId, firstVersionId);
+      },
+    );
+  });
+
   test("R2 actual-byte diagnostics are bounded and redact credential-shaped filenames", async () => {
     const token = `ghp_${"t".repeat(24)}`;
     const path = `${token}-${"x".repeat(350)}\u202e.png`;

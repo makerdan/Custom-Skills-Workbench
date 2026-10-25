@@ -157,6 +157,7 @@ class MemoryDatabase {
   conversationTurns: Array<Record<string, any>> = [];
   generatedId = 0;
   failVersionInsert = false;
+  versionInsertError: unknown = null;
   private transactionQueue: Promise<unknown> = Promise.resolve();
 
   async transaction() {
@@ -505,8 +506,25 @@ class MemoryDatabase {
         let ignoreConflict = false;
         const createRows = async () => {
           if (this.failVersionInsert && tableName === getTableName(skillVersionsTable)) throw new Error("DB failure");
+          if (this.versionInsertError && tableName === getTableName(skillVersionsTable)) {
+            throw this.versionInsertError;
+          }
           const rows: Array<Record<string, any>> = [];
           for (const record of records) {
+            if (
+              tableName === getTableName(skillVersionsTable) &&
+              this.versions.some(
+                (version) =>
+                  version.skillId === record.skillId &&
+                  version.versionLabel === record.versionLabel,
+              )
+            ) {
+              const postgresError = Object.assign(
+                new Error("duplicate key value violates unique constraint"),
+                { code: "23505", constraint: "skill_versions_skill_label_idx" },
+              );
+              throw new Error("Failed query", { cause: postgresError });
+            }
             this.inserted.push({ table: tableName, values: record });
             if (
               ignoreConflict &&

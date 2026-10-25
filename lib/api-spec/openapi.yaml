@@ -628,8 +628,14 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/ErrorEnvelope"
+        "409":
+          description: The version label is already in use for this skill. Choose a different label; retrying the unchanged label will not succeed.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorEnvelope"
         "503":
-          description: Storage or database finalization failed. Retry the identical upload.
+          description: Temporary storage or database finalization failure. Retry the identical upload.
           content:
             application/json:
               schema:
