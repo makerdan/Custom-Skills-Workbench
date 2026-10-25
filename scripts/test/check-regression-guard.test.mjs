@@ -53,10 +53,12 @@ function withoutGuard(contents) {
 }
 
 function invoke(cwd, args = [], extraEnv = {}) {
+  const env = { ...process.env };
+  delete env.TASK_PLAN_FILE;
   return spawnSync(process.execPath, [scriptPath, ...args], {
     cwd,
     encoding: "utf8",
-    env: { ...process.env, ...extraEnv },
+    env: { ...env, ...extraEnv },
   });
 }
 

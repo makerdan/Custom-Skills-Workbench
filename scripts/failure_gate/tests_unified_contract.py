@@ -6,7 +6,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from common import Blocked, read_json
+from common import Blocked, atomic_json, read_json
 from unified_contract import FILES, PACKAGE, SELECTED, SNAPSHOT, inspect_unified, verify_package
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -17,7 +17,8 @@ class UnifiedPreparationTests(unittest.TestCase):
         value = inspect_unified(ROOT)
         self.assertEqual(value["content"]["digest"], SELECTED)
         self.assertEqual(set(value["content"]["files"]), set(FILES))
-        self.assertEqual(value["ordinaryAdmission"], "BLOCKED")
+        ready = read_json(ROOT / "docs/validation/unified-policy.json")["ordinaryReady"]
+        self.assertEqual(value["ordinaryAdmission"], "AVAILABLE" if ready else "BLOCKED")
 
     def test_each_normative_file_tamper_is_rejected(self):
         for name in FILES:
@@ -38,8 +39,18 @@ class UnifiedPreparationTests(unittest.TestCase):
             root = Path(directory)
             shutil.copytree(ROOT / PACKAGE, root / PACKAGE)
             shutil.copytree(ROOT / SNAPSHOT, root / SNAPSHOT)
+            policy_path = root / "docs/validation/unified-policy.json"
+            atomic_json(policy_path, read_json(ROOT / "docs/validation/unified-policy.json"))
             before = sorted(str(p.relative_to(root)) for p in root.rglob("*"))
-            inspect_unified(root)
+            for ready in (False, True):
+                policy = read_json(policy_path)
+                policy["ordinaryReady"] = ready
+                policy["readiness"] = "test readiness"
+                atomic_json(policy_path, policy)
+                value = inspect_unified(root)
+                self.assertEqual(value["ordinaryAdmission"], "AVAILABLE" if ready else "BLOCKED")
+                self.assertEqual(value["status"], "READY_NOT_ADMITTED" if ready else "STAGED_NOT_ADMITTED")
+                self.assertEqual(value["reason"], "test readiness")
             self.assertEqual(before, sorted(str(p.relative_to(root)) for p in root.rglob("*")))
             self.assertFalse((root / ".failure-gate").exists())
 

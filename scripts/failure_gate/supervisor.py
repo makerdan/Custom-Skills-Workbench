@@ -10,6 +10,7 @@ import time
 import uuid
 
 from common import Blocked, alive, atomic_json, encoded, incarnation
+from writer_broker import broker, SOCKET_ENV, ROOT_ENV
 
 
 LIMITS = {
@@ -46,7 +47,17 @@ def preserve_error(directory, event, observation, gate):
     event("watchdog_error", value)
 
 
-def run(argv, cwd, directory, event, limits=None, lock_fd=None, parent_deadline=None):
+def run(argv, cwd, directory, event, limits=None, lock_fd=None, parent_deadline=None,
+        plan_file=None):
+    if lock_fd is None:
+        return _run(argv, cwd, directory, event, limits, lock_fd, parent_deadline, plan_file)
+    with broker(Path(cwd) / ".failure-gate", lock_fd) as address:
+        return _run(argv, cwd, directory, event, limits, lock_fd, parent_deadline,
+                    plan_file, address)
+
+
+def _run(argv, cwd, directory, event, limits=None, lock_fd=None, parent_deadline=None,
+         plan_file=None, writer_socket=None):
     limits = dict(LIMITS if limits is None else limits)
     validate_limits(limits)
     directory = Path(directory)
@@ -56,6 +67,14 @@ def run(argv, cwd, directory, event, limits=None, lock_fd=None, parent_deadline=
     gate = str(uuid.uuid4())
     environment = {key: value for key, value in os.environ.items()
                    if key in ("PATH", "HOME", "TMPDIR", "PNPM_HOME", "LANG", "LC_ALL")}
+    if writer_socket is not None:
+        environment[SOCKET_ENV] = writer_socket
+        environment[ROOT_ENV] = str(Path(cwd).resolve())
+    if plan_file is not None:
+        plan_path = Path(plan_file)
+        if not plan_path.is_absolute() or plan_path.suffix != ".md" or not plan_path.is_file():
+            raise Blocked("invalid supervised plan context")
+        environment["TASK_PLAN_FILE"] = str(plan_path)
     preload = Path(__file__).with_name("register-test-bounds.mjs").resolve()
     environment["NODE_OPTIONS"] = f"--import={preload}"
     elapsed_deadline = time.monotonic() + min(limits["step_seconds"], limits["run_seconds"])

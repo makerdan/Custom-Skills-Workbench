@@ -1,0 +1,11 @@
+{
+  "scope": "Debounce public gallery text searches while preserving initial shared URL state, immediate non-text filters, pagination and latest-result correctness.",
+  "changes": [
+    "artifacts/skills-workbench/src/App.tsx",
+    "artifacts/skills-workbench/src/lib/galleryNavigation.test.mjs"
+  ],
+  "tier": "test-standard",
+  "coverage": "The registered test-standard workload runs workspace typechecks, package tests including the Workbench controlled-query UI regression, and gate tests. Use unified-run with the admitted local identity and sealed plan.",
+  "regression_guard": "**Covers:** Rapid search typing must not request every intermediate prefix, reset-page requests for the old text, or let stale timers overwrite navigation and reset actions.\n**Test location:** artifacts/skills-workbench/src/lib/galleryNavigation.test.mjs\n**What it checks:** Controlled query keys do not change during rapid input; after 300ms only the final text and page 1 are requested. Shared URLs initialize immediately; facets, sorting, pagination, reset and history navigation remain immediate with no stale timer requests.",
+  "baselines": []
+}

@@ -113,6 +113,51 @@ class UnifiedTests(unittest.TestCase):
         with self.assertRaisesRegex(Blocked, "stale evidence"):
             self.gate.complete(admitted["task_id"], admitted["plan"], result["run_id"])
 
+    def test_runner_scopes_supervised_child_to_verified_plan(self):
+        policy = read_json(self.root / POLICY)
+        policy["tiers"]["test-fast"]["steps"][0]["argv"] = [
+            sys.executable, "-c",
+            "import os,pathlib; p=pathlib.Path(os.environ['TASK_PLAN_FILE']);"
+            "assert p.suffix=='.md'; text=p.read_text();"
+            "assert 'Revision: 1' in text and '## Regression Guard' in text;"
+            "assert 'wrong-tier dispatch' in text; print('verified active plan')"]
+        atomic_json(self.root / POLICY, policy)
+        self.gate.close()
+        self.gate = UnifiedGate(self.root)
+        admitted = self.gate.provision(self.spec, "supervised-context")
+        with patch.dict("os.environ", {"TASK_PLAN_FILE": "untrusted-caller.md"}):
+            result = self.gate.required_run(admitted["task_id"], admitted["plan"], "test-fast")
+        self.assertEqual(result["assessment"], "PASSED", result)
+        self.assertIsNone(self.gate.validation_plan_file)
+
+    def test_nested_node_writer_reuses_actual_held_lock_without_inherited_fds(self):
+        policy = read_json(self.root / POLICY)
+        nested = (
+            "import sys;from pathlib import Path;"
+            f"sys.path.insert(0,{str(ROOT / 'scripts/failure_gate')!r});"
+            "import run_writer;run_writer.ROOT=Path.cwd();"
+            "sys.exit(run_writer.main(['--timeout','1','--',sys.executable,'-c',"
+            "\"print('nested writer finished')\"]))"
+        )
+        # Node's normal child-process boundary closes descriptors >2; the socket
+        # capability must transfer the same open lock description to the writer.
+        javascript = (
+            "const {spawnSync}=require('node:child_process');"
+            f"const r=spawnSync({json.dumps(sys.executable)},"
+            f"{json.dumps(['-B', '-c', nested])},{{stdio:'inherit'}});"
+            "process.exit(r.status ?? 1);"
+        )
+        policy["tiers"]["test-fast"]["steps"][0]["argv"] = ["node", "-e", javascript]
+        atomic_json(self.root / POLICY, policy)
+        self.gate.close()
+        self.gate = UnifiedGate(self.root)
+        admitted = self.gate.provision(self.spec, "nested-writer")
+        result = self.gate.required_run(admitted["task_id"], admitted["plan"], "test-fast")
+        self.assertEqual(result["assessment"], "PASSED", result)
+        from common import writer_lock
+        with writer_lock(self.root / ".failure-gate", 1):
+            pass
+
     def test_bound_completion_has_no_native_evidence_dependency(self):
         admitted = self.gate.provision(self.spec, "complete")
         result = self.gate.required_run(admitted["task_id"], admitted["plan"], "test-fast")

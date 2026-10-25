@@ -36,11 +36,16 @@ def inspect_unified(root):
     recorded = verify_package(root, SNAPSHOT, SELECTED)
     if current != recorded:
         raise Blocked("selected snapshot mismatch")
+    policy = read_json(inside(root, "docs/validation/unified-policy.json"))
+    if (policy.get("schema") != 1 or policy.get("contract") != SELECTED or
+            type(policy.get("ordinaryReady")) is not bool):
+        raise Blocked("unsupported Unified policy")
+    ready = policy["ordinaryReady"]
     return {
-        "status": "STAGED_NOT_ADMITTED",
+        "status": "READY_NOT_ADMITTED" if ready else "STAGED_NOT_ADMITTED",
         "content": current,
         "nativeAuthorizationObserved": "NOT_OBSERVED",
-        "ordinaryAdmission": "BLOCKED",
-        "reason": "Ordinary-task environment and normal-restart acceptance not observed",
+        "ordinaryAdmission": "AVAILABLE" if ready else "BLOCKED",
+        "reason": policy.get("readiness", "Ordinary readiness not documented"),
         "legacy": "Retained handlers and records; no automatic rebinding",
     }

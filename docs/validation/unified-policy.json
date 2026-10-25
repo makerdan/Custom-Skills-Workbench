@@ -1,8 +1,8 @@
 {
   "schema": 1,
   "contract": "cc3b6bf33682701a17e89288bc1afe64d6440ac7856d0b5d6eb1ba5a2dfff15c",
-  "ordinaryReady": false,
-  "readiness": "Ordinary-task environment and normal-restart acceptance not observed; migration fixtures are not activation.",
+  "ordinaryReady": true,
+  "readiness": "Owner-authorized readiness repair: real workspace draft, package, baseline, coordinator integrity and normal process-restart checks passed; see docs/validation/unified-readiness-repair.md.",
   "tiers": {
     "test-fast": {
       "coverage": "Non-governing documentation-only changes",

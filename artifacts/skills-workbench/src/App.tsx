@@ -682,6 +682,14 @@ function readGalleryFilters(): GalleryFilters {
 
 function PublicGallery() {
   const [filters, setFilters] = useState<GalleryFilters>(readGalleryFilters);
+  const [searchText, setSearchText] = useState(filters.q);
+  useEffect(() => {
+    if (searchText === filters.q) return;
+    const timer = window.setTimeout(() => {
+      setFilters(previous => ({ ...previous, q: searchText, page: '1' }));
+    }, 300);
+    return () => window.clearTimeout(timer);
+  }, [searchText, filters.q]);
   const queryParams = useMemo<ListPublicSkillsParams>(() => ({
     q: filters.q || undefined,
     category: filters.category || undefined,
@@ -699,16 +707,20 @@ function PublicGallery() {
   const facets = data?.facets;
   const pageCount = Math.max(1, Math.ceil((data?.total ?? 0) / (data?.pageSize ?? 24)));
   const hasActiveFilters = Boolean(
-    filters.q || filters.category || filters.language || filters.framework ||
+    searchText || filters.category || filters.language || filters.framework ||
     filters.useCase || filters.creator || filters.tags.length || filters.days ||
     filters.sort !== 'newest' || filters.page !== '1',
   );
   const updateFilter = <K extends keyof GalleryFilters>(key: K, value: GalleryFilters[K]) =>
-    setFilters(previous => ({ ...previous, [key]: value, page: '1' }));
+    setFilters(previous => ({ ...previous, q: searchText, [key]: value, page: '1' }));
+  const clearFilters = () => {
+    setSearchText('');
+    setFilters({ q: '', category: '', language: '', framework: '', useCase: '', creator: '', tags: [], sort: 'newest', days: '', page: '1' });
+  };
 
   useEffect(() => {
     const params = new URLSearchParams();
-    if (filters.q) params.set('q', filters.q);
+    if (searchText) params.set('q', searchText);
     if (filters.category) params.set('category', filters.category);
     if (filters.language) params.set('language', filters.language);
     if (filters.framework) params.set('framework', filters.framework);
@@ -717,13 +729,17 @@ function PublicGallery() {
     if (filters.tags.length) params.set('tags', filters.tags.join(','));
     if (filters.sort !== 'newest') params.set('sort', filters.sort);
     if (filters.days) params.set('days', filters.days);
-    if (filters.page !== '1') params.set('page', filters.page);
+    if (searchText === filters.q && filters.page !== '1') params.set('page', filters.page);
     const query = params.toString();
     window.history.replaceState(null, '', `${window.location.pathname}${query ? `?${query}` : ''}`);
-  }, [filters]);
+  }, [filters, searchText]);
 
   useEffect(() => {
-    const onPopState = () => setFilters(readGalleryFilters());
+    const onPopState = () => {
+      const restored = readGalleryFilters();
+      setFilters(restored);
+      setSearchText(restored.q);
+    };
     window.addEventListener('popstate', onPopState);
     return () => window.removeEventListener('popstate', onPopState);
   }, []);
@@ -759,7 +775,7 @@ function PublicGallery() {
         <p className="text-sm sm:text-base text-muted-foreground leading-6 mt-4 max-w-2xl">Explore custom skills that their owners chose to share. Only public descriptions and discovery details are shown; uploaded archives and private workspaces stay private.</p>
         <label className="relative block mt-7 max-w-3xl">
           <Search size={18} className="absolute left-4 top-1/2 -translate-y-1/2 text-muted-foreground"/>
-          <input className="field !rounded-xl !py-4 !pl-12 !pr-4 text-sm" type="search" value={filters.q} onChange={event => updateFilter('q', event.currentTarget.value)} placeholder="Search skill names and descriptions" aria-label="Search skill names and descriptions" data-testid="input-gallery-search"/>
+          <input className="field !rounded-xl !py-4 !pl-12 !pr-4 text-sm" type="search" value={searchText} onChange={event => setSearchText(event.currentTarget.value)} placeholder="Search skill names and descriptions" aria-label="Search skill names and descriptions" data-testid="input-gallery-search"/>
         </label>
       </section>
 
@@ -792,7 +808,7 @@ function PublicGallery() {
               })}
             </div>
           </fieldset>}
-          <button type="button" className="btn-subtle w-full mt-5 !py-2.5 text-xs" onClick={() => setFilters({ ...readGalleryFilters(), q: '', category: '', language: '', framework: '', useCase: '', creator: '', tags: [], sort: 'newest', days: '', page: '1' })} data-testid="button-clear-gallery-filters">Clear filters</button>
+          <button type="button" className="btn-subtle w-full mt-5 !py-2.5 text-xs" onClick={clearFilters} data-testid="button-clear-gallery-filters">Clear filters</button>
         </aside>
 
         <section aria-label="Public skills">
@@ -802,7 +818,7 @@ function PublicGallery() {
           </div>
           {gallery.isLoading ? <div className="grid md:grid-cols-2 gap-3" aria-label="Loading public skills">{[1,2,3,4].map(item => <div className="panel p-5" key={item}><div className="skeleton h-4 w-2/3"/><div className="skeleton h-3 w-full mt-4"/><div className="skeleton h-3 w-4/5 mt-2"/></div>)}</div>
             : gallery.isError ? <ErrorNotice retry={() => gallery.refetch()}/>
-            : (data?.skills.length ?? 0) === 0 ? <EmptyState testId="empty-public-gallery" title={hasActiveFilters ? 'No skills match these filters.' : 'No skills have been shared yet.'} detail={hasActiveFilters ? 'Try a broader search or clear one or more filters.' : 'When a skill owner opts in to public discovery, it will appear here.'} action={<button className="btn-subtle" onClick={() => setFilters({ ...filters, q: '', category: '', language: '', framework: '', useCase: '', creator: '', tags: [], sort: 'newest', days: '', page: '1' })} data-testid="button-clear-empty-gallery">Clear filters</button>}/>
+            : (data?.skills.length ?? 0) === 0 ? <EmptyState testId="empty-public-gallery" title={hasActiveFilters ? 'No skills match these filters.' : 'No skills have been shared yet.'} detail={hasActiveFilters ? 'Try a broader search or clear one or more filters.' : 'When a skill owner opts in to public discovery, it will appear here.'} action={<button className="btn-subtle" onClick={clearFilters} data-testid="button-clear-empty-gallery">Clear filters</button>}/>
             : <div className="grid md:grid-cols-2 gap-3" data-testid="list-public-skills">
               {data!.skills.map((skill, index) => <article key={`${skill.name}-${skill.publishedAt}-${index}`} className="panel p-5 sm:p-6 flex flex-col min-h-[220px]" data-testid={`card-public-skill-${index}`}>
                 <div className="flex items-start gap-3"><span className="grid place-items-center w-10 h-10 rounded-xl bg-accent/65 text-primary shrink-0"><BookOpen size={18}/></span><div className="min-w-0 flex-1"><h2 className="font-semibold text-[15px] leading-5">{skill.name}</h2>{skill.creatorLabel && <p className="text-[10px] text-muted-foreground mt-1">Shared by {skill.creatorLabel}</p>}</div></div>
@@ -818,9 +834,9 @@ function PublicGallery() {
               </article>)}
             </div>}
           {!gallery.isLoading && !gallery.isError && data && data.total > data.pageSize && <nav className="flex items-center justify-between mt-5" aria-label="Gallery pages">
-            <button className="btn-subtle !py-2 text-xs" disabled={Number(filters.page) <= 1} onClick={() => setFilters(previous => ({ ...previous, page: String(Math.max(1, Number(previous.page) - 1)) }))} data-testid="button-gallery-previous">Previous</button>
+            <button className="btn-subtle !py-2 text-xs" disabled={Number(filters.page) <= 1} onClick={() => setFilters(previous => ({ ...previous, q: searchText, page: String(Math.max(1, Number(previous.page) - 1)) }))} data-testid="button-gallery-previous">Previous</button>
             <span className="text-xs text-muted-foreground">Page {filters.page} of {pageCount}</span>
-            <button className="btn-subtle !py-2 text-xs" disabled={Number(filters.page) >= pageCount} onClick={() => setFilters(previous => ({ ...previous, page: String(Math.min(pageCount, Number(previous.page) + 1)) }))} data-testid="button-gallery-next">Next</button>
+            <button className="btn-subtle !py-2 text-xs" disabled={Number(filters.page) >= pageCount} onClick={() => setFilters(previous => ({ ...previous, q: searchText, page: String(Math.min(pageCount, Number(previous.page) + 1)) }))} data-testid="button-gallery-next">Next</button>
           </nav>}
         </section>
       </section>

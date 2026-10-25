@@ -254,9 +254,19 @@ class UnifiedGate:
         with writer_lock(self.state, self.policy["limits"]["queue_seconds"]):
             self._quiescent()
             row = self.check_authorization(task_id, relative, requested)
+            # Scope the Markdown checker to this verified seal rather than letting
+            # the sanitized child environment fall back to every historical plan.
+            saved = json.loads(row["plan"])
+            plan_file = inside(self.root, f".local/tasks/{task_id}.validation.md", must_exist=False)
+            plan_file.parent.mkdir(parents=True, exist_ok=True)
+            plan_file.write_text(saved["markdown"], encoding="utf-8")
+            self.validation_plan_file = str(plan_file)
             before = self.affected_snapshot(row)
-            result = Gate.execute(self, task_id, row["tier"], "required_tier_validation",
-                                  row["auth"], self.policy["limits"]["run_seconds"])
+            try:
+                result = Gate.execute(self, task_id, row["tier"], "required_tier_validation",
+                                      row["auth"], self.policy["limits"]["run_seconds"])
+            finally:
+                self.validation_plan_file = None
             after = self.affected_snapshot(row)
             result["unified_affected_before"] = before
             result["unified_affected_after"] = after

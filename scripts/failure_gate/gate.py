@@ -626,7 +626,9 @@ class Gate:
                     with self.store.transaction():
                         self.store.event(kind, task_id, identifier, {"step": step["name"], **value})
 
-                outcome = supervised_run(step["argv"], self.root, directory, record, effective, lock)
+                plan_file = getattr(self, "validation_plan_file", None)
+                context = {} if plan_file is None else {"plan_file": plan_file}
+                outcome = supervised_run(step["argv"], self.root, directory, record, effective, lock, **context)
                 consumed_bytes += outcome["bytes"]
                 parsed = parsed_result(step["parser"], outcome, directory / "raw.log")
                 payload["steps"][index] = {"name": step["name"], "outcome": outcome, "report": parsed,

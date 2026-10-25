@@ -9,6 +9,7 @@ import sys
 from contextlib import contextmanager
 
 from common import Blocked, inside, inherited_writer_lock, read_bytes, writer_lock
+from writer_broker import receive_lock, SOCKET_ENV, ROOT_ENV
 
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -118,6 +119,10 @@ def main(argv=None):
         parser.error("--verify-lock-fd requires --inherited-lock-fd")
 
     try:
+        if (options.inherited_lock_fd is None and os.environ.get(SOCKET_ENV) and
+                os.environ.get(ROOT_ENV) == str(ROOT.resolve())):
+            with receive_lock(ROOT / ".failure-gate", os.environ[SOCKET_ENV], options.timeout) as fd:
+                return main(["--inherited-lock-fd", str(fd), *(sys.argv[1:] if argv is None else argv)])
         if options.verify_lock_fd:
             with inherited_writer_lock(ROOT / ".failure-gate", options.inherited_lock_fd):
                 return 0

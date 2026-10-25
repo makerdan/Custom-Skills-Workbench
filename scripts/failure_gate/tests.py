@@ -330,7 +330,7 @@ class InputTests(unittest.TestCase):
             root = Path(temporary)
             writer_directory = root / "scripts" / "failure_gate"
             writer_directory.mkdir(parents=True)
-            for name in ("run_writer.py", "common.py"):
+            for name in ("run_writer.py", "common.py", "writer_broker.py"):
                 shutil.copyfile(
                     ROOT / "scripts" / "failure_gate" / name,
                     writer_directory / name,
@@ -627,7 +627,7 @@ class PostMergeTests(unittest.TestCase):
         self.root = Path(self.temporary.name)
         writer_directory = self.root / "scripts/failure_gate"
         writer_directory.mkdir(parents=True)
-        for name in ("run_writer.py", "common.py"):
+        for name in ("run_writer.py", "common.py", "writer_broker.py"):
             shutil.copyfile(ROOT / "scripts/failure_gate" / name, writer_directory / name)
         shutil.copyfile(
             ROOT / "scripts/failure_gate/run_pnpm.sh",
@@ -1244,7 +1244,7 @@ class GateTests(unittest.TestCase):
     def test_guarded_interactive_install_rejects_stale_completion_evidence(self):
         writer_directory = self.root / "scripts/failure_gate"
         writer_directory.mkdir(parents=True, exist_ok=True)
-        for name in ("run_writer.py", "common.py", "run_pnpm.sh"):
+        for name in ("run_writer.py", "common.py", "writer_broker.py", "run_pnpm.sh"):
             shutil.copyfile(ROOT / "scripts/failure_gate" / name,
                             writer_directory / name)
         # Fixture-only binding after fixture setup, before exercising stale evidence.
