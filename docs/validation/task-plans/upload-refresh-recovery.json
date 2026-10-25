@@ -1,0 +1,17 @@
+{
+  "scope": "Recover uncertain initial-skill, version, and batch-row saves after a browser refresh by restoring the exact user-owned ZIP, submitted details, and idempotency identity. Reuse the original identity to replay the save first; mint a replacement only after the server confirms the old upload is unavailable and no save exists. Expire and clean up browser records explicitly.",
+  "changes": [
+    "artifacts/skills-workbench/src/App.tsx",
+    "artifacts/skills-workbench/src/components/BatchSkillImport.tsx",
+    "artifacts/skills-workbench/src/components/BatchSkillImport.test.tsx",
+    "artifacts/skills-workbench/src/components/SkillsLibraryFlow.test.tsx",
+    "artifacts/skills-workbench/src/lib/skillUploadAttempt.ts",
+    "artifacts/skills-workbench/src/lib/skillUploadRecovery.ts",
+    "artifacts/api-server/src/routes/skills.ts",
+    "artifacts/api-server/test/upload-integrity.test.ts"
+  ],
+  "tier": "test-standard",
+  "coverage": "This material cross-boundary persistence and idempotency change needs workspace typechecking, the Workbench create/version/batch UI suites, API upload-integrity tests, all other application tests, and the bounded Failure Gate suite. Use the registered test-standard workload only through the sealed plan's unified-run route.",
+  "regression_guard": "**Covers:** R1–R3: after a refresh during an uncertain initial-skill, version, or batch-row save, restore the original bytes, details, and upload identity; replay must return the existing result without duplicates or repeating saved rows. Expired or missing uploads may receive a new identity only after server confirmation that the original save did not commit. Changed details, other-user records, and expired browser metadata must never be attached to the old identity.\n**Test location:** artifacts/skills-workbench/src/components/SkillsLibraryFlow.test.tsx for initial-skill, version, and persistence expiry/user scoping; artifacts/skills-workbench/src/components/BatchSkillImport.test.tsx for restored batch rows; artifacts/api-server/test/upload-integrity.test.ts for persisted-save replay, stale/missing upload handling, and owner isolation.\n**What it checks:** A save that commits before its response is lost is restored after recreating the UI and submitted with the original upload path, ZIP contents, and intent; exactly one record remains. An unavailable old upload produces a replacement grant only after replay confirms no saved row. Different details and a different authenticated user cannot read or reuse the retained record, and expired records are removed before recovery is offered.",
+  "baselines": []
+}

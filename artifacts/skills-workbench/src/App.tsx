@@ -12,6 +12,16 @@ import {
   transferSkillUpload,
 } from '@/lib/skillUploadAttempt';
 import type { SkillUploadAttempt } from '@/lib/skillUploadAttempt';
+import {
+  isUnavailableUploadError,
+  listPendingSkillUploads,
+  makePendingSkillUploadRecord,
+  removePendingSkillUpload,
+  replacePendingSkillUpload,
+  restoreSkillUploadAttempt,
+  savePendingSkillUpload,
+} from '@/lib/skillUploadRecovery';
+import type { PendingSkillUploadRecord } from '@/lib/skillUploadRecovery';
 import UploadGuidance from '@/components/UploadGuidance';
 import {
   useCreateConversation, useContinueConversation, useBranchConversation,
@@ -251,6 +261,8 @@ const SkillMutationContext = createContext<{
 function SkillsPage() {
   const queryClient = useQueryClient();
   const [, navigate] = useLocation();
+  const auth = useAuth();
+  const userId = auth.isAuthenticated ? auth.user?.id ?? '' : '';
   const skillsQuery = useListSkills();
   const createSkill = useCreateSkill();
   const createVersion = useCreateSkillVersion();
@@ -265,6 +277,8 @@ function SkillsPage() {
   const [zip, setZip] = useState<File | null>(null);
   const [createAttempt, setCreateAttempt] = useState<SkillUploadAttempt<CreateSkillIntent> | null>(null);
   const [createNeedsNewAttempt, setCreateNeedsNewAttempt] = useState(false);
+  const [pendingUploads, setPendingUploads] = useState<PendingSkillUploadRecord[]>([]);
+  const [recoveryError, setRecoveryError] = useState('');
   const [versionDrafts, setVersionDrafts] = useState<Record<string, VersionDraft>>({});
   const updateVersionDraft = (skillId: string, patch: Partial<VersionDraft>) => {
     setVersionDrafts(current => ({
@@ -280,6 +294,30 @@ function SkillsPage() {
   const [sort, setSort] = useState<'recent' | 'oldest' | 'name'>('recent');
   const [display, setDisplay] = useState<'grid' | 'list'>('list');
   const skills = skillsQuery.data?.skills ?? [];
+  const refreshPendingUploads = async () => {
+    if (!userId) {
+      setPendingUploads([]);
+      return;
+    }
+    try {
+      setPendingUploads(await listPendingSkillUploads(userId));
+    } catch {
+      setRecoveryError('Saved upload recovery details could not be loaded in this browser.');
+    }
+  };
+  useEffect(() => {
+    let active = true;
+    if (!userId) {
+      setPendingUploads([]);
+      return;
+    }
+    void listPendingSkillUploads(userId).then(records => {
+      if (active) setPendingUploads(records);
+    }).catch(() => {
+      if (active) setRecoveryError('Saved upload recovery details could not be loaded in this browser.');
+    });
+    return () => { active = false; };
+  }, [userId]);
   const visibleSkills = useMemo(() => {
     const needle = search.trim().toLocaleLowerCase();
     return skills
@@ -298,6 +336,78 @@ function SkillsPage() {
     queryClient.invalidateQueries({ queryKey: getListSkillsQueryKey() }),
     queryClient.invalidateQueries({ queryKey: getGetWorkbenchSummaryQueryKey() }),
   ]);
+  const persistAttempt = async <TIntent extends object>(
+    flow: 'create' | 'version',
+    attempt: SkillUploadAttempt<TIntent>,
+    skillId?: string,
+    replacesObjectPath?: string,
+  ) => {
+    if (!userId) throw new Error('Sign in again before saving this upload for recovery.');
+    const record = makePendingSkillUploadRecord({
+      userId,
+      flow,
+      skillId,
+      file: attempt.file,
+      intent: attempt.intent,
+      files: attempt.files,
+      objectPath: attempt.signed.objectPath,
+    });
+    if (replacesObjectPath) await replacePendingSkillUpload(record, replacesObjectPath);
+    else await savePendingSkillUpload(record);
+    await refreshPendingUploads();
+  };
+  const clearAttemptRecord = async (attempt?: SkillUploadAttempt<object>) => {
+    if (!attempt || !userId) return;
+    await removePendingSkillUpload(userId, attempt.signed.objectPath);
+    await refreshPendingUploads();
+  };
+  const restorePendingUpload = async (record: PendingSkillUploadRecord) => {
+    setRecoveryError('');
+    try {
+      if (record.flow === 'batch') {
+        setShowCreate(false);
+        setShowBatchImport(true);
+        return;
+      }
+      const files = record.files;
+      if (record.flow === 'create') {
+        const intent = record.intent as CreateSkillIntent;
+        setName(intent.name);
+        setDescription(intent.description ?? '');
+        setVersion(intent.versionLabel);
+        setZip(record.file);
+        setCreateAttempt(restoreSkillUploadAttempt<CreateSkillIntent>(
+          record as PendingSkillUploadRecord<CreateSkillIntent>,
+          files,
+        ));
+        setCreateNeedsNewAttempt(false);
+        setError('');
+        setShowBatchImport(false);
+        setShowCreate(true);
+        return;
+      }
+      const skillId = record.skillId;
+      if (!skillId || !skills.some(skill => skill.id === skillId)) {
+        setRecoveryError('The skill for this saved version is no longer available. Start a separate upload from the current skill list.');
+        return;
+      }
+      const intent = record.intent as VersionIntent;
+      updateVersionDraft(skillId, {
+        version: intent.versionLabel,
+        zip: record.file,
+        attempt: restoreSkillUploadAttempt<VersionIntent>(
+          record as PendingSkillUploadRecord<VersionIntent>,
+          files,
+        ),
+        error: '',
+        needsNewAttempt: false,
+      });
+      setSelectedSkill(skillId);
+      setRecoveryError('');
+    } catch (restoreError) {
+      setRecoveryError(restoreError instanceof Error ? restoreError.message : 'This upload could not be restored. Select the ZIP again.');
+    }
+  };
   const handleDeleted = async (skillId: string) => {
     const affected = (query: { queryKey: readonly unknown[] }) =>
       /^\/api\/(?:skills|conversations|questions|workbench)(?:\/|$)/.test(String(query.queryKey[0]));
@@ -345,13 +455,37 @@ function SkillsPage() {
           data: { name: zip.name, size: zip.size, contentType: 'application/zip' },
         });
         attempt = { file: zip, intent, files, signed, transferred: false };
+        await persistAttempt('create', attempt);
         setCreateAttempt(attempt);
+      }
+      if (attempt.recovered) {
+        try {
+          await createSkill.mutateAsync({
+            data: { ...attempt.intent, objectPath: attempt.signed.objectPath, files: attempt.files },
+          });
+          await clearAttemptRecord(attempt);
+          await refreshSkills();
+          setCreateAttempt(null);
+          setCreateNeedsNewAttempt(false);
+          setName(''); setDescription(''); setVersion('1.0.0'); setZip(null); setShowCreate(false);
+          return;
+        } catch (saveError) {
+          if (!isUnavailableUploadError(saveError)) throw saveError;
+          const unavailableObjectPath = attempt.signed.objectPath;
+          const signed = await requestUpload.mutateAsync({
+            data: { name: attempt.file.name, size: attempt.file.size, contentType: 'application/zip' },
+          });
+          attempt = { ...attempt, signed, transferred: false, recovered: false };
+          await persistAttempt('create', attempt, undefined, unavailableObjectPath);
+          setCreateAttempt(attempt);
+        }
       }
       if (!attempt.transferred) {
         try {
           await transferSkillUpload(attempt);
         } catch (transferError) {
           if (transferError instanceof SkillUploadTransferError && transferError.definitive) {
+            await clearAttemptRecord(attempt);
             setCreateAttempt(null);
           }
           throw transferError;
@@ -364,9 +498,13 @@ function SkillsPage() {
           data: { ...attempt.intent, objectPath: attempt.signed.objectPath, files: attempt.files },
         });
       } catch (saveError) {
-        if (isDefinitiveSaveRejection(saveError)) setCreateAttempt(null);
+        if (isDefinitiveSaveRejection(saveError)) {
+          await clearAttemptRecord(attempt);
+          setCreateAttempt(null);
+        }
         throw saveError;
       }
+      await clearAttemptRecord(attempt);
       await refreshSkills();
       setCreateAttempt(null);
       setCreateNeedsNewAttempt(false);
@@ -405,13 +543,36 @@ function SkillsPage() {
           data: { name: draft.zip.name, size: draft.zip.size, contentType: 'application/zip' },
         });
         attempt = { file: draft.zip, intent, files, signed, transferred: false };
+        await persistAttempt('version', attempt, skillId);
         updateVersionDraft(skillId, { attempt });
+      }
+      if (attempt.recovered) {
+        try {
+          await createVersion.mutateAsync({
+            skillId,
+            data: { ...attempt.intent, objectPath: attempt.signed.objectPath, files: attempt.files },
+          });
+          await clearAttemptRecord(attempt);
+          await Promise.all([refreshSkills(), queryClient.invalidateQueries({ queryKey: getListSkillVersionsQueryKey(skillId) })]);
+          updateVersionDraft(skillId, { zip: null, attempt: undefined, needsNewAttempt: false });
+          return;
+        } catch (saveError) {
+          if (!isUnavailableUploadError(saveError)) throw saveError;
+          const unavailableObjectPath = attempt.signed.objectPath;
+          const signed = await requestUpload.mutateAsync({
+            data: { name: attempt.file.name, size: attempt.file.size, contentType: 'application/zip' },
+          });
+          attempt = { ...attempt, signed, transferred: false, recovered: false };
+          await persistAttempt('version', attempt, skillId, unavailableObjectPath);
+          updateVersionDraft(skillId, { attempt });
+        }
       }
       if (!attempt.transferred) {
         try {
           await transferSkillUpload(attempt);
         } catch (transferError) {
           if (transferError instanceof SkillUploadTransferError && transferError.definitive) {
+            await clearAttemptRecord(attempt);
             updateVersionDraft(skillId, { attempt: undefined });
           }
           throw transferError;
@@ -426,10 +587,12 @@ function SkillsPage() {
         });
       } catch (saveError) {
         if (isDefinitiveSaveRejection(saveError)) {
+          await clearAttemptRecord(attempt);
           updateVersionDraft(skillId, { attempt: undefined });
         }
         throw saveError;
       }
+      await clearAttemptRecord(attempt);
       await Promise.all([refreshSkills(), queryClient.invalidateQueries({ queryKey: getListSkillVersionsQueryKey(skillId) })]);
       updateVersionDraft(skillId, { zip: null, attempt: undefined, needsNewAttempt: false });
     } catch (err) { updateVersionDraft(skillId, { error: uploadErrorMessage(err, 'We could not upload this version. Try again.') }); }
@@ -443,7 +606,17 @@ function SkillsPage() {
   };
   return <>
     <Topline section="Skill library" title="Your skills." description="Each upload is preserved as a distinct version, ready to ground your next implementation question." action={<div className="flex flex-wrap gap-2"><button className="btn-subtle" disabled={batchImportBusy} onClick={() => { if (batchImportBusy) return; setShowCreate(false); setShowBatchImport(v => !v); }} data-testid="button-toggle-bulk-import"><FileArchive size={15}/>{showBatchImport ? 'Close bulk import' : 'Bulk import ZIPs'}</button><button className="btn-primary" disabled={batchImportBusy} onClick={() => { if (batchImportBusy) return; setShowBatchImport(false); setShowCreate(v=>!v); }} data-testid="button-create-skill"><Plus size={16}/>{showCreate ? 'Close form' : 'New skill'}</button></div>}/>
-    {showBatchImport && <div className="mb-8"><BatchSkillImport onBusyChange={setBatchImportBusy} onClose={() => { if (!batchImportBusy) setShowBatchImport(false); }} onComplete={() => { void refreshSkills(); }}/></div>}
+    {(pendingUploads.length > 0 || recoveryError) && <section className="panel mb-6 p-4 sm:p-5" aria-label="Saved upload recovery" data-testid="panel-upload-recovery">
+      <p className="eyebrow">Saved upload recovery</p>
+      <h2 className="font-semibold mt-1">An upload may have finished before the page closed.</h2>
+      <p className="text-xs leading-5 text-muted-foreground mt-1">Restore the original ZIP and details to safely check the same save. Your upload is private to this account and is kept in this browser for up to 30 days.</p>
+      {recoveryError && <p className="text-xs text-destructive mt-3" role="alert" data-testid="status-upload-recovery-error">{recoveryError}</p>}
+      <ul className="mt-3 space-y-2">{pendingUploads.map(record => <li key={record.key} className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-border px-3 py-2">
+        <span className="min-w-0 text-xs"><span className="font-semibold">{record.file.name}</span><span className="block text-[10px] text-muted-foreground">{record.flow === 'version' ? 'Skill version' : record.flow === 'batch' ? 'Batch import' : 'New skill'} · saved details restored exactly</span></span>
+        <button type="button" className="btn-subtle shrink-0" onClick={() => { void restorePendingUpload(record); }} disabled={record.flow === 'version' && !skills.some(skill => skill.id === record.skillId)} data-testid={`button-restore-upload-${record.objectPath.split('/').at(-1)}`}>Restore original attempt</button>
+      </li>)}</ul>
+    </section>}
+    {showBatchImport && <div className="mb-8"><BatchSkillImport onBusyChange={setBatchImportBusy} onClose={() => { if (!batchImportBusy) setShowBatchImport(false); }} onComplete={() => { void refreshSkills(); void refreshPendingUploads(); }}/></div>}
     {showCreate && <form onSubmit={handleCreate} className="panel p-5 sm:p-7 mb-8 page-enter" data-testid="form-create-skill">
       <div className="flex justify-between gap-3 mb-5"><div><p className="eyebrow">A new source of truth</p><h2 className="display text-2xl mt-1">Create a skill</h2></div><button type="button" className="p-2 rounded-lg hover:bg-muted h-fit" onClick={()=>setShowCreate(false)} aria-label="Close" data-testid="button-close-create"><X size={17}/></button></div>
       <div className="grid md:grid-cols-2 gap-4"><label className="text-xs font-semibold">Skill name<input className="field mt-2 text-sm font-normal" value={name} onChange={e=>setName(e.target.value)} maxLength={120} required placeholder="e.g. API integration patterns" data-testid="input-skill-name"/></label>
@@ -453,9 +626,12 @@ function SkillsPage() {
       </div>
       {error && <p className="text-sm text-destructive mt-4" role="alert" data-testid="status-upload-error">{error}</p>}
       {createNeedsNewAttempt && <button type="button" className="btn-subtle mt-3" data-testid="button-start-new-create-attempt" onClick={() => {
-        setCreateAttempt(null);
-        setCreateNeedsNewAttempt(false);
-        setError('A separate save will be created with these details. The earlier save may already be in your library.');
+        void (async () => {
+          await clearAttemptRecord(createAttempt ?? undefined);
+          setCreateAttempt(null);
+          setCreateNeedsNewAttempt(false);
+          setError('A separate save will be created with these details. The earlier save may already be in your library.');
+        })();
       }}>Start a separate save</button>}
       <div className="flex justify-end mt-5"><button disabled={creating || createSkill.isPending || requestUpload.isPending} className="btn-primary" data-testid="button-submit-create">{creating || createSkill.isPending || requestUpload.isPending ? 'Uploading and indexing…' : 'Create skill'} <ArrowRight size={15}/></button></div>
     </form>}
@@ -491,11 +667,11 @@ function SkillsPage() {
            <div className={display === 'grid' ? 'grid gap-3 md:grid-cols-2 2xl:grid-cols-3 items-start' : 'space-y-3'} data-testid="list-skills" data-view-mode={display}>
              {visibleSkills.map(skill => {
                const draft = versionDrafts[skill.id] ?? emptyVersionDraft;
-               return <SkillCard key={skill.id} skill={skill} selected={selectedSkill===skill.id} onToggle={()=>setSelectedSkill(current => current===skill.id ? null : skill.id)} onStartConversation={()=>navigate(`/ask?skillId=${encodeURIComponent(skill.id)}`)} version={draft.version} setVersion={version=>updateVersionDraft(skill.id, { version })} zip={draft.zip} setZip={zip=>updateVersionDraft(skill.id, { zip })} busy={draft.busy} onUpload={e=>handleVersion(e,skill.id)} error={draft.error} needsNewAttempt={Boolean(draft.needsNewAttempt)} onStartNewAttempt={()=>updateVersionDraft(skill.id, {
-                 attempt: undefined,
-                 needsNewAttempt: false,
-                 error: 'A separate version save will be created. The earlier save may already be in this skill.',
-               })} onDetailsUpdated={refreshSkills} onDeleted={()=>handleDeleted(skill.id)}/>;
+              return <SkillCard key={skill.id} skill={skill} selected={selectedSkill===skill.id} onToggle={()=>setSelectedSkill(current => current===skill.id ? null : skill.id)} onStartConversation={()=>navigate(`/ask?skillId=${encodeURIComponent(skill.id)}`)} version={draft.version} setVersion={version=>updateVersionDraft(skill.id, { version })} zip={draft.zip} setZip={zip=>updateVersionDraft(skill.id, { zip })} busy={draft.busy} onUpload={e=>handleVersion(e,skill.id)} error={draft.error} needsNewAttempt={Boolean(draft.needsNewAttempt)} onStartNewAttempt={()=>{ void clearAttemptRecord(draft.attempt).then(() => updateVersionDraft(skill.id, {
+                attempt: undefined,
+                needsNewAttempt: false,
+                error: 'A separate version save will be created. The earlier save may already be in this skill.',
+              })); }} onDetailsUpdated={refreshSkills} onDeleted={()=>handleDeleted(skill.id)}/>;
              })}
            </div>}
        </section>}

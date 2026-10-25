@@ -1,4 +1,4 @@
-import { useLayoutEffect, useState } from "react";
+import { useEffect, useLayoutEffect, useState } from "react";
 import type { ChangeEvent } from "react";
 import {
   useAnalyzeSkillDescription,
@@ -29,6 +29,17 @@ import {
   transferSkillUpload,
 } from "@/lib/skillUploadAttempt";
 import type { SkillUploadAttempt } from "@/lib/skillUploadAttempt";
+import {
+  listPendingSkillUploads,
+  isUnavailableUploadError,
+  makePendingSkillUploadRecord,
+  removePendingSkillUpload,
+  replacePendingSkillUpload,
+  restoreSkillUploadAttempt,
+  savePendingSkillUpload,
+} from "@/lib/skillUploadRecovery";
+import type { PendingSkillUploadRecord } from "@/lib/skillUploadRecovery";
+import { useAuth } from "@workspace/replit-auth-web";
 import UploadGuidance from "./UploadGuidance";
 
 type RowStatus = "queued" | "uploading" | "saved" | "failed";
@@ -87,6 +98,8 @@ export default function BatchSkillImport({
   onComplete,
   onBusyChange,
 }: BatchSkillImportProps) {
+  const auth = useAuth();
+  const userId = auth.isAuthenticated ? auth.user?.id ?? "" : "";
   const [rows, setRows] = useState<BatchRow[]>([]);
   const [submitting, setSubmitting] = useState(false);
   const [analysisBatchProgress, setAnalysisBatchProgress] = useState<{
@@ -98,6 +111,49 @@ export default function BatchSkillImport({
   const requestUpload = useRequestUploadUrl();
   const createSkill = useCreateSkill();
   const analyzeDescription = useAnalyzeSkillDescription();
+
+  useEffect(() => {
+    let active = true;
+    if (!userId) return;
+    void listPendingSkillUploads(userId).then(async records => {
+      const pending = records.filter(record => record.flow === "batch");
+      const recoveredRows: Array<BatchRow | null> = await Promise.all(pending.map(async record => {
+        try {
+          const files = record.files;
+          const intent = record.intent as BatchIntent;
+          const row: BatchRow = {
+            id: record.objectPath.split("/").at(-1) ?? rowId(),
+            file: record.file,
+            name: intent.name,
+            versionLabel: intent.versionLabel,
+            description: intent.description ?? "",
+            status: "failed" as const,
+            progress: 0,
+            error: "This import may already have finished. Retry to safely check the same save.",
+            files,
+            attempt: restoreSkillUploadAttempt<BatchIntent>(
+              record as PendingSkillUploadRecord<BatchIntent>,
+              files,
+            ),
+            analyzing: false,
+          };
+          return row;
+        } catch {
+          return null;
+        }
+      }));
+      if (active) {
+        const usable = recoveredRows.filter((row): row is BatchRow => row !== null);
+        setRows(current => [...usable, ...current]);
+        if (pending.length > usable.length) {
+          setBatchMessage("One saved import could not be restored. Re-select its ZIP to start a separate upload.");
+        }
+      }
+    }).catch(() => {
+      if (active) setBatchMessage("Saved import recovery details could not be loaded in this browser.");
+    });
+    return () => { active = false; };
+  }, [userId]);
 
   const updateRow = (id: string, patch: Partial<BatchRow>) => {
     setRows((current) =>
@@ -260,13 +316,54 @@ export default function BatchSkillImport({
               },
             });
             attempt = { file: row.file, intent, files, signed, transferred: false };
+            if (!userId) throw new Error("Sign in again before saving this upload for recovery.");
+            await savePendingSkillUpload(makePendingSkillUploadRecord({
+              userId,
+              flow: "batch",
+              file: row.file,
+              intent,
+              files,
+              objectPath: signed.objectPath,
+            }));
             updateRow(row.id, { attempt, progress: progressForStep(2) });
+          }
+          if (attempt.recovered) {
+            try {
+              await createSkill.mutateAsync({
+                data: { ...attempt.intent, objectPath: attempt.signed.objectPath },
+              });
+              if (userId) await removePendingSkillUpload(userId, attempt.signed.objectPath);
+              updateRow(row.id, { progress: progressForStep(4), attempt: undefined });
+              return;
+            } catch (saveError) {
+              if (!isUnavailableUploadError(saveError)) throw saveError;
+              const unavailableObjectPath = attempt.signed.objectPath;
+              const signed = await requestUpload.mutateAsync({
+                data: {
+                  name: attempt.file.name,
+                  size: attempt.file.size,
+                  contentType: "application/zip",
+                },
+              });
+              attempt = { ...attempt, signed, transferred: false, recovered: false };
+              if (!userId) throw new Error("Sign in again before saving this upload for recovery.");
+              await replacePendingSkillUpload(makePendingSkillUploadRecord({
+                userId,
+                flow: "batch",
+                file: attempt.file,
+                intent: attempt.intent,
+                files: attempt.files,
+                objectPath: signed.objectPath,
+              }), unavailableObjectPath);
+              updateRow(row.id, { attempt });
+            }
           }
           if (!attempt.transferred) {
             try {
               await transferSkillUpload(attempt);
             } catch (transferError) {
               if (transferError instanceof SkillUploadTransferError && transferError.definitive) {
+                if (userId) await removePendingSkillUpload(userId, attempt.signed.objectPath);
                 updateRow(row.id, { attempt: undefined });
               }
               throw transferError;
@@ -282,10 +379,12 @@ export default function BatchSkillImport({
             });
           } catch (saveError) {
             if (isDefinitiveSaveRejection(saveError)) {
+              if (userId) await removePendingSkillUpload(userId, attempt.signed.objectPath);
               updateRow(row.id, { attempt: undefined });
             }
             throw saveError;
           }
+          if (userId) await removePendingSkillUpload(userId, attempt.signed.objectPath);
           updateRow(row.id, { progress: progressForStep(4), attempt: undefined });
         },
         (row, status, error) => {
@@ -636,11 +735,18 @@ export default function BatchSkillImport({
                           type="button"
                           className="btn-subtle mt-2"
                           data-testid={`button-start-new-batch-attempt-${row.id}`}
-                          onClick={() => updateRow(row.id, {
-                            attempt: undefined,
-                            needsNewAttempt: false,
-                            error: "A separate skill save will use these details. The earlier save may already be in your library.",
-                          })}
+                          onClick={() => {
+                            void (async () => {
+                              if (userId && row.attempt) {
+                                await removePendingSkillUpload(userId, row.attempt.signed.objectPath);
+                              }
+                              updateRow(row.id, {
+                                attempt: undefined,
+                                needsNewAttempt: false,
+                                error: "A separate skill save will use these details. The earlier save may already be in your library.",
+                              });
+                            })();
+                          }}
                         >
                           Start a separate save
                         </button>

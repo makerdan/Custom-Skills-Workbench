@@ -6,6 +6,8 @@ const mocks = vi.hoisted(() => ({
   requestUpload: vi.fn(),
   createSkill: vi.fn(),
   readZip: vi.fn(),
+  pendingUploads: new Map<string, any>(),
+  grantNumber: 0,
 }));
 
 vi.mock('@workspace/replit-auth-web', () => ({
@@ -19,6 +21,23 @@ vi.mock('@/lib/skillZip', async importOriginal => ({
   ...await importOriginal<typeof import('@/lib/skillZip')>(),
   readZipTextFiles: mocks.readZip,
 }));
+
+vi.mock('@/lib/skillUploadRecovery', async importOriginal => {
+  const actual = await importOriginal<typeof import('@/lib/skillUploadRecovery')>();
+  return {
+    ...actual,
+    savePendingSkillUpload: vi.fn(async (record: any) => { mocks.pendingUploads.set(record.key, record); }),
+    replacePendingSkillUpload: vi.fn(async (record: any, previousObjectPath: string) => {
+      mocks.pendingUploads.delete(`test-user\u001f${previousObjectPath}`);
+      mocks.pendingUploads.set(record.key, record);
+    }),
+    listPendingSkillUploads: vi.fn(async (userId: string) =>
+      [...mocks.pendingUploads.values()].filter(record => record.userId === userId && record.expiresAt > Date.now())),
+    removePendingSkillUpload: vi.fn(async (userId: string, objectPath: string) => {
+      mocks.pendingUploads.delete(`${userId}\u001f${objectPath}`);
+    }),
+  };
+});
 
 vi.mock('@workspace/api-client-react', async importOriginal => ({
   ...await importOriginal<typeof import('@workspace/api-client-react')>(),
@@ -37,6 +56,15 @@ function deferred<T>() {
   let reject!: (error: Error) => void;
   const promise = new Promise<T>((res, rej) => { resolve = res; reject = rej; });
   return { promise, resolve, reject };
+}
+
+function nextGrant() {
+  const id = `${(++mocks.grantNumber).toString(16).padStart(8, '0')}-1111-4111-8111-000000000001`;
+  const scope = 'b'.repeat(64);
+  return {
+    uploadURL: `/api/storage/uploads/${scope}/${id}`,
+    objectPath: `/objects/uploads/${scope}/${id}`,
+  };
 }
 
 function openBatch(count = 1) {
@@ -74,11 +102,11 @@ async function expectIdle() {
 
 describe('batch import visibility through page controls', () => {
   beforeEach(() => {
+    mocks.pendingUploads.clear();
+    mocks.grantNumber = 0;
     mocks.readZip.mockReset().mockResolvedValue([{ path: 'SKILL.md', content: '# Skill' }]);
     mocks.analyze.mockReset();
-    mocks.requestUpload.mockReset().mockResolvedValue({
-      uploadURL: 'https://upload.example.test/archive', objectPath: '/archive',
-    });
+    mocks.requestUpload.mockReset().mockImplementation(async () => nextGrant());
     mocks.createSkill.mockReset().mockResolvedValue({});
     vi.stubGlobal('fetch', vi.fn().mockResolvedValue({ ok: true }));
   });
@@ -210,10 +238,7 @@ describe('batch import visibility through page controls', () => {
   it('R3 retries a committed batch row with the same path and skips the row already saved', async () => {
     const persisted = new Map<string, any>();
     const firstAttempts = new Map<string, number>();
-    mocks.requestUpload.mockImplementation(async ({ data }) => ({
-      uploadURL: `https://upload.example.test/${data.name}`,
-      objectPath: `/archive/${data.name}`,
-    }));
+    mocks.requestUpload.mockImplementation(async () => nextGrant());
     mocks.createSkill.mockImplementation(async ({ data }) => {
       const existing = persisted.get(data.objectPath);
       if (existing) return existing;
@@ -264,13 +289,62 @@ describe('batch import visibility through page controls', () => {
     expect(screen.getByTestId('panel-batch-skill-import')).toBe(panel);
   });
 
+  it('restores an uncertain batch row after remount and submits the same upload identity once', async () => {
+    const saved = new Map<string, any>();
+    let lostResponse = false;
+    mocks.createSkill.mockImplementation(async ({ data }) => {
+      const existing = saved.get(data.objectPath);
+      if (existing) return existing;
+      const result = { id: 'saved-batch-row', data: structuredClone(data) };
+      saved.set(data.objectPath, result);
+      if (!lostResponse) {
+        lostResponse = true;
+        throw new Error('The batch response was lost.');
+      }
+      return result;
+    });
+    const panel = openBatch();
+    fireEvent.change(screen.getByTestId(/^input-batch-name-/), {
+      target: { value: 'Recovered batch skill' },
+    });
+    fireEvent.change(screen.getByTestId(/^input-batch-description-/), {
+      target: { value: 'Original batch details' },
+    });
+    fireEvent.click(screen.getByTestId('button-submit-batch-import'));
+    await screen.findByText(/batch response was lost/i);
+    expect(mocks.pendingUploads.size).toBe(1);
+    const firstCall = mocks.createSkill.mock.calls[0][0];
+
+    cleanup();
+    window.history.replaceState({}, '', '/skills');
+    render(<App/>);
+    fireEvent.click(await screen.findByTestId('button-toggle-bulk-import'));
+    const restoredPanel = await screen.findByTestId('panel-batch-skill-import');
+    await waitFor(() => {
+      expect(within(restoredPanel).getByTestId(/^input-batch-name-/)).toHaveProperty(
+        'value',
+        'Recovered batch skill',
+      );
+    });
+    fireEvent.click(screen.getByTestId('button-submit-batch-import'));
+    await waitFor(() => expect(mocks.pendingUploads.size).toBe(0));
+
+    expect(mocks.createSkill).toHaveBeenCalledTimes(2);
+    expect(mocks.createSkill.mock.calls[1][0]).toEqual(firstCall);
+    expect(mocks.requestUpload).toHaveBeenCalledOnce();
+    expect(fetch).toHaveBeenCalledOnce();
+    expect(saved.size).toBe(1);
+    expect(within(restoredPanel).getByTestId(/^status-batch-row-/).getAttribute('data-status')).toBe('saved');
+    expect(within(restoredPanel).getByTestId(/^input-batch-description-/)).toHaveProperty(
+      'value',
+      'Original batch details',
+    );
+    expect(panel).not.toBe(restoredPanel);
+  });
+
   it('blocks a changed batch row from using its uncertain upload until a separate save is chosen', async () => {
-    let grant = 0;
     const persisted = new Map<string, any>();
-    mocks.requestUpload.mockImplementation(async ({ data }) => ({
-      uploadURL: `https://upload.example.test/${++grant}`,
-      objectPath: `/archive/${grant}`,
-    }));
+    mocks.requestUpload.mockImplementation(async () => nextGrant());
     let loseResponse = true;
     mocks.createSkill.mockImplementation(async ({ data }) => {
       if (persisted.has(data.objectPath)) return persisted.get(data.objectPath);
@@ -296,7 +370,9 @@ describe('batch import visibility through page controls', () => {
     expect(mocks.requestUpload).toHaveBeenCalledOnce();
 
     fireEvent.click(within(row).getByTestId(/^button-start-new-batch-attempt-/));
-    expect(within(row).getByTestId(/^status-row-error-/).textContent).toContain('earlier save may already');
+    await waitFor(() => {
+      expect(within(row).getByTestId(/^status-row-error-/).textContent).toContain('earlier save may already');
+    });
     fireEvent.click(screen.getByTestId('button-submit-batch-import'));
     await waitFor(() => expect(within(row).getByTestId(/^status-batch-row-/).getAttribute('data-status')).toBe('saved'));
     expect(mocks.createSkill).toHaveBeenCalledTimes(2);

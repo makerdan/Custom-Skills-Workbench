@@ -6,6 +6,7 @@ export type SkillUploadAttempt<TIntent extends object> = {
   files: SkillFileInput[];
   signed: { uploadURL: string; objectPath: string };
   transferred: boolean;
+  recovered?: boolean;
 };
 
 export class SkillUploadTransferError extends Error {

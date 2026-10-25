@@ -640,7 +640,24 @@ export function createSkillsRouter(
         }
         return { skill, version: existing };
       }
-      const bytes = await objectStorage.readSkillUpload(input.objectPath, ownerId);
+      let bytes: Buffer;
+      try {
+        bytes = await objectStorage.readSkillUpload(input.objectPath, ownerId);
+      } catch (error) {
+        // The existing-version lookup above has already established that this
+        // idempotency identity did not commit. A missing staging object is now
+        // a definitive recovery signal, not an ambiguous service failure.
+        if (
+          error instanceof ObjectNotFoundError ||
+          (error instanceof UploadValidationError &&
+            /^(?:Upload expired|Finalization expired)\./i.test(error.message))
+        ) {
+          throw new UploadValidationError(
+            "This upload is no longer available. Request a new upload.",
+          );
+        }
+        throw error;
+      }
       const files = await parseSkillArchive(bytes);
       const invalid = validateSkillFiles(files);
       if (invalid) throw new UploadValidationError(invalid);

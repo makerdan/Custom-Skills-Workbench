@@ -241,10 +241,36 @@ export function registerUploadIntegrityTests(fixture: any) {
       });
       objects.put(stageName, zipFixture(files), {}, new Date(Date.now() - UPLOAD_RETENTION_MS - 1));
       await withServer({ id: ownerId }, [createSkillsRouter(db, storage)], async (base: string) => {
-        assert.equal((await request(base, url, { method: "POST", body })).status, 400);
+        const expired = await request(base, url, { method: "POST", body });
+        assert.equal(expired.status, 400);
+        assert.equal((await expired.json()).error, "This upload is no longer available. Request a new upload.");
       });
       assert.equal(db.versions.length, 0);
       assert.equal(objects.objects.has(approvedName), false);
+    });
+    test(`${operation}: a missing staging object gives recovery a safe replacement path`, async () => {
+      const { db, objects, storage, url } = setup();
+      objects.objects.delete(stageName);
+      await withServer({ id: ownerId }, [createSkillsRouter(db, storage)], async (base: string) => {
+        const missing = await request(base, url, { method: "POST", body });
+        assert.equal(missing.status, 400);
+        assert.equal((await missing.json()).error, "This upload is no longer available. Request a new upload.");
+        assert.equal(db.versions.length, 0);
+
+        const replacementId = "f6666666-6666-4666-b666-666666666666";
+        const replacementPath = `/objects/uploads/${scope}/${replacementId}`;
+        objects.put(
+          `private/uploads/${scope}/${replacementId}`,
+          zipFixture(files),
+        );
+        const replacement = await request(base, url, {
+          method: "POST",
+          body: { ...body, objectPath: replacementPath },
+        });
+        assert.equal(replacement.status, 201);
+        assert.equal(db.versions.length, 1);
+        assert.equal(db.versions[0].id, replacementId);
+      });
     });
   }
 

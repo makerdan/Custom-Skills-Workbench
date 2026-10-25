@@ -11,10 +11,31 @@ const mockApi = vi.hoisted(() => ({
   requestUpload: vi.fn(),
   deleteSkill: vi.fn(),
 }));
+const recovery = vi.hoisted(() => ({
+  records: new Map<string, any>(),
+  grantNumber: 0,
+}));
 
 vi.mock('@/lib/skillZip', () => ({
   readZipTextFiles: vi.fn().mockResolvedValue([{ path: 'SKILL.md', content: '# Skill' }]),
 }));
+
+vi.mock('@/lib/skillUploadRecovery', async importOriginal => {
+  const actual = await importOriginal<typeof import('@/lib/skillUploadRecovery')>();
+  return {
+    ...actual,
+    savePendingSkillUpload: vi.fn(async (record: any) => { recovery.records.set(record.key, record); }),
+    replacePendingSkillUpload: vi.fn(async (record: any, previousObjectPath: string) => {
+      recovery.records.delete(`test-user\u001f${previousObjectPath}`);
+      recovery.records.set(record.key, record);
+    }),
+    listPendingSkillUploads: vi.fn(async (userId: string) =>
+      [...recovery.records.values()].filter(record => record.userId === userId && record.expiresAt > Date.now())),
+    removePendingSkillUpload: vi.fn(async (userId: string, objectPath: string) => {
+      recovery.records.delete(`${userId}\u001f${objectPath}`);
+    }),
+  };
+});
 
 vi.mock('@workspace/replit-auth-web', () => ({
   useAuth: () => ({
@@ -63,6 +84,19 @@ vi.mock('@workspace/api-client-react', async importOriginal => {
 import App from '../App';
 import { readZipTextFiles } from '@/lib/skillZip';
 import { ApiError } from '../../../../lib/api-client-react/src/custom-fetch';
+import {
+  makePendingSkillUploadRecord,
+  partitionPendingSkillUploads,
+} from '@/lib/skillUploadRecovery';
+
+function nextGrant() {
+  const id = `${(++recovery.grantNumber).toString(16).padStart(8, '0')}-1111-4111-8111-000000000001`;
+  const scope = 'a'.repeat(64);
+  return {
+    uploadURL: `/api/storage/uploads/${scope}/${id}`,
+    objectPath: `/objects/uploads/${scope}/${id}`,
+  };
+}
 
 function makeVersion(id: string, versionLabel: string, uploadedAt: string) {
   return {
@@ -115,6 +149,8 @@ function renderSkillsPage() {
 
 describe('Skills library user flows', () => {
   beforeEach(() => {
+    recovery.records.clear();
+    recovery.grantNumber = 0;
     mockApi.skills = [
       makeSkill({
         id: 'zebra',
@@ -147,10 +183,7 @@ describe('Skills library user flows', () => {
     mockApi.createVersion.mockReset().mockResolvedValue({});
     mockApi.createSkill.mockReset().mockResolvedValue({});
     vi.mocked(readZipTextFiles).mockReset().mockResolvedValue([{ path: 'SKILL.md', content: '# Skill' }]);
-    mockApi.requestUpload.mockReset().mockResolvedValue({
-      uploadURL: 'https://upload.example.test/archive',
-      objectPath: '/objects/archive',
-    });
+    mockApi.requestUpload.mockReset().mockImplementation(async () => nextGrant());
     vi.stubGlobal('fetch', vi.fn().mockResolvedValue({ ok: true }));
   });
 
@@ -324,7 +357,7 @@ describe('Skills library user flows', () => {
     const submission = (skillId: string, versionLabel: string, fileName: string) => ({
       skillId,
       data: {
-        versionLabel, fileName, objectPath: '/objects/archive',
+        versionLabel, fileName, objectPath: expect.any(String),
         files: [{ path: 'SKILL.md', content: '# Skill' }],
       },
     });
@@ -445,10 +478,12 @@ describe('Skills library user flows', () => {
   it('R2 keeps overlapping committed version retries isolated between skills', async () => {
     const persisted = new Map<string, { id: string; skillId: string; data: any }>();
     const loseResponses = new Map<string, () => void>();
-    mockApi.requestUpload.mockImplementation(async ({ data }) => ({
-      uploadURL: `https://upload.example.test/${data.name}`,
-      objectPath: `/objects/${data.name}`,
-    }));
+    const grants = new Map<string, { uploadURL: string; objectPath: string }>();
+    mockApi.requestUpload.mockImplementation(async ({ data }) => {
+      const grant = nextGrant();
+      grants.set(data.name, grant);
+      return grant;
+    });
     vi.mocked(readZipTextFiles).mockImplementation(async file => [
       { path: 'SKILL.md', content: await file.text() },
     ]);
@@ -527,13 +562,13 @@ describe('Skills library user flows', () => {
     expect(alphaCalls[0].data).toMatchObject({
       versionLabel: '3.0-alpha',
       fileName: 'alpha-retry.zip',
-      objectPath: '/objects/alpha-retry.zip',
+      objectPath: grants.get('alpha-retry.zip')!.objectPath,
       files: [{ path: 'SKILL.md', content: 'alpha archive bytes' }],
     });
     expect(betaCalls[0].data).toMatchObject({
       versionLabel: '4.0-beta',
       fileName: 'beta-retry.zip',
-      objectPath: '/objects/beta-retry.zip',
+      objectPath: grants.get('beta-retry.zip')!.objectPath,
       files: [{ path: 'SKILL.md', content: 'beta archive bytes' }],
     });
     expect([...persisted.values()].map(({ skillId }) => skillId).sort()).toEqual(['alpha', 'beta']);
@@ -541,19 +576,150 @@ describe('Skills library user flows', () => {
     expect([...persisted.values()].find(({ skillId }) => skillId === 'beta')?.data).toEqual(betaCalls[0].data);
     expect(mockApi.requestUpload).toHaveBeenCalledTimes(2);
     expect(fetch).toHaveBeenCalledTimes(2);
-    expect(vi.mocked(fetch).mock.calls.find(([url]) => url === 'https://upload.example.test/alpha-retry.zip')?.[1]?.body).toBe(alphaZip);
-    expect(vi.mocked(fetch).mock.calls.find(([url]) => url === 'https://upload.example.test/beta-retry.zip')?.[1]?.body).toBe(betaZip);
+    expect(vi.mocked(fetch).mock.calls.find(([url]) => url === grants.get('alpha-retry.zip')!.uploadURL)?.[1]?.body).toBe(alphaZip);
+    expect(vi.mocked(fetch).mock.calls.find(([url]) => url === grants.get('beta-retry.zip')!.uploadURL)?.[1]?.body).toBe(betaZip);
     expect(persisted.size).toBe(2);
+  });
+
+  it.each(['create', 'version'] as const)(
+    'restores an uncertain %s save after remount and replays its original identity',
+    async operation => {
+      const persisted = new Map<string, any>();
+      let responseLost = false;
+      const save = operation === 'create' ? mockApi.createSkill : mockApi.createVersion;
+      save.mockImplementation(async (input: any) => {
+        const existing = persisted.get(input.data.objectPath);
+        if (existing) return existing;
+        const result = { id: 'persisted-result', data: structuredClone(input.data) };
+        persisted.set(input.data.objectPath, result);
+        if (!responseLost) {
+          responseLost = true;
+          throw Object.assign(new Error('The save response was lost.'), { status: 503 });
+        }
+        return result;
+      });
+      const file = new File(['original archive'], `${operation}-refresh.zip`, { type: 'application/zip' });
+      renderSkillsPage();
+      if (operation === 'create') {
+        fireEvent.click(screen.getByTestId('button-create-skill'));
+        fireEvent.change(screen.getByTestId('input-skill-name'), { target: { value: 'Restored skill' } });
+        fireEvent.change(screen.getByTestId('input-skill-description'), { target: { value: 'Exact details' } });
+        fireEvent.change(screen.getByTestId('input-zip-file-zip-file'), { target: { files: [file] } });
+      } else {
+        fireEvent.click(screen.getByTestId('button-expand-skill-alpha'));
+        fireEvent.change(screen.getByTestId('input-version-label-alpha'), { target: { value: '4.2-refresh' } });
+        fireEvent.change(screen.getByTestId('input-zip-file-zip-alpha'), { target: { files: [file] } });
+      }
+      const initialForm = screen.getByTestId(operation === 'create' ? 'form-create-skill' : 'form-upload-version-alpha');
+      fireEvent.submit(initialForm);
+      expect((await within(initialForm).findByRole('alert')).textContent).toContain('response was lost');
+      expect(recovery.records.size).toBe(1);
+      const firstCall = save.mock.calls[0][0];
+      const objectPath = firstCall.data.objectPath;
+      const uploadId = objectPath.split('/').at(-1);
+
+      cleanup();
+      renderSkillsPage();
+      const restoreButton = await screen.findByTestId(`button-restore-upload-${uploadId}`);
+      fireEvent.click(restoreButton);
+      const restoredForm = await screen.findByTestId(
+        operation === 'create' ? 'form-create-skill' : 'form-upload-version-alpha',
+      );
+      await waitFor(() => {
+        expect(screen.getByTestId(
+          operation === 'create' ? 'input-skill-name' : 'input-version-label-alpha',
+        )).toHaveProperty('value', operation === 'create' ? 'Restored skill' : '4.2-refresh');
+      });
+      fireEvent.submit(restoredForm);
+
+      await waitFor(() => expect(recovery.records.size).toBe(0));
+      expect(save).toHaveBeenCalledTimes(2);
+      expect(save.mock.calls[1][0]).toEqual(firstCall);
+      expect(mockApi.requestUpload).toHaveBeenCalledOnce();
+      expect(fetch).toHaveBeenCalledOnce();
+      expect(persisted.size).toBe(1);
+    },
+  );
+
+  it('does not let changed details reuse a restored upload identity', async () => {
+    mockApi.createSkill.mockRejectedValueOnce(
+      Object.assign(new Error('The response was lost.'), { status: 503 }),
+    ).mockResolvedValue({});
+    renderSkillsPage();
+    fireEvent.click(screen.getByTestId('button-create-skill'));
+    fireEvent.change(screen.getByTestId('input-skill-name'), { target: { value: 'Original name' } });
+    fireEvent.change(screen.getByTestId('input-zip-file-zip-file'), {
+      target: { files: [new File(['original'], 'changed-details.zip', { type: 'application/zip' })] },
+    });
+    fireEvent.submit(screen.getByTestId('form-create-skill'));
+    await screen.findByTestId('panel-upload-recovery');
+    const originalPath = mockApi.createSkill.mock.calls[0][0].data.objectPath;
+    cleanup();
+    renderSkillsPage();
+    fireEvent.click(await screen.findByTestId(`button-restore-upload-${originalPath.split('/').at(-1)}`));
+    const form = await screen.findByTestId('form-create-skill');
+    fireEvent.change(screen.getByTestId('input-skill-name'), { target: { value: 'Changed name' } });
+    fireEvent.submit(form);
+
+    expect((await within(form).findByRole('alert')).textContent).toContain('Start a separate save');
+    expect(mockApi.createSkill).toHaveBeenCalledOnce();
+    expect(mockApi.requestUpload).toHaveBeenCalledOnce();
+  });
+
+  it('mints a replacement identity only after the original save is confirmed unavailable', async () => {
+    mockApi.createSkill
+      .mockRejectedValueOnce(Object.assign(new Error('The first response was lost.'), { status: 503 }))
+      .mockRejectedValueOnce(Object.assign(
+        new Error('HTTP 400 Bad Request: This upload is no longer available. Request a new upload.'),
+        { status: 400 },
+      ))
+      .mockResolvedValue({});
+    renderSkillsPage();
+    fireEvent.click(screen.getByTestId('button-create-skill'));
+    fireEvent.change(screen.getByTestId('input-skill-name'), { target: { value: 'Recover after expiry' } });
+    fireEvent.change(screen.getByTestId('input-zip-file-zip-file'), {
+      target: { files: [new File(['original ZIP'], 'expired.zip', { type: 'application/zip' })] },
+    });
+    fireEvent.submit(screen.getByTestId('form-create-skill'));
+    await screen.findByTestId('panel-upload-recovery');
+    const oldPath = mockApi.createSkill.mock.calls[0][0].data.objectPath;
+
+    cleanup();
+    renderSkillsPage();
+    fireEvent.click(await screen.findByTestId(`button-restore-upload-${oldPath.split('/').at(-1)}`));
+    fireEvent.submit(await screen.findByTestId('form-create-skill'));
+    await waitFor(() => expect(screen.queryByTestId('form-create-skill')).toBeNull());
+
+    expect(mockApi.createSkill).toHaveBeenCalledTimes(3);
+    expect(mockApi.createSkill.mock.calls[1][0].data.objectPath).toBe(oldPath);
+    expect(mockApi.createSkill.mock.calls[2][0].data.objectPath).not.toBe(oldPath);
+    expect(mockApi.createSkill.mock.calls[2][0].data.name).toBe('Recover after expiry');
+    expect(mockApi.requestUpload).toHaveBeenCalledTimes(2);
+    expect(fetch).toHaveBeenCalledTimes(2);
+    expect(recovery.records.size).toBe(0);
+  });
+
+  it('keeps recovery records private to their user and deletes expired records from the active set', () => {
+    const file = new File(['archive'], 'scope.zip', { type: 'application/zip' });
+    const pathA = nextGrant().objectPath;
+    const pathB = nextGrant().objectPath;
+    const expiredPath = nextGrant().objectPath;
+    const now = 10_000;
+    const records = [
+      makePendingSkillUploadRecord({ userId: 'user-a', flow: 'create', file, intent: { name: 'A' }, files: [], objectPath: pathA, now }),
+      makePendingSkillUploadRecord({ userId: 'user-b', flow: 'create', file, intent: { name: 'B' }, files: [], objectPath: pathB, now }),
+      { ...makePendingSkillUploadRecord({ userId: 'user-a', flow: 'create', file, intent: { name: 'Expired' }, files: [], objectPath: expiredPath, now }), expiresAt: now },
+    ];
+    const selected = partitionPendingSkillUploads(records, 'user-a', now);
+    expect(selected.active.map(record => record.userId)).toEqual(['user-a']);
+    expect(selected.expiredKeys).toEqual([records[2].key]);
+    expect(records[0]).not.toHaveProperty('uploadURL');
   });
 
   it('requires a separate attempt instead of reusing an uncertain create identity for changed details', async () => {
     const persisted = new Map<string, any>();
-    let grant = 0;
     let loseFirstResponse = true;
-    mockApi.requestUpload.mockImplementation(async () => ({
-      uploadURL: `https://upload.example.test/${++grant}`,
-      objectPath: `/objects/archive-${grant}`,
-    }));
+    mockApi.requestUpload.mockImplementation(async () => nextGrant());
     mockApi.createSkill.mockImplementation(async ({ data }) => {
       if (persisted.has(data.objectPath)) return persisted.get(data.objectPath);
       const saved = { id: `saved-${persisted.size + 1}`, data: structuredClone(data) };
@@ -620,11 +786,7 @@ describe('Skills library user flows', () => {
   });
 
   it('replaces a definitively rejected transfer session and keeps the same draft retryable', async () => {
-    let grant = 0;
-    mockApi.requestUpload.mockImplementation(async () => ({
-      uploadURL: `https://upload.example.test/${++grant}`,
-      objectPath: `/objects/archive-${grant}`,
-    }));
+    mockApi.requestUpload.mockImplementation(async () => nextGrant());
     vi.mocked(fetch)
       .mockResolvedValueOnce({ ok: false, status: 400 } as Response)
       .mockResolvedValue({ ok: true, status: 204 } as Response);
@@ -644,7 +806,8 @@ describe('Skills library user flows', () => {
     expect(mockApi.requestUpload).toHaveBeenCalledTimes(2);
     expect(fetch).toHaveBeenCalledTimes(2);
     expect(mockApi.createSkill).toHaveBeenCalledOnce();
-    expect(mockApi.createSkill.mock.calls[0][0].data.objectPath).toBe('/objects/archive-2');
+    const replacementGrant = await mockApi.requestUpload.mock.results[1].value;
+    expect(mockApi.createSkill.mock.calls[0][0].data.objectPath).toBe(replacementGrant.objectPath);
   });
 
   it.each(['initial', 'version'])('R1/R3 %s preflight rejection retains draft, requests no grant/PUT, safely announces error, corrected selection saves once', async operation => {
