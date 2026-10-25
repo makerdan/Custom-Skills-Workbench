@@ -1,0 +1,17 @@
+{
+  "scope": "Preserve the exact logical save identity and submitted payload when initial skill creation, adding a version, or a batch row may have committed but its response was lost. Reuse the same upload/finalization identity for an unchanged retry; never attach a retained upload reference to changed details or a different ZIP. Retain safe retry after transfer/finalization failures, require an explicit new-attempt action for changed intent, preserve drafts and errors, refresh after recovery, and leave already-saved batch rows untouched. Do not add reload persistence, resumable uploads, progress persistence, cancellation/rollback, changed-upload label-conflict handling, authentication changes, validation-policy changes, production deployment, or independent verification. Native task 215 is association metadata only, not a local Unified ID or approval proof.",
+  "changes": [
+    "artifacts/skills-workbench/src/App.tsx",
+    "artifacts/skills-workbench/src/components/BatchSkillImport.tsx",
+    "artifacts/skills-workbench/src/components/SkillsLibraryFlow.test.tsx",
+    "artifacts/skills-workbench/src/components/BatchSkillImport.test.tsx",
+    "artifacts/skills-workbench/src/lib/skillBatch.ts",
+    "artifacts/skills-workbench/src/lib/skillUploadAttempt.ts",
+    "artifacts/api-server/test/upload-integrity.test.ts",
+    "docs/validation/skill-retry-identity-delivery.md"
+  ],
+  "tier": "test-standard",
+  "coverage": "The registered test-standard workload in docs/validation/unified-policy.json runs workspace typechecking, all application tests including the Workbench UI and API upload-integrity suites, and bounded gate tests. This material client retry/idempotency change needs the complete workload; dispatch only through unified-run with the admitted sealed plan and bound tier.",
+  "regression_guard": "**Covers:** R1 unchanged initial-skill retry after commit/response loss must not create a duplicate; R2 unchanged version retry must recover the committed version; R3 batch-row retry must converge to its committed skill without repeating saved rows. Across all flows, retained identity must match the exact submitted file and metadata; changed intent must require a distinct explicit new attempt, while failed transfer and finalization remain safely retryable.\n**Test location:** artifacts/skills-workbench/src/components/SkillsLibraryFlow.test.tsx for initial creation and per-skill version UI retries; artifacts/skills-workbench/src/components/BatchSkillImport.test.tsx for batch row retries; artifacts/api-server/test/upload-integrity.test.ts for same-upload server convergence where existing evidence is applicable.\n**What it checks:** A deterministic in-memory persistence boundary commits the first save and then rejects its response; actual UI retry controls submit the same upload path and byte-for-byte matching payload, return the original logical result, and leave exactly one persisted skill/version. Successful PUT followed by failed finalization retries finalization with the saved identity without a new grant or upload. A failed transfer retains the draft and can recover; changed file/details are blocked from old identity until the user explicitly starts a new attempt; saved batch rows are not submitted again. The tests assert persisted records, not only call counts.",
+  "baselines": []
+}

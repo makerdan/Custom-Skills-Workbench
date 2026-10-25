@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 
 const mocks = vi.hoisted(() => ({
   analyze: vi.fn(),
@@ -205,5 +205,106 @@ describe('batch import visibility through page controls', () => {
     expect(alert.textContent).toContain(message);
     expect(alert.textContent).not.toContain('HTTP');
     await expectIdle();
+  });
+
+  it('R3 retries a committed batch row with the same path and skips the row already saved', async () => {
+    const persisted = new Map<string, any>();
+    const firstAttempts = new Map<string, number>();
+    mocks.requestUpload.mockImplementation(async ({ data }) => ({
+      uploadURL: `https://upload.example.test/${data.name}`,
+      objectPath: `/archive/${data.name}`,
+    }));
+    mocks.createSkill.mockImplementation(async ({ data }) => {
+      const existing = persisted.get(data.objectPath);
+      if (existing) return existing;
+      const saved = { id: `saved-${persisted.size + 1}`, data: structuredClone(data) };
+      persisted.set(data.objectPath, saved);
+      const count = (firstAttempts.get(data.fileName) ?? 0) + 1;
+      firstAttempts.set(data.fileName, count);
+      if (data.fileName === 'skill-1.zip' && count === 1) {
+        throw new Error('The row response was lost.');
+      }
+      return saved;
+    });
+
+    const panel = openBatch(2);
+    fireEvent.click(screen.getByTestId('button-submit-batch-import'));
+    const row0 = screen.getAllByTestId(/^row-batch-skill-/).find(node =>
+      within(node).getByTestId(/^text-batch-file-/).textContent === 'skill-0.zip',
+    )!;
+    await waitFor(() => {
+      expect(within(row0).getByTestId(/^status-batch-row-/).getAttribute('data-status')).toBe('saved');
+      expect(screen.getAllByTestId(/^status-batch-row-/).some(node => node.getAttribute('data-status') === 'failed')).toBe(true);
+    });
+    const row1 = screen.getAllByTestId(/^row-batch-skill-/).find(node =>
+      within(node).getByTestId(/^text-batch-file-/).textContent === 'skill-1.zip',
+    )!;
+    expect(within(row1).getByTestId(/^status-row-error-/).textContent).toContain('response was lost');
+    expect(persisted.size).toBe(2);
+
+    fireEvent.click(screen.getByTestId('button-submit-batch-import'));
+    await waitFor(() => {
+      expect(within(row1).getByTestId(/^status-batch-row-/).getAttribute('data-status')).toBe('saved');
+      expect(within(row0).getByTestId(/^status-batch-row-/).getAttribute('data-status')).toBe('saved');
+      expect(screen.getByTestId('status-batch-progress').textContent).toContain('1 saved, 0 failed');
+    });
+    expect(mocks.createSkill).toHaveBeenCalledTimes(3);
+    const callsByFile = new Map<string, any[]>();
+    for (const [call] of mocks.createSkill.mock.calls) {
+      const calls = callsByFile.get(call.data.fileName) ?? [];
+      calls.push(call);
+      callsByFile.set(call.data.fileName, calls);
+    }
+    expect(callsByFile.get('skill-0.zip')).toHaveLength(1);
+    expect(callsByFile.get('skill-1.zip')).toHaveLength(2);
+    expect(callsByFile.get('skill-1.zip')![1]).toEqual(callsByFile.get('skill-1.zip')![0]);
+    expect(mocks.requestUpload).toHaveBeenCalledTimes(2);
+    expect(fetch).toHaveBeenCalledTimes(2);
+    expect(persisted.size).toBe(2);
+    expect(screen.getByTestId('panel-batch-skill-import')).toBe(panel);
+  });
+
+  it('blocks a changed batch row from using its uncertain upload until a separate save is chosen', async () => {
+    let grant = 0;
+    const persisted = new Map<string, any>();
+    mocks.requestUpload.mockImplementation(async ({ data }) => ({
+      uploadURL: `https://upload.example.test/${++grant}`,
+      objectPath: `/archive/${grant}`,
+    }));
+    let loseResponse = true;
+    mocks.createSkill.mockImplementation(async ({ data }) => {
+      if (persisted.has(data.objectPath)) return persisted.get(data.objectPath);
+      const saved = { id: `saved-${persisted.size + 1}`, data: structuredClone(data) };
+      persisted.set(data.objectPath, saved);
+      if (loseResponse) {
+        loseResponse = false;
+        throw new Error('The row response was lost.');
+      }
+      return saved;
+    });
+    openBatch();
+    fireEvent.click(screen.getByTestId('button-submit-batch-import'));
+    const row = screen.getByTestId(/^row-batch-skill-/);
+    await within(row).findByTestId(/^status-row-error-/);
+    fireEvent.change(within(row).getByTestId(/^input-batch-name-/), {
+      target: { value: 'Changed skill name' },
+    });
+    fireEvent.click(screen.getByTestId('button-submit-batch-import'));
+    expect((await within(row).findByTestId(/^status-row-error-/)).textContent).toContain('Start a separate save');
+    expect(within(row).getByTestId(/^button-start-new-batch-attempt-/)).toBeTruthy();
+    expect(mocks.createSkill).toHaveBeenCalledOnce();
+    expect(mocks.requestUpload).toHaveBeenCalledOnce();
+
+    fireEvent.click(within(row).getByTestId(/^button-start-new-batch-attempt-/));
+    expect(within(row).getByTestId(/^status-row-error-/).textContent).toContain('earlier save may already');
+    fireEvent.click(screen.getByTestId('button-submit-batch-import'));
+    await waitFor(() => expect(within(row).getByTestId(/^status-batch-row-/).getAttribute('data-status')).toBe('saved'));
+    expect(mocks.createSkill).toHaveBeenCalledTimes(2);
+    expect(mocks.createSkill.mock.calls[1][0].data.name).toBe('Changed skill name');
+    expect(mocks.createSkill.mock.calls[1][0].data.objectPath).not.toBe(
+      mocks.createSkill.mock.calls[0][0].data.objectPath,
+    );
+    expect(mocks.requestUpload).toHaveBeenCalledTimes(2);
+    expect(persisted.size).toBe(2);
   });
 });

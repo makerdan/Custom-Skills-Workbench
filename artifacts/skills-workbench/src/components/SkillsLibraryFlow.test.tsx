@@ -369,6 +369,180 @@ describe('Skills library user flows', () => {
     expect(within(form('alpha')).queryByRole('alert')).toBeNull();
   });
 
+  it('R1 retries a committed initial skill with the same upload identity and matching payload', async () => {
+    const persisted = new Map<string, any>();
+    let loseFirstResponse = true;
+    mockApi.createSkill.mockImplementation(async ({ data }) => {
+      const existing = persisted.get(data.objectPath);
+      if (existing) return existing;
+      const saved = { id: 'saved-skill', data: structuredClone(data) };
+      persisted.set(data.objectPath, saved);
+      if (loseFirstResponse) {
+        loseFirstResponse = false;
+        throw new Error('The save response was lost.');
+      }
+      return saved;
+    });
+    renderSkillsPage();
+    fireEvent.click(screen.getByTestId('button-create-skill'));
+    fireEvent.change(screen.getByTestId('input-skill-name'), { target: { value: 'Retry-safe skill' } });
+    fireEvent.change(screen.getByTestId('input-skill-description'), { target: { value: 'Saved once' } });
+    fireEvent.change(screen.getByTestId('input-zip-file-zip-file'), {
+      target: { files: [new File(['zip'], 'retry-safe.zip', { type: 'application/zip' })] },
+    });
+    const form = screen.getByTestId('form-create-skill');
+    fireEvent.submit(form);
+    expect((await within(form).findByRole('alert')).textContent).toContain('response was lost');
+    expect(persisted.size).toBe(1);
+    expect(screen.getByTestId('text-selected-zip').textContent).toBe('retry-safe.zip');
+
+    fireEvent.submit(form);
+    await waitFor(() => expect(screen.queryByTestId('form-create-skill')).toBeNull());
+    expect(mockApi.createSkill).toHaveBeenCalledTimes(2);
+    expect(mockApi.createSkill.mock.calls[1][0]).toEqual(mockApi.createSkill.mock.calls[0][0]);
+    expect(mockApi.requestUpload).toHaveBeenCalledOnce();
+    expect(fetch).toHaveBeenCalledOnce();
+    expect(persisted.size).toBe(1);
+    expect([...persisted.values()][0].data).toEqual(mockApi.createSkill.mock.calls[0][0].data);
+  });
+
+  it('R2 retries a committed version with its original upload path and submitted version payload', async () => {
+    const persisted = new Map<string, any>();
+    let loseFirstResponse = true;
+    mockApi.createVersion.mockImplementation(async ({ skillId, data }) => {
+      const existing = persisted.get(data.objectPath);
+      if (existing) return existing;
+      const saved = { id: data.objectPath.split('/').at(-1), skillId, data: structuredClone(data) };
+      persisted.set(data.objectPath, saved);
+      if (loseFirstResponse) {
+        loseFirstResponse = false;
+        throw new Error('The version response was lost.');
+      }
+      return saved;
+    });
+    renderSkillsPage();
+    fireEvent.click(screen.getByTestId('button-expand-skill-alpha'));
+    const form = screen.getByTestId('form-upload-version-alpha');
+    fireEvent.change(screen.getByTestId('input-version-label-alpha'), { target: { value: '5.0-retry' } });
+    fireEvent.change(screen.getByTestId('input-zip-file-zip-alpha'), {
+      target: { files: [new File(['version zip'], 'retry-version.zip', { type: 'application/zip' })] },
+    });
+    fireEvent.submit(form);
+    expect((await within(form).findByRole('alert')).textContent).toContain('version response was lost');
+    expect(persisted.size).toBe(1);
+    expect(within(form).getByTestId('text-selected-zip').textContent).toBe('retry-version.zip');
+
+    fireEvent.submit(form);
+    await waitFor(() => expect(within(form).queryByTestId('text-selected-zip')).toBeNull());
+    expect(mockApi.createVersion).toHaveBeenCalledTimes(2);
+    expect(mockApi.createVersion.mock.calls[1][0]).toEqual(mockApi.createVersion.mock.calls[0][0]);
+    expect(mockApi.requestUpload).toHaveBeenCalledOnce();
+    expect(fetch).toHaveBeenCalledOnce();
+    expect(persisted.size).toBe(1);
+    expect([...persisted.values()][0].data).toEqual(mockApi.createVersion.mock.calls[0][0].data);
+  });
+
+  it('requires a separate attempt instead of reusing an uncertain create identity for changed details', async () => {
+    const persisted = new Map<string, any>();
+    let grant = 0;
+    let loseFirstResponse = true;
+    mockApi.requestUpload.mockImplementation(async () => ({
+      uploadURL: `https://upload.example.test/${++grant}`,
+      objectPath: `/objects/archive-${grant}`,
+    }));
+    mockApi.createSkill.mockImplementation(async ({ data }) => {
+      if (persisted.has(data.objectPath)) return persisted.get(data.objectPath);
+      const saved = { id: `saved-${persisted.size + 1}`, data: structuredClone(data) };
+      persisted.set(data.objectPath, saved);
+      if (loseFirstResponse) {
+        loseFirstResponse = false;
+        throw new Error('The save response was lost.');
+      }
+      return saved;
+    });
+    renderSkillsPage();
+    fireEvent.click(screen.getByTestId('button-create-skill'));
+    fireEvent.change(screen.getByTestId('input-skill-name'), { target: { value: 'Original intent' } });
+    fireEvent.change(screen.getByTestId('input-zip-file-zip-file'), {
+      target: { files: [new File(['original'], 'original.zip', { type: 'application/zip' })] },
+    });
+    const form = screen.getByTestId('form-create-skill');
+    fireEvent.submit(form);
+    await within(form).findByRole('alert');
+
+    fireEvent.change(screen.getByTestId('input-skill-name'), { target: { value: 'Changed intent' } });
+    fireEvent.submit(form);
+    expect((await within(form).findByRole('alert')).textContent).toContain('Start a separate save');
+    expect(screen.getByTestId('button-start-new-create-attempt')).toBeTruthy();
+    expect(mockApi.createSkill).toHaveBeenCalledOnce();
+    expect(mockApi.requestUpload).toHaveBeenCalledOnce();
+
+    fireEvent.click(screen.getByTestId('button-start-new-create-attempt'));
+    expect((await within(form).findByRole('alert')).textContent).toContain('earlier save may already');
+    fireEvent.submit(form);
+    await waitFor(() => expect(screen.queryByTestId('form-create-skill')).toBeNull());
+    expect(mockApi.createSkill).toHaveBeenCalledTimes(2);
+    expect(mockApi.createSkill.mock.calls[1][0].data.name).toBe('Changed intent');
+    expect(mockApi.createSkill.mock.calls[1][0].data.objectPath).not.toBe(
+      mockApi.createSkill.mock.calls[0][0].data.objectPath,
+    );
+    expect(mockApi.requestUpload).toHaveBeenCalledTimes(2);
+    expect(persisted.size).toBe(2);
+  });
+
+  it('retries an ambiguous ZIP transfer with the same URL and bytes', async () => {
+    vi.mocked(fetch)
+      .mockImplementationOnce(async () => { throw new TypeError('Connection closed before receipt.'); })
+      .mockResolvedValue({ ok: true, status: 204 } as Response);
+    renderSkillsPage();
+    fireEvent.click(screen.getByTestId('button-create-skill'));
+    fireEvent.change(screen.getByTestId('input-skill-name'), { target: { value: 'Transfer retry' } });
+    fireEvent.change(screen.getByTestId('input-zip-file-zip-file'), {
+      target: { files: [new File(['same bytes'], 'transfer.zip', { type: 'application/zip' })] },
+    });
+    const form = screen.getByTestId('form-create-skill');
+    fireEvent.submit(form);
+    expect((await within(form).findByRole('alert')).textContent).toContain('Connection closed');
+    expect(mockApi.createSkill).not.toHaveBeenCalled();
+    expect(mockApi.requestUpload).toHaveBeenCalledOnce();
+
+    fireEvent.submit(form);
+    await waitFor(() => expect(screen.queryByTestId('form-create-skill')).toBeNull());
+    expect(mockApi.requestUpload).toHaveBeenCalledOnce();
+    expect(fetch).toHaveBeenCalledTimes(2);
+    expect(vi.mocked(fetch).mock.calls[1][0]).toBe(vi.mocked(fetch).mock.calls[0][0]);
+    expect(vi.mocked(fetch).mock.calls[1][1]?.body).toBe(vi.mocked(fetch).mock.calls[0][1]?.body);
+    expect(mockApi.createSkill).toHaveBeenCalledOnce();
+  });
+
+  it('replaces a definitively rejected transfer session and keeps the same draft retryable', async () => {
+    let grant = 0;
+    mockApi.requestUpload.mockImplementation(async () => ({
+      uploadURL: `https://upload.example.test/${++grant}`,
+      objectPath: `/objects/archive-${grant}`,
+    }));
+    vi.mocked(fetch)
+      .mockResolvedValueOnce({ ok: false, status: 400 } as Response)
+      .mockResolvedValue({ ok: true, status: 204 } as Response);
+    renderSkillsPage();
+    fireEvent.click(screen.getByTestId('button-create-skill'));
+    fireEvent.change(screen.getByTestId('input-skill-name'), { target: { value: 'Fresh grant retry' } });
+    fireEvent.change(screen.getByTestId('input-zip-file-zip-file'), {
+      target: { files: [new File(['zip'], 'grant.zip', { type: 'application/zip' })] },
+    });
+    const form = screen.getByTestId('form-create-skill');
+    fireEvent.submit(form);
+    expect((await within(form).findByRole('alert')).textContent).toContain('ZIP upload did not finish');
+    expect(mockApi.createSkill).not.toHaveBeenCalled();
+
+    fireEvent.submit(form);
+    await waitFor(() => expect(screen.queryByTestId('form-create-skill')).toBeNull());
+    expect(mockApi.requestUpload).toHaveBeenCalledTimes(2);
+    expect(fetch).toHaveBeenCalledTimes(2);
+    expect(mockApi.createSkill).toHaveBeenCalledOnce();
+    expect(mockApi.createSkill.mock.calls[0][0].data.objectPath).toBe('/objects/archive-2');
+  });
+
   it.each(['initial', 'version'])('R1/R3 %s preflight rejection retains draft, requests no grant/PUT, safely announces error, corrected selection saves once', async operation => {
     const message = 'assets/<img src=x onerror=alert(1)>.png cannot be included: .png is not an accepted file type. Remove it and rebuild the ZIP.';
     vi.mocked(readZipTextFiles).mockRejectedValueOnce(new Error(message));

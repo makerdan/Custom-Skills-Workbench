@@ -22,9 +22,23 @@ import {
 } from "@/lib/skillZip";
 import { runIndependentBatch, runRetryableBatch } from "@/lib/skillBatch";
 import { uploadErrorMessage } from "@/lib/uploadError";
+import {
+  isDefinitiveSaveRejection,
+  matchesSkillUploadIntent,
+  SkillUploadTransferError,
+  transferSkillUpload,
+} from "@/lib/skillUploadAttempt";
+import type { SkillUploadAttempt } from "@/lib/skillUploadAttempt";
 import UploadGuidance from "./UploadGuidance";
 
 type RowStatus = "queued" | "uploading" | "saved" | "failed";
+type BatchIntent = {
+  name: string;
+  description?: string;
+  versionLabel: string;
+  fileName: string;
+  files: SkillFileInput[];
+};
 type BatchRow = {
   id: string;
   file: File;
@@ -35,6 +49,8 @@ type BatchRow = {
   progress: number;
   error?: string;
   files?: SkillFileInput[];
+  attempt?: SkillUploadAttempt<BatchIntent>;
+  needsNewAttempt?: boolean;
   analyzing: boolean;
   analysisError?: string;
 };
@@ -49,6 +65,13 @@ const errorMessage = (error: unknown, fallback: string) =>
   error instanceof Error ? error.message : fallback;
 
 const ANALYSIS_CONCURRENCY = 3;
+
+class ChangedUploadIntentError extends Error {
+  constructor() {
+    super("These details differ from the upload that may already have been saved. Start a separate save before using the changed details.");
+    this.name = "ChangedUploadIntentError";
+  }
+}
 
 const rowId = () =>
   typeof crypto !== "undefined" && "randomUUID" in crypto
@@ -211,44 +234,64 @@ export default function BatchSkillImport({
           updateRow(row.id, {
             progress: progressForStep(0),
             error: undefined,
+            needsNewAttempt: false,
           });
           const files = row.files ?? (await readZipTextFiles(row.file));
           updateRow(row.id, { files, progress: progressForStep(1) });
 
-          const signed = await requestUpload.mutateAsync({
-            data: {
-              name: row.file.name,
-              size: row.file.size,
-              contentType: "application/zip",
-            },
-          });
-          updateRow(row.id, { progress: progressForStep(2) });
-
-          const response = await fetch(signed.uploadURL, {
-            method: "PUT",
-            headers: { "Content-Type": "application/zip" },
-            body: row.file,
-          });
-          if (!response.ok) {
-            throw new Error("The ZIP upload did not finish. Please try again.");
+          const intent: BatchIntent = {
+            name: row.name.trim(),
+            description: row.description.trim() || undefined,
+            versionLabel: row.versionLabel.trim(),
+            fileName: row.file.name,
+            files,
+          };
+          if (row.attempt && !matchesSkillUploadIntent(row.attempt, row.file, intent)) {
+            throw new ChangedUploadIntentError();
           }
-          updateRow(row.id, { progress: progressForStep(3) });
 
-          await createSkill.mutateAsync({
-            data: {
-              name: row.name.trim(),
-              description: row.description.trim() || undefined,
-              versionLabel: row.versionLabel.trim(),
-              fileName: row.file.name,
-              objectPath: signed.objectPath,
-              files,
-            },
-          });
-          updateRow(row.id, { progress: progressForStep(4) });
+          let attempt = row.attempt;
+          if (!attempt) {
+            const signed = await requestUpload.mutateAsync({
+              data: {
+                name: row.file.name,
+                size: row.file.size,
+                contentType: "application/zip",
+              },
+            });
+            attempt = { file: row.file, intent, files, signed, transferred: false };
+            updateRow(row.id, { attempt, progress: progressForStep(2) });
+          }
+          if (!attempt.transferred) {
+            try {
+              await transferSkillUpload(attempt);
+            } catch (transferError) {
+              if (transferError instanceof SkillUploadTransferError && transferError.definitive) {
+                updateRow(row.id, { attempt: undefined });
+              }
+              throw transferError;
+            }
+            attempt = { ...attempt, transferred: true };
+            updateRow(row.id, { attempt, progress: progressForStep(3) });
+          } else {
+            updateRow(row.id, { progress: progressForStep(3) });
+          }
+          try {
+            await createSkill.mutateAsync({
+              data: { ...attempt.intent, objectPath: attempt.signed.objectPath },
+            });
+          } catch (saveError) {
+            if (isDefinitiveSaveRejection(saveError)) {
+              updateRow(row.id, { attempt: undefined });
+            }
+            throw saveError;
+          }
+          updateRow(row.id, { progress: progressForStep(4), attempt: undefined });
         },
         (row, status, error) => {
           updateRow(row.id, {
             status,
+            needsNewAttempt: error instanceof ChangedUploadIntentError,
             error:
               status === "failed"
                 ? uploadErrorMessage(error, "This archive could not be imported.")
@@ -579,14 +622,30 @@ export default function BatchSkillImport({
                     )}
                   </div>
                   {row.error && (
-                    <p
-                      className="mt-3 flex items-start gap-2 rounded-lg bg-destructive/5 px-3 py-2 text-xs leading-5 text-destructive"
-                      role="alert"
-                      data-testid={`status-row-error-${row.id}`}
-                    >
-                      <AlertCircle size={14} className="mt-0.5 shrink-0" />
-                      {row.error}
-                    </p>
+                    <>
+                      <p
+                        className="mt-3 flex items-start gap-2 rounded-lg bg-destructive/5 px-3 py-2 text-xs leading-5 text-destructive"
+                        role="alert"
+                        data-testid={`status-row-error-${row.id}`}
+                      >
+                        <AlertCircle size={14} className="mt-0.5 shrink-0" />
+                        {row.error}
+                      </p>
+                      {row.needsNewAttempt && (
+                        <button
+                          type="button"
+                          className="btn-subtle mt-2"
+                          data-testid={`button-start-new-batch-attempt-${row.id}`}
+                          onClick={() => updateRow(row.id, {
+                            attempt: undefined,
+                            needsNewAttempt: false,
+                            error: "A separate skill save will use these details. The earlier save may already be in your library.",
+                          })}
+                        >
+                          Start a separate save
+                        </button>
+                      )}
+                    </>
                   )}
                 </article>
               );

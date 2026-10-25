@@ -5,6 +5,13 @@ import { Link, Route, Switch, useLocation, useRoute, Router as WouterRouter } fr
 import { useAuth } from '@workspace/replit-auth-web';
 import { readZipTextFiles } from '@/lib/skillZip';
 import { uploadErrorMessage } from '@/lib/uploadError';
+import {
+  isDefinitiveSaveRejection,
+  matchesSkillUploadIntent,
+  SkillUploadTransferError,
+  transferSkillUpload,
+} from '@/lib/skillUploadAttempt';
+import type { SkillUploadAttempt } from '@/lib/skillUploadAttempt';
 import UploadGuidance from '@/components/UploadGuidance';
 import {
   useCreateConversation, useContinueConversation, useBranchConversation,
@@ -64,14 +71,6 @@ const primaryNavigationItems = [
 ];
 
 const navigationTestKey = (href: string) => href === '/' ? 'overview' : href.slice(1);
-
-async function uploadZip(file: File, requestUpload: ReturnType<typeof useRequestUploadUrl>['mutateAsync']) {
-  const files = await readZipTextFiles(file);
-  const signed = await requestUpload({ data: { name: file.name, size: file.size, contentType: 'application/zip' } });
-  const response = await fetch(signed.uploadURL, { method: 'PUT', headers: { 'Content-Type': 'application/zip' }, body: file });
-  if (!response.ok) throw new Error('The ZIP upload did not finish. Please try again.');
-  return { fileName: file.name, objectPath: signed.objectPath, files };
-}
 
 function Sidebar({ path, user, logout }: { path: string; user: any; logout: () => void }) {
   return <aside className="workbench-sidebar">
@@ -229,7 +228,21 @@ function ZipPicker({ value, onChange, id = 'zip-file', disabled = false }: { val
   </label><UploadGuidance/></>;
 }
 
-type VersionDraft = { version: string; zip: File | null; error: string; busy: boolean };
+type CreateSkillIntent = {
+  name: string;
+  description?: string;
+  versionLabel: string;
+  fileName: string;
+};
+type VersionIntent = { versionLabel: string; fileName: string };
+type VersionDraft = {
+  version: string;
+  zip: File | null;
+  error: string;
+  busy: boolean;
+  attempt?: SkillUploadAttempt<VersionIntent>;
+  needsNewAttempt?: boolean;
+};
 const emptyVersionDraft: VersionDraft = { version: '1.1.0', zip: null, error: '', busy: false };
 const SkillMutationContext = createContext<{
   run: (operation: () => Promise<unknown>) => Promise<void>;
@@ -250,6 +263,8 @@ function SkillsPage() {
   const [description, setDescription] = useState('');
   const [version, setVersion] = useState('1.0.0');
   const [zip, setZip] = useState<File | null>(null);
+  const [createAttempt, setCreateAttempt] = useState<SkillUploadAttempt<CreateSkillIntent> | null>(null);
+  const [createNeedsNewAttempt, setCreateNeedsNewAttempt] = useState(false);
   const [versionDrafts, setVersionDrafts] = useState<Record<string, VersionDraft>>({});
   const updateVersionDraft = (skillId: string, patch: Partial<VersionDraft>) => {
     setVersionDrafts(current => ({
@@ -258,6 +273,7 @@ function SkillsPage() {
     }));
   };
   const [creating, setCreating] = useState(false);
+  const creatingRef = useRef(false);
   const [error, setError] = useState('');
   const [search, setSearch] = useState('');
   const [visibility, setVisibility] = useState<'all' | 'public' | 'private'>('all');
@@ -303,15 +319,64 @@ function SkillsPage() {
     await queryClient.invalidateQueries({ predicate: affected });
   };
   const handleCreate = async (e: FormEvent) => {
-    e.preventDefault(); setError('');
+    e.preventDefault();
+    if (creatingRef.current) return;
+    setError('');
+    setCreateNeedsNewAttempt(false);
     if (!zip) { setError('Add a ZIP archive to create your skill.'); return; }
+    const intent: CreateSkillIntent = {
+      name: name.trim(),
+      description: description.trim() || undefined,
+      versionLabel: version.trim(),
+      fileName: zip.name,
+    };
+    if (createAttempt && !matchesSkillUploadIntent(createAttempt, zip, intent)) {
+      setCreateNeedsNewAttempt(true);
+      setError('These details differ from the upload that may already have been saved. Start a separate save before using the changed details.');
+      return;
+    }
+    creatingRef.current = true;
     setCreating(true);
     try {
-      const uploaded = await uploadZip(zip, requestUpload.mutateAsync);
-      await createSkill.mutateAsync({ data: { name: name.trim(), description: description.trim() || undefined, versionLabel: version.trim(), fileName: uploaded.fileName, objectPath: uploaded.objectPath, files: uploaded.files } });
-      await refreshSkills(); setName(''); setDescription(''); setVersion('1.0.0'); setZip(null); setShowCreate(false);
-    } catch (err) { setError(uploadErrorMessage(err, 'We could not create this skill. Try again.')); }
-    finally { setCreating(false); }
+      let attempt = createAttempt;
+      if (!attempt) {
+        const files = await readZipTextFiles(zip);
+        const signed = await requestUpload.mutateAsync({
+          data: { name: zip.name, size: zip.size, contentType: 'application/zip' },
+        });
+        attempt = { file: zip, intent, files, signed, transferred: false };
+        setCreateAttempt(attempt);
+      }
+      if (!attempt.transferred) {
+        try {
+          await transferSkillUpload(attempt);
+        } catch (transferError) {
+          if (transferError instanceof SkillUploadTransferError && transferError.definitive) {
+            setCreateAttempt(null);
+          }
+          throw transferError;
+        }
+        attempt = { ...attempt, transferred: true };
+        setCreateAttempt(attempt);
+      }
+      try {
+        await createSkill.mutateAsync({
+          data: { ...attempt.intent, objectPath: attempt.signed.objectPath, files: attempt.files },
+        });
+      } catch (saveError) {
+        if (isDefinitiveSaveRejection(saveError)) setCreateAttempt(null);
+        throw saveError;
+      }
+      await refreshSkills();
+      setCreateAttempt(null);
+      setCreateNeedsNewAttempt(false);
+      setName(''); setDescription(''); setVersion('1.0.0'); setZip(null); setShowCreate(false);
+    } catch (err) {
+      setError(uploadErrorMessage(err, 'We could not create this skill. Try again.'));
+    } finally {
+      creatingRef.current = false;
+      setCreating(false);
+    }
   };
   const handleVersion = async (e: FormEvent, skillId: string) => {
     e.preventDefault();
@@ -319,12 +384,54 @@ function SkillsPage() {
     if (draft.busy) return;
     updateVersionDraft(skillId, { error: '' });
     if (!draft.zip) { updateVersionDraft(skillId, { error: 'Choose a ZIP archive for this version.' }); return; }
+    const intent: VersionIntent = {
+      versionLabel: draft.version.trim(),
+      fileName: draft.zip.name,
+    };
+    if (draft.attempt && !matchesSkillUploadIntent(draft.attempt, draft.zip, intent)) {
+      updateVersionDraft(skillId, {
+        needsNewAttempt: true,
+        error: 'These details differ from the upload that may already have been saved. Start a separate version save before using the changed details.',
+      });
+      return;
+    }
+    updateVersionDraft(skillId, { needsNewAttempt: false });
     updateVersionDraft(skillId, { busy: true });
     try {
-      const uploaded = await uploadZip(draft.zip, requestUpload.mutateAsync);
-      await createVersion.mutateAsync({ skillId, data: { versionLabel: draft.version.trim(), fileName: uploaded.fileName, objectPath: uploaded.objectPath, files: uploaded.files } });
+      let attempt = draft.attempt;
+      if (!attempt) {
+        const files = await readZipTextFiles(draft.zip);
+        const signed = await requestUpload.mutateAsync({
+          data: { name: draft.zip.name, size: draft.zip.size, contentType: 'application/zip' },
+        });
+        attempt = { file: draft.zip, intent, files, signed, transferred: false };
+        updateVersionDraft(skillId, { attempt });
+      }
+      if (!attempt.transferred) {
+        try {
+          await transferSkillUpload(attempt);
+        } catch (transferError) {
+          if (transferError instanceof SkillUploadTransferError && transferError.definitive) {
+            updateVersionDraft(skillId, { attempt: undefined });
+          }
+          throw transferError;
+        }
+        attempt = { ...attempt, transferred: true };
+        updateVersionDraft(skillId, { attempt });
+      }
+      try {
+        await createVersion.mutateAsync({
+          skillId,
+          data: { ...attempt.intent, objectPath: attempt.signed.objectPath, files: attempt.files },
+        });
+      } catch (saveError) {
+        if (isDefinitiveSaveRejection(saveError)) {
+          updateVersionDraft(skillId, { attempt: undefined });
+        }
+        throw saveError;
+      }
       await Promise.all([refreshSkills(), queryClient.invalidateQueries({ queryKey: getListSkillVersionsQueryKey(skillId) })]);
-      updateVersionDraft(skillId, { zip: null });
+      updateVersionDraft(skillId, { zip: null, attempt: undefined, needsNewAttempt: false });
     } catch (err) { updateVersionDraft(skillId, { error: uploadErrorMessage(err, 'We could not upload this version. Try again.') }); }
     finally { updateVersionDraft(skillId, { busy: false }); }
   };
@@ -345,6 +452,11 @@ function SkillsPage() {
         <div className="md:col-span-2"><p className="text-xs font-semibold mb-2">First version archive</p><ZipPicker value={zip} onChange={setZip} disabled={creating}/></div>
       </div>
       {error && <p className="text-sm text-destructive mt-4" role="alert" data-testid="status-upload-error">{error}</p>}
+      {createNeedsNewAttempt && <button type="button" className="btn-subtle mt-3" data-testid="button-start-new-create-attempt" onClick={() => {
+        setCreateAttempt(null);
+        setCreateNeedsNewAttempt(false);
+        setError('A separate save will be created with these details. The earlier save may already be in your library.');
+      }}>Start a separate save</button>}
       <div className="flex justify-end mt-5"><button disabled={creating || createSkill.isPending || requestUpload.isPending} className="btn-primary" data-testid="button-submit-create">{creating || createSkill.isPending || requestUpload.isPending ? 'Uploading and indexing…' : 'Create skill'} <ArrowRight size={15}/></button></div>
     </form>}
      {skillsQuery.isLoading ? <SkeletonLines count={3}/> : skillsQuery.isError ? <ErrorNotice retry={()=>skillsQuery.refetch()}/> : skills.length === 0 ?
@@ -379,7 +491,11 @@ function SkillsPage() {
            <div className={display === 'grid' ? 'grid gap-3 md:grid-cols-2 2xl:grid-cols-3 items-start' : 'space-y-3'} data-testid="list-skills" data-view-mode={display}>
              {visibleSkills.map(skill => {
                const draft = versionDrafts[skill.id] ?? emptyVersionDraft;
-               return <SkillCard key={skill.id} skill={skill} selected={selectedSkill===skill.id} onToggle={()=>setSelectedSkill(current => current===skill.id ? null : skill.id)} onStartConversation={()=>navigate(`/ask?skillId=${encodeURIComponent(skill.id)}`)} version={draft.version} setVersion={version=>updateVersionDraft(skill.id, { version })} zip={draft.zip} setZip={zip=>updateVersionDraft(skill.id, { zip })} busy={draft.busy} onUpload={e=>handleVersion(e,skill.id)} error={draft.error} onDetailsUpdated={refreshSkills} onDeleted={()=>handleDeleted(skill.id)}/>;
+               return <SkillCard key={skill.id} skill={skill} selected={selectedSkill===skill.id} onToggle={()=>setSelectedSkill(current => current===skill.id ? null : skill.id)} onStartConversation={()=>navigate(`/ask?skillId=${encodeURIComponent(skill.id)}`)} version={draft.version} setVersion={version=>updateVersionDraft(skill.id, { version })} zip={draft.zip} setZip={zip=>updateVersionDraft(skill.id, { zip })} busy={draft.busy} onUpload={e=>handleVersion(e,skill.id)} error={draft.error} needsNewAttempt={Boolean(draft.needsNewAttempt)} onStartNewAttempt={()=>updateVersionDraft(skill.id, {
+                 attempt: undefined,
+                 needsNewAttempt: false,
+                 error: 'A separate version save will be created. The earlier save may already be in this skill.',
+               })} onDetailsUpdated={refreshSkills} onDeleted={()=>handleDeleted(skill.id)}/>;
              })}
            </div>}
        </section>}
@@ -492,7 +608,7 @@ function VersionShareControl({
   </div>;
 }
 
-function SkillCard({ skill, selected, onToggle, onStartConversation, version, setVersion, zip, setZip, busy, onUpload, error, onDetailsUpdated, onDeleted }: { skill: Skill; selected: boolean; onToggle: () => void; onStartConversation: () => void; version: string; setVersion: (v: string) => void; zip: File | null; setZip: (v: File|null) => void; busy: boolean; onUpload: (e: FormEvent) => Promise<void>; error: string; onDetailsUpdated: () => Promise<unknown>; onDeleted: () => Promise<void> }) {
+function SkillCard({ skill, selected, onToggle, onStartConversation, version, setVersion, zip, setZip, busy, onUpload, error, needsNewAttempt, onStartNewAttempt, onDetailsUpdated, onDeleted }: { skill: Skill; selected: boolean; onToggle: () => void; onStartConversation: () => void; version: string; setVersion: (v: string) => void; zip: File | null; setZip: (v: File|null) => void; busy: boolean; onUpload: (e: FormEvent) => Promise<void>; error: string; needsNewAttempt: boolean; onStartNewAttempt: () => void; onDetailsUpdated: () => Promise<unknown>; onDeleted: () => Promise<void> }) {
   const queryClient = useQueryClient();
   const deleteSkill = useDeleteSkill();
   const [deleteOpen, setDeleteOpen] = useState(false);
@@ -704,6 +820,7 @@ function SkillCard({ skill, selected, onToggle, onStartConversation, version, se
           <label className="text-xs font-semibold">Version label<input className="field mt-2 mb-4 text-sm font-normal" required maxLength={80} value={version} onChange={e=>setVersion(e.target.value)} placeholder="1.1.0" data-testid={`input-version-label-${skill.id}`}/></label>
           <ZipPicker value={zip} onChange={setZip} id={`zip-${skill.id}`} disabled={busy}/>
           {error && <p className="text-xs text-destructive mt-2" role="alert" data-testid="status-version-error">{error}</p>}
+          {needsNewAttempt && <button type="button" className="btn-subtle mt-3" onClick={onStartNewAttempt} data-testid={`button-start-new-version-attempt-${skill.id}`}>Start a separate version save</button>}
           <button className="btn-primary w-full mt-3" disabled={busy} data-testid={`button-upload-version-${skill.id}`}>{busy ? 'Uploading and indexing…' : 'Add version'} <ArrowUpRight size={14}/></button>
         </form>
       </div>
