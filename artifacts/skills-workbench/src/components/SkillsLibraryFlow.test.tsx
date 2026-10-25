@@ -8,6 +8,7 @@ const mockApi = vi.hoisted(() => ({
   updatePublication: vi.fn(),
   createVersion: vi.fn(),
   requestUpload: vi.fn(),
+  deleteSkill: vi.fn(),
 }));
 
 vi.mock('@/lib/skillZip', () => ({
@@ -39,6 +40,7 @@ vi.mock('@workspace/api-client-react', async importOriginal => {
     useCreateSkillVersion: () => ({ mutateAsync: mockApi.createVersion, isPending: false }),
     useRequestUploadUrl: () => ({ mutateAsync: mockApi.requestUpload, isPending: false }),
     useUpdateSkillDetails: () => ({ mutateAsync: mockApi.updateDetails, isPending: false }),
+    useDeleteSkill: () => ({ mutateAsync: mockApi.deleteSkill, isPending: false }),
     useUpdateSkillPublication: () => ({ mutateAsync: mockApi.updatePublication, isPending: false }),
     useCreateOrRegenerateSkillVersionShare: mutation,
     useRevokeSkillVersionShare: mutation,
@@ -135,6 +137,9 @@ describe('Skills library user flows', () => {
     ];
     mockApi.createConversation.mockReset().mockResolvedValue({});
     mockApi.updateDetails.mockReset().mockResolvedValue({});
+    mockApi.deleteSkill.mockReset().mockImplementation(async ({ skillId }) => {
+      mockApi.skills = mockApi.skills.filter(skill => skill.id !== skillId);
+    });
     mockApi.updatePublication.mockReset().mockResolvedValue({});
     mockApi.createVersion.mockReset().mockResolvedValue({});
     mockApi.requestUpload.mockReset().mockResolvedValue({
@@ -216,6 +221,66 @@ describe('Skills library user flows', () => {
     fireEvent.click(within(card).getByRole('button', { name: 'Collapse Alpha Helper details' }));
     await waitFor(() => expect(expand.getAttribute('aria-expanded')).toBe('false'));
     expect(within(card).queryByRole('region', { name: 'Alpha Helper details' })).toBeNull();
+  });
+
+  it('R1/R2 reopens a collapsed editor without losing its draft and focuses the matching field in both layouts', async () => {
+    renderSkillsPage();
+    for (const layout of ['grid', 'list']) {
+      fireEvent.click(screen.getByTestId(`button-skills-${layout}-view`));
+      const card = screen.getByTestId('card-skill-alpha');
+      fireEvent.click(within(card).getByTestId('button-edit-skill-details-alpha'));
+      const input = await within(card).findByTestId('input-edit-skill-name-alpha');
+      await waitFor(() => expect(document.activeElement).toBe(input));
+      fireEvent.change(input, { target: { value: 'Kept draft' } });
+      fireEvent.click(within(card).getByTestId('arrow-skill-alpha'));
+      expect(within(card).getByTestId('button-expand-skill-alpha').getAttribute('aria-expanded')).toBe('false');
+      expect(within(card).queryByRole('region')).toBeNull();
+      fireEvent.click(within(card).getByTestId('button-edit-skill-details-alpha'));
+      expect(within(card).getByTestId('input-edit-skill-name-alpha')).toHaveProperty('value', 'Kept draft');
+      await waitFor(() => expect(document.activeElement).toBe(within(card).getByTestId('input-edit-skill-name-alpha')));
+      fireEvent.click(screen.getByTestId('arrow-skill-beta'));
+      expect(within(card).queryByRole('region')).toBeNull();
+      expect(screen.getByTestId('arrow-skill-beta').classList.contains('rotate-180')).toBe(true);
+      fireEvent.click(within(card).getByTestId('button-edit-skill-details-alpha'));
+      expect(screen.getByTestId('arrow-skill-beta').classList.contains('rotate-180')).toBe(false);
+      fireEvent.click(within(card).getByTestId('button-cancel-edit-details-alpha'));
+    }
+  });
+
+  it('R3 names destructive effects, cancels without a request, retains errors and deletes only the chosen card once', async () => {
+    renderSkillsPage();
+    fireEvent.click(screen.getByTestId('button-delete-skill-alpha'));
+    let dialog = screen.getByRole('alertdialog');
+    expect(dialog.textContent).toContain('Alpha Helper');
+    for (const effect of ['All versions', 'conversations and history', 'gallery listing', 'unlisted links', '30-day']) {
+      expect(dialog.textContent).toContain(effect);
+    }
+    fireEvent.click(within(dialog).getByText('Cancel'));
+    expect(mockApi.deleteSkill).not.toHaveBeenCalled();
+    fireEvent.click(screen.getByTestId('button-delete-skill-alpha'));
+    mockApi.deleteSkill.mockRejectedValueOnce(new Error('Temporary deletion failure'));
+    fireEvent.click(screen.getByTestId('button-confirm-delete-skill-alpha'));
+    expect((await screen.findByRole('alert')).textContent).toContain('Temporary deletion failure');
+    expect(screen.getByTestId('card-skill-alpha')).toBeTruthy();
+    let finish!: () => void;
+    mockApi.deleteSkill.mockImplementationOnce(() => new Promise<void>(resolve => {
+      finish = () => {
+        mockApi.skills = mockApi.skills.filter(skill => skill.id !== 'alpha');
+        resolve();
+      };
+    }));
+    fireEvent.click(screen.getByTestId('button-confirm-delete-skill-alpha'));
+    fireEvent.click(screen.getByTestId('button-confirm-delete-skill-alpha'));
+    expect(mockApi.deleteSkill).toHaveBeenCalledTimes(2);
+    expect(mockApi.deleteSkill).toHaveBeenLastCalledWith({ skillId: 'alpha' });
+    dialog = screen.getByRole('alertdialog');
+    expect(within(dialog).getByText('Cancel')).toHaveProperty('disabled', true);
+    expect(screen.getByTestId('button-edit-skill-details-alpha').matches(':disabled')).toBe(true);
+    finish();
+    await waitFor(() => expect(screen.queryByTestId('card-skill-alpha')).toBeNull());
+    expect(screen.getByTestId('card-skill-beta')).toBeTruthy();
+    expect(screen.getByTestId('card-skill-zebra')).toBeTruthy();
+    expect(screen.getByTestId('skills-result-count').textContent).toContain('2 of 2');
   });
 
   it('keeps version ZIPs, labels, errors and retry submissions tied to their skill', async () => {
@@ -336,6 +401,10 @@ describe('Skills library user flows', () => {
 
     fireEvent.click(within(card).getByTestId('button-share-current-alpha'));
     expect(screen.getByText('Unlisted version link')).toBeTruthy();
+    const sharePanel = screen.getByRole('region', { name: 'Share version 2.0.0' });
+    expect(sharePanel.classList.contains('relative')).toBe(true);
+    expect(sharePanel.classList.contains('absolute')).toBe(false);
+    expect(sharePanel.classList.contains('max-w-full')).toBe(true);
     expect(screen.getByText(/does not publish the skill to the gallery/)).toBeTruthy();
     expect(screen.getByTestId('status-gallery-public-alpha').textContent).toBe('Private');
   });

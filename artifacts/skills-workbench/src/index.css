@@ -297,6 +297,10 @@ button, a, input, textarea, select { -webkit-tap-highlight-color: transparent; }
 .btn-primary:disabled { opacity:.55; cursor:not-allowed; transform:none; }
 .btn-subtle { display:inline-flex; align-items:center; justify-content:center; gap:8px; border:1px solid hsl(var(--border)); background:transparent; color:hsl(var(--foreground)); border-radius:8px; padding:9px 13px; font-size:13px; font-weight:600; transition:background .18s, border-color .18s; }
 .btn-subtle:hover { background:hsl(var(--muted)); border-color:hsl(var(--muted-foreground) / .4); }
+.skill-card { min-width: 0; overflow-wrap: anywhere; }
+.skill-card-toggle { cursor: pointer; border-radius: 8px; }
+.skill-card-toggle:focus-visible { outline: 2px solid hsl(var(--ring)); outline-offset: 5px; }
+.skill-card .btn-subtle:disabled, .skill-card fieldset:disabled button { cursor: not-allowed; opacity: .55; }
 .nav-link { display:flex; align-items:center; gap:11px; color:hsl(var(--sidebar-foreground) / .67); border-radius:8px; padding:10px 12px; font-size:13px; transition:background .18s, color .18s; }
 .nav-link:hover,.nav-link.active { background:hsl(var(--sidebar-accent)); color:hsl(var(--sidebar-foreground)); }
 .nav-link.active { box-shadow:inset 2px 0 hsl(var(--sidebar-primary)); }

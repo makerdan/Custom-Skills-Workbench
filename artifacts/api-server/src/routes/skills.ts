@@ -3,6 +3,7 @@ import {
   AnalyzeSkillDescriptionResponse,
   CreateSkillBody,
   CreateSkillResponse,
+  DeleteSkillParams,
   CreateSkillVersionBody,
   CreateSkillVersionParams,
   CreateSkillVersionResponse,
@@ -152,6 +153,34 @@ export function createSkillsRouter(
   openai: typeof defaultOpenai = defaultOpenai,
 ): IRouter {
   const router: IRouter = Router();
+
+  router.delete("/skills/:skillId", async (req, res): Promise<void> => {
+    if (!req.isAuthenticated()) {
+      res.status(401).json({ error: "Unauthorized" });
+      return;
+    }
+    const parsed = DeleteSkillParams.safeParse(req.params);
+    if (!parsed.success) {
+      res.status(400).json({ error: "Invalid skill identifier." });
+      return;
+    }
+    try {
+      // One owner-scoped statement: PostgreSQL applies all FK cascades atomically.
+      // Do not reclaim archives here: another version may still reference them.
+      const [deleted] = await database.delete(skillsTable).where(and(
+        eq(skillsTable.id, parsed.data.skillId),
+        eq(skillsTable.ownerId, req.user.id),
+      )).returning({ id: skillsTable.id });
+      if (!deleted) {
+        res.status(404).json({ error: "Skill not found." });
+        return;
+      }
+      res.status(204).end();
+    } catch (error) {
+      req.log.error({ err: error }, "Failed to delete skill");
+      res.status(500).json({ error: "Skill could not be deleted. Please try again." });
+    }
+  });
 
   async function findActiveSharedVersion(token: string) {
     const [version] = await database

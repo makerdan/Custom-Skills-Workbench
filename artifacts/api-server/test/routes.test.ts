@@ -5,6 +5,7 @@ import path from "node:path";
 import { test } from "node:test";
 import { registerStorageStreamTests } from "./storage-streams.test";
 import { registerPoolErrorTests } from "./pool-errors.test";
+import { cascadeFixture } from "./support/cascade-fixture";
 import express from "express";
 import { getTableName } from "drizzle-orm";
 import { PgDialect } from "drizzle-orm/pg-core";
@@ -1783,6 +1784,10 @@ test("skill details update only changes the owner's metadata and preserves versi
         [firstVersionId, secondVersionId],
       );
       assert.match(database.updates[0].sql, /"skills"\."owner_id"/);
+      const fresh = await request(base, "/api/skills");
+      const saved = (await fresh.json()).skills.find((skill: { id: string }) => skill.id === skillId);
+      assert.equal(saved.name, "Revised skill");
+      assert.equal(saved.description, "Useful guidance");
 
       const otherResponse = await request(base, `/api/skills/${otherSkillId}`, {
         method: "PATCH",
@@ -1792,6 +1797,83 @@ test("skill details update only changes the owner's metadata and preserves versi
       assert.equal(database.skills[1].name, "Private skill B");
     },
   );
+});
+
+test("R4 skill deletion enforces ownership and atomically invalidates dependent history and shares", async () => {
+  const database = new MemoryDatabase();
+  database.skills = [
+    makePublishedSkill(skillId, ownerId),
+    makeSkill(otherSkillId, otherOwnerId, secondVersionId),
+  ];
+  const token = "a".repeat(43);
+  database.versions = [
+    { ...makeVersion(firstVersionId, skillId, ownerId, "1", "A"), shareToken: token, shareCreatedAt: testDate },
+    makeVersion(secondVersionId, otherSkillId, otherOwnerId, "2", "B"),
+  ];
+  // Both archives may reference the same object; deletion must never erase it.
+  database.versions[1].objectPath = database.versions[0].objectPath;
+  database.questions = [{ id: savedQuestionId, ownerId, skillId, skillVersionId: firstVersionId }];
+  const conversationId = "60000000-0000-4000-8000-000000000006";
+  database.conversations = [{ id: conversationId, ownerId, skillId, skillVersionId: firstVersionId, legacyQuestionId: savedQuestionId }];
+  database.conversationTurns = [{ id: "70000000-0000-4000-8000-000000000007", conversationId, sequence: 0 }];
+  const fixture = cascadeFixture(database);
+  // Override only deletion; the normal list/share routers read fixture results.
+  database.delete = fixture.delete as never;
+  let archiveDownloads = 0;
+  const storage = { downloadPrivateObjectEntity: async () => {
+    archiveDownloads++;
+    return new Response("zip", { headers: { "content-type": "application/zip" } });
+  } };
+  const router = () => createSkillsRouter(database as never, storage as never);
+  try {
+    await withServer(null, [router()], async base => {
+      assert.equal((await request(base, `/api/skills/${skillId}`, { method: "DELETE" })).status, 401);
+    });
+    await withServer({ id: ownerId }, [router()], async base => {
+      assert.equal((await request(base, "/api/skills/not-a-uuid", { method: "DELETE" })).status, 400);
+      const missing = await request(base, "/api/skills/90000000-0000-4000-8000-000000000009", { method: "DELETE" });
+      const nonOwned = await request(base, `/api/skills/${otherSkillId}`, { method: "DELETE" });
+      assert.equal(missing.status, 404);
+      assert.equal(nonOwned.status, 404);
+      assert.deepEqual(await missing.json(), await nonOwned.json());
+      assert.equal((await request(base, `/api/skills/shared/${token}`)).status, 200);
+      assert.equal((await request(base, `/api/skills/shared/${token}/download`)).status, 200);
+      fixture.sql.exec(`CREATE TRIGGER reject_cascade BEFORE DELETE ON skill_versions BEGIN SELECT RAISE(ABORT, 'injected cascade failure'); END`);
+      const failed = await request(base, `/api/skills/${skillId}`, { method: "DELETE" });
+      assert.equal(failed.status, 500);
+      for (const table of ["skills", "skill_versions", "skill_questions", "skill_conversations", "skill_conversation_turns"]) {
+        assert.ok(Number(fixture.sql.prepare(`SELECT COUNT(*) AS n FROM "${table}"`).get()?.n) > 0);
+      }
+      assert.equal((await request(base, `/api/skills/shared/${token}`)).status, 200);
+      fixture.sql.exec("DROP TRIGGER reject_cascade");
+      assert.equal((await request(base, `/api/skills/${skillId}`, { method: "DELETE" })).status, 204);
+      assert.deepEqual((await (await request(base, "/api/skills")).json()).skills, []);
+      assert.equal((await request(base, `/api/skills/shared/${token}`)).status, 404);
+      assert.equal((await request(base, `/api/skills/shared/${token}/download`)).status, 404);
+      assert.equal(archiveDownloads, 1, "deleted links must not reach storage");
+      for (const table of ["skill_questions", "skill_conversations", "skill_conversation_turns"]) {
+        assert.equal(fixture.sql.prepare(`SELECT COUNT(*) AS n FROM "${table}"`).get()?.n, 0);
+      }
+      assert.equal(database.versions.length, 1);
+      assert.equal(database.versions[0].skillId, otherSkillId);
+      assert.equal(database.skills.length, 1);
+      assert.equal(database.skills[0].ownerId, otherOwnerId);
+    });
+    await withServer({ id: otherOwnerId }, [router()], async base => {
+      const fresh = await (await request(base, "/api/skills")).json();
+      assert.equal(fresh.skills[0].id, otherSkillId);
+    });
+    const deletedPaths: string[] = [];
+    await cleanupAbandonedSkillUploads({
+      now: new Date(testDate.getTime() + ABANDONED_UPLOAD_RETENTION_MS + 1),
+      objectStorage: {
+        listSkillUploadObjects: async () => [{ objectPath: database.versions[0].objectPath, createdAt: testDate }],
+        deleteSkillUploadObject: async objectPath => { deletedPaths.push(objectPath); },
+      },
+      findSavedPaths: async () => new Set(database.versions.map(version => version.objectPath)),
+    });
+    assert.deepEqual(deletedPaths, [], "another version still references the ZIP");
+  } finally { fixture.close(); }
 });
 
 test("single-skill creation and adding a version still save distinct versions", async () => {

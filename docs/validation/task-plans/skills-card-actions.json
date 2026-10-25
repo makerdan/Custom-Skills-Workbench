@@ -1,0 +1,24 @@
+{
+  "scope": "Repair Skills Card Actions under native task 203 (association only), preserving the complete task description in .local/tasks/task-203.md. Reproduce actual served card expansion and editor behavior before assuming missing handlers. Repair matching-card pointer/keyboard expansion, arrow/aria state, list/grid/narrow layouts and populated focused editing from collapsed/expanded states including reopening; preserve per-skill upload drafts. Persist both name and description, preserve failed edits and provide cancel/validation/request feedback. Add contract-first typed authenticated DELETE skill with validated UUID, owner predicate and indistinguishable missing/non-owned responses; use atomic database cascades for versions, conversations, turns and questions. Add accessible named irreversible confirmation warning of all versions, saved conversations/history, public listing and unlisted-link removal. Cancel sends no request; pending work blocks duplicate/conflicting same-skill mutations; retryable failures retain the card. Remove deleted state and invalidate skill/summary/version/share/conversation/gallery caches; verify reload persistence, share metadata/download invalidation and other-owner isolation. Preserve existing 30-day reference-aware ZIP cleanup without immediate blob erasure, infrastructure changes or deletion of still-referenced objects. No redesign, bulk/version deletion, trash/undo, auth/archive/progress changes, remote CI, Gate maintenance or independent verification. Deliver R1-R4 mapped regression coverage and revision-bound evidence, run bound test-standard and authorized served-preview interactions. Stop on admission/environment blockers rather than inherit another task's waiver.",
+  "changes": [
+    "artifacts/skills-workbench/src/App.tsx",
+    "artifacts/skills-workbench/src/index.css",
+    "artifacts/skills-workbench/src/components/SkillsLibraryFlow.test.tsx",
+    "artifacts/skills-workbench/src/components/SkillsCardQueryFlow.test.tsx",
+    "artifacts/api-server/src/routes/skills.ts",
+    "artifacts/api-server/test/routes.test.ts",
+    "artifacts/api-server/test/support/cascade-fixture.ts",
+    "artifacts/api-server/test/run-tests.mjs",
+    "lib/api-spec/openapi.yaml",
+    "lib/api-client-react/src/generated/api.ts",
+    "lib/api-client-react/src/generated/api.schemas.ts",
+    "lib/api-client-react/src/index.ts",
+    "lib/api-zod/src/generated/api.ts",
+    "lib/api-zod/src/index.ts",
+    "docs/validation/skills-card-actions-delivery.md"
+  ],
+  "tier": "test-standard",
+  "coverage": "Material user interaction repair plus deletion authorization/data integrity: unchanged docs/validation/unified-policy.json typecheck, root tests (API Node and Workbench Vitest) and Gate tests, finite supervised limits. Use unified-run with the admitted local identity, sealed plan and test-standard. Codegen uses existing coordinated writer route including workspace barrels; no unguarded tests/typechecks or tier switching.",
+  "regression_guard": "**Covers:** R1 wrong/inert expansion and mismatched arrow/visible/aria state; R2 wrong/hidden editor, lost failures or nonpersistent fields; R3 unconfirmed/wrong/duplicate deletion and stale success/failure UI; R4 cross-owner deletion, partial state or accessible dependencies/share links.\n**Test location:** artifacts/skills-workbench/src/components/SkillsLibraryFlow.test.tsx (R1-R3); artifacts/api-server/test/routes.test.ts and faithful cascade integration fixture under artifacts/api-server/test/support (R2 persistence, R4).\n**What it checks:** R1 arrow/header pointer and keyboard repeatedly toggle/switch matching regions in list/grid with observed preview/query/layout trigger. R2 collapsed/expanded opening, populated fields/focus, both-field save/refetch/remount, cancel, whitespace and rejected request preserve state. R3 cancel yields zero DELETEs, intended ID once, pending conflicts, retry/error, card/count/cache/draft removal with unrelated cards intact. R4 anonymous/malformed/missing/non-owned/owner requests, atomic failure, fresh lists and actual cascades/history/share metadata/download invalidation while other-owner data and still-referenced ZIPs survive. No callback-only claim of FK persistence; record planned versus delivered cases and gaps against admitted revision. Separate independent verification not selected.",
+  "baselines": []
+}

@@ -414,6 +414,44 @@ paths:
               schema:
                 $ref: "#/components/schemas/ErrorEnvelope"
   /skills/{skillId}:
+    delete:
+      tags: [Skills]
+      operationId: deleteSkill
+      summary: Delete an owned skill and its versions and saved history
+      parameters:
+        - name: skillId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        "204":
+          description: Skill and dependent records removed. Unreferenced archives follow retention cleanup.
+        "400":
+          description: Invalid identifier.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorEnvelope"
+        "401":
+          description: Authentication required.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorEnvelope"
+        "404":
+          description: Skill not found.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorEnvelope"
+        "500":
+          description: Deletion failed without partial changes.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorEnvelope"
     patch:
       tags: [Skills]
       operationId: updateSkillDetails

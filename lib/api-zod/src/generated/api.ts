@@ -385,6 +385,16 @@ export const AnalyzeSkillDescriptionResponse = zod.object({
 
 
 /**
+ * @summary Delete an owned skill and its versions and saved history
+ */
+export const DeleteSkillParams = zod.object({
+  "skillId": zod.coerce.string().uuid()
+})
+
+export const DeleteSkillResponse = zod.void()
+
+
+/**
  * @summary Update a skill's name and description
  */
 export const UpdateSkillDetailsParams = zod.object({

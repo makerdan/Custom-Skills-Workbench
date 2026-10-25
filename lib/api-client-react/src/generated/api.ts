@@ -1388,6 +1388,80 @@ export const useAnalyzeSkillDescription = <TError = ErrorType<ErrorEnvelope>,
       return useMutation(getAnalyzeSkillDescriptionMutationOptions(options));
     }
 
+export const getDeleteSkillUrl = (skillId: string,) => {
+
+
+
+
+  return `/api/skills/${skillId}`
+}
+
+/**
+ * @summary Delete an owned skill and its versions and saved history
+ */
+export const deleteSkill = async (skillId: string, options?: Parameters<typeof customFetch>[1]): Promise<void> => {
+
+  return customFetch<void>(getDeleteSkillUrl(skillId),
+  {
+    ...options,
+    method: 'DELETE'
+
+
+  }
+);}
+
+
+
+
+
+export const getDeleteSkillMutationKey = () => ['deleteSkill'] as const;
+
+export const getDeleteSkillMutationOptions = <TError = ErrorType<ErrorEnvelope>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof deleteSkill>>, TError,DeleteSkillMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof deleteSkill>>, TError,DeleteSkillMutationVariables, TContext> => {
+
+const mutationKey = getDeleteSkillMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof deleteSkill>>, DeleteSkillMutationVariables> = (props) => {
+          const {skillId} = props ?? {};
+
+          return  deleteSkill(skillId,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type DeleteSkillMutationResult = NonNullable<Awaited<ReturnType<typeof deleteSkill>>>
+
+    export type DeleteSkillMutationError = ErrorType<ErrorEnvelope>
+    export type DeleteSkillMutationVariables = {skillId: string}
+
+    /**
+ * @summary Delete an owned skill and its versions and saved history
+ */
+export const useDeleteSkill = <TError = ErrorType<ErrorEnvelope>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof deleteSkill>>, TError,DeleteSkillMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+ ): UseMutationResult<
+        Awaited<ReturnType<typeof deleteSkill>>,
+        TError,
+        DeleteSkillMutationVariables,
+        TContext
+      > => {
+      return useMutation(getDeleteSkillMutationOptions(options));
+    }
+
 export const getUpdateSkillDetailsUrl = (skillId: string,) => {
 
 

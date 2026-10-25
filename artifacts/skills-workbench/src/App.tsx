@@ -10,7 +10,7 @@ import {
   useListConversations, useRenameConversation, useResetConversationContext,
   useCreateSkill, useCreateSkillVersion, useGetWorkbenchSummary,
   useListSkills, useListSkillVersions, useRequestUploadUrl,
-  useListPublicSkills, useUpdateSkillDetails, useUpdateSkillPublication,
+  useListPublicSkills, useUpdateSkillDetails, useUpdateSkillPublication, useDeleteSkill,
   useListSkillVersionShares, useCreateOrRegenerateSkillVersionShare,
   useRevokeSkillVersionShare, useGetSharedSkillVersion,
   getListSkillVersionSharesQueryKey, getGetSharedSkillVersionQueryKey,
@@ -21,6 +21,7 @@ import {
 } from '@workspace/api-client-react';
 import type { Conversation, ConversationTurn, ListPublicSkillsParams, Skill, SkillFileInput, SkillVersionShare } from '@workspace/api-client-react';
 import BatchSkillImport from '@/components/BatchSkillImport';
+import { AlertDialog, AlertDialogTrigger, AlertDialogContent, AlertDialogTitle, AlertDialogDescription, AlertDialogCancel } from '@/components/ui/alert-dialog';
 import {
   ArrowRight, ArrowUpRight, ArrowDownToLine, BookOpen, ChevronDown, CircleHelp,
   Clock3, Code2, FileArchive, FileCode2, Layers3, LogOut, Settings,
@@ -228,6 +229,9 @@ function ZipPicker({ value, onChange, id = 'zip-file', disabled = false }: { val
 
 type VersionDraft = { version: string; zip: File | null; error: string; busy: boolean };
 const emptyVersionDraft: VersionDraft = { version: '1.1.0', zip: null, error: '', busy: false };
+const SkillMutationContext = createContext<{
+  run: (operation: () => Promise<unknown>) => Promise<void>;
+} | null>(null);
 
 function SkillsPage() {
   const queryClient = useQueryClient();
@@ -276,6 +280,26 @@ function SkillsPage() {
     queryClient.invalidateQueries({ queryKey: getListSkillsQueryKey() }),
     queryClient.invalidateQueries({ queryKey: getGetWorkbenchSummaryQueryKey() }),
   ]);
+  const handleDeleted = async (skillId: string) => {
+    const affected = (query: { queryKey: readonly unknown[] }) =>
+      /^\/api\/(?:skills|conversations|questions|workbench)(?:\/|$)/.test(String(query.queryKey[0]));
+    // Stop older reads before writing the deletion result, so they cannot restore it.
+    await queryClient.cancelQueries({ predicate: affected });
+    queryClient.setQueryData(getListSkillsQueryKey(), (current: { skills: Skill[] } | undefined) =>
+      current ? { ...current, skills: current.skills.filter(skill => skill.id !== skillId) } : current);
+    queryClient.removeQueries({ predicate: query => {
+      const path = String(query.queryKey[0]);
+      return path.startsWith(`/api/skills/${skillId}/`) ||
+        path.startsWith('/api/skills/shared/') || path.startsWith('/api/conversations/');
+    } });
+    setVersionDrafts(current => {
+      const next = { ...current };
+      delete next[skillId];
+      return next;
+    });
+    setSelectedSkill(current => current === skillId ? null : current);
+    await queryClient.invalidateQueries({ predicate: affected });
+  };
   const handleCreate = async (e: FormEvent) => {
     e.preventDefault(); setError('');
     if (!zip) { setError('Add a ZIP archive to create your skill.'); return; }
@@ -353,7 +377,7 @@ function SkillsPage() {
            <div className={display === 'grid' ? 'grid gap-3 md:grid-cols-2 2xl:grid-cols-3 items-start' : 'space-y-3'} data-testid="list-skills" data-view-mode={display}>
              {visibleSkills.map(skill => {
                const draft = versionDrafts[skill.id] ?? emptyVersionDraft;
-               return <SkillCard key={skill.id} skill={skill} selected={selectedSkill===skill.id} onToggle={()=>setSelectedSkill(current => current===skill.id ? null : skill.id)} onStartConversation={()=>navigate(`/ask?skillId=${encodeURIComponent(skill.id)}`)} version={draft.version} setVersion={version=>updateVersionDraft(skill.id, { version })} zip={draft.zip} setZip={zip=>updateVersionDraft(skill.id, { zip })} busy={draft.busy} onUpload={e=>handleVersion(e,skill.id)} error={draft.error} onDetailsUpdated={refreshSkills}/>;
+               return <SkillCard key={skill.id} skill={skill} selected={selectedSkill===skill.id} onToggle={()=>setSelectedSkill(current => current===skill.id ? null : skill.id)} onStartConversation={()=>navigate(`/ask?skillId=${encodeURIComponent(skill.id)}`)} version={draft.version} setVersion={version=>updateVersionDraft(skill.id, { version })} zip={draft.zip} setZip={zip=>updateVersionDraft(skill.id, { zip })} busy={draft.busy} onUpload={e=>handleVersion(e,skill.id)} error={draft.error} onDetailsUpdated={refreshSkills} onDeleted={()=>handleDeleted(skill.id)}/>;
              })}
            </div>}
        </section>}
@@ -385,6 +409,7 @@ function VersionShareControl({
 }) {
   const queryClient = useQueryClient();
   const createShare = useCreateOrRegenerateSkillVersionShare();
+  const skillMutation = useContext(SkillMutationContext);
   const revokeShare = useRevokeSkillVersionShare();
   const [open, setOpen] = useState(false);
   const [error, setError] = useState('');
@@ -398,7 +423,7 @@ function VersionShareControl({
       queryKey: getListSkillVersionSharesQueryKey(skillId),
     });
   };
-  const generateLink = async () => {
+  const generateLink = () => skillMutation?.run(async () => {
     setError('');
     try {
       await createShare.mutateAsync({ skillId, versionId });
@@ -406,8 +431,8 @@ function VersionShareControl({
     } catch (err) {
       setError(err instanceof Error ? err.message : 'The share link could not be created.');
     }
-  };
-  const revokeLink = async () => {
+  });
+  const revokeLink = () => skillMutation?.run(async () => {
     setError('');
     try {
       await revokeShare.mutateAsync({ skillId, versionId });
@@ -415,7 +440,7 @@ function VersionShareControl({
     } catch (err) {
       setError(err instanceof Error ? err.message : 'The share link could not be revoked.');
     }
-  };
+  });
   const copyUrl = async (label: string) => {
     try {
       await navigator.clipboard.writeText(shareUrl);
@@ -435,7 +460,7 @@ function VersionShareControl({
     >
       <Share2 size={13}/>{triggerLabel}
     </button>
-    {open && <section className="absolute right-0 top-full z-20 mt-2 w-[min(22rem,calc(100vw-2.5rem))] rounded-xl border border-border bg-card p-4 shadow-lg sm:w-96" aria-label={`Share version ${versionLabel}`}>
+    {open && <section className="relative z-10 mt-2 w-[min(22rem,calc(100vw-7rem))] max-w-full rounded-xl border border-border bg-card p-4 shadow-lg" aria-label={`Share version ${versionLabel}`}>
       <div className="flex items-start justify-between gap-3">
         <div><p className="eyebrow">Unlisted version link</p><p className="text-xs font-semibold mt-1">{skillName} · v{versionLabel}</p></div>
         <button type="button" className="rounded-md p-1.5 text-muted-foreground hover:bg-muted" onClick={() => setOpen(false)} aria-label="Close share controls"><X size={14}/></button>
@@ -465,8 +490,30 @@ function VersionShareControl({
   </div>;
 }
 
-function SkillCard({ skill, selected, onToggle, onStartConversation, version, setVersion, zip, setZip, busy, onUpload, error, onDetailsUpdated }: { skill: Skill; selected: boolean; onToggle: () => void; onStartConversation: () => void; version: string; setVersion: (v: string) => void; zip: File | null; setZip: (v: File|null) => void; busy: boolean; onUpload: (e: FormEvent) => void; error: string; onDetailsUpdated: () => Promise<unknown> }) {
+function SkillCard({ skill, selected, onToggle, onStartConversation, version, setVersion, zip, setZip, busy, onUpload, error, onDetailsUpdated, onDeleted }: { skill: Skill; selected: boolean; onToggle: () => void; onStartConversation: () => void; version: string; setVersion: (v: string) => void; zip: File | null; setZip: (v: File|null) => void; busy: boolean; onUpload: (e: FormEvent) => Promise<void>; error: string; onDetailsUpdated: () => Promise<unknown>; onDeleted: () => Promise<void> }) {
   const queryClient = useQueryClient();
+  const deleteSkill = useDeleteSkill();
+  const [deleteOpen, setDeleteOpen] = useState(false);
+  const [deleteError, setDeleteError] = useState('');
+  const [working, setWorking] = useState(false);
+  const mutationLock = useRef(false);
+  const run = async (operation: () => Promise<unknown>) => {
+    if (mutationLock.current || busy) return;
+    mutationLock.current = true;
+    setWorking(true);
+    try { await operation(); }
+    finally { mutationLock.current = false; setWorking(false); }
+  };
+  const confirmDelete = () => run(async () => {
+    setDeleteError('');
+    try {
+      await deleteSkill.mutateAsync({ skillId: skill.id });
+      await onDeleted();
+      setDeleteOpen(false);
+    } catch (error) {
+      setDeleteError(error instanceof Error ? error.message : 'Skill could not be deleted. Please try again.');
+    }
+  });
   const updateSkillDetails = useUpdateSkillDetails();
   const updatePublication = useUpdateSkillPublication();
   const sharesQuery = useListSkillVersionShares(skill.id);
@@ -485,6 +532,13 @@ function SkillCard({ skill, selected, onToggle, onStartConversation, version, se
   const [editDescription, setEditDescription] = useState(skill.description ?? '');
   const [detailsError, setDetailsError] = useState('');
   const [detailsMessage, setDetailsMessage] = useState('');
+  const editNameRef = useRef<HTMLInputElement>(null);
+  const [focusRequest, setFocusRequest] = useState(0);
+  useEffect(() => {
+    if (!selected || !editing) return;
+    editNameRef.current?.focus();
+    editNameRef.current?.scrollIntoView?.({ block: 'nearest' });
+  }, [selected, editing, focusRequest]);
   const hasUnsavedPublicationChanges =
     publicEnabled !== skill.isPublic ||
     publicCategory !== (skill.category ?? '') ||
@@ -504,8 +558,9 @@ function SkillCard({ skill, selected, onToggle, onStartConversation, version, se
   }, [skill]);
   const versionsQuery = useListSkillVersions(skill.id, { query: { queryKey: getListSkillVersionsQueryKey(skill.id), enabled: selected } });
   const versions = versionsQuery.data?.versions ?? skill.versions ?? [];
-  const saveDetails = async (event: FormEvent) => {
+  const saveDetails = (event: FormEvent) => {
     event.preventDefault();
+    void run(async () => {
     setDetailsError('');
     const trimmedName = editName.trim();
     if (!trimmedName) {
@@ -518,14 +573,17 @@ function SkillCard({ skill, selected, onToggle, onStartConversation, version, se
         data: { name: trimmedName, description: editDescription.trim() || null },
       });
       await onDetailsUpdated();
+      await queryClient.invalidateQueries({ queryKey: getListPublicSkillsQueryKey() });
       setEditing(false);
       setDetailsMessage('Skill details saved.');
     } catch (err) {
       setDetailsError(err instanceof Error ? err.message : 'Skill details could not be saved. Try again.');
     }
+    });
   };
-  const savePublication = async (event: FormEvent) => {
+  const savePublication = (event: FormEvent) => {
     event.preventDefault();
+    void run(async () => {
     setPublicationError('');
     const tags = [...new Set(publicTags.split(',').map(tag => tag.trim()).filter(Boolean))];
     if (tags.length > 12 || tags.some(tag => tag.length > 32)) {
@@ -553,6 +611,7 @@ function SkillCard({ skill, selected, onToggle, onStartConversation, version, se
     } catch (err) {
       setPublicationError(err instanceof Error ? err.message : 'Sharing settings could not be saved. Try again.');
     }
+    });
   };
   const cancelDetails = () => {
     setEditing(false);
@@ -577,15 +636,16 @@ function SkillCard({ skill, selected, onToggle, onStartConversation, version, se
     setPublicationError('');
     setShareOpen(true);
   };
-  return <article className="panel overflow-visible" data-testid={`card-skill-${skill.id}`}>
-    <div className="w-full p-5 sm:p-6 flex items-start gap-4">
-      <button type="button" onClick={onToggle} className="min-w-0 flex-1 text-left flex items-start gap-4 hover:opacity-90 transition-opacity" aria-expanded={selected} aria-controls={`skill-details-${skill.id}`} aria-label={`${selected ? 'Collapse' : 'Expand'} ${skill.name} details`} data-testid={`button-expand-skill-${skill.id}`}>
+  return <SkillMutationContext.Provider value={{ run }}><article className="panel skill-card overflow-visible" data-testid={`card-skill-${skill.id}`}>
+    <fieldset disabled={working || busy || deleteOpen} className="min-w-0">
+    <div className="w-full p-5 sm:p-6 flex flex-wrap items-start gap-4">
+      <button type="button" onClick={onToggle} className="skill-card-toggle min-w-0 w-full text-left flex items-start gap-4 hover:opacity-90 transition-opacity" aria-expanded={selected} aria-controls={`skill-details-${skill.id}`} aria-label={`${selected ? 'Collapse' : 'Expand'} ${skill.name} details`} data-testid={`button-expand-skill-${skill.id}`}>
         <span className="grid place-items-center w-11 h-11 rounded-xl bg-accent/65 text-primary shrink-0"><FileCode2 size={19}/></span>
         <span className="min-w-0 flex-1"><span className="flex flex-wrap items-center gap-2"><span className="font-semibold text-[15px]" data-testid={`text-skill-name-${skill.id}`}>{skill.name}</span><span className="text-[10px] font-mono rounded-full px-2 py-1 bg-muted text-muted-foreground">v{skill.versions.find(v=>v.id===skill.currentVersionId)?.versionLabel || versions[0]?.versionLabel || 'current'}</span></span>
           <span className="block text-xs text-muted-foreground mt-1.5 max-w-2xl">{skill.description || 'No description added.'}</span><span className="flex flex-wrap items-center gap-2 mt-3 text-[10px] text-muted-foreground"><span>{skill.versions.length || versions.length} {(skill.versions.length || versions.length) === 1 ? 'version' : 'versions'}</span><span>Added {dateLabel(skill.createdAt)}</span><span className={`rounded-full px-2 py-1 font-semibold ${skill.isPublic ? 'bg-primary/10 text-primary' : 'bg-muted text-muted-foreground'}`} data-testid={`status-gallery-public-${skill.id}`}>{skill.isPublic ? 'Public gallery' : 'Private'}</span></span></span>
-        <ChevronDown size={17} className={`text-muted-foreground mt-1 transition-transform ${selected ? 'rotate-180' : ''}`}/>
+        <span className="grid place-items-center min-w-11 min-h-11 shrink-0"><ChevronDown size={17} data-testid={`arrow-skill-${skill.id}`} className={`text-muted-foreground transition-transform ${selected ? 'rotate-180' : ''}`}/></span>
       </button>
-       <div className="flex flex-wrap justify-end gap-2 shrink-0">
+       <div className="flex flex-wrap gap-2 min-w-0">
           {skill.currentVersionId && <VersionShareControl
             skillId={skill.id}
             versionId={skill.currentVersionId}
@@ -599,7 +659,7 @@ function SkillCard({ skill, selected, onToggle, onStartConversation, version, se
             testId={`share-current-${skill.id}`}
           />}
          <button type="button" className="btn-subtle !px-2.5 !py-2 text-[11px]" onClick={toggleShareSettings} aria-expanded={shareOpen} data-testid={`button-share-skill-${skill.id}`}><Globe2 size={13}/>{shareOpen ? 'Close settings' : skill.isPublic ? 'Public settings' : 'Share'}</button>
-          <button type="button" className="btn-subtle !px-2.5 !py-2 text-[11px]" disabled={editing || updateSkillDetails.isPending} onClick={() => { if (!selected) onToggle(); setEditName(skill.name); setEditDescription(skill.description ?? ''); setDetailsError(''); setDetailsMessage(''); setEditing(true); }} data-testid={`button-edit-skill-details-${skill.id}`}>Edit details</button>
+          <button type="button" className="btn-subtle !px-2.5 !py-2 text-[11px]" onClick={() => { if (!selected) onToggle(); if (!editing) { setEditName(skill.name); setEditDescription(skill.description ?? ''); setDetailsError(''); setDetailsMessage(''); } setEditing(true); setFocusRequest(value => value + 1); }} data-testid={`button-edit-skill-details-${skill.id}`}>Edit details</button>
          <button type="button" className="btn-primary !px-2.5 !py-2 text-[11px]" onClick={onStartConversation} data-testid={`button-start-conversation-${skill.id}`}><MessageSquareText size={13}/>Start conversation</button>
        </div>
     </div>
@@ -629,15 +689,15 @@ function SkillCard({ skill, selected, onToggle, onStartConversation, version, se
       {detailsMessage && <p role="status" className="text-xs text-primary mb-4" data-testid={`status-edit-skill-details-${skill.id}`}>{detailsMessage}</p>}
       {editing && <form onSubmit={saveDetails} className="panel p-4 sm:p-5 mb-6" data-testid={`form-edit-skill-details-${skill.id}`}>
         <div className="flex flex-wrap items-start justify-between gap-3 mb-4"><div><p className="eyebrow">Skill details</p><h3 className="font-semibold text-sm mt-1">Edit name and description</h3></div><button type="button" className="p-2 rounded-lg hover:bg-muted" onClick={cancelDetails} aria-label="Cancel editing skill details" disabled={updateSkillDetails.isPending} data-testid={`button-cancel-edit-skill-details-${skill.id}`}><X size={16}/></button></div>
-        <div className="grid md:grid-cols-2 gap-4"><label className="text-xs font-semibold">Skill name<input className="field mt-2 text-sm font-normal" value={editName} onChange={event => setEditName(event.currentTarget.value)} maxLength={120} required disabled={updateSkillDetails.isPending} data-testid={`input-edit-skill-name-${skill.id}`}/></label><label className="text-xs font-semibold md:col-span-2">Description <span className="font-normal text-muted-foreground">optional</span><textarea className="field mt-2 text-sm font-normal min-h-[76px] resize-y" value={editDescription} onChange={event => setEditDescription(event.currentTarget.value)} maxLength={1000} disabled={updateSkillDetails.isPending} data-testid={`input-edit-skill-description-${skill.id}`}/></label></div>
+        <div className="grid gap-4"><label className="text-xs font-semibold">Skill name<input ref={editNameRef} className="field mt-2 text-sm font-normal" value={editName} onChange={event => setEditName(event.currentTarget.value)} maxLength={120} required disabled={updateSkillDetails.isPending} data-testid={`input-edit-skill-name-${skill.id}`}/></label><label className="text-xs font-semibold">Description <span className="font-normal text-muted-foreground">optional</span><textarea className="field mt-2 text-sm font-normal min-h-[76px] resize-y" value={editDescription} onChange={event => setEditDescription(event.currentTarget.value)} maxLength={1000} disabled={updateSkillDetails.isPending} data-testid={`input-edit-skill-description-${skill.id}`}/></label></div>
         {detailsError && <p className="text-xs text-destructive mt-3" role="alert" data-testid={`status-edit-skill-error-${skill.id}`}>{detailsError}</p>}
         <div className="flex justify-end gap-2 mt-4"><button type="button" className="btn-subtle" onClick={cancelDetails} disabled={updateSkillDetails.isPending} data-testid={`button-cancel-edit-details-${skill.id}`}>Cancel</button><button type="submit" className="btn-primary" disabled={updateSkillDetails.isPending} data-testid={`button-save-edit-details-${skill.id}`}>{updateSkillDetails.isPending ? 'Saving…' : 'Save details'} <ArrowRight size={14}/></button></div>
       </form>}
-      <div className="grid lg:grid-cols-[1fr_300px] gap-7">
+      <div className="grid min-w-0 gap-7">
         <div><p className="eyebrow mb-3">Uploaded versions</p>{versionsQuery.isLoading ? <SkeletonLines count={2}/> : versionsQuery.isError ? <ErrorNotice retry={()=>versionsQuery.refetch()}/> :
           <div className="space-y-2">{versions.map(v=><div key={v.id} className="flex flex-wrap gap-3 items-center rounded-lg border border-border bg-card p-3" data-testid={`row-version-${v.id}`}><span className="w-8 h-8 grid place-items-center rounded-lg bg-muted text-primary"><FileArchive size={15}/></span><div className="flex-1 min-w-0"><p className="text-xs font-semibold font-mono" data-testid={`text-version-label-${v.id}`}>v{v.versionLabel}{v.id===skill.currentVersionId && <span className="ml-2 font-sans text-[9px] uppercase tracking-wider text-primary">Current</span>}</p><p className="text-[10px] text-muted-foreground mt-1 truncate">{v.fileName} · {v.fileCount} files · {dateLabel(v.uploadedAt)}</p></div><span title={v.filePaths.join(', ')} className="text-[10px] text-muted-foreground hidden sm:block">{v.filePaths.length} paths</span><VersionShareControl skillId={skill.id} versionId={v.id} versionLabel={v.versionLabel} skillName={skill.name} activeShare={activeShares.find(share => share.versionId === v.id)} sharesLoading={sharesQuery.isLoading} sharesError={sharesQuery.isError} onRetryShares={() => { void sharesQuery.refetch(); }} triggerLabel="Unlisted link" testId={`share-version-${v.id}`}/></div>)}</div>}
         </div>
-        <form onSubmit={onUpload} className="lg:border-l lg:border-border lg:pl-6" data-testid={`form-upload-version-${skill.id}`}>
+        <form onSubmit={event => { event.preventDefault(); if (!zip) { void onUpload(event); return; } void run(() => onUpload(event)); }} className="min-w-0 border-t border-border pt-6" data-testid={`form-upload-version-${skill.id}`}>
           <p className="eyebrow">Keep it current</p><h3 className="font-semibold text-sm mt-1 mb-4">Upload a new version</h3>
           <label className="text-xs font-semibold">Version label<input className="field mt-2 mb-4 text-sm font-normal" required maxLength={80} value={version} onChange={e=>setVersion(e.target.value)} placeholder="1.1.0" data-testid={`input-version-label-${skill.id}`}/></label>
           <ZipPicker value={zip} onChange={setZip} id={`zip-${skill.id}`} disabled={busy}/>
@@ -647,7 +707,22 @@ function SkillCard({ skill, selected, onToggle, onStartConversation, version, se
       </div>
     </div>}
     </div>
-  </article>;
+    </fieldset>
+    <div className="px-5 pb-4 sm:px-6">
+      <AlertDialog open={deleteOpen} onOpenChange={open => { if (!working) { setDeleteOpen(open); setDeleteError(''); } }}>
+        <AlertDialogTrigger asChild><button type="button" disabled={working || busy} className="btn-subtle !text-destructive" data-testid={`button-delete-skill-${skill.id}`}><Trash2 size={14}/>Delete skill</button></AlertDialogTrigger>
+        <AlertDialogContent>
+          <AlertDialogTitle>Delete “{skill.name}”?</AlertDialogTitle>
+          <AlertDialogDescription>This cannot be undone. All versions of this skill, related saved conversations and history, its public gallery listing, and all unlisted links will be removed. Stored ZIP archives follow the existing 30-day unreferenced-upload cleanup policy; they are not physically erased immediately.</AlertDialogDescription>
+          {deleteError && <p role="alert" className="text-sm text-destructive">{deleteError} Your skill is still available. Try again.</p>}
+          <div className="flex flex-wrap justify-end gap-2">
+            <AlertDialogCancel disabled={working}>Cancel</AlertDialogCancel>
+            <button type="button" className="btn-primary" disabled={working || busy} onClick={() => { void confirmDelete(); }} data-testid={`button-confirm-delete-skill-${skill.id}`}>{working ? 'Deleting…' : 'Delete permanently'}</button>
+          </div>
+        </AlertDialogContent>
+      </AlertDialog>
+    </div>
+  </article></SkillMutationContext.Provider>;
 }
 
 type GalleryFilters = {
