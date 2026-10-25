@@ -3,6 +3,7 @@ import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { test } from "node:test";
+import { registerStorageStreamTests } from "./storage-streams.test";
 import express from "express";
 import { getTableName } from "drizzle-orm";
 import { PgDialect } from "drizzle-orm/pg-core";
@@ -32,6 +33,8 @@ import {
   ObjectStorageService,
   SharedObjectAccessError,
 } from "../src/lib/objectStorage";
+
+registerStorageStreamTests(app => app.listen(0, "127.0.0.1"));
 
 const ownerId = "owner-aaaaaaaa";
 const otherOwnerId = "owner-bbbbbbbb";

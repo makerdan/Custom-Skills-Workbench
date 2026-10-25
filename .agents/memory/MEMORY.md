@@ -2,6 +2,7 @@
 - [Public gallery privacy boundary](public-gallery-privacy.md) — anonymous listings must expose only opted-in discovery metadata, never account, version, or archive details.
 - [Node test bundle resolution](node-test-bundles.md) — ESM bundles with external dependencies must live under the package root for pnpm links to resolve.
 - [Node test report formats](node-test-reporters.md) — piped Node test output can use native text summaries; bind the format instead of assuming TAP.
+- [Web stream cancellation](web-stream-cancellation.md) — expected bridge AbortErrors can reject close observers without crashing the API; verify cleanup and health separately.
 - [Resumed budget clocks](resumed-budget-clocks.md) — workspace resumption can change boot and monotonic origin; bind new explicit grants freshly, preserving historical clocks.
 - [Orval workspace barrels](orval-workspace-barrels.md) — staging its generation target alone is insufficient; Orval also writes the `output.workspace` barrel.
 - [Tracked task plan intake](tracked-task-plan-intake.md) — task API path/size constraints and inherited dependencies need care when creating prerequisites from durable plans.

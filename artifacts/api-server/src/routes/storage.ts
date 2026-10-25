@@ -1,4 +1,6 @@
-import { Readable } from 'stream';
+import { once } from 'node:events';
+import { Readable } from 'node:stream';
+import { finished, pipeline } from 'node:stream/promises';
 import {
   RequestUploadUrlBody,
   RequestUploadUrlResponse,
@@ -12,6 +14,59 @@ import {
 } from '../lib/objectStorage';
 
 const MAX_ZIP_BYTES = 20 * 1024 * 1024;
+
+/**
+ * Read once before committing headers: pipeline destroys its destination on an
+ * error, which would prevent a safe JSON response for an initial read failure.
+ * After the first write, pipeline owns backpressure, errors and completion.
+ */
+async function sendObjectResponse(res: Response, response: globalThis.Response): Promise<void> {
+  const source = response.body
+    ? Readable.fromWeb(response.body as ReadableStream<Uint8Array>)
+    : undefined;
+  const abort = new AbortController();
+  const forwardedHeaders: string[] = [];
+  const cancel = () => {
+    abort.abort();
+    source?.destroy();
+  };
+  const sourceFailed = () => abort.abort();
+  source?.once('error', sourceFailed);
+  res.once('close', cancel);
+  res.on('error', cancel);
+  try {
+    if (res.destroyed) return;
+    const iterator = source?.[Symbol.asyncIterator]();
+    const first = iterator ? await iterator.next() : undefined;
+    if (res.destroyed) return;
+
+    res.status(response.status);
+    response.headers.forEach((value, key) => {
+      res.setHeader(key, value);
+      forwardedHeaders.push(key);
+    });
+    if (iterator && first && !first.done) {
+      if (!res.write(first.value)) {
+        await once(res, 'drain', { signal: abort.signal });
+      }
+      await pipeline(Readable.from(iterator), res, { signal: abort.signal });
+    } else {
+      const completion = finished(res, { cleanup: true });
+      res.end();
+      await completion;
+    }
+  } catch (error) {
+    if (!res.headersSent) {
+      for (const key of forwardedHeaders) res.removeHeader(key);
+    }
+    throw error;
+  } finally {
+    res.off('close', cancel);
+    res.off('error', cancel);
+    source?.off('error', sourceFailed);
+    source?.destroy();
+  }
+}
 
 function hasAuthenticatedSession(
   req: Request,
@@ -110,20 +165,15 @@ export function createStorageRouter(
       }
 
       const response = await objectStorageService.downloadObject(file);
-
-      res.status(response.status);
-      response.headers.forEach((value, key) => res.setHeader(key, value));
-
-      if (response.body) {
-        const nodeStream = Readable.fromWeb(
-          response.body as ReadableStream<Uint8Array>,
-        );
-        nodeStream.pipe(res);
-      } else {
-        res.end();
-      }
+      await sendObjectResponse(res, response);
     } catch (error) {
-      req.log.error({ err: error }, 'Error serving public object');
+      // Provider errors can contain signed URLs or private object names.
+      req.log.error({ failure: 'object_download' }, 'Error serving public object');
+      if (res.destroyed || res.writableEnded) return;
+      if (res.headersSent) {
+        res.destroy();
+        return;
+      }
       res.status(500).json({ error: 'Failed to serve public object' });
     }
     },
@@ -158,25 +208,22 @@ export function createStorageRouter(
     }
 
     const response = await objectStorageService.downloadObject(objectFile);
-
-    res.status(response.status);
-    response.headers.forEach((value, key) => res.setHeader(key, value));
-
-    if (response.body) {
-      const nodeStream = Readable.fromWeb(
-        response.body as ReadableStream<Uint8Array>,
-      );
-      nodeStream.pipe(res);
-    } else {
-      res.end();
-    }
+    await sendObjectResponse(res, response);
   } catch (error) {
     if (error instanceof ObjectNotFoundError) {
-      req.log.warn({ err: error }, 'Object not found');
+      req.log.warn({ failure: 'object_not_found' }, 'Object not found');
+    } else {
+      req.log.error({ failure: 'object_download' }, 'Error serving object');
+    }
+    if (res.destroyed || res.writableEnded) return;
+    if (res.headersSent) {
+      res.destroy();
+      return;
+    }
+    if (error instanceof ObjectNotFoundError) {
       res.status(404).json({ error: 'Object not found' });
       return;
     }
-    req.log.error({ err: error }, 'Error serving object');
     res.status(500).json({ error: 'Failed to serve object' });
   }
   });

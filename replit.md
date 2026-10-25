@@ -78,6 +78,14 @@ consume the real follow-up opportunity.
 
 ## Stack
 
+For the owner-authorized main execution of existing native task #198 only, read
+`docs/validation/storage-download-main-handoff.md`. Its exact approved scope and
+workspace-restart/resume waiver are in `docs/validation/task-plans/storage-download-main.json`
+and must be bound to the actual local identity by normal admission/sealing.
+The observation remains unverified and waived for that task—not passed.
+No other task or historical obligation inherits this exception; canonical Unified,
+readiness policy, all other guards, workloads and budgets remain unchanged.
+
 - pnpm workspaces, Node.js 24, TypeScript 5.9
 - API: Express 5
 - DB: PostgreSQL + Drizzle ORM

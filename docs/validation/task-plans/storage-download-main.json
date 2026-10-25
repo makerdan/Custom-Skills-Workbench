@@ -1,0 +1,12 @@
+{
+  "scope": "Execute the existing native task #198, Contain Object Download Failures, in Custom Skills Workbench main with its isolated executor confirmed idle by the owner. Preserve the approved application scope: public and authenticated private storage read failures must terminate only the affected download; pre-response failures return a safe error; partial-response failures close without duplicate responses or hangs; client disconnects release upstream reads. Preserve successful bytes and headers, authentication, ACL, missing-object and shared-download behavior. No visibility/sharing changes, upload verification, archive parsing, cache redesign or live cloud failure injection. Approved native-plan SHA-256: 12ef2d140f38a94e51627de02c44ebdb0380e6c3e480f148683ae1464d054e07. Workspace restart/resume observation: UNVERIFIED; OWNER-WAIVED ONLY for Custom Skills Workbench native #198 and this approved scope, bound to the actual local identity by normal provisioning and sealing. This is not a restart PASS, global readiness bypass, waiver of any other check, or permission for other tasks or historical obligations. Native #198 is association metadata, not a Gate ID or approval proof. The owner authorized relocation and this exception in the active conversation; normal admission, one test-standard binding and sealed-context execution remain required.",
+  "changes": [
+    "artifacts/api-server/src/routes/storage.ts",
+    "artifacts/api-server/test/storage-streams.test.ts",
+    "artifacts/api-server/test/routes.test.ts"
+  ],
+  "tier": "test-standard",
+  "coverage": "Material API availability and stream-lifecycle repair. The unchanged registered workload runs pnpm typecheck, pnpm test (including the API stream regressions), and scripts/failure_gate/tests.py through the bounded sealed-context runner. Maintenance tests do not replace this application workload.",
+  "regression_guard": "**Covers:** asynchronous public/private storage read errors crashing the API, partial responses receiving duplicate errors, or disconnected clients retaining upstream reads.\n**Test location:** artifacts/api-server/test/storage-streams.test.ts, imported by the existing routes.test.ts API entry point.\n**What it checks:** injected failures before headers and after an initial chunk settle finitely for both routes; disconnected clients destroy upstream reads; the same server answers health afterward; safe errors and sanitized logs, successful bytes/headers, authentication, ACL and missing-object outcomes remain correct.",
+  "baselines": []
+}

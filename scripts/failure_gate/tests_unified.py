@@ -73,6 +73,29 @@ class UnifiedTests(unittest.TestCase):
         resumed = self.gate.provision(self.spec, "resume")
         self.assertEqual(resumed["task_id"], row["public_id"])
 
+    def test_owner_scoped_restart_waiver_is_sealed_not_inherited(self):
+        # Disposable local identities only; no native task or approval provider.
+        waiver = ("Workspace restart/resume observation: UNVERIFIED; "
+                  "OWNER-WAIVED ONLY for Custom Skills Workbench native #198")
+        spec = {**self.spec, "scope": self.spec["scope"] + " " + waiver,
+                "tier": "test-standard"}
+        first = self.gate.provision(spec, "fixture-storage-association")
+        other = self.gate.provision(self.spec, "fixture-unrelated-association")
+        sealed = read_json(self.root / first["plan"])
+        self.assertIn(waiver, sealed["draft"]["spec"]["scope"])
+        self.assertEqual(sealed["namespace"], self.gate.store.meta("namespace"))
+        self.assertNotIn(waiver, read_json(self.root / other["plan"])["markdown"])
+        self.assertNotEqual(first["task_id"], other["task_id"])
+        self.gate.check_authorization(first["task_id"], first["plan"], "test-standard")
+        with self.assertRaisesRegex(Blocked, "wrong tier"):
+            self.gate.check_authorization(first["task_id"], first["plan"], "test-fast")
+        with self.assertRaisesRegex(Blocked, "stale local plan"):
+            self.gate.check_authorization(other["task_id"], first["plan"])
+        sealed["draft"]["spec"]["scope"] += " broaden exception to another task"
+        atomic_json(self.root / first["plan"], sealed)
+        with self.assertRaisesRegex(Blocked, "stale local plan"):
+            self.gate.check_authorization(first["task_id"], first["plan"])
+
     def test_concurrent_retry_claims_reuse_exactly_one_identity(self):
         def provision(_):
             gate = UnifiedGate(self.root)
