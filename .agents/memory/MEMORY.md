@@ -17,3 +17,4 @@
 - [Supervisor observation limits](supervisor-observation-limits.md) — disappearing-process observation can block diagnostics; partial output is not a completed result.
 - [Nested writer checks](nested-writer-checks.md) — preserve one cooperative writer lock when nested validation wrappers cannot inherit it; queue expiry is not a compiler failure.
 - [Task environment readiness](task-environment-readiness.md) — reconcile stale task checkouts with main; process-restart probes do not establish canonical workspace-restart acceptance.
+- [Embedded plan formatting](embedded-plan-formatting.md) — preserve full source requirements as plain labeled text; quoted Markdown can still create duplicate guard declarations.

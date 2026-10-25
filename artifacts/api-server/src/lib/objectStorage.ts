@@ -1,6 +1,7 @@
 import { createHash, randomUUID } from 'crypto';
 import { Readable } from 'stream';
 import { File, Storage } from '@google-cloud/storage';
+import { MAX_ZIP_BYTES, UPLOAD_RETENTION_MS, UploadValidationError } from './skillArchive';
 
 import {
   canAccessObject,
@@ -56,6 +57,132 @@ export class ObjectStorageService {
   constructor(
     private readonly storageClient: Storage = objectStorageClient,
   ) {}
+
+  private entity(path: string): File {
+    const { bucketName, objectName } = parseObjectPath(
+      `${this.getPrivateObjectDir().replace(/\/+$/, '')}/${path.replace(/^\/objects\//, '')}`,
+    );
+    return this.storageClient.bucket(bucketName).file(objectName);
+  }
+
+  private assertUploadOwner(path: string, owner: string): void {
+    if (!new RegExp(`^/objects/uploads/${getOwnerScope(owner)}/[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$`).test(path)) {
+      throw new ObjectOwnershipError();
+    }
+  }
+
+  /** Durable, owner-bound grant. No cloud write authority is sent to callers. */
+  async createSkillUpload(owner: string, size: number): Promise<{ uploadURL: string; objectPath: string }> {
+    const objectPath = `/objects/uploads/${getOwnerScope(owner)}/${randomUUID()}`;
+    await this.entity(`${objectPath}.session`).save(Buffer.alloc(0), {
+      resumable: false, timeout: 30_000, preconditionOpts: { ifGenerationMatch: 0 },
+      metadata: { metadata: { owner, size: String(size), expires: String(Date.now() + 900_000) } },
+    });
+    return { objectPath, uploadURL: `/api/storage/uploads/${objectPath.slice('/objects/uploads/'.length)}` };
+  }
+
+  async checkSkillUpload(path: string, owner: string): Promise<number> {
+    this.assertUploadOwner(path, owner);
+    const [session] = await this.entity(`${path}.session`).getMetadata().catch(error => {
+      if ((error as { code?: number }).code === 404) throw new UploadValidationError('Upload session not found. Request a new upload URL.');
+      throw error;
+    });
+    const meta = session.metadata;
+    if (meta?.owner !== owner) throw new ObjectOwnershipError();
+    if (!Number.isFinite(Number(meta.expires)) || Number(meta.expires) <= Date.now()) {
+      throw new UploadValidationError('Upload expired. Request a new upload URL.');
+    }
+    return Number(meta.size);
+  }
+
+  async acceptSkillUpload(path: string, owner: string, bytes: Buffer): Promise<void> {
+    const size = await this.checkSkillUpload(path, owner);
+    if (bytes.length > MAX_ZIP_BYTES || bytes.length !== size) {
+      throw new UploadValidationError('ZIP byte count differs from the declared size or exceeds 20 MB.');
+    }
+    const digest = createHash('sha256').update(bytes).digest('hex');
+    const file = this.entity(path);
+    try {
+      await file.save(bytes, {
+        resumable: false, timeout: 30_000, preconditionOpts: { ifGenerationMatch: 0 },
+        metadata: { contentType: 'application/zip', metadata: { owner, digest, state: 'staged' } },
+      });
+    } catch (error) {
+      if ((error as { code?: number }).code !== 412) throw error;
+      const [existing] = await file.getMetadata();
+      if (existing.metadata?.owner !== owner || existing.metadata?.digest !== digest) {
+        throw new UploadValidationError('This upload already contains different bytes. Request a new upload URL.');
+      }
+    }
+  }
+
+  /** Read a fixed generation, never a metadata/read race against latest bytes.
+   * Legacy live PUT grants may still target staging; they cannot target approved.
+   */
+  async readSkillUpload(path: string, owner: string): Promise<Buffer> {
+    this.assertUploadOwner(path, owner);
+    const file = await this.getObjectEntityFile(path);
+    const [metadata] = await file.getMetadata();
+    const policy = await getObjectAclPolicy(file);
+    if ((policy && policy.owner !== owner) || (metadata.metadata?.owner && metadata.metadata.owner !== owner)) {
+      throw new ObjectOwnershipError();
+    }
+    const age = Date.now() - new Date(metadata.timeCreated ?? '').getTime();
+    if (!Number.isFinite(age) || age >= UPLOAD_RETENTION_MS) {
+      throw new UploadValidationError('Upload expired. Upload the ZIP again.');
+    }
+    if (!metadata.generation) throw new Error('Storage did not return a generation');
+    if (Number(metadata.size) > MAX_ZIP_BYTES) throw new UploadValidationError('Upload a ZIP file no larger than 20 MB.');
+    const fixed = file.bucket.file(file.name, { generation: metadata.generation });
+    const source = fixed.createReadStream();
+    const timer = setTimeout(() => source.destroy(new Error('Storage read timed out')), 30_000);
+    const chunks: Buffer[] = [];
+    let size = 0;
+    try {
+      for await (const chunk of source) {
+        const buffer = Buffer.from(chunk);
+        size += buffer.length;
+        if (size > MAX_ZIP_BYTES) throw new UploadValidationError('Upload a ZIP file no larger than 20 MB.');
+        chunks.push(buffer);
+      }
+      if (size !== Number(metadata.size)) throw new Error('Storage byte count mismatch');
+      return Buffer.concat(chunks, size);
+    } finally {
+      clearTimeout(timer);
+      source.destroy();
+    }
+  }
+
+  async freezeSkillUpload(path: string, owner: string, bytes: Buffer): Promise<string> {
+    this.assertUploadOwner(path, owner);
+    const approved = path.replace('/uploads/', '/approved/');
+    const digest = createHash('sha256').update(bytes).digest('hex');
+    const file = this.entity(approved);
+    try {
+      await file.save(bytes, {
+        resumable: false, timeout: 30_000, preconditionOpts: { ifGenerationMatch: 0 },
+        metadata: {
+          contentType: 'application/zip',
+          metadata: {
+            digest, state: 'verified',
+            'custom:aclPolicy': JSON.stringify({ owner, visibility: 'private' }),
+          },
+        },
+      });
+    } catch (error) {
+      if ((error as { code?: number }).code !== 412) throw error;
+      const [existing] = await file.getMetadata();
+      const policy = await getObjectAclPolicy(file);
+      if (existing.metadata?.digest !== digest || policy?.owner !== owner ||
+          existing.metadata?.state !== 'verified') {
+        throw new UploadValidationError('The upload changed after finalization. Upload it again.');
+      }
+      if (Date.now() - new Date(existing.timeCreated ?? '').getTime() >= UPLOAD_RETENTION_MS) {
+        throw new UploadValidationError('Finalization expired. Upload the ZIP again.');
+      }
+    }
+    return approved;
+  }
 
   getPublicObjectSearchPaths(): Array<string> {
     const pathsStr = process.env.PUBLIC_OBJECT_SEARCH_PATHS || '';
@@ -151,28 +278,6 @@ export class ObjectStorageService {
     });
   }
 
-  async getObjectEntityUploadURL(ownerId: string): Promise<string> {
-    const privateObjectDir = this.getPrivateObjectDir();
-    if (!privateObjectDir) {
-      throw new Error(
-        "PRIVATE_OBJECT_DIR not set. Create a bucket in 'Object Storage' " +
-          'tool and set PRIVATE_OBJECT_DIR env var.',
-      );
-    }
-
-    const objectId = randomUUID();
-    const fullPath = `${privateObjectDir}/uploads/${getOwnerScope(ownerId)}/${objectId}`;
-
-    const { bucketName, objectName } = parseObjectPath(fullPath);
-
-    return signObjectURL({
-      bucketName,
-      objectName,
-      method: 'PUT',
-      ttlSec: 900,
-    });
-  }
-
   async getObjectEntityFile(objectPath: string): Promise<File> {
     if (!objectPath.startsWith('/objects/')) {
       throw new ObjectNotFoundError();
@@ -203,18 +308,19 @@ export class ObjectStorageService {
     Array<{ objectPath: string; createdAt: Date }>
   > {
     const privateObjectDir = this.getPrivateObjectDir().replace(/\/+$/, '');
-    const { bucketName, objectName: uploadPrefix } = parseObjectPath(
-      `${privateObjectDir}/uploads/`,
-    );
+    const { bucketName, objectName: rootPrefix } = parseObjectPath(`${privateObjectDir}/`);
     const bucket = this.storageClient.bucket(bucketName);
-    const [files] = await bucket.getFiles({ prefix: uploadPrefix });
+    const listings = await Promise.all(['uploads/', 'approved/'].map(
+      prefix => bucket.getFiles({ prefix: `${rootPrefix}${prefix}` }),
+    ));
+    const files = listings.flatMap(([files]) => files);
 
     return (
       await Promise.all(
         files.map(async (file) => {
-          const relativePath = file.name.slice(uploadPrefix.length);
+          const relativePath = file.name.slice(rootPrefix.length);
           if (
-            !/^[a-f0-9]{64}\/[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/i.test(
+            !/^(?:uploads|approved)\/[a-f0-9]{64}\/[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}(?:\.session)?$/i.test(
               relativePath,
             )
           ) {
@@ -236,7 +342,7 @@ export class ObjectStorageService {
           }
 
           return {
-            objectPath: `/objects/uploads/${relativePath}`,
+            objectPath: `/objects/${relativePath}`,
             createdAt,
           };
         }),
@@ -249,7 +355,7 @@ export class ObjectStorageService {
 
   async deleteSkillUploadObject(objectPath: string): Promise<void> {
     const match = objectPath.match(
-      /^\/objects\/(uploads\/[a-f0-9]{64}\/[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12})$/i,
+      /^\/objects\/((?:uploads|approved)\/[a-f0-9]{64}\/[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}(?:\.session)?)$/i,
     );
     if (!match) {
       throw new Error('Refusing to delete an object outside skill uploads');
@@ -352,43 +458,3 @@ function parseObjectPath(path: string): {
   };
 }
 
-async function signObjectURL({
-  bucketName,
-  objectName,
-  method,
-  ttlSec,
-}: {
-  bucketName: string;
-  objectName: string;
-  method: 'GET' | 'PUT' | 'DELETE' | 'HEAD';
-  ttlSec: number;
-}): Promise<string> {
-  const request = {
-    bucket_name: bucketName,
-    object_name: objectName,
-    method,
-    expires_at: new Date(Date.now() + ttlSec * 1000).toISOString(),
-  };
-  const response = await fetch(
-    `${REPLIT_SIDECAR_ENDPOINT}/object-storage/signed-object-url`,
-    {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify(request),
-      signal: AbortSignal.timeout(30_000),
-    },
-  );
-  if (!response.ok) {
-    throw new Error(
-      `Failed to sign object URL, errorcode: ${response.status}, ` +
-        `make sure you're running on Replit`,
-    );
-  }
-
-  const { signed_url: signedURL } = (await response.json()) as {
-    signed_url: string;
-  };
-  return signedURL;
-}

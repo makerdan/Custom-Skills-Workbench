@@ -1,4 +1,4 @@
-import { inArray } from 'drizzle-orm';
+import { eq, inArray, sql } from 'drizzle-orm';
 
 import { db, skillVersionsTable } from '@workspace/db';
 import { logger } from './logger';
@@ -6,8 +6,9 @@ import { ObjectStorageService } from './objectStorage';
 
 /**
  * Unreferenced skill ZIP uploads are retained for 30 days before deletion.
- * This is much longer than the 15-minute upload URL lifetime and gives users
- * time to finish saving a skill after uploading.
+ * Includes staging sessions and unreferenced approved objects after failures.
+ * New finalization rejects 30-day-old staging/approved objects. Approved GC
+ * shares the version's database lock so it cannot race a commit.
  */
 export const ABANDONED_UPLOAD_RETENTION_DAYS = 30;
 export const ABANDONED_UPLOAD_RETENTION_MS =
@@ -65,10 +66,12 @@ export async function cleanupAbandonedSkillUploads({
   objectStorage = new ObjectStorageService(),
   findSavedPaths = findSavedSkillUploadPaths,
   now = new Date(),
+  deleteIfUnreferenced,
 }: {
   objectStorage?: SkillUploadCleanupStorage;
   findSavedPaths?: FindSavedObjectPaths;
   now?: Date;
+  deleteIfUnreferenced?: (path: string) => Promise<boolean>;
 } = {}): Promise<SkillUploadCleanupResult> {
   const uploads = await objectStorage.listSkillUploadObjects();
   const cutoff = now.getTime() - ABANDONED_UPLOAD_RETENTION_MS;
@@ -93,8 +96,25 @@ export async function cleanupAbandonedSkillUploads({
       continue;
     }
     try {
-      await objectStorage.deleteSkillUploadObject(objectPath);
-      deleted += 1;
+      const guardedDelete = deleteIfUnreferenced ?? (async (path: string) => {
+        // Test/custom resolvers own their isolation contract; the real resolver
+        // always checks again under the same replica-safe finalization lock.
+        if (findSavedPaths !== findSavedSkillUploadPaths) {
+          await objectStorage.deleteSkillUploadObject(path);
+          return true;
+        }
+        return db.transaction(async tx => {
+          const id = path.split('/').at(-1)!.replace(/\.session$/, '');
+          await tx.execute(sql`select pg_advisory_xact_lock(hashtextextended(${id}, 0))`);
+          const [version] = await tx.select({ id: skillVersionsTable.id })
+            .from(skillVersionsTable).where(eq(skillVersionsTable.objectPath, path)).limit(1);
+          if (version) return false;
+          await objectStorage.deleteSkillUploadObject(path);
+          return true;
+        });
+      });
+      if (await guardedDelete(objectPath)) deleted += 1;
+      else saved += 1;
     } catch (error) {
       failed += 1;
       logger.error({ err: error }, 'Failed to delete abandoned skill upload');

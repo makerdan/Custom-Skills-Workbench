@@ -6,6 +6,7 @@ import { test } from "node:test";
 import { registerStorageStreamTests } from "./storage-streams.test";
 import { registerPoolErrorTests } from "./pool-errors.test";
 import { cascadeFixture } from "./support/cascade-fixture";
+import { registerUploadIntegrityTests, zipFixture, MemoryObjects } from "./upload-integrity.test";
 import express from "express";
 import { getTableName } from "drizzle-orm";
 import { PgDialect } from "drizzle-orm/pg-core";
@@ -155,6 +156,8 @@ class MemoryDatabase {
   conversations: Array<Record<string, any>> = [];
   conversationTurns: Array<Record<string, any>> = [];
   generatedId = 0;
+  failVersionInsert = false;
+  private transactionQueue: Promise<unknown> = Promise.resolve();
 
   async transaction() {
     this.transactionCalls += 1;
@@ -176,6 +179,11 @@ class MemoryDatabase {
   }
 
   execute(query: MemoryQuery): unknown[] {
+    if (!(query instanceof MemoryQuery)) {
+      const compiled = new PgDialect().sqlToQuery(query as never);
+      assert.match(compiled.sql, /pg_advisory_xact_lock/);
+      return [];
+    }
     const table = getTableName(query.table as never);
     const compiled = query.condition
       ? new PgDialect().sqlToQuery(query.condition as never)
@@ -320,9 +328,12 @@ class MemoryDatabase {
         "skill_versions",
         "share_token",
       );
+      const objectPath = paramFor(compiled.sql, params, "skill_versions", "object_path");
       let rows = this.versions.filter(
         (version) =>
-          (owner === undefined || version.ownerId === owner) &&
+          (owner === undefined || version.ownerId === owner ||
+            this.skills.some(skill => skill.id === version.skillId && skill.ownerId === owner)) &&
+          (objectPath === undefined || version.objectPath === objectPath) &&
           (versionId === undefined || version.id === versionId) &&
           (requestedSkillId === undefined ||
             version.skillId === requestedSkillId) &&
@@ -493,6 +504,7 @@ class MemoryDatabase {
         >;
         let ignoreConflict = false;
         const createRows = async () => {
+          if (this.failVersionInsert && tableName === getTableName(skillVersionsTable)) throw new Error("DB failure");
           const rows: Array<Record<string, any>> = [];
           for (const record of records) {
             this.inserted.push({ table: tableName, values: record });
@@ -661,7 +673,13 @@ class MemoryDatabase {
   }
 
   transaction<T>(callback: (transaction: MemoryDatabase) => Promise<T>) {
-    return callback(this);
+    const run = this.transactionQueue.then(async () => {
+      const skills = structuredClone(this.skills), versions = structuredClone(this.versions);
+      try { return await callback(this); }
+      catch (error) { this.skills = skills; this.versions = versions; throw error; }
+    });
+    this.transactionQueue = run.catch(() => {});
+    return run;
   }
 }
 
@@ -748,6 +766,7 @@ function makeUploadObjectPath(userId: string, objectId: string): string {
 function makeSkillUploadStorage(
   existingPolicies: Map<string, { owner: string; visibility: "private" }> =
     new Map(),
+  files = skillFiles(),
 ) {
   const calls = {
     set: [] as Array<{
@@ -756,6 +775,18 @@ function makeSkillUploadStorage(
     }>,
   };
   const service = {
+    readSkillUpload: async (objectPath: string, owner: string) => {
+      const policy = existingPolicies.get(objectPath);
+      if (policy && policy.owner !== owner) throw new ObjectOwnershipError();
+      return zipFixture(files);
+    },
+    freezeSkillUpload: async (objectPath: string, owner: string) => {
+      const approved = objectPath.replace("/uploads/", "/approved/");
+      const policy = { owner, visibility: "private" as const };
+      calls.set.push({ objectPath: approved, policy });
+      existingPolicies.set(approved, policy);
+      return approved;
+    },
     trySetObjectEntityAclPolicy: async (
       objectPath: string,
       policy: { owner: string; visibility: "private" },
@@ -916,31 +947,9 @@ test("public share downloads stream only privately owned object entities without
   }
 });
 
-test("upload URL requests return object paths scoped to the authenticated owner", async () => {
-  const originalFetch = globalThis.fetch;
-  const objectStorage = new ObjectStorageService();
-  let signedRequest: { bucket_name: string; object_name: string } | undefined;
-  objectStorage.getPrivateObjectDir = () => "/test-bucket/private";
-  globalThis.fetch = async (input, init) => {
-    // Replit object-storage credential sidecar; this mock does not open a
-    // project listener.
-    if (String(input) !== "http://127.0.0.1:1106/object-storage/signed-object-url") {
-      return originalFetch(input, init);
-    }
-
-    signedRequest = JSON.parse(String(init?.body)) as {
-      bucket_name: string;
-      object_name: string;
-    };
-    return new Response(
-      JSON.stringify({
-        signed_url: `https://storage.googleapis.com/${signedRequest.bucket_name}/${signedRequest.object_name}`,
-      }),
-      { status: 200, headers: { "content-type": "application/json" } },
-    );
-  };
-
-  try {
+test("upload URL requests return API paths scoped to the authenticated owner without cloud grants", async () => {
+  const objects = new MemoryObjects();
+  const objectStorage = objects.service();
     await withServer(
       { id: ownerId },
       [createStorageRouter(objectStorage)],
@@ -960,19 +969,9 @@ test("upload URL requests return object paths scoped to the authenticated owner"
           payload.objectPath,
           new RegExp(`^/objects/uploads/${ownerScope}/[a-f0-9-]{36}$`, "i"),
         );
-        assert.equal(payload.uploadURL, `https://storage.googleapis.com/${signedRequest?.bucket_name}/${signedRequest?.object_name}`);
+        assert.equal(payload.uploadURL, `/api/storage/uploads/${payload.objectPath.slice("/objects/uploads/".length)}`);
       },
     );
-  } finally {
-    globalThis.fetch = originalFetch;
-  }
-
-  const ownerScope = createHash("sha256").update(ownerId).digest("hex");
-  assert.equal(signedRequest?.bucket_name, "test-bucket");
-  assert.match(
-    signedRequest?.object_name ?? "",
-    new RegExp(`^private/uploads/${ownerScope}/[a-f0-9-]{36}$`, "i"),
-  );
 });
 
 test("abandoned upload cleanup deletes expired unreferenced ZIPs only", async () => {
@@ -1341,7 +1340,6 @@ for (const operation of ["create skill", "add a version"] as const) {
 
 test("accepts every supported extension in the shared browser validation matrix", async () => {
   const database = new MemoryDatabase();
-  const storage = makeSkillUploadStorage();
   const files = [
     ...validSkillFiles,
     ...sharedValidationCases.supportedExtensions.map((extension) => ({
@@ -1349,6 +1347,7 @@ test("accepts every supported extension in the shared browser validation matrix"
       content: `Text in ${extension}`,
     })),
   ];
+  const storage = makeSkillUploadStorage(undefined, files);
 
   await withServer(
     { id: ownerId },
@@ -1878,10 +1877,10 @@ test("R4 skill deletion enforces ownership and atomically invalidates dependent 
 
 test("single-skill creation and adding a version still save distinct versions", async () => {
   const database = new MemoryDatabase();
-  const storage = {
-    trySetObjectEntityAclPolicy: async () => undefined,
-  };
   const files = [{ path: "SKILL.md", content: "# Integration skill" }];
+  const storage = makeSkillUploadStorage(undefined, files).service;
+  const initialUploadId = "10000000-0000-4000-8000-000000000010";
+  const nextUploadId = "20000000-0000-4000-8000-000000000020";
 
   await withServer(
     { id: ownerId },
@@ -1894,28 +1893,28 @@ test("single-skill creation and adding a version still save distinct versions", 
           description: "Initial description",
           versionLabel: "1.0.0",
           fileName: "integration.zip",
-          objectPath: "/objects/uploads/10000000-0000-4000-8000-000000000010",
+          objectPath: makeUploadObjectPath(ownerId, initialUploadId),
           files,
         },
       });
       assert.equal(createdResponse.status, 201);
-      assert.equal(database.skills[0].currentVersionId, firstVersionId);
+      assert.equal(database.skills[0].currentVersionId, initialUploadId);
 
       const versionResponse = await request(
         base,
-        `/api/skills/${skillId}/versions`,
+        `/api/skills/${database.skills[0].id}/versions`,
         {
           method: "POST",
           body: {
             versionLabel: "1.1.0",
             fileName: "integration-1.1.0.zip",
-            objectPath: "/objects/uploads/20000000-0000-4000-8000-000000000020",
+            objectPath: makeUploadObjectPath(ownerId, nextUploadId),
             files,
           },
         },
       );
       assert.equal(versionResponse.status, 201);
-      assert.equal(database.skills[0].currentVersionId, newlyCreatedVersionId);
+      assert.equal(database.skills[0].currentVersionId, nextUploadId);
       assert.equal(database.versions.length, 2);
     },
   );
@@ -2210,7 +2209,7 @@ test("skill creation accepts the caller's upload and claims it privately", async
       const payload = await response.json();
       assert.equal(payload.name, "Test skill");
       assert.equal(payload.isPublic, false);
-      assert.equal(storage.policies.get(objectPath)?.owner, ownerId);
+      assert.equal(storage.policies.get(objectPath.replace("/uploads/", "/approved/"))?.owner, ownerId);
     },
   );
 
@@ -2308,7 +2307,7 @@ test("version updates accept the caller's upload and claim it privately", async 
       assert.equal(response.status, 201);
       const payload = await response.json();
       assert.equal(payload.versionLabel, "2.0");
-      assert.equal(storage.policies.get(objectPath)?.owner, ownerId);
+      assert.equal(storage.policies.get(objectPath.replace("/uploads/", "/approved/"))?.owner, ownerId);
     },
   );
 
@@ -2814,4 +2813,9 @@ test("conversation branches, duplicates, reset context, and deletion stay indepe
       6,
     );
   });
+});
+
+registerUploadIntegrityTests({
+  MemoryDatabase, withServer, request, ownerId, otherOwnerId,
+  makeSkill, skillId, firstVersionId,
 });

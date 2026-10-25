@@ -161,7 +161,7 @@ paths:
     post:
       tags: [Storage]
       operationId: requestUploadUrl
-      summary: Request a presigned URL for a private ZIP upload
+      summary: Request an owner-bound authenticated API URL for a private ZIP upload
       requestBody:
         required: true
         content:
@@ -170,7 +170,7 @@ paths:
               $ref: "#/components/schemas/UploadUrlRequest"
       responses:
         "200":
-          description: Presigned upload URL generated.
+          description: Same-origin upload URL generated. PUT application/zip with the authenticated session within 15 minutes. Actual bytes must match the declared size and be no larger than 20 MiB. Identical transfer retries are accepted; different bytes require a new URL.
           content:
             application/json:
               schema:
@@ -187,6 +187,38 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/ErrorEnvelope"
+  /storage/uploads/{scope}/{uploadId}:
+    put:
+      tags: [Storage]
+      operationId: putSkillUpload
+      summary: Transfer a bounded ZIP into owner-scoped quarantine
+      parameters:
+        - name: scope
+          in: path
+          required: true
+          schema: { type: string }
+        - name: uploadId
+          in: path
+          required: true
+          schema: { type: string, format: uuid }
+      requestBody:
+        required: true
+        content:
+          application/zip:
+            schema: { type: string, format: binary }
+      responses:
+        "204":
+          description: Exact bytes staged; ZIP validation and immutable finalization still required.
+        "400":
+          description: Expired grant, byte disagreement or conflicting transfer. Request a new URL.
+        "401":
+          description: Authentication required.
+        "403":
+          description: Upload belongs to another account.
+        "413":
+          description: Actual transfer exceeds 20 MiB or is not an unencoded ZIP.
+        "503":
+          description: Temporary storage failure. Retry the identical upload.
   /storage/objects/{objectPath}:
     get:
       tags: [Storage]
@@ -266,7 +298,13 @@ paths:
               schema:
                 $ref: "#/components/schemas/Skill"
         "400":
-          description: Invalid skill metadata or extracted text.
+          description: Invalid skill metadata, actual ZIP contents, or manifest disagreement.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorEnvelope"
+        "503":
+          description: Storage or database finalization failed. Retry the identical upload.
           content:
             application/json:
               schema:
@@ -579,13 +617,19 @@ paths:
               schema:
                 $ref: "#/components/schemas/SkillVersion"
         "400":
-          description: Invalid version metadata or extracted text.
+          description: Invalid version metadata, actual ZIP contents, or manifest disagreement.
           content:
             application/json:
               schema:
                 $ref: "#/components/schemas/ErrorEnvelope"
         "404":
           description: Skill not found.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorEnvelope"
+        "503":
+          description: Storage or database finalization failed. Retry the identical upload.
           content:
             application/json:
               schema:
@@ -1050,7 +1094,9 @@ components:
       type: object
       required: [uploadURL, objectPath]
       properties:
-        uploadURL: { type: string, format: uri }
+        uploadURL:
+          type: string
+          description: Same-origin API URL for an authenticated PUT, not a public cloud write grant.
         objectPath: { type: string }
         metadata:
           $ref: "#/components/schemas/UploadUrlRequest"

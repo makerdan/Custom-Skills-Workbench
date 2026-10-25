@@ -4,16 +4,19 @@ import { finished, pipeline } from 'node:stream/promises';
 import {
   RequestUploadUrlBody,
   RequestUploadUrlResponse,
+  PutSkillUploadParams,
 } from '@workspace/api-zod';
 import { Router, type IRouter, type Request, type Response } from 'express';
+import { db, skillVersionsTable, skillsTable } from '@workspace/db';
+import { and, eq } from 'drizzle-orm';
+import { ObjectOwnershipError } from '../lib/objectAcl';
+import { MAX_ZIP_BYTES, UploadValidationError } from '../lib/skillArchive';
 
 import { ObjectPermission } from '../lib/objectAcl';
 import {
   ObjectNotFoundError,
   ObjectStorageService,
 } from '../lib/objectStorage';
-
-const MAX_ZIP_BYTES = 20 * 1024 * 1024;
 
 /**
  * Read once before committing headers: pipeline destroys its destination on an
@@ -87,13 +90,14 @@ function hasAuthenticatedSession(
 /**
  * POST /storage/uploads/request-url
  *
- * Request a presigned URL for file upload.
+ * Request an authenticated API URL for bounded file upload.
  * The client sends JSON metadata (name, size, contentType) — NOT the file.
- * Then uploads the file directly to the returned presigned URL.
+ * Then PUT the ZIP to the returned same-origin URL with the existing session.
  * Requires auth middleware so public callers cannot mint write-capable URLs.
  */
 export function createStorageRouter(
   objectStorageService: ObjectStorageService = new ObjectStorageService(),
+  database: typeof db = db,
 ): IRouter {
   const router: IRouter = Router();
 
@@ -125,11 +129,7 @@ export function createStorageRouter(
         return;
       }
 
-      const uploadURL = await objectStorageService.getObjectEntityUploadURL(
-        req.user.id,
-      );
-      const objectPath =
-        objectStorageService.normalizeObjectEntityPath(uploadURL);
+      const { uploadURL, objectPath } = await objectStorageService.createSkillUpload(req.user.id, size);
 
       res.json(
         RequestUploadUrlResponse.parse({
@@ -144,6 +144,57 @@ export function createStorageRouter(
     }
     },
   );
+
+  router.put('/storage/uploads/:scope/:uploadId', async (req, res) => {
+    if (!hasAuthenticatedSession(req)) {
+      res.status(401).json({ error: 'Unauthorized' });
+      return;
+    }
+    const params = PutSkillUploadParams.safeParse(req.params);
+    if (!params.success) {
+      res.status(400).json({ error: 'Invalid upload reference. Request a new upload URL.' });
+      return;
+    }
+    const path = `/objects/uploads/${params.data.scope}/${params.data.uploadId}`;
+    const length = req.headers['content-length'];
+    if ((length && (!/^\d+$/.test(length) || Number(length) > MAX_ZIP_BYTES)) ||
+        req.headers['content-type'] !== 'application/zip' || req.headers['content-encoding']) {
+      res.setHeader('Connection', 'close');
+      res.status(413).json({ error: 'Upload an unencoded ZIP no larger than 20 MB.' });
+      return;
+    }
+    const timer = setTimeout(() => req.destroy(new Error('Upload timed out')), 120_000);
+    let size = 0;
+    const chunks: Buffer[] = [];
+    try {
+      await objectStorageService.checkSkillUpload(path, req.user.id);
+      for await (const chunk of req.iterator({ destroyOnReturn: false })) {
+        const bytes = Buffer.from(chunk);
+        size += bytes.length;
+        if (size > MAX_ZIP_BYTES) {
+          res.setHeader('Connection', 'close');
+          res.status(413).json({ error: 'Upload a ZIP file no larger than 20 MB.' });
+          return;
+        }
+        chunks.push(bytes);
+      }
+      if (length && size !== Number(length)) throw new UploadValidationError('Incomplete upload. Try again.');
+      await objectStorageService.acceptSkillUpload(path, req.user.id, Buffer.concat(chunks, size));
+      res.status(204).end();
+    } catch (error) {
+      if (res.destroyed) return;
+      if (error instanceof ObjectOwnershipError) {
+        res.status(403).json({ error: 'You cannot use an upload belonging to another account.' });
+      } else if (error instanceof UploadValidationError) {
+        res.status(400).json({ error: error.message });
+      } else {
+        req.log.error({ failure: 'upload_transfer' }, 'Upload transfer failed');
+        res.status(503).json({ error: 'The upload could not be stored. Retry the same upload.' });
+      }
+    } finally {
+      clearTimeout(timer);
+    }
+  });
 
 /**
  * GET /storage/public-objects/*
@@ -195,6 +246,19 @@ export function createStorageRouter(
     const raw = req.params.path;
     const wildcardPath = Array.isArray(raw) ? raw.join('/') : raw;
     const objectPath = `/objects/${wildcardPath}`;
+    // Approved objects can exist after a failed DB commit. Only saved versions
+    // are available, never orphaned/quarantined objects (even to their owner).
+    if (objectPath.startsWith('/objects/approved/')) {
+      const [saved] = await database.select({ id: skillVersionsTable.id })
+        .from(skillVersionsTable)
+        .innerJoin(skillsTable, eq(skillsTable.id, skillVersionsTable.skillId))
+        .where(and(eq(skillVersionsTable.objectPath, objectPath), eq(skillsTable.ownerId, req.user.id)))
+        .limit(1);
+      if (!saved) {
+        res.status(404).json({ error: 'Object not found' });
+        return;
+      }
+    }
     const objectFile =
       await objectStorageService.getObjectEntityFile(objectPath);
     const canAccess = await objectStorageService.canAccessObjectEntity({

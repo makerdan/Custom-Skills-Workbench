@@ -27,7 +27,7 @@ import {
   UpdateSkillDetailsResponse,
   RevokeSkillVersionShareParams,
 } from "@workspace/api-zod";
-import { randomBytes } from "crypto";
+import { randomBytes, createHash } from "crypto";
 import {
   db as defaultDb,
   skillVersionsTable,
@@ -47,6 +47,7 @@ import {
   SharedObjectAccessError,
 } from "../lib/objectStorage";
 import { toSkillDto, toSkillVersionDto } from "./skillDtos";
+import { parseSkillArchive, sameFiles, UploadValidationError } from "../lib/skillArchive";
 
 const MAX_EXTRACTED_TEXT_BYTES = 2_500_000;
 const MAX_ANALYSIS_CONTEXT_CHARS = 32_000;
@@ -591,10 +592,55 @@ export function createSkillsRouter(
     );
   });
 
-  async function setPrivateOwner(objectPath: string, ownerId: string) {
-    await objectStorage.trySetObjectEntityAclPolicy(objectPath, {
-      owner: ownerId,
-      visibility: "private",
+  async function finalizeUpload(
+    ownerId: string,
+    input: { objectPath: string; files: SkillTextFile[]; fileName: string; versionLabel: string; name?: string; description?: string | null },
+    parentSkillId?: string,
+  ) {
+    const ownerScope = createHash("sha256").update(ownerId).digest("hex");
+    if (!input.objectPath.startsWith(`/objects/uploads/${ownerScope}/`)) throw new ObjectOwnershipError();
+    // The opaque upload UUID is also the durable idempotency identity. The
+    // database lock is replica-safe and shared by initial/version finalization.
+    const id = input.objectPath.split("/").at(-1)!.toLowerCase();
+    return database.transaction(async tx => {
+      await tx.execute(sql`select pg_advisory_xact_lock(hashtextextended(${id}, 0))`);
+      const [existing] = await tx.select().from(skillVersionsTable).where(eq(skillVersionsTable.id, id)).limit(1);
+      if (existing) {
+        const [skill] = await tx.select().from(skillsTable)
+          .where(and(eq(skillsTable.id, existing.skillId), eq(skillsTable.ownerId, ownerId))).limit(1);
+        if (!skill) throw new ObjectOwnershipError();
+        if ((parentSkillId && existing.skillId !== parentSkillId) ||
+            (!parentSkillId && (skill.name !== input.name?.trim() || skill.description !== (input.description?.trim() || null))) ||
+            existing.versionLabel !== input.versionLabel.trim() || existing.fileName !== input.fileName ||
+            !sameFiles(existing.files, input.files)) {
+          throw new UploadValidationError("This upload was already saved with different details. Request a new upload.");
+        }
+        return { skill, version: existing };
+      }
+      const bytes = await objectStorage.readSkillUpload(input.objectPath, ownerId);
+      const files = await parseSkillArchive(bytes);
+      const invalid = validateSkillFiles(files);
+      if (invalid) throw new UploadValidationError(invalid);
+      if (!sameFiles(files, input.files)) {
+        throw new UploadValidationError("The ZIP contents differ from the submitted file list. Select the ZIP again.");
+      }
+      const objectPath = await objectStorage.freezeSkillUpload(input.objectPath, ownerId, bytes);
+      let skillId = parentSkillId;
+      if (!skillId) {
+        const hash = createHash("sha256").update(`skill:${ownerId}:${id}`).digest("hex");
+        skillId = `${hash.slice(0,8)}-${hash.slice(8,12)}-4${hash.slice(13,16)}-a${hash.slice(17,20)}-${hash.slice(20,32)}`;
+        await tx.insert(skillsTable).values({
+          id: skillId, ownerId, name: input.name!.trim(), description: input.description?.trim() || null,
+        });
+      }
+      const [version] = await tx.insert(skillVersionsTable).values({
+        id, skillId, versionLabel: input.versionLabel.trim(), fileName: input.fileName, objectPath, files,
+      }).returning();
+      const [skill] = await tx.update(skillsTable)
+        .set({ currentVersionId: version.id, updatedAt: new Date() })
+        .where(eq(skillsTable.id, skillId)).returning();
+      if (!skill) throw new Error("Skill disappeared during finalization");
+      return { skill, version };
     });
   }
 
@@ -721,39 +767,17 @@ export function createSkillsRouter(
   }
 
   try {
-    await setPrivateOwner(parsed.data.objectPath, req.user.id);
-    const [created] = await database.transaction(async (tx) => {
-      const [skill] = await tx
-        .insert(skillsTable)
-        .values({
-          ownerId: req.user.id,
-          name: parsed.data.name.trim(),
-          description: parsed.data.description?.trim() || null,
-        })
-        .returning();
-      const [version] = await tx
-        .insert(skillVersionsTable)
-        .values({
-          skillId: skill.id,
-          versionLabel: parsed.data.versionLabel.trim(),
-          fileName: parsed.data.fileName,
-          objectPath: parsed.data.objectPath,
-          files: parsed.data.files,
-        })
-        .returning();
-      const [updatedSkill] = await tx
-        .update(skillsTable)
-        .set({ currentVersionId: version.id })
-        .where(eq(skillsTable.id, skill.id))
-        .returning();
-      return [{ skill: updatedSkill, version }];
-    });
+    const created = await finalizeUpload(req.user.id, parsed.data);
     res.status(201).json(
       CreateSkillResponse.parse(
         toSkillDto(created.skill, [created.version]),
       ),
     );
   } catch (error) {
+    if (error instanceof UploadValidationError) {
+      res.status(400).json({ error: error.message });
+      return;
+    }
     if (error instanceof ObjectOwnershipError) {
       req.log.warn(
         {
@@ -768,8 +792,8 @@ export function createSkillsRouter(
       });
       return;
     }
-    req.log.error({ err: error }, "Failed to create skill");
-    res.status(500).json({ error: "The skill could not be saved." });
+    req.log.error({ failure: "upload_finalization" }, "Failed to create skill");
+    res.status(503).json({ error: "The skill could not be saved. Retry with the same upload." });
   }
   });
 
@@ -973,28 +997,15 @@ export function createSkillsRouter(
   }
 
   try {
-    await setPrivateOwner(body.data.objectPath, req.user.id);
-    const [version] = await database.transaction(async (tx) => {
-      const [inserted] = await tx
-        .insert(skillVersionsTable)
-        .values({
-          skillId: skill.id,
-          versionLabel: body.data.versionLabel.trim(),
-          fileName: body.data.fileName,
-          objectPath: body.data.objectPath,
-          files: body.data.files,
-        })
-        .returning();
-      await tx
-        .update(skillsTable)
-        .set({ currentVersionId: inserted.id, updatedAt: new Date() })
-        .where(eq(skillsTable.id, skill.id));
-      return [inserted];
-    });
+    const { version } = await finalizeUpload(req.user.id, body.data, skill.id);
     res.status(201).json(
       CreateSkillVersionResponse.parse(toSkillVersionDto(version)),
     );
   } catch (error) {
+    if (error instanceof UploadValidationError) {
+      res.status(400).json({ error: error.message });
+      return;
+    }
     if (error instanceof ObjectOwnershipError) {
       req.log.warn(
         {
@@ -1009,9 +1020,9 @@ export function createSkillsRouter(
       });
       return;
     }
-    req.log.error({ err: error }, "Failed to save skill version");
-    res.status(400).json({
-      error: "The version could not be saved. Check its label and try again.",
+    req.log.error({ failure: "upload_finalization" }, "Failed to save skill version");
+      res.status(503).json({
+      error: "The version could not be saved. Retry the same upload; check that its label is unique.",
     });
   }
   });

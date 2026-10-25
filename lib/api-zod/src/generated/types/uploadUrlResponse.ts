@@ -8,6 +8,7 @@
 import type { UploadUrlRequest } from './uploadUrlRequest';
 
 export interface UploadUrlResponse {
+  /** Same-origin API URL for an authenticated PUT, not a public cloud write grant. */
   uploadURL: string;
   objectPath: string;
   metadata?: UploadUrlRequest;

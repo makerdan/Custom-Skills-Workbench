@@ -664,7 +664,7 @@ export const getRequestUploadUrlUrl = () => {
 }
 
 /**
- * @summary Request a presigned URL for a private ZIP upload
+ * @summary Request an owner-bound authenticated API URL for a private ZIP upload
  */
 export const requestUploadUrl = async (uploadUrlRequest: UploadUrlRequest, options?: Parameters<typeof customFetch>[1]): Promise<UploadUrlResponse> => {
 
@@ -730,7 +730,7 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
     export type RequestUploadUrlMutationVariables = {data: BodyType<UploadUrlRequest>}
 
     /**
- * @summary Request a presigned URL for a private ZIP upload
+ * @summary Request an owner-bound authenticated API URL for a private ZIP upload
  */
 export const useRequestUploadUrl = <TError = ErrorType<ErrorEnvelope>,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof requestUploadUrl>>, TError,RequestUploadUrlMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
@@ -741,6 +741,97 @@ export const useRequestUploadUrl = <TError = ErrorType<ErrorEnvelope>,
         TContext
       > => {
       return useMutation(getRequestUploadUrlMutationOptions(options));
+    }
+
+export const getPutSkillUploadUrl = (scope: string,
+    uploadId: string,) => {
+
+
+
+
+  return `/api/storage/uploads/${scope}/${uploadId}`
+}
+
+/**
+ * @summary Transfer a bounded ZIP into owner-scoped quarantine
+ */
+export const putSkillUpload = async (scope: string,
+    uploadId: string,
+    putSkillUploadBody: Blob, options?: Parameters<typeof customFetch>[1]): Promise<void> => {
+
+    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
+    if (!h) return {};
+    if (h instanceof Headers) return Object.fromEntries(h.entries());
+    if (Symbol.iterator in h) {
+      return Object.fromEntries(
+        Array.from(h as Iterable<Iterable<string>>, (entry) => Array.from(entry) as [string, string]),
+      );
+    }
+    const headers: Record<string, string | readonly string[]> = {};
+    for (const [name, value] of Object.entries<string | readonly string[] | undefined>(h)) {
+      if (value !== undefined) headers[name] = value;
+    }
+    return headers;
+  };
+return customFetch<void>(getPutSkillUploadUrl(scope,uploadId),
+  {
+    ...options,
+    method: 'PUT',
+    headers: { 'Content-Type': 'application/zip', ...getHeaders(options?.headers) },
+    body: putSkillUploadBody
+  }
+);}
+
+
+
+
+
+export const getPutSkillUploadMutationKey = () => ['putSkillUpload'] as const;
+
+export const getPutSkillUploadMutationOptions = <TError = ErrorType<void>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof putSkillUpload>>, TError,PutSkillUploadMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof putSkillUpload>>, TError,PutSkillUploadMutationVariables, TContext> => {
+
+const mutationKey = getPutSkillUploadMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof putSkillUpload>>, PutSkillUploadMutationVariables> = (props) => {
+          const {scope,uploadId,data} = props ?? {};
+
+          return  putSkillUpload(scope,uploadId,data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type PutSkillUploadMutationResult = NonNullable<Awaited<ReturnType<typeof putSkillUpload>>>
+    export type PutSkillUploadMutationBody = BodyType<Blob>
+    export type PutSkillUploadMutationError = ErrorType<void>
+    export type PutSkillUploadMutationVariables = {scope: string;uploadId: string;data: BodyType<Blob>}
+
+    /**
+ * @summary Transfer a bounded ZIP into owner-scoped quarantine
+ */
+export const usePutSkillUpload = <TError = ErrorType<void>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof putSkillUpload>>, TError,PutSkillUploadMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+ ): UseMutationResult<
+        Awaited<ReturnType<typeof putSkillUpload>>,
+        TError,
+        PutSkillUploadMutationVariables,
+        TContext
+      > => {
+      return useMutation(getPutSkillUploadMutationOptions(options));
     }
 
 export const getGetStorageObjectUrl = (objectPath: string,) => {

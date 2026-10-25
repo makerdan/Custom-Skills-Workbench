@@ -109,7 +109,7 @@ export const LogoutMobileSessionResponse = zod.object({
 
 
 /**
- * @summary Request a presigned URL for a private ZIP upload
+ * @summary Request an owner-bound authenticated API URL for a private ZIP upload
  */
 export const requestUploadUrlBodyNameMax = 255;
 
@@ -132,7 +132,7 @@ export const requestUploadUrlResponseMetadataSizeMax = 20971520;
 
 
 export const RequestUploadUrlResponse = zod.object({
-  "uploadURL": zod.string().url(),
+  "uploadURL": zod.string().describe('Same-origin API URL for an authenticated PUT, not a public cloud write grant.'),
   "objectPath": zod.string(),
   "metadata": zod.object({
   "name": zod.string().min(1).max(requestUploadUrlResponseMetadataNameMax),
@@ -140,6 +140,17 @@ export const RequestUploadUrlResponse = zod.object({
   "contentType": zod.string().min(1)
 }).optional()
 })
+
+
+/**
+ * @summary Transfer a bounded ZIP into owner-scoped quarantine
+ */
+export const PutSkillUploadParams = zod.object({
+  "scope": zod.coerce.string(),
+  "uploadId": zod.coerce.string().uuid()
+})
+
+export const PutSkillUploadResponse = zod.void()
 
 
 /**
