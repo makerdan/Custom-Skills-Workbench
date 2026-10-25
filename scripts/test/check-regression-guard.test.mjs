@@ -62,6 +62,12 @@ function invoke(cwd, args = [], extraEnv = {}) {
   });
 }
 
+function invokeStdin(cwd, contents) {
+  return spawnSync(process.execPath, [scriptPath, "--stdin"], {
+    cwd, input: contents, encoding: "utf8", timeout: 15000,
+  });
+}
+
 function assertPassed(result) {
   assert.equal(result.status, 0, `${result.stdout}\n${result.stderr}`);
 }
@@ -124,6 +130,69 @@ test("accepts a concrete self-satisfying declaration and rejects a placeholder",
 
     writeFileSync(file, plan("**Self-satisfying** — TODO"));
     assertFailed(invoke(directory, [], { TASK_PLAN_FILE: file }), /concrete, non-placeholder/);
+  });
+});
+
+test("rejects duplicate and mixed exception declarations through file and stdin inputs", () => {
+  const self = "**Self-satisfying** — the deliverable is the checker and its concrete regression assertions.";
+  const why = "**Why N/A:** The feature is removed entirely and its code path is gone, leaving no behavior to guard.";
+  const invalid = [
+    [`${self}\n${self}`, /duplicate Self-satisfying or N\/A/],
+    [`**N/A**\n**N/A**\n${why}`, /duplicate Self-satisfying or N\/A/],
+    [`${self}\n${why}`, /only one declaration form/],
+    [`${self}\n**N/A**\n${why}`, /only one declaration form/],
+    [`${self}\n${validTemplate}`, /only one declaration form/],
+    [`**N/A**\n${why}\n${validTemplate}`, /only one declaration form/],
+    [`**N/A**\n${why}\n${why}`, /one specific/],
+    ["**Self-satisfying**\nA missing delimiter is not a valid declaration.", /concrete, non-placeholder/],
+    [`**N/A** inline reason\n${why}`, /must be standalone/],
+  ];
+  withTempDir((directory) => {
+    const file = path.join(directory, "plan.md");
+    for (const [guard, diagnostic] of invalid) {
+      const contents = plan(guard);
+      writeFileSync(file, contents);
+      assertFailed(invoke(directory, [], { TASK_PLAN_FILE: file }), diagnostic);
+      assertFailed(invokeStdin(directory, contents), diagnostic);
+      assert.equal(readFileSync(file, "utf8"), contents);
+    }
+  });
+});
+
+test("stdin uses the same structural rules and ignores unrelated plan discovery", () => {
+  withTempDir((directory) => {
+    for (const contents of [
+      plan(validTemplate),
+      plan("**Self-satisfying** — the deliverable is the checker and its concrete regression assertions."),
+      plan("**N/A**\n**Why N/A:** The feature is removed entirely and its code path is gone, leaving no behavior to guard."),
+      withoutGuard(plan("", "<!-- regression-guard: not-applicable -->")),
+    ]) {
+      assertPassed(invokeStdin(directory, contents));
+    }
+    for (const [guard, diagnostic] of [
+      [`${validTemplate}\n**Covers:** Another recurrence.`, /exactly one \*\*Covers/],
+      [validTemplate.replace("artifacts/api-server/test/routes.test.ts", "foo"), /relative test file/],
+      ["**N/A**\n**Why N/A:** x", /supported exception category/],
+    ]) {
+      assertFailed(invokeStdin(directory, plan(guard)), diagnostic);
+    }
+    assertFailed(invokeStdin(directory, "x".repeat(1024 * 1024 + 1)), /read limit/);
+  });
+});
+
+test("recognizes actual Python test/check filenames without accepting arbitrary Python source", () => {
+  withTempDir((directory) => {
+    for (const file of ["scripts/failure_gate/tests_unified.py", "scripts/failure_gate/tests.py",
+                        "scripts/test_guard.py"]) {
+      assertPassed(invokeStdin(directory, plan(validTemplate)
+        .replace("artifacts/api-server/test/routes.test.ts", file)
+        .replace("artifacts/api-server/src/routes/example.ts", "scripts/failure_gate/unified.py")));
+    }
+    assertFailed(invokeStdin(directory, plan(validTemplate)
+      .replace("artifacts/api-server/test/routes.test.ts", "scripts/failure_gate/unified.py")
+      .replace("artifacts/api-server/src/routes/example.ts", "scripts/failure_gate/unified.py")), /relative test file/);
+    assertFailed(invokeStdin(directory, plan(`${validTemplate}\nExcluded: Unrelated exception rationale.`)),
+      /not mixed with a declaration/);
   });
 });
 

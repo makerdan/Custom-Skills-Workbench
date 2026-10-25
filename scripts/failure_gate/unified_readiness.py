@@ -21,6 +21,9 @@ def runtime_digest(root):
                    and not p.name.startswith("tests"))
     if not paths or len(paths) > 200:
         raise Blocked("complete bounded gate runtime unavailable")
+    # Candidate admission now depends on these read-only Node entry points too.
+    paths += [Path(root) / "scripts" / name for name in
+              ("check-regression-guard.mjs", "regression-guard-contract.mjs")]
     return digest({str(p.relative_to(root)): hashlib.sha256(
         read_bytes(inside(root, str(p.relative_to(root))))).hexdigest() for p in paths})
 

@@ -4,6 +4,7 @@ import shutil
 import sys
 import io
 import hashlib
+import subprocess
 import tempfile
 import unittest
 from concurrent.futures import ThreadPoolExecutor
@@ -11,7 +12,7 @@ from contextlib import redirect_stdout
 from pathlib import Path
 from unittest.mock import patch
 
-from common import Blocked, atomic_json, read_json, digest
+from common import Blocked, atomic_json, read_json, digest, encoded
 from store import Store
 import tests as legacy_fixtures
 from unified import BASELINE, POLICY, UnifiedGate, prepare
@@ -41,6 +42,8 @@ class UnifiedTests(unittest.TestCase):
         self.root = self.fixture.root
         shutil.copytree(ROOT / "scripts/failure_gate", self.root / "scripts/failure_gate",
                         ignore=shutil.ignore_patterns("__pycache__"))
+        for name in ("check-regression-guard.mjs", "regression-guard-contract.mjs"):
+            shutil.copyfile(ROOT / "scripts" / name, self.root / "scripts" / name)
         for relative in (PACKAGE, SNAPSHOT, *RETAINED.values()):
             shutil.copytree(ROOT / relative, self.root / relative)
         policy = read_json(ROOT / POLICY)
@@ -86,6 +89,170 @@ class UnifiedTests(unittest.TestCase):
         self.assertNotIn("UNADMITTED_NATIVE_DRAFT", rendered)
         self.assertEqual(first, self.gate.provision(self.spec, "local-retry"))
         self.assertEqual(before + 1, self.gate.store.db.execute("SELECT count(*) FROM tasks").fetchone()[0])
+
+    def cli_candidate(self, operation, spec, *extra):
+        import cli
+        atomic_json(self.root / "candidate.json", spec)
+        output = io.StringIO()
+        args = ["gate", operation, "--plan", "candidate.json", *extra]
+        with patch.object(cli, "ROOT", self.root), patch.object(sys, "argv", args), redirect_stdout(output):
+            status = cli.main()
+        return status, json.loads(output.getvalue())
+
+    def invalid_guards(self):
+        normal = self.spec["regression_guard"]
+        self_form = "**Self-satisfying** — the deliverable is a deterministic checker regression suite."
+        why = "**Why N/A:** The feature is removed entirely and its code path is gone, leaving no behavior to guard."
+        return [
+            (normal + "\n**Covers:** A duplicate recurrence declaration.", "exactly one **Covers:**"),
+            (normal.replace("scripts/failure_gate/tests_unified.py", "foo"), "relative test file"),
+            ("**N/A**\n**Why N/A:** x", "supported exception category"),
+            (self_form + "\n" + self_form, "duplicate Self-satisfying or N/A"),
+            ("**N/A**\n**N/A**\n" + why, "duplicate Self-satisfying or N/A"),
+            (self_form + "\n" + why, "only one declaration form"),
+            ("**N/A**\n" + why + "\n" + normal, "only one declaration form"),
+            (normal.replace("scripts/failure_gate/tests_unified.py",
+                            "Follow-up task 123 owns the future test"), "deferral unsupported"),
+            ("Excluded: Only non-material explanatory text changes with no observable behavior altered.\n"
+             + normal, "second or mixed"),
+            (normal + "\nExcluded: Only non-material explanatory text changes.", "not mixed with a declaration"),
+        ]
+
+    def sentinel_workload(self):
+        policy = read_json(self.root / POLICY)
+        policy["tiers"]["test-fast"]["steps"][0]["argv"] = [
+            sys.executable, "-c",
+            "from pathlib import Path;Path('workload-started').write_text('dispatched')"]
+        atomic_json(self.root / POLICY, policy)
+        self.gate.close()
+        self.gate = UnifiedGate(self.root)
+
+    def test_malformed_candidates_rejected_at_real_cli_entry_points_before_admission(self):
+        self.sentinel_workload()
+        before = [dict(row) for row in self.gate.store.db.execute("SELECT * FROM tasks")]
+        decisions = self.gate.store.db.execute("SELECT count(*) FROM decisions").fetchone()[0]
+        for index, (guard, diagnostic) in enumerate(self.invalid_guards()):
+            with self.subTest(guard=guard):
+                spec = {**self.spec, "regression_guard": guard}
+                for operation, extra in [
+                    ("unified-draft", []),
+                    ("unified-admit", ["--retry-key", f"invalid-{index}"]),
+                ]:
+                    status, result = self.cli_candidate(operation, spec, *extra)
+                    self.assertEqual(status, 4, result)
+                    self.assertIn(diagnostic, result["reason"])
+                self.assertEqual(before, [dict(row) for row in
+                                         self.gate.store.db.execute("SELECT * FROM tasks")])
+                self.assertEqual(decisions, self.gate.store.db.execute(
+                    "SELECT count(*) FROM decisions").fetchone()[0])
+                self.assertFalse(list((self.root / ".local/tasks").glob("*.unified.json")))
+                self.assertFalse((self.root / "workload-started").exists())
+                self.assertEqual(self.gate.store.db.execute(
+                    "SELECT count(*) FROM runs").fetchone()[0], 0)
+
+    def test_rejected_cli_amendments_preserve_exact_seal_binding_revision_and_history(self):
+        self.sentinel_workload()
+        admitted = self.gate.provision(self.spec, "preserve-valid")
+        sealed = (self.root / admitted["plan"]).read_bytes()
+        row = self.gate.store.task(admitted["task_id"])
+        history = [tuple(r) for r in self.gate.store.db.execute("SELECT * FROM decisions")]
+        for guard, diagnostic in self.invalid_guards():
+            with self.subTest(guard=guard):
+                status, result = self.cli_candidate(
+                    "unified-amend", {**self.spec, "regression_guard": guard},
+                    "--task", admitted["task_id"], "--revision", "1")
+                self.assertEqual(status, 4, result)
+                self.assertIn(diagnostic, result["reason"])
+                self.assertEqual((self.root / admitted["plan"]).read_bytes(), sealed)
+                self.assertEqual(self.gate.store.task(admitted["task_id"]), row)
+                self.assertEqual([tuple(r) for r in self.gate.store.db.execute(
+                    "SELECT * FROM decisions")], history)
+                self.gate.check_authorization(admitted["task_id"], admitted["plan"], "test-fast")
+                self.assertFalse((self.root / "workload-started").exists())
+                self.assertEqual(self.gate.store.db.execute(
+                    "SELECT count(*) FROM runs").fetchone()[0], 0)
+
+    def test_supported_forms_round_trip_prepare_admit_amend_and_explicit_markdown(self):
+        guards = [
+            self.spec["regression_guard"],
+            "**N/A**\n**Why N/A:** The feature is removed entirely and its code path is gone, leaving no behavior to guard.",
+            "**Self-satisfying** — the deliverable is a deterministic checker regression suite.",
+            "Excluded: Only non-material explanatory text changes with no observable behavior altered.",
+        ]
+        for index, guard in enumerate(guards):
+            with self.subTest(guard=guard):
+                spec = {**self.spec, "regression_guard": guard}
+                status, draft = self.cli_candidate("unified-draft", spec)
+                self.assertEqual(status, 0, draft)
+                self.assertEqual(draft["spec"]["regression_guard"], guard)
+                status, admitted = self.cli_candidate("unified-admit", spec, "--retry-key", f"valid-{index}")
+                self.assertEqual(status, 0, admitted)
+                status, amended = self.cli_candidate(
+                    "unified-amend", spec, "--task", admitted["task_id"], "--revision", "1")
+                self.assertEqual(status, 0, amended)
+                self.assertEqual(amended["revision"], 2)
+                saved = read_json(self.root / admitted["plan"])
+                self.assertEqual(saved["draft"]["spec"]["regression_guard"], guard)
+                file = self.root / "round-trip.md"
+                for text in (draft["markdown"], saved["markdown"]):
+                    file.write_text(text)
+                    checked = subprocess.run(
+                        ["node", "scripts/check-regression-guard.mjs"], cwd=self.root,
+                        env={**__import__("os").environ, "TASK_PLAN_FILE": str(file)},
+                        capture_output=True, text=True, timeout=15)
+                    self.assertEqual(checked.returncode, 0, checked.stderr)
+                self.gate.check_authorization(admitted["task_id"], admitted["plan"], "test-fast")
+
+    def test_draft_validation_creates_no_local_state_or_plan(self):
+        self.gate.close()
+        shutil.rmtree(self.root / ".failure-gate")
+        local_before = sorted(str(p.relative_to(self.root)) for p in (self.root / ".local").rglob("*"))
+        prepare(self.root, self.spec)
+        for guard, _ in self.invalid_guards():
+            with self.assertRaises(Blocked):
+                prepare(self.root, {**self.spec, "regression_guard": guard})
+        self.assertFalse((self.root / ".failure-gate").exists())
+        self.assertEqual(local_before, sorted(str(p.relative_to(self.root))
+                                            for p in (self.root / ".local").rglob("*")))
+
+    def test_interrupted_reservation_cannot_publish_a_now_invalid_candidate(self):
+        with patch("unified.atomic_json", side_effect=OSError("fixture interruption")):
+            with self.assertRaises(OSError):
+                self.gate.provision(self.spec, "reserved-invalid")
+        row = dict(self.gate.store.db.execute(
+            "SELECT * FROM tasks WHERE mode='unified'").fetchone())
+        invalid = {**self.spec, "regression_guard": self.invalid_guards()[0][0]}
+        saved = json.loads(row["plan"])
+        saved["draft"]["spec"] = invalid
+        # Model a reservation saved by the old weak checker, in this fixture only.
+        self.gate.store.db.execute("UPDATE tasks SET plan=? WHERE public_id=?",
+                                  (encoded(saved), row["public_id"]))
+        before = self.gate.store.task(row["public_id"])
+        with self.assertRaisesRegex(Blocked, "exactly one"):
+            self.gate.provision(invalid, "reserved-invalid")
+        self.assertEqual(self.gate.store.task(row["public_id"]), before)
+        self.assertEqual(before["status"], "reserved")
+        self.assertFalse((self.root / f".local/tasks/{row['public_id']}.unified.json").exists())
+
+    def test_invalid_current_seal_blocks_dispatch_without_workload_or_plan_mutation(self):
+        self.sentinel_workload()
+        admitted = self.gate.provision(self.spec, "invalid-current")
+        saved = read_json(self.root / admitted["plan"])
+        # Simulate a formerly admitted malformed current seal, not a historical
+        # contract or a tampered plan/binding mismatch. Only disposable state.
+        saved["markdown"] = saved["markdown"].replace(
+            "## Regression Guard\n", "## Regression Guard\n**Covers:** duplicate field\n")
+        atomic_json(self.root / admitted["plan"], saved)
+        self.gate.store.db.execute(
+            "UPDATE tasks SET plan=?,plan_digest=? WHERE public_id=?",
+            (encoded(saved), digest(saved), admitted["task_id"]))
+        sealed = (self.root / admitted["plan"]).read_bytes()
+        with self.assertRaisesRegex(Blocked, "exactly one"):
+            self.gate.required_run(admitted["task_id"], admitted["plan"])
+        self.assertEqual((self.root / admitted["plan"]).read_bytes(), sealed)
+        self.assertFalse((self.root / "workload-started").exists())
+        self.assertFalse((self.root / f".local/tasks/{admitted['task_id']}.validation.md").exists())
+        self.assertEqual(self.gate.store.db.execute("SELECT count(*) FROM runs").fetchone()[0], 0)
 
     def test_true_boolean_without_current_environment_evidence_cannot_admit(self):
         self.gate.close()

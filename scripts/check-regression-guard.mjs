@@ -27,9 +27,21 @@ function fail(message) {
 }
 
 function parseMode(args) {
-  if (args.length > 0) {
-    throw new Error("usage: node scripts/check-regression-guard.mjs");
+  if (args.length > 0 && !(args.length === 1 && args[0] === "--stdin")) {
+    throw new Error("usage: node scripts/check-regression-guard.mjs [--stdin]");
   }
+  return args[0] === "--stdin";
+}
+
+async function readStdinPlan() {
+  const chunks = [];
+  let total = 0;
+  for await (const chunk of process.stdin) {
+    total += chunk.length;
+    if (total > MAX_PLAN_BYTES) throw new Error("stdin plan exceeds the 1048576-byte read limit.");
+    chunks.push(chunk);
+  }
+  return Buffer.concat(chunks).toString("utf8");
 }
 
 function findPlanFiles() {
@@ -151,7 +163,8 @@ function containsPlaceholder(value) {
 function isTestLocation(location) {
   return (
     /(^|\/)(__tests__|tests?|e2e|cypress|playwright)(\/|$)/i.test(location) ||
-    /(?:^|\/)[^/]*\.(?:test|spec)\.[a-z0-9]+$/i.test(location)
+    /(?:^|\/)[^/]*\.(?:test|spec)\.[a-z0-9]+$/i.test(location) ||
+    /(?:^|\/)(?:tests?|tests?_[^/]+)\.py$/i.test(location)
   );
 }
 
@@ -223,8 +236,11 @@ function sectionOrderErrors(contents, section) {
 function validateSection(contents, section) {
   const errors = [];
   const body = section.body.trim();
-  const selfSatisfying = /^\*\*Self-satisfying\*\*\s*[—-]\s*(.+)$/im.exec(body);
-  const naMarker = /^\*\*N\/A\*\*\s*$/im.test(body);
+  const selfDeclarations = [...body.matchAll(/^\*\*Self-satisfying\*\*([^\r\n]*)$/gim)];
+  const naDeclarations = [...body.matchAll(/^\*\*N\/A\*\*([^\r\n]*)$/gim)];
+  const selfSatisfying = selfDeclarations.length === 1
+    ? /^[ \t]*[—-][ \t]*(.+)$/.exec(selfDeclarations[0][1]) : null;
+  const naMarker = naDeclarations.length === 1;
   const whyNa = extractField(body, "Why N/A");
   const fields = {
     covers: extractField(body, "Covers"),
@@ -232,21 +248,32 @@ function validateSection(contents, section) {
     whatItChecks: extractField(body, "What it checks"),
   };
   const hasTemplateFields = Object.values(fields).some((field) => field.count > 0);
-  const declarationKinds = Number(Boolean(selfSatisfying)) + Number(naMarker);
+  const declarationKinds = Number(selfDeclarations.length > 0) + Number(naDeclarations.length > 0);
 
-  if (declarationKinds > 1 || (declarationKinds === 1 && hasTemplateFields)) {
-    errors.push("use only one declaration form: template fields, N/A, or Self-satisfying.");
-    return errors;
+  if (/^Excluded:/m.test(body)) {
+    errors.push("Excluded rationale belongs outside ## Regression Guard with not-applicable metadata, not mixed with a declaration.");
+  }
+  if (selfDeclarations.length > 1 || naDeclarations.length > 1) {
+    errors.push("expected exactly one exception declaration; duplicate Self-satisfying or N/A markers are not allowed.");
   }
 
-  if (selfSatisfying) {
-    if (containsPlaceholder(selfSatisfying[1]) || selfSatisfying[1].trim().length < 12) {
+  if (declarationKinds > 1 || (declarationKinds === 1 && hasTemplateFields) ||
+      (selfDeclarations.length > 0 && whyNa.count > 0)) {
+    errors.push("use only one declaration form: template fields, N/A, or Self-satisfying.");
+  }
+  if (errors.length) return errors;
+
+  if (selfDeclarations.length) {
+    if (!selfSatisfying || containsPlaceholder(selfSatisfying[1]) || selfSatisfying[1].trim().length < 12) {
       errors.push("Self-satisfying declaration needs a concrete, non-placeholder description.");
     }
     return [...errors, ...sectionOrderErrors(contents, section)];
   }
 
   if (naMarker) {
+    if (naDeclarations[0][1].trim()) {
+      errors.push("N/A marker must be standalone; put the reason in **Why N/A:**.");
+    }
     if (whyNa.count !== 1 || !whyNa.value || containsPlaceholder(whyNa.value)) {
       errors.push("N/A declaration must include one specific, non-placeholder **Why N/A:** reason.");
       return errors;
@@ -318,6 +345,10 @@ function validatePlan(file) {
     return [`cannot read plan: ${error.message}`];
   }
 
+  return validateContents(contents);
+}
+
+function validateContents(contents) {
   const sections = findGuardSections(contents);
   const metadata = getMetadata(contents);
 
@@ -348,9 +379,10 @@ function validatePlan(file) {
   return errors;
 }
 
-function main() {
+async function main() {
+  let stdinMode;
   try {
-    parseMode(process.argv.slice(2));
+    stdinMode = parseMode(process.argv.slice(2));
   } catch (error) {
     fail(error.message);
     return;
@@ -366,7 +398,7 @@ function main() {
 
   let planFiles;
   try {
-    planFiles = findPlanFiles();
+    planFiles = stdinMode ? ["<stdin>"] : findPlanFiles();
   } catch (error) {
     fail(error.message);
     return;
@@ -374,7 +406,13 @@ function main() {
 
   let violations = 0;
   for (const file of planFiles) {
-    const errors = validatePlan(file);
+    let errors;
+    try {
+      errors = stdinMode ? validateContents(await readStdinPlan()) : validatePlan(file);
+    } catch (error) {
+      fail(error.message);
+      return;
+    }
     if (errors.length > 0) {
       violations += errors.length;
       for (const error of errors) {

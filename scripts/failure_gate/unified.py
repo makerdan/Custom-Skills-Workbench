@@ -6,6 +6,7 @@ duty. Source policy readiness is not a caller override or an approval receipt.
 import hashlib
 import json
 import re
+import subprocess
 from pathlib import Path
 
 from common import Blocked, atomic_json, digest, encoded, inside, read_bytes, read_json, writer_lock
@@ -52,13 +53,9 @@ def prepare(root, spec):
     guard = spec["regression_guard"]
     if re.search(r"\b(TODO|TBD|PLACEHOLDER|deferred to)\b", guard, re.I):
         raise Blocked("placeholder or unsupported deferral")
-    normal = all(re.search(rf"^\*\*{label}:\*\*\s+\S.+", guard, re.M)
-                 for label in ("Covers", "Test location", "What it checks"))
-    exception = (guard.startswith("**N/A**") and "**Why N/A:**" in guard)
-    self_satisfying = guard.startswith("**Self-satisfying**")
     excluded = guard.startswith("Excluded:") and len(guard) >= 60
-    if sum((normal, exception, self_satisfying, excluded)) != 1:
-        raise Blocked("one complete Regression Guard declaration required")
+    if excluded and re.search(r"(?m)^(?:\*\*|##\s|Excluded:)", guard[len("Excluded:"):]):
+        raise Blocked("Excluded rationale cannot contain a second or mixed Regression Guard declaration")
     if not isinstance(spec["changes"], list) or not spec["changes"]:
         raise Blocked("explicit affected paths required")
     for relative in spec["changes"]:
@@ -79,6 +76,7 @@ def prepare(root, spec):
         "None known at plan time. Treat every failure as a potential regression."
         if not records else "Catalog records exist; no baseline is claimed as ignored or owned here.")
     markdown = (
+        "<!-- regression-guard: " + ("not-applicable" if excluded else "required") + " -->\n"
         "# " + spec["scope"] + "\n\nUNADMITTED_NATIVE_DRAFT\n\n"
         "## What & Why\n" + spec["scope"] +
         "\n\n## Pre-existing failures to ignore\n"
@@ -88,13 +86,33 @@ def prepare(root, spec):
         "**Why:** " + spec["coverage"] + "\n**Coverage evidence:** " + POLICY +
         "\n**First action:** execution admission through unified-admit, then sealed-context "
         "validation through unified-run. Do not switch tiers without a supported amendment.\n\n"
-        "## Regression Guard\n" + guard + "\n\n## Relevant files\n" +
+        + (guard if excluded else "## Regression Guard\n" + guard) + "\n\n## Relevant files\n" +
         "\n".join("- " + p for p in spec["changes"]) + "\n")
+    validate_regression_guard(root, markdown)
     return {"status": "UNADMITTED_NATIVE_DRAFT", "spec": spec,
             "contract": policy["contract"], "policy_digest": digest(policy),
             "baseline_digest": digest(catalog), "markdown": markdown,
             "warnings": [f"Inactive baseline: {key}" for key, row in records.items() if not row["active"]],
             "nativeAuthorizationObserved": "NOT_OBSERVED"}
+
+
+def validate_regression_guard(root, markdown):
+    """Same read-only structural decision as explicit Markdown validation.
+
+    No plan file, coordinator or workload is created. The child is finite even
+    outside the bound runner (draft publication is intentionally read-only).
+    """
+    if len(markdown.encode("utf-8")) > 1024 * 1024:
+        raise Blocked("Regression Guard candidate exceeds the 1048576-byte read limit")
+    checker = inside(root, "scripts/check-regression-guard.mjs")
+    try:
+        result = subprocess.run(
+            ["node", str(checker), "--stdin"], cwd=root, input=markdown,
+            encoding="utf-8", capture_output=True, timeout=15, check=False)
+    except (OSError, subprocess.TimeoutExpired) as error:
+        raise Blocked(f"Regression Guard structural validator unavailable: {error}") from error
+    if result.returncode != 0:
+        raise Blocked("Regression Guard candidate rejected: " + (result.stderr or result.stdout).strip())
 
 
 class UnifiedGate:
@@ -195,6 +213,11 @@ class UnifiedGate:
         return self._seal(task_id, saved)
 
     def _seal(self, task_id, saved):
+        if saved["draft"]["contract"] == SELECTED:
+            # Interrupted reservations must satisfy today's structural decision
+            # before publication too; never rewrite a retained historical seal.
+            prepare(self.root, saved["draft"]["spec"])
+            validate_regression_guard(self.root, saved["markdown"])
         with self.store.transaction():
             self._quiescent()
             row = self.store.task(task_id)
@@ -241,6 +264,8 @@ class UnifiedGate:
             raise Blocked("wrong tier or changed workload; amendment required")
         if digest(read_json(inside(self.root, BASELINE))) != recorded["draft"]["baseline_digest"]:
             raise Blocked("baseline context changed")
+        if recorded["draft"]["contract"] == SELECTED:
+            validate_regression_guard(self.root, recorded["markdown"])
         return row
 
     def amend(self, task_id, spec, expected_revision):

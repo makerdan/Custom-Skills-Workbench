@@ -1,8 +1,8 @@
 {
   "schema": 1,
   "contract": "1c473ac807c45b104d7ca36fd94163ae3d0d4d4e97dbb5dd71bc8a81b98a6736",
-  "environment": "Main workspace only; task-worker copies not inspected",
-  "runtimeDigest": "52ab354aaca671f55232fdc233fcbffbef3d3ca96b41c392be38e4efe94ec1a1",
+  "environment": "Current isolated task checkout; disposable lifecycle fixtures plus read-only current-checkout process observations. Not a new main-workspace or restart/restore acceptance.",
+  "runtimeDigest": "81076760039b2240e42d9548962a5806abfca8ef7dca4c59fe6096587cacd337",
   "requirementsDigest": "79f58b5749146f094e15b483a5d2dbdb0dae4ec64f44c42cd1b257440f0547ed",
   "checks": {
     "provisioner": "PASSED",
@@ -18,6 +18,43 @@
     "restore": "UNVERIFIED"
   },
   "evidence": {
+    "guardAdmissionMaintenance": {
+      "report": "docs/validation/guard-admission-consistency-handoff.md",
+      "scope": "Owner-authorized gate maintenance only; no live maintenance identity, admission, binding change or application-tier PASS",
+      "runtimeDigest": "81076760039b2240e42d9548962a5806abfca8ef7dca4c59fe6096587cacd337",
+      "checkerTests": 20,
+      "unifiedTests": 30,
+      "gateTests": 115,
+      "scopedTypecheck": "PASSED",
+      "scopedProjectTests": "PASSED",
+      "unscopedTypecheck": "FAILED on 15 historical-plan diagnostics also present with the pre-change checker",
+      "unifiedOutcome": {
+        "pass": true,
+        "raw_exit": 0,
+        "registered": true,
+        "stopped": true,
+        "capture_complete": true,
+        "healthy_release": true,
+        "reason": "finished",
+        "elapsed": 21.668452378999973
+      },
+      "unifiedRawLogSha256": "782547278cb46f830405443d24fa75d445265e26e1e440dab9e61dec886a8478",
+      "gateRawLogSha256": "a0ff2e0f560043568df97df6f268b5b20802fd793d16ed2259c05455ef39d353",
+      "freshReadOnlyProcesses": {
+        "processes": 2,
+        "observationsIdentical": true,
+        "logicalDigest": "03a0ce1a7afd38fa2037a4a9cd6e53fd0b7be19a98e86395910e2d7145682aff",
+        "sealDigest": "6664a95e3f4808506d54874366539a6ae4dfaaf5b7e92f447c2e6cd9389a4113",
+        "sealsChecked": 4,
+        "journal": "matched",
+        "integrity": "ok",
+        "draft": "UNADMITTED_NATIVE_DRAFT",
+        "requiredFilesAndCommands": "available",
+        "liveWrites": false
+      }
+    }
+  },
+  "historicalEvidence": {
     "maintenance": {
       "command": "python3 -B -m unittest discover -s scripts/failure_gate -p tests_unified*.py -v",
       "tests": 32,
@@ -81,5 +118,5 @@
       "rawMaintenanceLogSha256": "3355a1572a286a8042c90f9029104428a9ea0d767b42a7b5f89207e978fe93b0"
     }
   },
-  "limits": "No workspace restart, restore, task execution or native status mutation performed. Temporary raw logs may expire; this record retains observed outcomes. Copied evidence does not establish observations in a different host environment."
+  "limits": "No workspace restart, restore, live task admission or live ledger mutation performed. Historical evidence below its own key remains historical, not renewed acceptance. Current observations apply only to this checkout/runtime; copied evidence does not establish a different execution environment. Raw logs under generated-artifacts/guard-admission-maintenance may expire."
 }
