@@ -3,36 +3,32 @@
 > > **🔎 Searching the web**
 > 
 > 🔍 **Search Query:**
->   • `makerdan custom-skills-workbench GitHub repository`
->   • `github makerdan custom-skills-workbench README`
->   • `makerdan/custom-skills-workbench package.json`
+>   • `makerdan/custom-skills-workbench GitHub`
+>   • `Custom Skills Workbench makerdan`
 > 
 > 📚 **Found 15 Sources**
 > 
-> 1. **AI Skills Repository: 1,000+ GitHub Skill Repos**
->    🔗 https://skills-hub.ai/sources
+> 1. **Skills | Luker**
+>    🔗 https://luker.cups.moe/advanced/skills/
 > 
-> 2. **skills · GitHub Topics**
->    📅 Published: 2026-12-25
->    🔗 https://github.com/topics/skills
+> 2. **Skills | Maker Documentation**
+>    🔗 https://docs.maker.co/features/skills
 > 
-> 3. **Awesome Claude Skills | awesome-claude-skills**
->    🔗 https://chat2anyllm.github.io/awesome-claude-skills/
+> 3. **Custom Skills Framework at Skyrim Special Edition Nexus - Mods and Community**
+>    📅 Published: 2026-12-21
+>    🔗 https://www.nexusmods.com/skyrimspecialedition/mods/41780
 > 
 >    *...and 12 more sources*
 > 
 
-**Custom Skills Workbench appears to be a workspace for a skills-related app, but its user-facing purpose and features aren’t documented in the supplied `replit.md`.** The “Product,” “Where things live,” and “Architecture decisions” sections are still placeholders.
+What would you like me to do with the project information—for example, draft the missing `replit.md` overview, summarize the repository, or review its setup instructions?
 
-The file does specify a pnpm monorepo with a Node.js 24/TypeScript stack, an Express API, PostgreSQL with Drizzle, and separate API-server, Skills Workbench, and Canvas-preview services. The search results available here didn’t identify the exact GitHub repository, so they don’t substantiate a more specific product description. [[1]](https://skills-hub.ai/sources)[[2]](https://github.com/topics/skills)
+The available search result does not identify `makerdan/custom-skills-workbench`; it points to unrelated projects, so I can’t use it to verify the app’s user-facing purpose. [[1]](https://luker.cups.moe/advanced/skills/)
 
 
 ---
 
 **References:**
 
-[1] **AI Skills Repository: 1,000+ GitHub Skill Repos**
- <https://skills-hub.ai/sources>
-
-[2] **skills · GitHub Topics**
- <https://github.com/topics/skills>
+[1] **Skills | Luker**
+ <https://luker.cups.moe/advanced/skills/>
